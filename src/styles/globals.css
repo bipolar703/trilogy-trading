@@ -1,0 +1,617 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ─────────────────────────────────────── */
+:root {
+  --color-navy-950: #050d1a;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #111827;
+  --color-navy-700: #1f2937;
+  --color-navy-600: #374151;
+
+  --color-gold-200: #f2ea79;
+  --color-gold-400: #d4af37;
+  --color-gold-500: #b8860b;
+  --color-gold-700: #92400e;
+
+  --gradient-gold: linear-gradient(135deg, #d4af37, #b8860b, #92400e);
+  --gradient-gold-shine: linear-gradient(to right, #f2ea79, #d9981e, #a67e33, #d9981e, #f2ea79);
+  --gradient-navy: linear-gradient(180deg, #0f172a, #111827 40%, #1f2937);
+
+  --shadow-gold: 0 8px 25px rgba(212, 175, 55, 0.3);
+  --shadow-gold-sm: 0 4px 12px rgba(212, 175, 55, 0.15);
+  --shadow-gold-lg: 0 20px 40px rgba(212, 175, 55, 0.2);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Sans 3', sans-serif;
+}
+
+/* ─── Base ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  background-color: var(--color-navy-950);
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(212, 175, 55, 0.4);
+  color: #ffffff;
+}
+
+/* ─── Typography helpers ─────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-arabic {
+  font-family: 'Noto Sans Arabic', sans-serif;
+}
+
+.font-chinese {
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.dir-rtl {
+  direction: rtl;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.gradient-text-gold {
+  background: var(--gradient-gold-shine);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #d4af37; /* Fallback color for visibility */
+  -webkit-text-fill-color: transparent;
+  animation: shine 8s linear infinite;
+}
+
+.bg-radial-gradient {
+  background: radial-gradient(circle at center, var(--tw-gradient-from) 0%, var(--tw-gradient-to) 100%);
+}
+
+.glass-premium {
+  background: rgba(5, 7, 10, 0.6);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.noise-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.1) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer-anim 3s infinite;
+}
+
+@keyframes shimmer-anim {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ─── Animated header background ─────────────────────────── */
+.header-bg {
+  background:
+    radial-gradient(1200px 600px at 20% 20%, rgba(242, 234, 121, 0.06), transparent 60%),
+    radial-gradient(900px 500px at 80% 10%, rgba(167, 126, 51, 0.06), transparent 55%),
+    linear-gradient(180deg, #0f172a, #111827 40%, #1f2937);
+  position: relative;
+  overflow: hidden;
+}
+
+.header-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.6), rgba(31, 41, 55, 0.8)),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  animation: subtleGradient 8s ease-in-out infinite alternate;
+}
+
+.header-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0;
+  animation: pulseLight 10s infinite ease-in-out;
+}
+
+/* ─── Card effects ───────────────────────────────────────── */
+.card-gold-hover {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-gold-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.08), transparent);
+  transition: left 0.5s ease;
+}
+
+.card-gold-hover:hover::before {
+  left: 100%;
+}
+
+.card-gold-hover:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: var(--shadow-gold-sm);
+  transform: translateY(-4px);
+}
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--gradient-gold);
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #b8860b, #92400e);
+  transform: translateY(-2px);
+  box-shadow: none; /* Removed shadow per user request */
+}
+
+.btn-secondary {
+  border: 2px solid var(--color-gold-400);
+  color: var(--color-gold-400);
+  background: transparent;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--color-gold-400);
+  color: var(--color-navy-900);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold-sm);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050d1a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4af37, #b8860b);
+  border: 3px solid #050d1a;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f2ea79, #d4af37);
+}
+
+/* ─── Focus ring ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 2px;
+}
+
+/* ─── Keyframes ──────────────────────────────────────────── */
+@keyframes shine {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulseLight {
+  0%, 100% { transform: scale(0.8); opacity: 0; }
+  50%       { transform: scale(1.2); opacity: 0.15; }
+}
+
+@keyframes subtleGradient {
+  0%   { opacity: 0.7; }
+  100% { opacity: 0.9; }
+}
+
+@keyframes fadeSlide {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-slide {
+  animation: fadeSlide 0.6s ease both;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.7s ease both;
+}
+
+/* Staggered delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+/* ─── Ticker animation ───────────────────────────────────── */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 35s linear infinite;
+  width: max-content;
+  display: flex;
+}
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Trade route dash animation ────────────────────────── */
+@keyframes dash {
+  to { stroke-dashoffset: -40; }
+}
+.animate-dash {
+  animation: dash 2s linear infinite;
+}
+
+/* ─── Partners carousel scroll animations ───────────────── */
+@keyframes scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes scroll-right {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+.animate-scroll-right {
+  animation: scroll-right 30s linear infinite;
+}
+.animate-scroll-left:hover,
+.animate-scroll-right:hover {
+  animation-play-state: paused;
+}
+
+/* ════════════════════════════════════════════════════════════
+   RTL / ARABIC — Comprehensive Layout Support
+   ════════════════════════════════════════════════════════════ */
+
+/* ── 1. Arabic font ─────────────────────────────────────────── */
+[dir='rtl'],
+[dir='rtl'] body,
+[dir='rtl'] * {
+  font-family: 'Cairo', 'Segoe UI', sans-serif;
+}
+
+/* Preserve monospace/latin blocks */
+[dir='rtl'] .font-mono,
+[dir='rtl'] code,
+[dir='rtl'] pre,
+[dir='rtl'] .tabular-nums {
+  font-family: 'JetBrains Mono', 'Courier New', monospace !important;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* ── 2. Typography baseline for Arabic ─────────────────────── */
+[dir='rtl'] {
+  /* Kill letter-spacing — it breaks Arabic ligatures */
+  letter-spacing: 0 !important;
+  /* Generous line-height for Arabic descenders */
+  line-height: 1.9;
+}
+
+/* Fine-grained overrides that need bigger line-height */
+[dir='rtl'] p,
+[dir='rtl'] li,
+[dir='rtl'] label,
+[dir='rtl'] span:not(.font-mono) {
+  letter-spacing: 0 !important;
+}
+
+/* Headings: tighter line-height still fine for Arabic */
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3,
+[dir='rtl'] h4 {
+  letter-spacing: 0 !important;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* ── 3. Text alignment ──────────────────────────────────────── */
+[dir='rtl'] .text-left  { text-align: right !important; }
+[dir='rtl'] .text-right { text-align: left  !important; }
+
+/* ── 4. Flex / layout mirroring ─────────────────────────────── */
+/* Horizontal flex rows should mirror in RTL */
+[dir='rtl'] .flex-row         { flex-direction: row-reverse; }
+[dir='rtl'] .md\:flex-row     { flex-direction: row-reverse; }
+
+/* Reversed flex-row stays normal in RTL (double-negative = LTR) */
+[dir='rtl'] .flex-row-reverse     { flex-direction: row; }
+[dir='rtl'] .md\:flex-row-reverse { flex-direction: row; }
+
+/* ── 5. Padding / margin logical swap ───────────────────────── */
+/* ml/pl become mr/pr and vice-versa */
+[dir='rtl'] .ml-1  { margin-left: 0;       margin-right: 0.25rem; }
+[dir='rtl'] .ml-2  { margin-left: 0;       margin-right: 0.5rem;  }
+[dir='rtl'] .ml-3  { margin-left: 0;       margin-right: 0.75rem; }
+[dir='rtl'] .ml-4  { margin-left: 0;       margin-right: 1rem;    }
+[dir='rtl'] .ml-6  { margin-left: 0;       margin-right: 1.5rem;  }
+[dir='rtl'] .mr-1  { margin-right: 0;      margin-left: 0.25rem;  }
+[dir='rtl'] .mr-2  { margin-right: 0;      margin-left: 0.5rem;   }
+[dir='rtl'] .mr-3  { margin-right: 0;      margin-left: 0.75rem;  }
+[dir='rtl'] .pl-4  { padding-left: 0;      padding-right: 1rem;   }
+[dir='rtl'] .pl-8  { padding-left: 0;      padding-right: 2rem;   }
+[dir='rtl'] .pl-10 { padding-left: 0;      padding-right: 2.5rem; }
+[dir='rtl'] .pl-14 { padding-left: 0;      padding-right: 3.5rem; }
+[dir='rtl'] .pr-10 { padding-right: 0;     padding-left: 2.5rem;  }
+[dir='rtl'] .pr-12 { padding-right: 0;     padding-left: 3rem;    }
+
+/* ── 6. Directional translate (arrow / chevron icons) ────────── */
+[dir='rtl'] .group-hover\:translate-x-1:hover,
+[dir='rtl'] .group-hover\:translate-x-1 {
+  --tw-translate-x: -0.25rem !important;
+}
+[dir='rtl'] .hover\:translate-x-1:hover {
+  --tw-translate-x: -0.25rem !important;
+}
+/* Lucide arrow/chevron icons that point right should flip in RTL */
+[dir='rtl'] svg.lucide-arrow-right,
+[dir='rtl'] svg.lucide-chevron-right,
+[dir='rtl'] svg.lucide-arrow-up-right {
+  transform: scaleX(-1);
+}
+[dir='rtl'] svg.lucide-chevron-left {
+  transform: scaleX(-1);
+}
+
+/* ── 7. Timeline layout (About page) ────────────────────────── */
+[dir='rtl'] .md\:text-right { text-align: left  !important; }
+[dir='rtl'] .md\:text-left  { text-align: right !important; }
+[dir='rtl'] .md\:pr-10      { padding-right: 0; padding-left: 2.5rem; }
+[dir='rtl'] .md\:pl-10      { padding-left: 0;  padding-right: 2.5rem; }
+
+/* Timeline spine: move to right side in RTL */
+[dir='rtl'] .md\:left-1\/2  {
+  left: auto !important;
+  right: 50%;
+}
+[dir='rtl'] .left-\[26px\] {
+  left: auto !important;
+  right: 26px;
+}
+
+/* ── 8. Form / input text direction ─────────────────────────── */
+[dir='rtl'] input,
+[dir='rtl'] textarea,
+[dir='rtl'] select {
+  text-align: right;
+  direction: rtl;
+}
+[dir='rtl'] input[type='email'],
+[dir='rtl'] input[type='tel'],
+[dir='rtl'] input[type='number'] {
+  text-align: left;
+  direction: ltr;
+}
+
+/* ── 9. Navbar hover underline bar ──────────────────────────── */
+[dir='rtl'] nav .group:hover .group-hover\:w-3 {
+  /* The decorative left bar now grows from the right */
+  margin-right: 0;
+  margin-left: 0.5rem;
+}
+
+/* ── 10. Gradient backgrounds — keep horizontal gradients ────── */
+[dir='rtl'] .bg-gradient-to-r { background-image: linear-gradient(to left, var(--tw-gradient-stops)); }
+[dir='rtl'] .bg-gradient-to-l { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+
+/* ── 13. Button direction ────────────────────────────────────── */
+[dir='rtl'] .btn-primary,
+[dir='rtl'] .btn-secondary,
+[dir='rtl'] button {
+  direction: rtl;
+}
+
+/* ── 14. Animate scroll carousels stay LTR ───────────────────── */
+[dir='rtl'] .animate-scroll-left,
+[dir='rtl'] .animate-scroll-right {
+  direction: ltr;
+}
+
+/* ── 15. Remove italic from Arabic (looks odd with Cairo) ────── */
+[dir='rtl'] .italic,
+[dir='rtl'] .font-serif {
+  font-style: normal;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ── 16. Serif display font — use Cairo bold for Arabic ─────── */
+[dir='rtl'] .font-display {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+}
+
+@layer base {
+  .theme {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+  }
+  :root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+  }
+  .dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

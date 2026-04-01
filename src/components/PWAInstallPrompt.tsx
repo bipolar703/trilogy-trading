@@ -1,0 +1,77 @@
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Download, X } from 'lucide-react'
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
+
+export default function PWAInstallPrompt() {
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
+  const [visible, setVisible] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
+
+  useEffect(() => {
+    const stored = localStorage.getItem('pwa-prompt-dismissed')
+    if (stored) return
+
+    const handler = (e: Event) => {
+      e.preventDefault()
+      setDeferredPrompt(e as BeforeInstallPromptEvent)
+      // Show prompt after 30 seconds on site
+      setTimeout(() => setVisible(true), 30000)
+    }
+    window.addEventListener('beforeinstallprompt', handler)
+    return () => window.removeEventListener('beforeinstallprompt', handler)
+  }, [])
+
+  const handleInstall = async () => {
+    if (!deferredPrompt) return
+    await deferredPrompt.prompt()
+    const { outcome } = await deferredPrompt.userChoice
+    if (outcome === 'accepted') setVisible(false)
+    setDeferredPrompt(null)
+  }
+
+  const handleDismiss = () => {
+    setVisible(false)
+    setDismissed(true)
+    localStorage.setItem('pwa-prompt-dismissed', '1')
+  }
+
+  if (dismissed || !visible) return null
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0, y: 80 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 80 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 sm:w-80 z-40 rounded-2xl bg-[#05070a]/95 border border-gold-500/20 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] p-5"
+      >
+        <button onClick={handleDismiss} className="absolute top-3 right-3 text-white/30 hover:text-white transition-colors">
+          <X size={16} />
+        </button>
+        <div className="flex items-start gap-4">
+          <div className="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center shrink-0">
+            <Download size={18} className="text-gold-400" />
+          </div>
+          <div>
+            <p className="text-white font-bold text-sm mb-1">Install Trilogy Trading</p>
+            <p className="text-white/40 text-xs font-light leading-relaxed mb-4">
+              Add to your home screen for quick access to commodity prices and RFQ submission.
+            </p>
+            <button
+              onClick={handleInstall}
+              className="px-4 py-2 rounded-lg bg-gold-500 text-black text-[10px] font-black uppercase tracking-widest hover:bg-gold-400 transition-colors"
+            >
+              Install App
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    </AnimatePresence>
+  )
+}
