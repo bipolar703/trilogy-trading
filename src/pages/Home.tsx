@@ -21,8 +21,8 @@ import TextReveal from '@/components/TextReveal';
 const SupplyMap = React.lazy(() => import('@/components/SupplyMap'));
 import CinematicHero from '@/components/CinematicHero';
 const TrilogyHeroVideo = React.lazy(() => import('@/components/TrilogyHeroVideo'));
-import MarketNews from '@/components/MarketNews';
-import PartnersCarousel from '@/components/PartnersCarousel';
+const MarketNews = React.lazy(() => import('@/components/MarketNews'));
+const PartnersCarousel = React.lazy(() => import('@/components/PartnersCarousel'));
 import { useStructuredData } from '@/hooks/useStructuredData';
 
 const CERTIFICATIONS = [
@@ -200,7 +200,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ─── Partners Carousel ───────────────────────────────── */}
-        <div className="section-lazy"><PartnersCarousel /></div>
+        <div className="section-lazy"><React.Suspense fallback={null}><PartnersCarousel /></React.Suspense></div>
 
         {/* ─── Product Portfolio ────────── */}
         <section aria-label="Commodity product portfolio — fertilizers, metals, construction, energy, SRF, sulphur" className="bg-navy-950 pt-32 pb-32 relative section-lazy">
@@ -642,7 +642,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ─── Market Intelligence Feed ──────────────────────── */}
-        <div className="section-lazy"><MarketNews /></div>
+        <div className="section-lazy"><React.Suspense fallback={null}><MarketNews /></React.Suspense></div>
 
         {/* ─── Final CTA Section ──────────────────────────────── */}
         <section aria-label="Request a commodity quote — contact Trilogy Trading" className="relative py-48 overflow-hidden bg-navy-950 border-t border-white/[0.04] section-lazy">

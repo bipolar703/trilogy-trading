@@ -51,9 +51,15 @@
     <script>window.dataLayer=window.dataLayer||[];</script>
     <!-- Google Fonts: Playfair Display + Source Sans 3 + JetBrains Mono + Noto Sans Arabic + Cairo (Arabic/RTL) -->
     <!-- Preload first hero image for LCP -->
-    <link rel="preload" as="image" href="/hero/ship-side.webp" fetchpriority="high" type="image/webp" />
+    <link rel="preload" as="image" href="/hero/ship-side.webp"
+      imagesrcset="/hero/ship-side-768.webp 768w, /hero/ship-side-1200.webp 1200w, /hero/ship-side.webp 1920w"
+      imagesizes="(max-width: 768px) 768px, (max-width: 1200px) 1200px, 1920px"
+      fetchpriority="high" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.alphavantage.co" />
+    <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link
       rel="preload"
       as="style"
@@ -190,12 +196,18 @@
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-PPZC7VLS');</script>
+    <!-- Google Tag Manager — deferred until after load + idle so it never blocks LCP/INP -->
+    <script>
+    window.addEventListener('load', function() {
+      (window.requestIdleCallback || function(cb){ setTimeout(cb, 1) })(function() {
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-PPZC7VLS');
+      });
+    });
+    </script>
     <!-- End Google Tag Manager -->
   </body>
 </html>

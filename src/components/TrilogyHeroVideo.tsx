@@ -13,6 +13,14 @@ const SLIDES_MOBILE = SLIDES_ALL.slice(0, 3);
 
 const DURATION = 5000;
 
+// Returns srcset string for a hero image path, e.g. /hero/ship-side.webp
+function heroSrcset(src: string): string {
+  const base = src.replace('.webp', '')
+  return `${base}-768.webp 768w, ${base}-1200.webp 1200w, ${src} 1920w`
+}
+
+const SIZES = '(max-width: 768px) 768px, (max-width: 1200px) 1200px, 1920px'
+
 export default function TrilogyHeroVideo() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -74,6 +82,8 @@ export default function TrilogyHeroVideo() {
           >
             <img
               src={src}
+              srcSet={heroSrcset(src)}
+              sizes={SIZES}
               alt=""
               aria-hidden="true"
               width={1920}

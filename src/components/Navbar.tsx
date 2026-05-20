@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, startTransition } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -14,7 +14,7 @@ export default function Navbar() {
   const { pathname } = useLocation()
   const { i18n, t } = useTranslation()
   const isAr = i18n.language === 'ar'
-  const toggleLang = () => i18n.changeLanguage(isAr ? 'en' : 'ar')
+  const toggleLang = () => startTransition(() => i18n.changeLanguage(isAr ? 'en' : 'ar'))
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
 
