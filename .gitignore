@@ -9,6 +9,8 @@ build/
 .env
 .env.local
 .env.*.local
+.env.production
+*firebase-adminsdk*.json
 
 # Editor
 .vscode/
@@ -17,3 +19,40 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated log files — never commit local build artefacts
+*.log
+ts_errors.log
+
+# Firebase
+.firebaserc
+firebase-debug.log
+firestore-debug.log
+functions/.env
+functions/node_modules/
+
+# Testing artifacts
+test-results/
+playwright-report/
+coverage/
+.vitest-cache/
+
+# Secrets (extra safety net)
+*.pem
+*.key
+serviceAccountKey.json
+google-services.json
+
+# macOS extended
+.AppleDouble
+.LSOverride
+
+# Windows
+desktop.ini
+$RECYCLE.BIN/
+
+# Vite
+vite.config.ts.timestamp-*
+
+.vercel
+.env*.local

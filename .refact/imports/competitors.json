@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\adapt",
+      "source_hash": "00ad265b655022252e2598de89ff1939506e2188dd9f2de428706f8cd8d736e7",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\adapt",
+      "dest_hash": "00ad265b655022252e2598de89ff1939506e2188dd9f2de428706f8cd8d736e7",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.319242900Z",
+      "metadata": {
+        "original_name": "adapt",
+        "generated_name": "adapt",
+        "original_description": "Adapt designs to work across different screen sizes, devices, contexts, or platforms. Implements breakpoints, fluid layouts, and touch targets. Use when the user mentions responsive design, mobile layouts, breakpoints, viewport adaptation, or cross-device compatibility.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\animate",
+      "source_hash": "d39d5741a494442b25d11e7df54e83a75748825640079bf478f0d3568113df77",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\animate",
+      "dest_hash": "d39d5741a494442b25d11e7df54e83a75748825640079bf478f0d3568113df77",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.325395600Z",
+      "metadata": {
+        "original_name": "animate",
+        "generated_name": "animate",
+        "original_description": "Review a feature and enhance it with purposeful animations, micro-interactions, and motion effects that improve usability and delight. Use when the user mentions adding animation, transitions, micro-interactions, motion design, hover effects, or making the UI feel more alive.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\audit",
+      "source_hash": "a0132c4fb9765285b2cda2fd6c88a3b29cafdd880d09ead6c026fa5e6650b82c",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\audit",
+      "dest_hash": "a0132c4fb9765285b2cda2fd6c88a3b29cafdd880d09ead6c026fa5e6650b82c",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.339387800Z",
+      "metadata": {
+        "original_name": "audit",
+        "generated_name": "audit",
+        "original_description": "Run technical quality checks across accessibility, performance, theming, responsive design, and anti-patterns. Generates a scored report with P0-P3 severity ratings and actionable plan. Use when the user wants an accessibility check, performance audit, or technical quality review.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\bolder",
+      "source_hash": "a9c02c8ba6521745d9092a43cfffaf9adcd854460b05755826d994517a196572",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\bolder",
+      "dest_hash": "a9c02c8ba6521745d9092a43cfffaf9adcd854460b05755826d994517a196572",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.344511600Z",
+      "metadata": {
+        "original_name": "bolder",
+        "generated_name": "bolder",
+        "original_description": "Amplify safe or boring designs to make them more visually interesting and stimulating. Increases impact while maintaining usability. Use when the user says the design looks bland, generic, too safe, lacks personality, or wants more visual impact and character.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\clarify",
+      "source_hash": "7551c631639f7df773912d101c241aaade650ac253e224d4fa68b7c4f0c55d26",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\clarify",
+      "dest_hash": "7551c631639f7df773912d101c241aaade650ac253e224d4fa68b7c4f0c55d26",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.358436400Z",
+      "metadata": {
+        "original_name": "clarify",
+        "generated_name": "clarify",
+        "original_description": "Improve unclear UX copy, error messages, microcopy, labels, and instructions to make interfaces easier to understand. Use when the user mentions confusing text, unclear labels, bad error messages, hard-to-follow instructions, or wanting better UX writing.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\colorize",
+      "source_hash": "07342983e86183a23591ccbfc06f2a39440cea52d362cc929dd438b257b60e98",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\colorize",
+      "dest_hash": "07342983e86183a23591ccbfc06f2a39440cea52d362cc929dd438b257b60e98",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.364112300Z",
+      "metadata": {
+        "original_name": "colorize",
+        "generated_name": "colorize",
+        "original_description": "Add strategic color to features that are too monochromatic or lack visual interest, making interfaces more engaging and expressive. Use when the user mentions the design looking gray, dull, lacking warmth, needing more color, or wanting a more vibrant or expressive palette.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\critique",
+      "source_hash": "ed9f43b223e23f7e6bd814d395c0e578e875039307af64e103f5b73c03107d49",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\critique",
+      "dest_hash": "ed9f43b223e23f7e6bd814d395c0e578e875039307af64e103f5b73c03107d49",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.402413600Z",
+      "metadata": {
+        "original_name": "critique",
+        "generated_name": "critique",
+        "original_description": "Evaluate design from a UX perspective, assessing visual hierarchy, information architecture, emotional resonance, cognitive load, and overall quality with quantitative scoring, persona-based testing, automated anti-pattern detection, and actionable feedback. Use when the user asks to review, critique, evaluate, or give feedback on a design or component.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\delight",
+      "source_hash": "7df86cd11225c8ed8fe125f0c8f43c25f96703b9fb005062cfa9e3347309ddbe",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\delight",
+      "dest_hash": "7df86cd11225c8ed8fe125f0c8f43c25f96703b9fb005062cfa9e3347309ddbe",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.421304Z",
+      "metadata": {
+        "original_name": "delight",
+        "generated_name": "delight",
+        "original_description": "Add moments of joy, personality, and unexpected touches that make interfaces memorable and enjoyable to use. Elevates functional to delightful. Use when the user asks to add polish, personality, animations, micro-interactions, delight, or make an interface feel fun or memorable.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\distill",
+      "source_hash": "011b55d721cbf40cf851566455044e7702f55b270b6b09dda16c7842cf609c0d",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\distill",
+      "dest_hash": "011b55d721cbf40cf851566455044e7702f55b270b6b09dda16c7842cf609c0d",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.429391200Z",
+      "metadata": {
+        "original_name": "distill",
+        "generated_name": "distill",
+        "original_description": "Strip designs to their essence by removing unnecessary complexity. Great design is simple, powerful, and clean. Use when the user asks to simplify, declutter, reduce noise, remove elements, or make a UI cleaner and more focused.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\impeccable",
+      "source_hash": "3b0d8f51a84b0f5854c103d6ba67e60cd1b1712d50a94982e6dfc5cba30b25b8",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\impeccable",
+      "dest_hash": "3b0d8f51a84b0f5854c103d6ba67e60cd1b1712d50a94982e6dfc5cba30b25b8",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.462435600Z",
+      "metadata": {
+        "original_name": "impeccable",
+        "generated_name": "impeccable",
+        "original_description": "Create distinctive, production-grade frontend interfaces with high design quality. Generates creative, polished code that avoids generic AI aesthetics. Use when the user asks to build web components, pages, artifacts, posters, or applications, or when any design skill requires project context. Call with 'craft' for shape-then-build, 'teach' for design context setup, or 'extract' to pull reusable components and tokens into the design system.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\layout",
+      "source_hash": "e2f8725420e28b01a85367074555c52a4df6fcdea3a024458c3303667e64b4b8",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\layout",
+      "dest_hash": "e2f8725420e28b01a85367074555c52a4df6fcdea3a024458c3303667e64b4b8",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.468464200Z",
+      "metadata": {
+        "original_name": "layout",
+        "generated_name": "layout",
+        "original_description": "Improve layout, spacing, and visual rhythm. Fixes monotonous grids, inconsistent spacing, and weak visual hierarchy. Use when the user mentions layout feeling off, spacing issues, visual hierarchy, crowded UI, alignment problems, or wanting better composition.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\optimize",
+      "source_hash": "881bb50f33b68ce291c45783f82658099abbd3b77e7b53882baad203430b99fc",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\optimize",
+      "dest_hash": "881bb50f33b68ce291c45783f82658099abbd3b77e7b53882baad203430b99fc",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.474881Z",
+      "metadata": {
+        "original_name": "optimize",
+        "generated_name": "optimize",
+        "original_description": "Diagnoses and fixes UI performance across loading speed, rendering, animations, images, and bundle size. Use when the user mentions slow, laggy, janky, performance, bundle size, load time, or wants a faster, smoother experience.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\overdrive",
+      "source_hash": "0edddc1058428646bd62c86569028db11111204946e3c62fe6fc7239d297bb81",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\overdrive",
+      "dest_hash": "0edddc1058428646bd62c86569028db11111204946e3c62fe6fc7239d297bb81",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.491333400Z",
+      "metadata": {
+        "original_name": "overdrive",
+        "generated_name": "overdrive",
+        "original_description": "Pushes interfaces past conventional limits with technically ambitious implementations — shaders, spring physics, scroll-driven reveals, 60fps animations. Use when the user wants to wow, impress, go all-out, or make something that feels extraordinary.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\polish",
+      "source_hash": "c8277acadf1edb5ea7dae136d0a37f4aa7b7e7e923161a73a8733d7a28930150",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\polish",
+      "dest_hash": "c8277acadf1edb5ea7dae136d0a37f4aa7b7e7e923161a73a8733d7a28930150",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.505214500Z",
+      "metadata": {
+        "original_name": "polish",
+        "generated_name": "polish",
+        "original_description": "Performs a final quality pass fixing alignment, spacing, consistency, and micro-detail issues before shipping. Use when the user mentions polish, finishing touches, pre-launch review, something looks off, or wants to go from good to great.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\quieter",
+      "source_hash": "e3520c1c17a43c5faa0d3aedb1420399e0761e7bdc1ab87febe737fc226c212b",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\quieter",
+      "dest_hash": "e3520c1c17a43c5faa0d3aedb1420399e0761e7bdc1ab87febe737fc226c212b",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.511616300Z",
+      "metadata": {
+        "original_name": "quieter",
+        "generated_name": "quieter",
+        "original_description": "Tones down visually aggressive or overstimulating designs, reducing intensity while preserving quality. Use when the user mentions too bold, too loud, overwhelming, aggressive, garish, or wants a calmer, more refined aesthetic.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\shape",
+      "source_hash": "580ce582c12318d7730588d2dd23b19a4b288f60154985d4f81642bb56e46c67",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\shape",
+      "dest_hash": "580ce582c12318d7730588d2dd23b19a4b288f60154985d4f81642bb56e46c67",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.518149900Z",
+      "metadata": {
+        "original_name": "shape",
+        "generated_name": "shape",
+        "original_description": "Plan the UX and UI for a feature before writing code. Runs a structured discovery interview, then produces a design brief that guides implementation. Use during the planning phase to establish design direction, constraints, and strategy before any code is written.",
+        "rewrote_skill_md": true
+      }
+    },
+    {
+      "competitor": "claude_code",
+      "kind": "skill",
+      "source_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.claude\\skills\\typeset",
+      "source_hash": "ca46e39ac7aa885147d81fd0ea96b7dfab0564f5c313e859fa2dcb12fbf4c119",
+      "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\typeset",
+      "dest_hash": "ca46e39ac7aa885147d81fd0ea96b7dfab0564f5c313e859fa2dcb12fbf4c119",
+      "importer_version": "competitor_import_v2",
+      "last_imported_at": "2026-05-17T23:22:57.523518700Z",
+      "metadata": {
+        "original_name": "typeset",
+        "generated_name": "typeset",
+        "original_description": "Improves typography by fixing font choices, hierarchy, sizing, weight, and readability so text feels intentional. Use when the user mentions fonts, type, readability, text hierarchy, sizing looks off, or wants more polished, intentional typography.",
+        "rewrote_skill_md": true
+      }
+    }
+  ],
+  "last_report": {
+    "generated_at": "2026-05-20T20:27:13.263900300+00:00",
+    "completed_at": "2026-05-20T20:27:13.663498300+00:00",
+    "reported_scopes": [
+      {
+        "scope_kind": "project",
+        "scope_id": "e230d5a0b226ac26",
+        "label": "project workspace"
+      }
+    ],
+    "reported_sources": [
+      {
+        "competitor": "claude_code",
+        "scope_kind": "project",
+        "scope_id": "e230d5a0b226ac26",
+        "source_label": ".claude"
+      },
+      {
+        "competitor": "open_code",
+        "scope_kind": "project",
+        "scope_id": "e230d5a0b226ac26",
+        "source_label": ".opencode"
+      },
+      {
+        "competitor": "kilo_code",
+        "scope_kind": "project",
+        "scope_id": "e230d5a0b226ac26",
+        "source_label": ".kilo"
+      },
+      {
+        "competitor": "kilo_code",
+        "scope_kind": "project",
+        "scope_id": "e230d5a0b226ac26",
+        "source_label": ".kilocode"
+      },
+      {
+        "competitor": "continue_dev",
+        "scope_kind": "project",
+        "scope_id": "e230d5a0b226ac26",
+        "source_label": ".continue"
+      }
+    ],
+    "discovered_candidates": 17,
+    "status_counts": {
+      "unchanged": 17,
+      "error": 1
+    },
+    "competitor_counts": {
+      "claude_code": {
+        "discovered": 17,
+        "created": 0,
+        "updated": 0,
+        "unchanged": 17,
+        "stale": 0,
+        "conflicts": 0,
+        "user_modified": 0,
+        "unsupported": 0,
+        "errors": 1
+      }
+    },
+    "kind_counts": {
+      "skill": {
+        "discovered": 17,
+        "created": 0,
+        "updated": 0,
+        "unchanged": 17,
+        "stale": 0,
+        "conflicts": 0,
+        "user_modified": 0,
+        "unsupported": 0,
+        "errors": 1
+      }
+    },
+    "top_issues": [
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "<redacted>/.../SKILL.md",
+        "status": "error",
+        "message": "invalid frontmatter: mapping values are not allowed in this context at line 2 column 46"
+      }
+    ]
+  }
+}

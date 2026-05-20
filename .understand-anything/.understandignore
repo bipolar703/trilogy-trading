@@ -1,0 +1,38 @@
+# .understandignore
+# Built-in defaults always excluded: node_modules/, .git/, dist/, build/, obj/, *.lock, *.min.js, etc.
+#
+# --- From .gitignore ---
+
+# .env
+# .env.local
+# .env.*.local
+# .DS_Store
+# Thumbs.db
+# ts_errors.log
+# .firebaserc
+# firebase-debug.log
+# firestore-debug.log
+# functions/.env
+# functions/node_modules/
+# test-results/
+# playwright-report/
+# .vitest-cache/
+# *.pem
+# *.key
+# serviceAccountKey.json
+# google-services.json
+# .AppleDouble
+# .LSOverride
+# desktop.ini
+# $RECYCLE.BIN/
+# vite.config.ts.timestamp-*
+
+# --- Detected directories ---
+
+# scripts/
+
+# --- Test file patterns ---
+
+# *.test.*
+# *.spec.*
+# *.snap

@@ -1,0 +1,474 @@
+import { useEffect, useState, useRef, memo } from 'react'
+import { motion, AnimatePresence, useMotionValue, animate, useReducedMotion, useInView } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Globe2, ShieldCheck, Building2, Activity } from 'lucide-react'
+import MagneticButton from '@/components/MagneticButton'
+import { useTranslation } from 'react-i18next'
+import { useTouchDevice } from '@/hooks/useTouchDevice'
+
+/* ─── Live trade data ───────────────────────────────────── */
+const LIVE_DATA = [
+  { code: 'UREA-46N',   price: '$312',   change: '+2.1%', up: true  },
+  { code: 'DAP-18/46',  price: '$578',   change: '+0.8%', up: true  },
+  { code: 'REBAR-A615', price: '$524',   change: '-1.2%', up: false },
+  { code: 'GASOIL-01',  price: '$762',   change: '+3.4%', up: true  },
+  { code: 'HDPE-FLM',   price: '$1,140', change: '+1.7%', up: true  },
+  { code: 'OPC-CEMENT', price: '$98',    change: '-0.5%', up: false },
+]
+
+/* ─── Animated counter ──────────────────────────────────── */
+const LiveNumber = memo(function LiveNumber({ to, prefix = '', suffix = '' }: { to: number; prefix?: string; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const val = useMotionValue(0)
+  useEffect(() => {
+    const ctrl = animate(val, to, {
+      duration: 1.8,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate(v) {
+        if (ref.current) ref.current.textContent = prefix + Math.round(v).toString() + suffix
+      },
+    })
+    return ctrl.stop
+  }, [to, prefix, suffix, val])
+  return <span ref={ref} role="status" aria-live="polite" aria-atomic="true">{prefix}0{suffix}</span>
+})
+
+/* ─── Blueprint scan line ───────────────────────────────── */
+const ScanLine = memo(function ScanLine({ active }: { active: boolean }) {
+  return (
+    <div aria-hidden="true">
+    <AnimatePresence>
+      {active && (
+        <motion.div
+          className="absolute left-0 right-0 pointer-events-none z-30"
+          style={{ height: 1 }}
+          initial={{ top: '-1%', opacity: 0 }}
+          animate={{ top: '101%', opacity: [0, 0.6, 0.6, 0] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.4, ease: 'linear', times: [0, 0.05, 0.95, 1] }}
+        >
+          <div className="w-full h-px bg-gold-400/50" />
+          <div className="w-full h-8 -mt-4"
+            style={{ background: 'linear-gradient(to bottom, var(--gold-08), transparent)' }} />
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </div>
+  )
+})
+
+/* ─── Blueprint grid ────────────────────────────────────── */
+const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolean }) {
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="absolute inset-0 pointer-events-none"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: visible ? 1 : 0 }}
+      transition={{ duration: 1.2 }}
+    >
+      {/* Main grid */}
+      <div className="absolute inset-0 opacity-[0.022]"
+        style={{
+          backgroundImage: 'linear-gradient(var(--gold-90) 1px, transparent 1px), linear-gradient(90deg, var(--gold-90) 1px, transparent 1px)',
+          backgroundSize: '80px 80px',
+        }}
+      />
+      {/* Fine grid */}
+      <div className="absolute inset-0 opacity-[0.01]"
+        style={{
+          backgroundImage: 'linear-gradient(var(--gold-70) 1px, transparent 1px), linear-gradient(90deg, var(--gold-70) 1px, transparent 1px)',
+          backgroundSize: '20px 20px',
+        }}
+      />
+      {/* Center crosshair */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none">
+        <svg viewBox="0 0 600 600" className="w-full h-full opacity-[0.06]">
+          <circle cx="300" cy="300" r="280" fill="none" stroke="#d4af37" strokeWidth="0.5" />
+          <circle cx="300" cy="300" r="200" fill="none" stroke="#d4af37" strokeWidth="0.5" strokeDasharray="4 4" />
+          <circle cx="300" cy="300" r="120" fill="none" stroke="#d4af37" strokeWidth="0.5" />
+          <line x1="300" y1="0" x2="300" y2="600" stroke="#d4af37" strokeWidth="0.5" strokeDasharray="6 6" />
+          <line x1="0" y1="300" x2="600" y2="300" stroke="#d4af37" strokeWidth="0.5" strokeDasharray="6 6" />
+          <motion.path
+            d="M300,20 L300,580"
+            fill="none" stroke="#d4af37" strokeWidth="1"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={visible ? { pathLength: 1, opacity: 0.15 } : {}}
+            transition={{ duration: 1.5, ease: 'easeInOut' }}
+          />
+        </svg>
+      </div>
+    </motion.div>
+  )
+})
+
+/* ─── Watermark TRILOGY letters ─────────────────────────── */
+const BRAND = 'TRILOGY'.split('')
+
+const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: boolean }) {
+  const prefersReducedMotion = useReducedMotion()
+  return (
+    <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden select-none">
+      <div className="flex">
+        {BRAND.map((char, i) => (
+          <motion.span
+            key={i}
+            className="font-black leading-none text-white"
+            style={{
+              fontSize: 'clamp(60px, 18vw, 280px)',
+              letterSpacing: '0.05em',
+            }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: (i - 3) * 80, scale: 0.9 }}
+            animate={prefersReducedMotion
+              ? (visible ? { opacity: 0.028 } : { opacity: 0 })
+              : (visible ? { opacity: 0.028, x: 0, scale: 1 } : { opacity: 0 })
+            }
+            transition={{
+              duration: 1.0,
+              delay: i * 0.04,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
+            {char}
+          </motion.span>
+        ))}
+      </div>
+    </div>
+  )
+})
+
+/* ─── Live data ticker card ─────────────────────────────── */
+const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof LIVE_DATA[0]; delay: number; visible: boolean }) {
+  return (
+    <motion.div
+      role="img"
+      aria-label={`${item.code}: ${item.price}, ${item.up ? 'up' : 'down'} ${item.change}`}
+      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+      animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
+      transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="flex items-center gap-3 px-3 py-2 rounded-lg border border-white/[0.06] bg-navy-950/80 backdrop-blur-xl"
+    >
+      <div className="flex flex-col min-w-0">
+        <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.2em] text-white/55 leading-none mb-0.5">
+          {item.code}
+        </span>
+        <span className="text-[0.8125rem] font-black font-mono text-white/80 leading-none">
+          {item.price}
+        </span>
+      </div>
+      <span
+        className="text-[0.6875rem] font-black font-mono leading-none px-1.5 py-0.5 rounded"
+        style={{
+          color: item.up ? 'var(--tick-up)' : 'var(--tick-dn)',
+          background: item.up
+            ? 'color-mix(in srgb, var(--tick-up) 10%, transparent)'
+            : 'color-mix(in srgb, var(--tick-dn) 10%, transparent)',
+        }}
+      >
+        {item.change}
+      </span>
+    </motion.div>
+  )
+})
+
+/* ─── Ambient orbs ──────────────────────────────────────── */
+const AmbientOrbs = memo(function AmbientOrbs() {
+  const prefersReducedMotion = useReducedMotion()
+  const isTouch = useTouchDevice()
+  const containerRef = useRef<HTMLDivElement>(null)
+  const inView = useInView(containerRef)
+  // Infinite opacity cycles keep a compositor layer alive for 18-22s loops.
+  // Touch devices already push the animation budget hard — skip entirely.
+  // Pause when hero scrolls off-screen to avoid background compositor work.
+  const shouldAnimate = !prefersReducedMotion && !isTouch && inView
+  return (
+    <div ref={containerRef} aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+      <motion.div
+        className="absolute top-[-15%] right-[-5%] w-[70vw] h-[70vw] rounded-full"
+        style={{ background: 'radial-gradient(circle, var(--gold-06) 0%, var(--gold-03) 40%, transparent 65%)' }}
+        animate={shouldAnimate ? { opacity: [0.7, 1, 0.7] } : false}
+        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        className="absolute bottom-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(30,41,80,0.35) 0%, rgba(30,41,80,0.1) 45%, transparent 65%)' }}
+        animate={shouldAnimate ? { opacity: [0.6, 1, 0.6] } : false}
+        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
+      />
+    </div>
+  )
+})
+
+/* ─── Main component ────────────────────────────────────── */
+export default function CinematicHero() {
+  const { t } = useTranslation()
+  const prefersReducedMotion = useReducedMotion()
+  const isTouch = useTouchDevice()
+  const [phase, setPhase] = useState(0)
+  const [scanActive, setScanActive] = useState(false)
+
+  useEffect(() => {
+    // Scan line fires at phase 0
+    const t0 = setTimeout(() => setScanActive(true), 100)
+    const t0b = setTimeout(() => setScanActive(false), 1800)
+    // Phase 1: grid + watermark
+    const t1 = setTimeout(() => setPhase(1), 300)
+    // Phase 2: badge + headline
+    const t2 = setTimeout(() => setPhase(2), 900)
+    // Phase 3: subtitle + data
+    const t3 = setTimeout(() => setPhase(3), 1500)
+    // Phase 4: CTAs
+    const t4 = setTimeout(() => setPhase(4), 2000)
+
+    return () => { clearTimeout(t0); clearTimeout(t0b); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
+  }, [])
+
+  return (
+    <section className="relative min-h-[100vh] flex flex-col justify-center overflow-hidden bg-transparent pt-24 pb-16">
+      <AmbientOrbs />
+      {/* BlueprintGrid (SVG path animation) and BrandWatermark (7 motion letters)
+          are purely decorative — skip them on touch devices to reduce the animation
+          budget on mobile CPUs that are already rendering the hero slideshow. */}
+      {!isTouch && <BlueprintGrid visible={phase >= 1} />}
+      {!isTouch && <BrandWatermark visible={phase >= 1} />}
+      <ScanLine active={scanActive} />
+
+      {/* Corner tags — decorative orientation markers */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute top-8 left-8 flex flex-col gap-1 pointer-events-none z-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: phase >= 2 ? 1 : 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-white/40">AMMAN, JO — HQ</span>
+        <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.3em] text-gold-400/25">TRILOGY TRADING LLC</span>
+      </motion.div>
+      <motion.div
+        aria-hidden="true"
+        className="absolute top-8 right-8 flex flex-col items-end gap-1 pointer-events-none z-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: phase >= 2 ? 1 : 0 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+      >
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.3em] text-emerald-400/50">MARKETS OPEN</span>
+        </div>
+        <span className="text-[0.6875rem] font-mono text-white/40 uppercase tracking-widest">EST. 2009</span>
+      </motion.div>
+
+      {/* ── Main content ── */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+
+        {/* Badge */}
+        <motion.div
+          className="flex justify-center mb-10"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 16 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
+            <div className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
+              <span className="w-1 h-1 rounded-full bg-gold-400/40" />
+            </div>
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">
+              {t('home.hero.badge', 'Amman Headquartered · Global Commodity Trading')}
+            </span>
+            <span className="hidden md:block text-[0.6875rem] font-mono text-white/50 border-l border-white/10 pl-3">
+              40+ COUNTRIES
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Headline */}
+        <div className="text-center mb-8 overflow-hidden">
+          <motion.h1
+            className="font-black text-white leading-[0.88] tracking-tight"
+            style={{ fontSize: 'clamp(52px, 9vw, 128px)' }}
+            initial={{ opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
+            animate={phase >= 2
+              ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }
+              : {}
+            }
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {t('home.hero.title1')}
+          </motion.h1>
+          <motion.div
+            className="overflow-hidden"
+            initial={{ opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
+            animate={phase >= 2
+              ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }
+              : {}
+            }
+            transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span
+              className="font-black italic leading-[0.88] tracking-tight text-gold-400"
+              style={{ fontSize: 'clamp(52px, 9vw, 128px)' }}
+            >
+              {t('home.hero.title2')}
+            </span>
+          </motion.div>
+        </div>
+
+        {/* Subtitle */}
+        <motion.p
+          className="text-center text-white/70 text-lg md:text-xl max-w-2xl mx-auto font-bold leading-relaxed mb-12"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {t('home.hero.subtitle')}
+        </motion.p>
+
+        {/* CTAs */}
+        <motion.div
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: phase >= 4 ? 1 : 0, y: phase >= 4 ? 0 : 16 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <MagneticButton>
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95"
+              style={{
+                background: 'linear-gradient(135deg, #d4af37 0%, #f5d060 50%, #c9993a 100%)',
+                boxShadow: '0 12px 40px var(--gold-22)',
+              }}
+            >
+              {t('home.hero.cta_products')}
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </MagneticButton>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] text-white/45 hover:text-white hover:border-white/20 text-[0.6875rem] font-black uppercase tracking-[0.3em] transition"
+          >
+            {t('home.hero.cta_quote')}
+          </Link>
+        </motion.div>
+
+        {/* Live data strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 12 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center justify-center gap-2 mb-14"
+        >
+          <div className="flex items-center gap-2 mr-2">
+            <Activity size={11} className="text-emerald-400/60" />
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/40">Live Indicative</span>
+          </div>
+          {LIVE_DATA.map((item, i) => (
+            <DataCard key={item.code} item={item} delay={i * 0.07} visible={phase >= 3} />
+          ))}
+        </motion.div>
+
+        {/* Trust badges */}
+        <motion.div
+          className="flex flex-wrap justify-center gap-6 text-[0.6875rem] font-black tracking-[0.25em] text-white/55 uppercase"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: phase >= 4 ? 1 : 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <span className="flex items-center gap-2 hover:text-gold-400/60 transition-colors duration-300 cursor-default">
+            <ShieldCheck size={12} className="text-gold-400/35" />
+            {t('home.hero.trust1')}
+          </span>
+          <span className="text-white/[0.06]">·</span>
+          <span className="flex items-center gap-2 hover:text-gold-400/60 transition-colors duration-300 cursor-default">
+            <Globe2 size={12} className="text-gold-400/35" />
+            {t('home.hero.trust2')}
+          </span>
+          <span className="text-white/[0.06]">·</span>
+          <span className="flex items-center gap-2 hover:text-gold-400/60 transition-colors duration-300 cursor-default">
+            <Building2 size={12} className="text-gold-400/35" />
+            {t('home.hero.trust3')}
+          </span>
+        </motion.div>
+
+        {/* Credential stats — mobile only (md+ uses the absolute-positioned strip below) */}
+        <motion.div
+          className="flex md:hidden flex-wrap justify-center gap-x-8 gap-y-4 pt-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: phase >= 4 ? 1 : 0 }}
+          transition={{ duration: 0.8, delay: 0.35 }}
+        >
+          {[
+            { num: 5,  suffix: '',  label: 'Commodity classes' },
+            { num: 40, suffix: '+', label: 'Countries served' },
+            { num: 15, suffix: '+', label: 'Years active' },
+            { num: null, text: 'SGS', label: 'Third-party certified' },
+          ].map((item) => (
+            <div key={item.label} className="flex items-baseline gap-1.5">
+              <span className="text-xl font-black font-mono text-white/80 tracking-tight tabular-nums">
+                {item.num !== null && phase >= 4
+                  ? <LiveNumber to={item.num} suffix={item.suffix ?? ''} />
+                  : (item.text ?? `${item.num}${item.suffix ?? ''}`)}
+              </span>
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Bottom fade */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+        style={{ background: 'linear-gradient(to top, #04080f, transparent)' }} />
+
+      {/* ── Unified bottom bar — credential stats + scroll cue ── */}
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 hidden md:flex flex-col items-center gap-3 pb-7 z-20"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
+        transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {/* Scroll cue — sits above the stats */}
+        <motion.div
+          aria-hidden="true"
+          className="flex flex-col items-center gap-1.5"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: phase >= 4 ? 0.4 : 0 }}
+          transition={{ duration: 1, delay: 0.5 }}
+        >
+          <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/55">Scroll</span>
+          <motion.div
+            className="w-px h-6 bg-gradient-to-b from-gold-400/40 to-transparent"
+            animate={prefersReducedMotion ? {} : { scaleY: [0.3, 1, 0.3], originY: 0 }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </motion.div>
+
+        {/* Credential stats row */}
+        <div className="flex items-center gap-8">
+          {[
+            { num: 5,  suffix: '',  label: 'Commodity classes' },
+            { num: 40, suffix: '+', label: 'Countries served' },
+            { num: 15, suffix: '+', label: 'Years active' },
+            { num: null, text: 'SGS', label: 'Third-party certified' },
+          ].map((item, i) => (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: phase >= 3 ? 1 : 0 }}
+              transition={{ delay: 0.35 + i * 0.07, duration: 0.5 }}
+              className="flex items-baseline gap-2"
+            >
+              <span className="text-xl font-black font-mono text-white/80 tracking-tight tabular-nums">
+                {item.num !== null && phase >= 3
+                  ? <LiveNumber to={item.num} suffix={item.suffix ?? ''} />
+                  : (item.text ?? `${item.num}${item.suffix ?? ''}`)}
+              </span>
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+
+    </section>
+  )
+}

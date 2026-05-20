@@ -1,350 +1,338 @@
-import { useState, useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
 import {
   Mail, Phone, MapPin, Linkedin, MessageCircle,
-  CheckCircle2, ArrowUpRight, Globe2, ShieldCheck,
-  TrendingUp,
+  ArrowUpRight, Globe2, ShieldCheck, CheckCircle2,
+  ChevronRight, Zap,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { SITE, NAV_LINKS } from '@/data/siteData'
 import Logo from '@/components/Logo'
 import MagneticButton from '@/components/MagneticButton'
-import TextReveal from '@/components/TextReveal'
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { db } from '@/lib/firebase'
+
+const CURRENT_YEAR = new Date().getFullYear()
 
 const NAV_KEYS: Record<string, string> = {
-  '/':         'nav.home',
-  '/products': 'nav.products',
-  '/services': 'nav.services',
-  '/markets':  'nav.markets',
-  '/about':    'nav.about',
-  '/contact':  'nav.contact',
+  '/':          'nav.home',
+  '/products':  'nav.products',
+  '/services':  'nav.services',
+  '/projects':  'nav.projects',
+  '/markets':   'nav.markets',
+  '/about':     'nav.about',
+  '/contact':   'nav.contact',
 }
 
-const PRODUCT_KEYS = ['fertilizers', 'metals', 'construction', 'energy', 'petrochemicals']
+const PRODUCT_KEYS = ['fertilizers', 'metals', 'construction', 'energy', 'srf', 'sulphur']
 const SERVICE_KEYS = ['sourcing', 'logistics', 'finance', 'quality', 'intelligence', 'agency']
 
-// ─── Vertical rule ────────────────────────────────────────
-const VRule = () => (
-  <div className="hidden lg:block w-px self-stretch bg-gradient-to-b from-transparent via-white/[0.07] to-transparent" />
-)
-
-// ─── Animated counter label ───────────────────────────────
-function StatPill({ value, label }: { value: string; label: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true })
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 8 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6 }}
-      className="flex flex-col items-center gap-1"
-    >
-      <span className="font-display font-black text-2xl text-white/80 tracking-tight tabular-nums">
-        {value}
-      </span>
-      <span className="text-[8px] font-black uppercase tracking-[0.3em] text-white/20">
-        {label}
-      </span>
-    </motion.div>
-  )
-}
 
 export default function Footer() {
-  const [subscribed, setSubscribed] = useState(false)
-  const [email, setEmail] = useState('')
-  const year = new Date().getFullYear()
   const { t } = useTranslation()
+  const complianceRaw = t('footer.compliance', { returnObjects: true })
+  const compliance = Array.isArray(complianceRaw) ? complianceRaw : []
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const [email, setEmail] = useState('')
+  const [subscribed, setSubscribed] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [emailError, setEmailError] = useState('')
+
+  useEffect(() => {
+    const saved = localStorage.getItem('trilogy_newsletter_email')
+    if (saved) setSubscribed(true)
+  }, [])
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setEmailError(t('footer.email_error'))
+      return
+    }
+    setEmailError('')
+    setSubmitting(true)
+    try {
+      await addDoc(collection(db, 'newsletter'), {
+        email: email.toLowerCase().trim(),
+        subscribedAt: serverTimestamp(),
+      })
+      localStorage.setItem('trilogy_newsletter_email', email)
+      setSubscribed(true)
+    } catch (err) {
+      console.error('[Footer] newsletter subscribe failed', err)
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const fadeUp = (delay = 0) => ({
+    initial: { opacity: 0, y: 20 },
+    animate: inView ? { opacity: 1, y: 0 } : {},
+    transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] as const },
+  })
 
   return (
     <footer
-      className="relative overflow-hidden bg-[#04080f]"
+      ref={ref}
+      className="relative overflow-hidden bg-navy-950 border-t border-white/[0.05]"
       aria-label="Site footer"
-      style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
     >
-      {/* ── Background wordmark ──────────────────────────── */}
+      {/* Dot grid background */}
       <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none select-none overflow-hidden w-full flex justify-center"
-        aria-hidden="true"
-      >
-        <span
-          className="font-display font-black whitespace-nowrap leading-none"
-          style={{
-            fontSize: 'clamp(120px, 20vw, 280px)',
-            color: 'rgba(212,175,55,0.018)',
-            letterSpacing: '-0.06em',
-            userSelect: 'none',
-          }}
-        >
-          TRILOGY
-        </span>
-      </div>
+        className="absolute inset-0 pointer-events-none opacity-[0.025]"
+        style={{
+          backgroundImage: 'radial-gradient(circle, var(--gold-70) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+        }}
+      />
 
-      {/* ── Top accent line ───────────────────────────────── */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
+      {/* Top gold separator */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
 
-      {/* ── Newsletter band ───────────────────────────────── */}
-      <div className="relative border-b border-white/[0.04]">
-        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-start gap-4">
-            <div className="mt-0.5 w-9 h-9 rounded-lg bg-gold-500/10 border border-gold-500/15 flex items-center justify-center shrink-0">
-              <TrendingUp size={15} className="text-gold-500/70" />
-            </div>
-            <div>
-              <p className="font-display font-bold text-white/80 text-base tracking-tight mb-0.5">
-                <TextReveal>{t('footer.newsletter_title')}</TextReveal>
-              </p>
-              <p className="text-[11px] text-white/25 font-light tracking-wide">
-                {t('footer.newsletter_subtitle')}
-              </p>
+      {/* ── CTA band ──────────────────────────────────────────── */}
+      <motion.div {...fadeUp(0)} className="relative border-b border-white/[0.04]">
+        {/* Ambient glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-gold-400/[0.03] blur-[80px] pointer-events-none rounded-full" />
+
+        <div className="relative max-w-7xl mx-auto px-6 py-14 flex flex-col lg:flex-row items-center justify-between gap-10">
+          {/* Left — logo + tagline */}
+          <div>
+            <Link to="/" className="inline-block mb-4" aria-label="Trilogy Trading Home">
+              <Logo height={52} />
+            </Link>
+            <p className="text-[0.6875rem] text-white/50 font-light tracking-[0.15em] uppercase max-w-[380px] leading-relaxed rtl:text-right rtl:tracking-normal">
+              {t('footer.description')}
+            </p>
+            {/* Live status dot */}
+            <div className="flex items-center gap-2 mt-4 rtl:flex-row-reverse">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-emerald-400/50 rtl:tracking-normal">{t('footer.trade_desk_online')}</span>
             </div>
           </div>
 
-          <form
-            onSubmit={(e) => { e.preventDefault(); if (email) setSubscribed(true) }}
-            className="flex gap-2 w-full md:w-auto"
-            aria-label="Newsletter subscription"
-          >
-            {subscribed ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="flex items-center gap-2.5 px-5 py-3 rounded-xl bg-gold-500/10 border border-gold-500/20"
+          {/* Right — CTA block */}
+          <div className="flex flex-col items-center lg:items-end gap-4">
+            <p className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50 rtl:tracking-normal">{t('footer.response')}</p>
+            <MagneticButton>
+              <Link
+                to="/contact"
+                className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-full overflow-hidden text-black text-xs font-black uppercase tracking-[0.35em] transition duration-500 hover:scale-[1.05] active:scale-[0.97] whitespace-nowrap rtl:flex-row-reverse rtl:tracking-normal"
+                style={{
+                  background: 'linear-gradient(135deg,#d4af37 0%,#f0d060 50%,#c9a227 100%)',
+                  boxShadow: '0 0 0 1px var(--gold-25), 0 8px 40px rgba(201,168,76,0.45), inset 0 1px 0 rgba(255,255,255,0.28)',
+                }}
               >
-                <CheckCircle2 size={14} className="text-gold-400" />
-                <span className="text-gold-400 text-[11px] font-black uppercase tracking-widest">
-                  {t('footer.subscribed')}
-                </span>
-              </motion.div>
-            ) : (
-              <>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="trade@company.com"
-                  className="px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.07] text-white text-[12px] placeholder-white/15 outline-none focus:border-gold-500/30 transition-all min-w-[210px] tracking-wide"
-                  dir="ltr"
-                />
-                <MagneticButton>
-                  <button
-                    type="submit"
-                    className="px-5 py-3 rounded-xl bg-gold-500 text-black text-[9px] font-black uppercase tracking-[0.25em] hover:bg-gold-400 transition-colors whitespace-nowrap shadow-[0_0_20px_rgba(212,175,55,0.2)]"
-                  >
-                    {t('footer.subscribe')}
-                  </button>
-                </MagneticButton>
-              </>
-            )}
-          </form>
-        </div>
-      </div>
-
-      {/* ── Main grid ─────────────────────────────────────── */}
-      <div className="relative max-w-7xl mx-auto px-6 py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_auto_1fr_auto_1fr_auto_1fr] gap-12 lg:gap-0">
-
-          {/* ── Brand column ─────────────────────────────── */}
-          <div className="space-y-8 lg:pr-12">
-            <div>
-              <Link to="/" className="inline-block">
-                <Logo height={52} />
+                <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                {t('nav.cta')}
+                <ArrowUpRight size={14} className="rtl-flip transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
+            </MagneticButton>
+            <div className="flex items-center gap-3 rtl:flex-row-reverse">
+              {compliance.map(c => (
+                <div key={c} className="flex items-center gap-1 rtl:flex-row-reverse">
+                  <CheckCircle2 size={9} className="text-gold-400/40" />
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.15em] text-white/50 rtl:tracking-normal">{c}</span>
+                </div>
+              ))}
             </div>
+          </div>
+        </div>
+      </motion.div>
 
-            <p className="text-[12px] text-white/30 leading-relaxed font-light max-w-[260px] tracking-wide">
-              {t('footer.description')}
-            </p>
+      {/* ── Main 4-column grid ────────────────────────────────── */}
+      <div className="relative max-w-7xl mx-auto px-6 py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 rtl:text-right">
 
-            {/* Contact block */}
+          {/* Column 1 — Contact */}
+          <motion.div {...fadeUp(0.1)} className="space-y-6">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 mb-5 block rtl:tracking-normal">
+              {t('footer.nav_title', 'Company')}
+            </span>
+
             <div className="space-y-3">
-              <a
-                href={`mailto:${SITE.email}`}
-                className="group flex items-center gap-3 text-[11px] text-white/30 hover:text-gold-400 transition-colors"
-              >
-                <Mail size={11} className="shrink-0" />
-                <span className="font-mono tracking-wide" dir="ltr">{SITE.email}</span>
-                <ArrowUpRight size={10} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-              </a>
-              <a
-                href="https://wa.me/962796564791"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 text-[11px] text-white/30 hover:text-[#25D366] transition-colors"
-              >
-                <Phone size={11} className="shrink-0" />
-                <span className="font-mono tracking-wide" dir="ltr">{SITE.phone}</span>
-                <ArrowUpRight size={10} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-              </a>
-              <div className="flex items-center gap-3 text-[11px] text-white/20">
-                <MapPin size={11} className="shrink-0" />
-                <span className="font-mono tracking-wide">{SITE.address}</span>
-              </div>
+              {[
+                { Icon: Mail,  value: SITE.email,   href: `mailto:${SITE.email}` },
+                ...SITE.phones.map(p => ({ Icon: Phone, value: p, href: `tel:${p}` })),
+                { Icon: MapPin,value: SITE.address,  href: undefined },
+              ].map(item => (
+                <div key={item.value} className="group flex items-start gap-3 rtl:flex-row-reverse">
+                  <div className="mt-0.5 w-6 h-6 rounded-md bg-gold-400/[0.06] border border-gold-400/[0.12] flex items-center justify-center flex-shrink-0 group-hover:border-gold-400/25 transition-colors">
+                    <item.Icon size={10} className="text-gold-400/50" />
+                  </div>
+                  {item.href ? (
+                    <a href={item.href} className="font-mono text-xs text-white/55 hover:text-gold-400 transition-colors leading-relaxed ltr-keep" dir="ltr">
+                      {item.value}
+                    </a>
+                  ) : (
+                    <span className="font-mono text-xs text-white/50 leading-relaxed ltr-keep" dir="ltr">{item.value}</span>
+                  )}
+                </div>
+              ))}
             </div>
 
             {/* Cert badges */}
-            <div className="flex flex-wrap gap-1.5">
-              {['SGS', 'ISO 9001', 'UCP 600', 'Incoterms 2020'].map(cert => (
-                <span
-                  key={cert}
-                  className="flex items-center gap-1 px-2 py-1 rounded-md border border-white/[0.06] bg-white/[0.02] text-[8px] font-black uppercase tracking-[0.2em] text-white/20"
-                >
+            <div className="flex flex-wrap gap-1.5 pt-2">
+              {['SGS', 'ISO 9001', 'UCP 600'].map(cert => (
+                <span key={cert} className="flex items-center gap-1 px-2 py-1 rounded-md border border-white/[0.06] bg-white/[0.02] text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50 rtl:tracking-normal">
                   <ShieldCheck size={8} className="text-gold-500/40" />
                   {cert}
                 </span>
               ))}
             </div>
+          </motion.div>
 
-            {/* Social icons */}
-            <div className="flex items-center gap-2">
-              {[
-                { icon: <Linkedin size={13} />, href: SITE.linkedin, label: 'LinkedIn', color: 'hover:text-[#0A66C2] hover:border-[#0A66C2]/30' },
-                { icon: <Mail size={13} />, href: `mailto:${SITE.email}`, label: 'Email', color: 'hover:text-gold-400 hover:border-gold-500/30' },
-                { icon: <MessageCircle size={13} />, href: 'https://wa.me/962796564791', label: 'WhatsApp', color: 'hover:text-[#25D366] hover:border-[#25D366]/30' },
-              ].map((social) => (
-                <MagneticButton key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`w-8 h-8 rounded-lg border border-white/[0.07] bg-white/[0.02] flex items-center justify-center text-white/25 transition-all ${social.color}`}
-                    aria-label={social.label}
-                  >
-                    {social.icon}
-                  </a>
-                </MagneticButton>
-              ))}
-            </div>
-          </div>
+          {/* Column 2 — Commodities */}
+          <motion.div {...fadeUp(0.14)} className="space-y-4">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 mb-5 block rtl:tracking-normal">
+              {t('footer.commodities_title')}
+            </span>
+            <nav aria-label="Products">
+              <ul className="space-y-2.5">
+                {PRODUCT_KEYS.map(key => (
+                  <li key={key}>
+                    <Link
+                      to={`/products/${key}`}
+                      className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300 rtl:flex-row-reverse"
+                    >
+                      <ChevronRight size={10} className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors rtl-flip flex-shrink-0" />
+                      {t(`products.${key}.title`, key)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </motion.div>
 
-          <VRule />
+          {/* Column 3 — Services */}
+          <motion.div {...fadeUp(0.18)} className="space-y-4">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 mb-5 block rtl:tracking-normal">
+              {t('footer.services_title')}
+            </span>
+            <nav aria-label="Services">
+              <ul className="space-y-2.5">
+                {SERVICE_KEYS.map(key => (
+                  <li key={key}>
+                    <Link
+                      to="/services"
+                      className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300 rtl:flex-row-reverse"
+                    >
+                      <ChevronRight size={10} className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors rtl-flip flex-shrink-0" />
+                      {t(`services.${key}.title`)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </motion.div>
 
-          {/* ── Navigation ───────────────────────────────── */}
-          <nav aria-label="Site navigation" className="space-y-5 lg:px-10">
-            <h3 className="text-[8px] font-black uppercase tracking-[0.4em] text-white/20 mb-7 flex items-center gap-2">
-              <span className="w-4 h-px bg-gold-500/40" />
-              <TextReveal>{t('footer.nav_title')}</TextReveal>
-            </h3>
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className="group flex items-center gap-2 text-[12px] text-white/35 hover:text-white transition-colors font-medium tracking-wide"
-              >
-                <span className="w-0 h-px bg-gold-500/60 group-hover:w-3 transition-all duration-300" />
-                {t(NAV_KEYS[link.href] ?? link.href, link.label)}
-              </Link>
-            ))}
-          </nav>
+          {/* Column 4 — Quick links + mini newsletter */}
+          <motion.div {...fadeUp(0.22)} className="space-y-4">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 mb-5 block rtl:tracking-normal">
+              {t('footer.nav_title')}
+            </span>
+            <nav aria-label="Site navigation">
+              <ul className="space-y-2.5">
+                {NAV_LINKS.map(link => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300 rtl:flex-row-reverse"
+                    >
+                      <ChevronRight size={10} className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors rtl-flip flex-shrink-0" />
+                      {t(NAV_KEYS[link.href] ?? link.href, link.label)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <VRule />
-
-          {/* ── Products ─────────────────────────────────── */}
-          <div className="space-y-5 lg:px-10">
-            <h3 className="text-[8px] font-black uppercase tracking-[0.4em] text-white/20 mb-7 flex items-center gap-2">
-              <span className="w-4 h-px bg-gold-500/40" />
-              <TextReveal>{t('footer.commodities_title')}</TextReveal>
-            </h3>
-            {PRODUCT_KEYS.map((key) => (
-              <Link
-                key={key}
-                to={`/products/${key}`}
-                className="group flex items-center gap-2 text-[12px] text-white/35 hover:text-white transition-colors font-medium tracking-wide"
-              >
-                <span className="w-0 h-px bg-gold-500/60 group-hover:w-3 transition-all duration-300" />
-                {t(`products.${key}.title`)}
-              </Link>
-            ))}
-          </div>
-
-          <VRule />
-
-          {/* ── Services + Legal ─────────────────────────── */}
-          <div className="space-y-5 lg:px-10">
-            <h3 className="text-[8px] font-black uppercase tracking-[0.4em] text-white/20 mb-7 flex items-center gap-2">
-              <span className="w-4 h-px bg-gold-500/40" />
-              <TextReveal>{t('footer.services_title')}</TextReveal>
-            </h3>
-            {SERVICE_KEYS.slice(0, 5).map((key) => (
-              <Link
-                key={key}
-                to="/services"
-                className="group flex items-center gap-2 text-[12px] text-white/35 hover:text-white transition-colors font-medium tracking-wide"
-              >
-                <span className="w-0 h-px bg-gold-500/60 group-hover:w-3 transition-all duration-300" />
-                {t(`services.${key}.title`)}
-              </Link>
-            ))}
-
-            <div className="pt-6 mt-4 border-t border-white/[0.05] space-y-4">
-              <h3 className="text-[8px] font-black uppercase tracking-[0.4em] text-white/15 flex items-center gap-2">
-                <span className="w-4 h-px bg-white/20" />
-                {t('footer.legal_title')}
-              </h3>
-              {(t('footer.legal_items', { returnObjects: true }) as string[]).map((item) => (
-                <span
-                  key={item}
-                  className="block text-[11px] text-white/15 cursor-default tracking-wide"
-                >
-                  {item}
+            {/* Newsletter form */}
+            <div className="mt-6 pt-5 border-t border-white/[0.05]">
+              <div className="flex items-center gap-2 mb-3 rtl:flex-row-reverse">
+                <Zap size={10} className="text-gold-400/50" />
+                <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/50 rtl:tracking-normal">
+                  {t('footer.newsletter_title')}
                 </span>
-              ))}
+              </div>
+              <p className="text-xs text-white/50 leading-relaxed mb-4">
+                {t('footer.newsletter_subtitle')}
+              </p>
+              {subscribed ? (
+                <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                  <CheckCircle2 size={12} className="text-emerald-400 shrink-0" />
+                  <span className="text-xs font-black uppercase tracking-[0.2em] text-emerald-400/80">{t('footer.subscribed')}</span>
+                </div>
+              ) : (
+                <form onSubmit={handleSubscribe} noValidate>
+                  <div className="flex gap-2">
+                    <div className="flex-1">
+                      <label htmlFor="footer-newsletter-email" className="sr-only">Email address</label>
+                      <input
+                        id="footer-newsletter-email"
+                        type="email"
+                        value={email}
+                        onChange={e => { setEmail(e.target.value); setEmailError('') }}
+                        placeholder={t('footer.email_placeholder')}
+                        aria-label="Email address for market intelligence updates"
+                        aria-describedby={emailError ? 'footer-email-error' : undefined}
+                        className={`w-full bg-white/[0.03] border ${emailError ? 'border-red-500/40' : 'border-white/[0.08]'} focus:border-gold-400/40 rounded-lg px-3 py-2.5 text-white/70 placeholder-white/20 outline-none transition text-[0.6875rem] font-mono`}
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      aria-label="Subscribe to market intelligence updates"
+                      className="px-4 py-2.5 rounded-lg bg-gold-500 text-black text-[0.6875rem] font-black uppercase tracking-[0.2em] hover:bg-gold-400 transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {t('footer.subscribe')}
+                    </button>
+                  </div>
+                  {emailError && (
+                    <p id="footer-email-error" className="text-[0.6875rem] text-red-400 font-black uppercase mt-1.5 tracking-widest">{emailError}</p>
+                  )}
+                </form>
+              )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      {/* ── Stats band ────────────────────────────────────── */}
-      <div className="border-t border-white/[0.04] bg-white/[0.01]">
-        <div className="max-w-7xl mx-auto px-6 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <StatPill value="15+" label={t('footer.years_active')} />
-            <StatPill value="40+" label={t('footer.source_countries')} />
-            <StatPill value="500+" label={t('footer.contracts')} />
-            <StatPill value="5" label={t('footer.verticals')} />
-          </div>
-        </div>
-      </div>
+      {/* ── Bottom bar ────────────────────────────────────────── */}
+      <div className="border-t border-white/[0.05]">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4 rtl:flex-row-reverse">
 
-      {/* ── Geographic coordinates band ───────────────────── */}
-      <div className="border-t border-white/[0.04]">
-        <div className="max-w-7xl mx-auto px-6 py-7 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <Globe2 size={13} className="text-white/15 shrink-0" />
-            <div className="flex items-center gap-3" dir="ltr">
-              <span className="text-[9px] font-mono text-white/20 tracking-wider">31.9539° N</span>
-              <span className="text-white/10 text-xs">·</span>
-              <span className="text-[9px] font-mono text-white/20 tracking-wider">35.9106° E</span>
-              <span className="text-white/10 text-xs">·</span>
-              <span className="text-[9px] font-black uppercase tracking-[0.3em] text-white/15">
-                Amman, Hashemite Kingdom of Jordan
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2" dir="ltr">
-            <span className="text-[8px] font-black uppercase tracking-[0.4em] text-white/10">Est.</span>
-            <span className="font-display font-bold text-sm text-white/15 tracking-widest">MMIX</span>
-            <span className="text-white/10 text-xs">—</span>
-            <span className="font-display font-bold text-sm text-white/15 tracking-widest">{year}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Bottom bar ────────────────────────────────────── */}
-      <div className="border-t border-white/[0.04]">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="text-[9px] font-black uppercase tracking-[0.25em] text-white/15" dir="ltr">
-            © {year} Trilogy Supplies Commercial Agencies Trading LLC
+          {/* Copyright */}
+          <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/35 ltr-keep" dir="ltr">
+            © {CURRENT_YEAR} Trilogy Supplies Commercial Agencies Trading LLC
           </p>
-          <div className="flex items-center gap-1 text-[9px] text-white/10 font-mono tracking-wide" dir="ltr">
-            <span>TRL</span>
-            <span className="mx-1.5 text-white/[0.06]">·</span>
+
+          {/* Center */}
+          <div className="flex items-center gap-3 text-[0.6875rem] font-black uppercase text-white/40 ltr-keep" dir="ltr">
+            <Globe2 size={10} className="text-white/40" />
             <span>{t('footer.indicative')}</span>
-            <span className="mx-1.5 text-white/[0.06]">·</span>
-            <span>{t('footer.not_advice')}</span>
+          </div>
+
+          {/* Social */}
+          <div className="flex items-center gap-2 rtl:flex-row-reverse">
+            {[
+              { icon: <Linkedin size={13} />,      href: SITE.linkedin,              label: 'LinkedIn',  color: 'hover:text-[#0A66C2] hover:border-[#0A66C2]/30' },
+              { icon: <Mail size={13} />,           href: `mailto:${SITE.email}`,     label: 'Email',     color: 'hover:text-gold-400 hover:border-gold-500/30' },
+              { icon: <MessageCircle size={13} />,  href: `https://wa.me/${SITE.phone.replace(/\D/g, '')}`, label: 'WhatsApp', color: 'hover:text-[#25D366] hover:border-[#25D366]/30' },
+            ].map(s => (
+              <MagneticButton key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`min-w-[44px] min-h-[44px] rounded-lg border border-white/[0.07] bg-white/[0.02] flex items-center justify-center text-white/50 transition duration-300 ${s.color}`}
+                  aria-label={s.label}
+                >
+                  {s.icon}
+                </a>
+              </MagneticButton>
+            ))}
           </div>
         </div>
       </div>

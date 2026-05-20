@@ -2,18 +2,21 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { SITE } from '@/data/siteData';
+import { useTranslation } from 'react-i18next';
 
 // Format phone for wa.me: strip spaces and + prefix → digits only
 const rawPhone = SITE.phone.replace(/[\s+\-()]/g, '');
-const waHref = `https://wa.me/${rawPhone}?text=Hi%2C%20I'm%20interested%20in%20your%20products`;
 
 const WhatsAppButton: React.FC = () => {
+  const { t } = useTranslation();
+  const waHref = `https://wa.me/${rawPhone}?text=${encodeURIComponent(t('common.whatsapp_message'))}`;
+
   return (
     <a
       href={waHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
+      aria-label={t('common.whatsapp_label')}
       className="fixed bottom-6 right-6 z-50"
     >
       {/* Pulse ring */}

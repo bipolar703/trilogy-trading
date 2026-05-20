@@ -1,469 +1,898 @@
 import { Link } from 'react-router-dom'
 import SEO from '@/components/SEO'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useStructuredData } from '@/hooks/useStructuredData'
+import { motion, useScroll, useTransform, useInView, useReducedMotion } from 'framer-motion'
 import PageTransition from '@/components/PageTransition'
-import { 
-  ArrowRight, ShieldCheck, Target, Globe, Zap, Users, 
-  Building2, Landmark, Check
+import {
+  ArrowRight, ShieldCheck, Target, Globe, Zap, Users,
+  Building2, Landmark, Check, MapPin
 } from 'lucide-react'
 import { STATS } from '@/data/siteData'
-import TextReveal from '@/components/TextReveal'
 import MagneticButton from '@/components/MagneticButton'
 import { useTranslation } from 'react-i18next'
 import { useRef } from 'react'
 
+/* ─── Data ─────────────────────────────────────────────── */
 const MILESTONE_YEARS = ['2009', '2013', '2016', '2019', '2022', '2026']
 
 const VALUE_ICONS = [
-  <ShieldCheck className="w-6 h-6 text-gold-400/80" />,
-  <Target className="w-6 h-6 text-gold-400/80" />,
-  <Globe className="w-6 h-6 text-gold-400/80" />,
-  <Zap className="w-6 h-6 text-gold-400/80" />,
+  ShieldCheck, Target, Globe, Zap,
 ]
 const VALUE_KEYS = ['integrity', 'precision', 'reach', 'speed']
+// Specific certifications/facts per value — replaces generic "PROTOCOL VERIFIED"
+const VALUE_CREDENTIALS = [
+  'ISO 9001:2015 · UCP 600',
+  'SGS · Intertek Certified',
+  'Incoterms 2020 · 40+ Countries',
+  '14–45 Day Lead Time',
+]
+const VALUE_COLORS = [
+  { accent: 'var(--color-gold-400)',    faint: 'var(--gold-07)',              border: 'var(--gold-20)'              },
+  { accent: 'var(--color-blue-400)',    faint: 'rgba(96,165,250,0.07)',       border: 'rgba(96,165,250,0.2)'        },
+  { accent: 'var(--color-emerald-400)', faint: 'rgba(52,211,153,0.07)',       border: 'rgba(52,211,153,0.2)'        },
+  { accent: 'var(--color-pink-400)',    faint: 'rgba(244,114,182,0.07)',      border: 'rgba(244,114,182,0.2)'       },
+]
 
 const TEAM = [
   {
-    name: 'Faris Al-Khalidi',
-    role: 'Chief Executive Officer',
-    bio: '20+ years in commodity trading across MENA. Former VP at a Tier-1 trading house in Dubai. Specialist in structured trade finance and bulk logistics.',
-    initials: 'FK',
-    gradient: 'from-[#1a1a1a] to-[#05070a]',
-    id: 'TR_CEO_01'
+    name: 'Ziad Shneikat',
+    role: 'Managing Director & Co-Founder',
+    bio: '15+ years in commodity trading across the MENA region. Leads strategic direction and institutional trade relationships for fertilizers, metals, and energy verticals.',
+    initials: 'ZS',
+    id: 'TR_CEO_01',
+    accent: '#d4af37',
+    tenure: 'Co-Founder · Est. 2009',
   },
   {
-    name: 'Nour Mansour',
-    role: 'Head of Commercial',
-    bio: 'Led procurement desks in Jordan and Saudi Arabia covering fertilizers and construction materials. Deep network across GCC buyers and North African distributors.',
-    initials: 'NM',
-    gradient: 'from-[#1a1a1a] to-[#05070a]',
-    id: 'TR_CMO_04'
+    name: 'Eyad Shneikat',
+    role: 'Co-Founder & Head of Commercial',
+    bio: 'Oversees procurement, supplier partnerships, and trade execution across all commodity verticals. Deep network across GCC buyers and MENA distributors.',
+    initials: 'ES',
+    id: 'TR_CMO_04',
+    accent: '#60a5fa',
+    tenure: 'Co-Founder · Est. 2009',
   },
   {
-    name: 'Omar Bashar',
-    role: 'Head of Logistics & Operations',
-    bio: 'Former freight operations lead handling 1M+ MT annually through Aqaba, Jeddah, and Dammam. Expert in multimodal MENA routing and customs compliance.',
-    initials: 'OB',
-    gradient: 'from-[#1a1a1a] to-[#05070a]',
-    id: 'TR_OPS_09'
+    name: 'Hani Shneikat',
+    role: 'Founder',
+    bio: 'Visionary behind Trilogy Trading LLC. Established the company in 2009 with a mission to connect MENA buyers with verified global commodity suppliers.',
+    initials: 'HS',
+    id: 'TR_FND_02',
+    accent: '#d4af37',
+    tenure: 'Founder · Est. 2009',
+  },
+  {
+    name: 'Enad',
+    role: 'Marketing Manager',
+    bio: "Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.",
+    initials: 'EN',
+    id: 'TR_MKT_05',
+    accent: '#a78bfa',
+    tenure: 'Marketing',
+  },
+  {
+    name: 'Abd Alhadi',
+    role: 'Logistics Manager',
+    bio: 'Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.',
+    initials: 'AH',
+    id: 'TR_OPS_08',
+    accent: '#34d399',
+    tenure: 'Logistics',
+  },
+  {
+    name: 'Mustafaha Hussam',
+    role: 'PR Manager',
+    bio: 'Leads public relations strategy, media outreach, and stakeholder communications across MENA. Builds and maintains Trilogy\'s institutional reputation with partners, press, and industry bodies.',
+    initials: 'MH',
+    id: 'TR_PRM_09',
+    accent: '#fb923c',
+    tenure: 'Public Relations',
   },
 ]
 
-export default function About() {
-  const { t } = useTranslation()
-  const markets = t('about.markets_list', { returnObjects: true }) as string[]
-  const containerRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  })
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] as const },
+})
 
-  // Subtle parallax for background wordmark
-  const wordmarkX = useTransform(scrollYProgress, [0, 1], [0, -100])
+/* ─── Showcase frame ────────────────────────────────────── */
+function ShowcaseFrame({
+  src, label, tag, delay = 0, className = '',
+}: { src: string; label: string; tag: string; delay?: number; className?: string }) {
+  return (
+    <motion.div
+      {...fadeUp(delay)}
+      className={`relative overflow-hidden rounded-2xl border border-white/[0.06] group cursor-default ${className}`}
+    >
+      <img
+        src={src}
+        alt={label}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+      />
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-navy-950/55 group-hover:bg-navy-950/35 transition-colors duration-500" />
+      {/* Scan lines */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.04]"
+        style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.5) 2px, rgba(0,0,0,0.5) 3px)' }} />
+      {/* Gold corner brackets */}
+      {[
+        'top-3 left-3 border-t border-l',
+        'top-3 right-3 border-t border-r',
+        'bottom-3 left-3 border-b border-l',
+        'bottom-3 right-3 border-b border-r',
+      ].map((cls, i) => (
+        <div key={i} aria-hidden="true" className={`absolute w-4 h-4 ${cls}`} style={{ borderColor: 'var(--gold-30)' }} />
+      ))}
+      {/* Label bar */}
+      <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-1 group-hover:translate-y-0 transition-transform duration-300 ease-out">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#04080f]/80 to-transparent pointer-events-none" />
+        <div className="relative z-10">
+          <p className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/60 mb-1">{tag}</p>
+          <p className="text-sm font-black text-white/85 tracking-tight leading-tight">{label}</p>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+/* ─── Ticker ────────────────────────────────────────────── */
+const OFFICES = [
+  { city: 'AMMAN', code: 'AMM', status: 'ONLINE', color: '#34d399' },
+  { city: 'DUBAI', code: 'DXB', status: 'ONLINE', color: '#34d399' },
+  { city: 'CAIRO', code: 'CAI', status: 'ACTIVE', color: '#34d399' },
+  { city: 'RIYADH', code: 'RUH', status: 'SYNCING', color: '#d4af37' },
+  { city: 'BAGHDAD', code: 'BGW', status: 'ONLINE', color: '#34d399' },
+]
+
+function OfficeTicker() {
+  const items = [...OFFICES, ...OFFICES, ...OFFICES]
+  const tickerRef = useRef<HTMLDivElement>(null)
+  const inView = useInView(tickerRef, { once: false })
+  const prefersReducedMotion = useReducedMotion()
+  return (
+    <div ref={tickerRef} className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
+      <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-[#060b14] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-[#060b14] to-transparent z-10 pointer-events-none" />
+      <motion.div
+        className="flex items-center gap-16 whitespace-nowrap px-8"
+        animate={(!prefersReducedMotion && inView) ? { x: ['0%', '-33.33%'] } : {}}
+        transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+      >
+        {items.map((o, i) => (
+          <div key={i} className="flex items-center gap-3">
+            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: o.color, boxShadow: `0 0 6px ${o.color}` }} />
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.35em] text-white/65">{o.city}</span>
+            <span className="text-[0.6875rem] font-mono" style={{ color: o.color, opacity: 0.6 }}>{o.status}</span>
+            <span className="text-[0.6875rem] font-mono text-white/60">{o.code}</span>
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  )
+}
+
+/* ─── Main ──────────────────────────────────────────────── */
+export default function About() {
+  useStructuredData('/about')
+  const { t } = useTranslation()
+  const marketsRaw = t('about.markets_list', { returnObjects: true })
+  const markets = Array.isArray(marketsRaw) ? marketsRaw : []
+  const containerRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] })
+  const wordmarkX = useTransform(scrollYProgress, [0, 1], [0, -120])
 
   return (
     <PageTransition>
-      <div ref={containerRef} className="bg-[#05070a] selection:bg-gold-500/30 selection:text-white overflow-hidden">
-        <SEO 
-          title="About Us | Trilogy Trading" 
-          description="Learn about Trilogy Trading LLC — 15+ years connecting MENA markets with global commodity suppliers across 40+ countries." 
-          path="/about" 
+      <div ref={containerRef} className="bg-navy-950 overflow-hidden">
+        <SEO
+          title="About | Trilogy Trading"
+          description="Trilogy Trading LLC — founded in Amman, Jordan in 2009 — connects MENA buyers with verified global commodity suppliers. 15+ years of B2B trade, ISO 9001:2015 certified, SGS and Intertek inspected, serving 40+ countries."
+          path="/about"
+          dateModified="2025-01-15"
+          authorUrl="https://trilogytradingllc.com/about"
         />
 
-        {/* ── Institutional Regional Ticker ────────────────────── */}
-        <div className="h-10 bg-[#0a1222] border-b border-white/[0.05] overflow-hidden flex items-center relative z-50">
-           <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#0a1222] to-transparent z-10" />
-           <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#0a1222] to-transparent z-10" />
-           
-           <motion.div 
-             animate={{ x: [0, -2000] }}
-             transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-             className="flex items-center gap-20 whitespace-nowrap px-10"
-           >
-              {[1,2,3,4,5].map(i => (
-                <div key={i} className="flex items-center gap-20">
-                   <div className="flex items-center gap-4">
-                      <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.4em]">DUBAI_OFFICE</span>
-                      <span className="text-[10px] font-bold text-emerald-500 font-mono italic">ONLINE_TR_01</span>
-                   </div>
-                   <div className="flex items-center gap-4">
-                      <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.4em]">AMMAN_HUB</span>
-                      <span className="text-[10px] font-bold text-emerald-500 font-mono italic">STABLE_TR_99</span>
-                   </div>
-                   <div className="flex items-center gap-4">
-                      <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.4em]">CAIRO_OPS</span>
-                      <span className="text-[10px] font-bold text-emerald-500 font-mono italic">ACTIVE_TR_44</span>
-                   </div>
-                   <div className="flex items-center gap-4">
-                      <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.4em]">RIYADH_DESK</span>
-                      <span className="text-[10px] font-bold text-gold-500 font-mono italic">SYNCING...</span>
-                   </div>
-                </div>
-              ))}
-           </motion.div>
-        </div>
+        <OfficeTicker />
 
-        {/* ── Premium Hero ───────────────────────────────────── */}
-        <section className="relative pt-32 pb-64 overflow-hidden">
-          {/* Parallax Background Layers */}
-          <div className="absolute inset-0 z-0 select-none pointer-events-none">
-             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] opacity-[0.05]"
-               style={{ backgroundImage: 'radial-gradient(circle, #d4af37 1px, transparent 1px)', backgroundSize: '60px 60px' }}
-             />
-             <div className="absolute top-0 right-0 w-1/3 h-1/2 bg-gold-500/[0.03] blur-[150px] rounded-full" />
-             <div className="absolute bottom-0 left-0 w-1/3 h-1/2 bg-blue-500/[0.02] blur-[150px] rounded-full" />
-          </div>
+        {/* ══════════════════════════════════════════════════
+            HERO
+        ══════════════════════════════════════════════════ */}
+        <section aria-label="Trilogy Trading — company overview and key metrics" className="relative pt-28 pb-40 px-6 overflow-hidden">
 
-          {/* Institutional Wordmark with parallax */}
-          <motion.div 
+          {/* Dot grid */}
+          <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
+            style={{
+              backgroundImage: 'radial-gradient(circle, #d4af37 1px, transparent 1px)',
+              backgroundSize: '56px 56px',
+              maskImage: 'radial-gradient(ellipse at 60% 40%, black 20%, transparent 70%)',
+            }}
+          />
+          {/* Ambient glow */}
+          <div className="hidden md:block absolute top-0 right-1/4 w-[700px] h-[500px] rounded-full blur-[160px] pointer-events-none"
+            style={{ background: 'radial-gradient(ellipse, var(--gold-05) 0%, transparent 70%)' }} />
+
+          {/* Scrolling wordmark */}
+          <motion.div
             style={{ x: wordmarkX }}
-            className="absolute bottom-0 left-0 w-full overflow-hidden translate-y-1/2 pointer-events-none opacity-[0.01]"
+            className="absolute bottom-12 left-0 pointer-events-none select-none opacity-[0.012]"
           >
-             <h2 className="text-[25vw] font-black leading-none tracking-tighter whitespace-nowrap text-white uppercase select-none">TRILOGY ARCHIVE</h2>
+            <span className="text-[22vw] font-black leading-none tracking-tighter whitespace-nowrap text-white uppercase">
+              TRILOGY TRADING LLC
+            </span>
           </motion.div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 text-center space-y-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: 'circOut' }}
-              className="inline-flex items-center gap-4 px-6 py-2.5 rounded-full border border-gold-500/15 bg-white/[0.02] backdrop-blur-3xl shadow-2xl overflow-hidden relative group"
-            >
-              <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-500/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700" />
-              <div className="w-2 h-2 rounded-full bg-gold-500 animate-pulse-slow" />
-              <span className="text-[10px] font-black uppercase tracking-[0.5em] text-white/50">{t('about.badge')}</span>
-              <div className="w-px h-3 bg-white/10 mx-1" />
-              <span className="text-[10px] font-mono text-gold-500/60 uppercase tracking-widest">EST. 2009</span>
+          <div className="max-w-7xl mx-auto relative z-10">
+            {/* Badge */}
+            <motion.div {...fadeUp(0)} className="mb-10">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
+                <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
+                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">{t('about.badge')}</span>
+                <span className="w-px h-3 bg-white/10" />
+                <span className="text-[0.6875rem] font-mono text-white/65 uppercase tracking-widest">EST. 2009</span>
+              </div>
             </motion.div>
 
-            <div className="space-y-8">
-              <h1 className="font-display font-black text-[clamp(44px,7vw,110px)] leading-[0.85] tracking-tighter text-white uppercase flex flex-col items-center">
-                 <TextReveal>{t('about.title1')}</TextReveal>
-                 <TextReveal delay={0.1} className="gradient-text-gold italic font-serif lowercase">{t('about.title2')}</TextReveal>
-              </h1>
-              <motion.p
-                 initial={{ opacity: 0 }}
-                 animate={{ opacity: 1 }}
-                 transition={{ duration: 1.5, delay: 0.5 }}
-                 className="text-lg md:text-2xl text-white/25 max-w-3xl mx-auto italic font-serif leading-relaxed"
+            {/* Two-column hero */}
+            <div className="grid lg:grid-cols-[1fr_380px] gap-16 items-end">
+              <motion.h1
+                {...fadeUp(0.06)}
+                className="font-black text-white leading-[0.88] tracking-tight"
+                style={{ fontSize: 'clamp(54px, 9vw, 130px)' }}
               >
-                {t('about.subtitle')}
-              </motion.p>
+                {t('about.title1')}
+                <br />
+                <span className="italic text-gold-400">
+                  {t('about.title2')}
+                </span>
+              </motion.h1>
+
+              <motion.div {...fadeUp(0.14)} className="lg:pb-3 space-y-6">
+                <p className="text-white/65 leading-relaxed text-base font-light">
+                  {t('about.subtitle')}
+                </p>
+                <MagneticButton>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 rtl:flex-row-reverse"
+                    style={{ background: 'var(--gradient-gold)' }}
+                  >
+                    {t('about.conversation_cta')}
+                    <ArrowRight size={14} className="rtl-flip" />
+                  </Link>
+                </MagneticButton>
+              </motion.div>
+            </div>
+
+            {/* Stats row */}
+            <motion.div {...fadeUp(0.2)} className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04]">
+              {STATS.map((s, idx) => (
+                <div key={s.label} className="flex flex-col items-center justify-center py-7 px-6 bg-navy-950 hover:bg-[#070d1a] transition-colors duration-300">
+                  <span className="text-3xl font-black font-mono text-white tracking-tight mb-1">{s.value}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/65">{t(`stats.${['years','countries','projects','satisfaction'][idx]}`, s.label)}</span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════
+            MANDATE
+        ══════════════════════════════════════════════════ */}
+        <section aria-label="Company mandate — what Trilogy Trading does and why" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-start">
+
+            {/* Left */}
+            <div>
+              <div className="flex items-center gap-3 mb-6 rtl:flex-row-reverse">
+                <div className="h-px w-8 bg-gold-400/30" />
+                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">MANDATE — 01</span>
+              </div>
+              <h2
+                className="font-black text-white tracking-tight leading-[0.9] mb-10"
+                style={{ fontSize: 'clamp(40px, 5.5vw, 76px)' }}
+              >
+                {t('about.mandate_title1')}{' '}
+                <span className="text-gold-400">
+                  {t('about.mandate_title2')}
+                </span>{' '}
+                {t('about.mandate_title3')}
+              </h2>
+
+              <div className="space-y-5">
+                {[t('about.mandate_p1'), t('about.mandate_p2')].map((p, i) => (
+                  <motion.div
+                    key={i}
+                    {...fadeUp(i * 0.1)}
+                    className="relative p-7 rounded-2xl border border-white/[0.05] bg-navy-950 hover:border-gold-400/15 transition duration-500 group overflow-hidden"
+                  >
+                    <div className="absolute top-5 right-5 rtl:right-auto rtl:left-5 text-[64px] font-black leading-none text-white/[0.025] select-none pointer-events-none">
+                      {String(i + 1).padStart(2, '0')}
+                    </div>
+                    <p className="text-white/60 leading-relaxed text-base font-light relative z-10 group-hover:text-white/65 transition-colors duration-500">{p}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right — quote panel */}
+            <motion.div {...fadeUp(0.15)} className="relative">
+              <div
+                className="relative rounded-[2rem] p-10 overflow-hidden"
+                style={{
+                  background: '#070d1b',
+                  border: '1px solid var(--gold-12)',
+                  boxShadow: '0 32px 80px rgba(0,0,0,0.5)',
+                }}
+              >
+                <div className="absolute inset-0 pointer-events-none"
+                  style={{ background: 'radial-gradient(100% 100% at 0% 0%, var(--gold-06) 0%, transparent 60%)' }} />
+
+                <Landmark size={32} className="text-gold-400/30 mb-8" />
+
+                <blockquote
+                  className="font-black italic text-white/75 leading-[1.1] mb-10 tracking-tight"
+                  style={{ fontSize: 'clamp(22px, 3vw, 38px)' }}
+                >
+                  &ldquo;{t('about.quote')}&rdquo;
+                </blockquote>
+
+                <div className="flex items-center gap-4 mb-10">
+                  <div className="w-px h-10 bg-gold-400/25" />
+                  <div>
+                    <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/65 mb-1">
+                      CEO, Trilogy Trading LLC · Est. 2009
+                    </p>
+                    <p className="text-sm font-black text-gold-400 uppercase tracking-widest">
+                      Ziad Shneikat · Co-Founder · Est. 2009
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {['ISO 9001:2015', 'SGS Inspected', 'UCP 600', '40+ Countries'].map(cert => (
+                    <span key={cert} className="px-3 py-1.5 rounded-lg border border-gold-400/[0.15] bg-gold-400/[0.04] text-[0.6875rem] font-black uppercase tracking-[0.15em] text-gold-400/70">
+                      {cert}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Floating badge */}
+              <div
+                className="absolute -bottom-6 -right-6 rtl:-right-auto rtl:-left-6 hidden xl:flex flex-col items-center justify-center w-28 h-28 rounded-[1.5rem] rotate-6 hover:rotate-0 transition-transform duration-700 cursor-default select-none"
+                style={{ background: 'var(--gradient-gold)', boxShadow: '0 16px 40px var(--gold-30)' }}
+              >
+                <Building2 size={22} className="text-black mb-2" />
+                <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-black/80 text-center leading-tight">ISO 9001<br />Certified</p>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════
+            EPC+F & BOT — beyond commodity trading
+        ══════════════════════════════════════════════════ */}
+        <section aria-label="EPC+F and BOT strategic project capabilities" className="section-lazy py-28 px-6 bg-navy-950 border-t border-white/[0.04] overflow-hidden relative">
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: 'radial-gradient(ellipse at 80% 50%, var(--gold-04) 0%, transparent 55%)' }}
+          />
+          <div className="max-w-7xl mx-auto relative z-10">
+            <div className="grid lg:grid-cols-[1fr_1fr] gap-16 items-center">
+              {/* Left */}
+              <div>
+                <motion.div {...fadeUp(0)}>
+                  <div className="flex items-center gap-3 mb-8 rtl:flex-row-reverse">
+                    <div className="h-px w-8 bg-gold-400/30" />
+                    <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">BEYOND COMMODITY TRADING — 03</span>
+                  </div>
+                  <h2
+                    className="font-black text-white tracking-tight leading-[0.9] mb-8"
+                    style={{ fontSize: 'clamp(2.5rem, 5vw, 5rem)' }}
+                  >
+                    EPC+F &amp;{' '}
+                    <span className="italic text-gold-400">BOT</span>
+                    <br />Projects
+                  </h2>
+                  <p className="text-white/55 text-base font-light leading-[1.8] mb-8 max-w-lg">
+                    Beyond commodity supply, Trilogy Trading delivers integrated Engineering, Procurement, Construction + Finance (EPC+F) and Build-Operate-Transfer (BOT) solutions — connecting governments, investors, and technical partners for large-scale infrastructure across energy, water, logistics, and urban development.
+                  </p>
+                  <MagneticButton>
+                    <Link
+                      to="/projects"
+                      className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105"
+                      style={{ background: 'var(--gradient-gold)' }}
+                    >
+                      View EPC+F &amp; BOT Projects
+                      <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-300" />
+                    </Link>
+                  </MagneticButton>
+                </motion.div>
+              </div>
+              {/* Right — sector grid */}
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { label: 'Energy & Power',      sub: 'Solar · Hybrid · Grid',           accent: '234,179,8'  },
+                  { label: 'Water & Utilities',    sub: 'Desalination · Treatment',        accent: '96,165,250' },
+                  { label: 'Infrastructure',       sub: 'Ports · Smart Cities · Corridors', accent: '212,175,55' },
+                  { label: 'Telecommunications',  sub: 'Fiber · Data Centers · Digital',  accent: '52,211,153' },
+                  { label: 'Reconstruction',       sub: 'Recovery · Rehabilitation',        accent: '251,146,60' },
+                  { label: 'Industrial Zones',     sub: 'Manufacturing · Logistics Hubs',  accent: '212,175,55' },
+                ].map((s, i) => (
+                  <motion.div
+                    key={s.label}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.65, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                    className="group flex flex-col gap-2 p-5 rounded-xl border border-white/[0.06] bg-navy-900/60 hover:border-white/[0.12] transition-[border-color] duration-500 cursor-default"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${s.accent},0.7)` }} />
+                    <span className="text-sm font-black text-white/80 tracking-tight leading-snug">{s.label}</span>
+                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.18em] text-white/35">{s.sub}</span>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ── Architectural Grid Strategy ─────────────────────── */}
-        <section className="relative py-48 px-6 bg-[rgba(255,255,255,0.01)] border-t border-white/[0.05]">
-          <div className="absolute inset-0 bg-[#0a1222]/40 -z-10" />
-          
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-32 items-start">
-             <div className="space-y-16">
-                <div className="space-y-8">
-                  <div className="flex items-center gap-4">
-                     <div className="h-px w-12 bg-gold-500/30" />
-                     <span className="text-[11px] font-mono font-black text-gold-500/60 uppercase tracking-[0.4em]">MANDATE_01</span>
-                  </div>
-                  <h2 className="font-display font-black text-4xl lg:text-7xl text-white uppercase leading-[0.9] tracking-tighter text-balance">
-                    <TextReveal>{t('about.mandate_title1')}</TextReveal>{' '}
-                    <span className="gradient-text-gold">{t('about.mandate_title2')}</span>{' '}
-                    <TextReveal delay={0.2}>{t('about.mandate_title3')}</TextReveal>
-                  </h2>
-                </div>
-
-                <div className="prose-rich space-y-12 max-w-xl">
-                   <div className="relative p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 backdrop-blur-3xl overflow-hidden group hover:border-gold-500/20 transition-all duration-700">
-                      <div className="absolute top-0 right-0 p-8 text-[120px] font-black leading-none text-white/[0.02] select-none pointer-events-none group-hover:scale-110 transition-transform">01</div>
-                      <p className="text-xl text-white/40 leading-relaxed font-light first-letter:text-4xl first-letter:font-black first-letter:text-gold-500 first-letter:mr-1">
-                        {t('about.mandate_p1')}
-                      </p>
-                   </div>
-                   <div className="relative p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 backdrop-blur-3xl overflow-hidden group hover:border-gold-500/20 transition-all duration-700">
-                      <div className="absolute top-0 right-0 p-8 text-[120px] font-black leading-none text-white/[0.02] select-none pointer-events-none group-hover:scale-110 transition-transform">02</div>
-                      <p className="text-xl text-white/40 leading-relaxed font-light">
-                        {t('about.mandate_p2')}
-                      </p>
-                   </div>
-                </div>
-
-                <MagneticButton>
-                  <Link to="/contact" className="group flex items-center gap-6 text-[11px] font-black uppercase tracking-[0.4em] text-white hover:text-gold-500 transition-all">
-                     <span>Initiate Partner Protocol</span>
-                     <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-gold-500 group-hover:border-gold-500 group-hover:text-black transition-all">
-                        <ArrowRight size={18} />
-                     </div>
-                  </Link>
-                </MagneticButton>
-             </div>
-
-             <div className="relative sticky top-32">
-                {/* Institutional Quote Panel */}
-                <div className="relative rounded-[4rem] bg-[#05070a] border border-white/10 p-16 shadow-[0_40px_100px_rgba(0,0,0,0.8)] overflow-hidden">
-                   <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(100%_100%_at_0%_0%,rgba(212,175,55,0.08)_0%,transparent_100%)]" />
-                   <div className="noise-overlay opacity-[0.03]" />
-                   
-                   <Landmark size={48} className="text-gold-500/30 mb-12" />
-                   <blockquote className="text-3xl md:text-5xl font-display font-medium text-white italic leading-[1.05] mb-12 tracking-tight">
-                     &ldquo;{t('about.quote')}&rdquo;
-                   </blockquote>
-                   
-                   <div className="flex flex-col gap-10">
-                      <div className="flex items-center gap-6">
-                         <div className="w-px h-12 bg-gold-500/30" />
-                         <div className="space-y-1">
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Authority</span>
-                            <p className="text-sm font-black text-gold-500 uppercase tracking-widest">Trilogy Executive Desk</p>
-                         </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-px bg-white/5 border border-white/5 rounded-3xl overflow-hidden">
-                        {STATS.map((s, idx) => (
-                          <div key={s.label} className="p-8 bg-[#05070a] hover:bg-white/[0.02] transition-colors">
-                             <p className="text-[10px] font-black text-white/15 uppercase tracking-[0.4em] mb-4">{t(`stats.${['years','countries','projects','satisfaction'][idx]}`, s.label)}</p>
-                             <p className="text-4xl font-black text-white/90 tracking-tighter">{s.value}</p>
-                          </div>
-                        ))}
-                      </div>
-                   </div>
-                </div>
-                
-                {/* Floating Certifications Badge */}
-                <div className="absolute -bottom-10 -right-10 bg-gold-500 p-10 rounded-[3rem] shadow-3xl text-black rotate-6 hover:rotate-0 transition-transform duration-700 select-none hidden xl:block">
-                   <Building2 size={32} className="mb-4" />
-                   <p className="text-[11px] font-black uppercase tracking-[0.3em] leading-tight">ISO_9001<br/>REGISTERED</p>
-                </div>
-             </div>
-          </div>
-        </section>
-
-        {/* ── Value Matrix ────────────────────────────────────── */}
-        <section className="py-48 px-6">
-           <div className="max-w-7xl mx-auto">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12 mb-32 border-b border-white/5 pb-20">
-                 <div className="space-y-8">
-                    <div className="flex items-center gap-4">
-                       <div className="w-4 h-4 rounded-full border border-gold-500/40 flex items-center justify-center">
-                          <div className="w-1 h-1 rounded-full bg-gold-500" />
-                       </div>
-                       <span className="text-[11px] font-mono font-black text-gold-500/60 uppercase tracking-[0.4em]">ETHOS_02</span>
-                    </div>
-                    <h2 className="font-display font-black text-4xl lg:text-7xl text-white uppercase tracking-tighter leading-none">
-                       Institutional<br/>
-                       <span className="gradient-text-gold">{t('about.values_title2')}</span>
-                    </h2>
-                 </div>
-                 <p className="text-xl text-white/25 max-w-md font-light italic font-serif leading-relaxed">
-                   {t('about.values_subtitle')}
-                 </p>
-              </div>
-
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5 rounded-[4rem] overflow-hidden">
-                {VALUE_KEYS.map((key, idx) => (
-                  <motion.div
-                    key={key}
-                    whileHover={{ backgroundColor: 'rgba(212,175,55,0.02)' }}
-                    className="p-16 bg-[#05070a] relative group overflow-hidden transition-all duration-700"
-                  >
-                    <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-10 group-hover:scale-125 transition-all">
-                       {VALUE_ICONS[idx]}
-                    </div>
-                    <div className="relative z-10 space-y-12">
-                       <div className="w-14 h-14 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-gold-500 group-hover:bg-gold-500 group-hover:text-black transition-all duration-500">
-                          {VALUE_ICONS[idx]}
-                       </div>
-                       <div className="space-y-6">
-                          <h3 className="text-2xl font-black text-white/90 uppercase tracking-tight group-hover:text-gold-500 transition-colors">
-                             {t(`about.values.${key}.title`)}
-                          </h3>
-                          <p className="text-sm text-white/30 leading-relaxed font-light group-hover:text-white/60 transition-colors">
-                             {t(`about.values.${key}.desc`)}
-                          </p>
-                       </div>
-                       <div className="pt-8 border-t border-white/5">
-                          <span className="text-[9px] font-black text-white/10 uppercase tracking-[0.3em]">SECURE_PROTOCOL_PASS</span>
-                       </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-           </div>
-        </section>
-
-        {/* ── Leadership Protocol ─────────────────────────────── */}
-        <section className="py-48 px-6 bg-[rgba(255,255,255,0.01)] relative">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/5 to-transparent shadow-[0_0_20px_rgba(255,255,255,0.05)]" />
-          
-          <div className="max-w-7xl mx-auto">
-             <div className="text-center mb-40">
-                <div className="inline-flex items-center gap-4 px-6 py-2 rounded-full border border-gold-500/20 bg-gold-500/5 mb-8">
-                   <Users size={14} className="text-gold-500" />
-                   <span className="text-[10px] font-black uppercase tracking-[0.4em] text-gold-500">{t('about.team_badge')}</span>
-                </div>
-                <h2 className="font-display font-black text-4xl lg:text-7xl text-white uppercase tracking-tighter mb-8 lowercase">
-                   <span className="gradient-text-gold italic font-serif pr-4 capitalize">{t('about.team_title1')}</span>
-                   {t('about.team_title2')}
-                </h2>
-                <p className="text-xl text-white/20 max-w-xl mx-auto italic font-serif">
-                   {t('about.team_subtitle')}
-                </p>
-             </div>
-
-             <div className="grid lg:grid-cols-3 gap-12">
-               {TEAM.map((member, idx) => (
-                 <motion.div
-                   key={member.name}
-                   initial={{ opacity: 0, y: 30 }}
-                   whileInView={{ opacity: 1, y: 0 }}
-                   transition={{ duration: 0.8, delay: idx * 0.2 }}
-                   className="group relative p-12 rounded-[50px] bg-[#0a1222]/80 backdrop-blur-3xl border border-white/5 hover:border-gold-500/30 transition-all duration-700 shadow-3xl overflow-hidden"
-                 >
-                   <div className="absolute inset-x-0 bottom-0 h-2 bg-gold-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                   <div className="absolute top-10 right-10 text-white/[0.03] font-black text-[120px] leading-none select-none italic">{member.initials}</div>
-                   
-                   <div className="relative z-10 space-y-10">
-                      <div className="flex items-center gap-6">
-                         <div className="w-20 h-20 rounded-[30px] bg-gradient-to-br from-white/[0.05] to-white/0 border border-white/10 flex items-center justify-center relative overflow-hidden group-hover:scale-105 transition-transform duration-700 shadow-2xl">
-                            <span className="text-2xl font-black text-white/20">{member.initials}</span>
-                            <div className="absolute inset-0 bg-gold-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                         </div>
-                         <div className="space-y-1">
-                            <span className="text-[9px] font-black text-gold-500/40 uppercase tracking-[0.4em]">{member.id}</span>
-                            <h3 className="text-2xl font-black text-white group-hover:text-gold-500 transition-colors uppercase tracking-tight">{member.name}</h3>
-                         </div>
-                      </div>
-                      
-                      <div className="space-y-6">
-                         <p className="text-[11px] font-black text-gold-500/60 uppercase tracking-[0.3em]">{member.role}</p>
-                         <p className="text-lg text-white/30 leading-relaxed font-light group-hover:text-white/60 transition-colors duration-700 italic font-serif">
-                             &ldquo;{member.bio}&rdquo;
-                         </p>
-                      </div>
-
-                      <div className="pt-10 flex items-center gap-4">
-                         <div className="px-4 py-2 rounded-xl bg-white/[0.03] border border-white/5 text-[9px] font-black text-white/20 uppercase tracking-widest flex items-center gap-2">
-                            <Check size={10} className="text-emerald-500" />
-                            Verified Executive
-                         </div>
-                      </div>
-                   </div>
-                 </motion.div>
-               ))}
-             </div>
-          </div>
-        </section>
-
-        {/* ── Time-Space Matrix (Timeline) ───────────────────── */}
-        <section className="py-64 px-6 relative overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[600px] opacity-[0.03] pointer-events-none -z-10"
-            style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '100px 100px' }}
+        {/* ══════════════════════════════════════════════════
+            IMAGE SHOWCASE
+        ══════════════════════════════════════════════════ */}
+        <section aria-label="Operations in the field — port, logistics, and sourcing" className="section-lazy py-20 px-6 bg-navy-950 relative overflow-hidden">
+          {/* Dot grid */}
+          <div className="absolute inset-0 pointer-events-none opacity-[0.022]"
+            style={{
+              backgroundImage: 'radial-gradient(circle, var(--gold-70) 1px, transparent 1px)',
+              backgroundSize: '36px 36px',
+            }}
           />
 
-          <div className="max-w-4xl mx-auto relative z-10 text-center">
-             <div className="mb-32 space-y-12">
-                <div className="flex items-center justify-center gap-4">
-                  <Landmark size={20} className="text-gold-500/40" />
-                  <span className="text-[11px] font-mono font-black text-gold-500/60 uppercase tracking-[0.4em]">RECORD_LOG_03</span>
+          <div className="max-w-7xl mx-auto relative z-10">
+            {/* Header */}
+            <motion.div
+              {...fadeUp(0)}
+              className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10"
+            >
+              <div>
+                <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
+                  <div className="h-px w-8 bg-gold-400/30" />
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">IN THE FIELD — 02</span>
                 </div>
-                <h2 className="font-display font-black text-4xl lg:text-7xl text-white uppercase tracking-tighter leading-none">
-                   Legacy in<br/>
-                   <span className="gradient-text-gold italic font-serif pr-4 lowercase">{t('about.history_title2')}</span>
+                <h2
+                  className="font-black text-white tracking-tight leading-[0.92]"
+                  style={{ fontSize: 'clamp(36px, 5vw, 68px)' }}
+                >
+                  {t('about.operations_heading')}<br />
+                  <span className="italic text-gold-400">
+                    {t('about.operations_subheading')}
+                  </span>
                 </h2>
-             </div>
+              </div>
+              <p className="hidden lg:block text-white/65 text-sm font-light max-w-xs text-right rtl:text-left leading-relaxed">
+                {t('about.operations_desc')}
+              </p>
+            </motion.div>
 
-             <div className="space-y-40">
+            {/* Mobile: 2-col image pair */}
+            <div className="md:hidden grid grid-cols-2 gap-3" style={{ height: 280 }}>
+              <ShowcaseFrame src="/hero/port.webp" label="Port Operations" tag="AQABA · JORDAN" delay={0} />
+              <ShowcaseFrame src="/hero/ship-front.webp" label="Maritime Freight" tag="RED SEA CORRIDOR" delay={0.06} />
+            </div>
+
+            {/* Mosaic grid — 12 col × 2 row */}
+            <div className="hidden md:grid grid-cols-12 grid-rows-2 gap-3" style={{ height: 'clamp(320px, 45vw, 580px)' }}>
+              {/* Left — tall portrait */}
+              <ShowcaseFrame
+                className="col-span-4 row-span-2"
+                src="/hero/port.webp"
+                label="Port Operations"
+                tag="AQABA · JORDAN"
+                delay={0}
+              />
+              {/* Top centre */}
+              <ShowcaseFrame
+                className="col-span-5 row-span-1"
+                src="/hero/ship-front.webp"
+                label="Maritime Freight"
+                tag="RED SEA CORRIDOR"
+                delay={0.06}
+              />
+              {/* Top right */}
+              <ShowcaseFrame
+                className="col-span-3 row-span-1"
+                src="/hero/farm.webp"
+                label="Agri-Input Sourcing"
+                tag="ORIGIN SUPPLY"
+                delay={0.1}
+              />
+              {/* Bottom centre */}
+              <ShowcaseFrame
+                className="col-span-3 row-span-1"
+                src="/hero/warehouse.webp"
+                label="Storage & QC"
+                tag="SGS SUPERVISED"
+                delay={0.14}
+              />
+              {/* Bottom right */}
+              <ShowcaseFrame
+                className="col-span-5 row-span-1"
+                src="/hero/mining.webp"
+                label="Mineral Extraction"
+                tag="BULK COMMODITIES"
+                delay={0.18}
+              />
+            </div>
+
+            {/* Bottom strip — secondary images */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3" style={{ height: 'clamp(100px, 13vw, 160px)' }}>
+              <ShowcaseFrame src="/hero/construction.webp" label="Construction Materials" tag="MENA PROJECTS" delay={0.22} />
+              <ShowcaseFrame src="/hero/sulphur.webp" label="Sulphur — Iraqi Origin" tag="BASRAH · IRAQ" delay={0.26} />
+              <ShowcaseFrame className="hidden sm:block" src="/hero/deal.webp" label="Trade & Finance" tag="LC · SBLC · TT" delay={0.3} />
+            </div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════
+            VALUES
+        ══════════════════════════════════════════════════ */}
+        <section aria-label="Institutional values — integrity, precision, reach, speed" className="section-lazy py-28 px-6">
+          <div className="max-w-7xl mx-auto">
+
+            <motion.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
+              <div>
+                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/45 block mb-3">ETHOS — 02</span>
+                <h2
+                  className="font-black text-white uppercase tracking-tight leading-none"
+                  style={{ fontSize: 'clamp(36px, 5vw, 68px)' }}
+                >
+                  {t('about.values_title1')}<br />
+                  <span className="text-gold-400">
+                    {t('about.values_title2')}
+                  </span>
+                </h2>
+              </div>
+              <p className="text-white/65 max-w-sm font-light text-base leading-relaxed lg:text-right rtl:lg:text-left">
+                {t('about.values_subtitle')}
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {VALUE_KEYS.map((key, idx) => {
+                const Icon = VALUE_ICONS[idx]
+                const col = VALUE_COLORS[idx]
+                return (
+                  <motion.div
+                    key={key}
+                    {...fadeUp(idx * 0.08)}
+                    className="group relative flex flex-col gap-6 p-8 rounded-[1.5rem] border transition duration-500 cursor-default overflow-hidden"
+                    style={{
+                      background: '#060c18',
+                      borderColor: 'rgba(255,255,255,0.05)',
+                    }}
+                    whileHover={{
+                      borderColor: col.border,
+                    }}
+                  >
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center transition duration-500"
+                      style={{ background: col.faint, border: `1px solid ${col.border}` }}
+                    >
+                      <Icon size={18} style={{ color: col.accent, opacity: 0.85 }} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-black text-white/85 mb-2 tracking-tight group-hover:text-white transition-colors duration-300">
+                        {t(`about.values.${key}.title`)}
+                      </h3>
+                      <p className="text-sm text-white/55 leading-relaxed font-light group-hover:text-white/70 transition-colors duration-500">
+                        {t(`about.values.${key}.desc`)}
+                      </p>
+                    </div>
+                    <div className="mt-auto pt-5 border-t border-white/[0.04]">
+                      <span className="text-[0.6875rem] font-black uppercase tracking-[0.28em]" style={{ color: col.accent, opacity: 0.35 }}>
+                        {VALUE_CREDENTIALS[idx]}
+                      </span>
+                    </div>
+                  </motion.div>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════
+            LEADERSHIP
+        ══════════════════════════════════════════════════ */}
+        <section aria-label="Leadership team — CEO, Head of Commercial, Head of Logistics" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
+          <div className="max-w-7xl mx-auto">
+
+            <motion.div {...fadeUp(0)} className="text-center mb-16">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04] mb-6">
+                <Users size={12} className="text-gold-400/70" />
+                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70">{t('about.team_badge')}</span>
+              </div>
+              <h2
+                className="font-black text-white tracking-tight leading-none mb-4"
+                style={{ fontSize: 'clamp(36px, 5vw, 68px)' }}
+              >
+                <span className="italic text-gold-400">
+                  {t('about.team_title1')}{' '}
+                </span>
+                {t('about.team_title2')}
+              </h2>
+              <p className="text-white/65 text-sm max-w-md mx-auto font-light leading-relaxed">
+                {t('about.team_subtitle')}
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {TEAM.map((member, idx) => (
+                <motion.article
+                  key={member.name}
+                  id={member.id.toLowerCase()}
+                  {...fadeUp(idx * 0.1)}
+                  className="group relative flex flex-col gap-7 p-8 rounded-[1.75rem] border border-white/[0.06] bg-navy-950 hover:border-white/[0.1] transition duration-500 overflow-hidden"
+                  itemScope
+                  itemType="https://schema.org/Person"
+                >
+                  {/* Watermark initials */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-4 right-5 rtl:right-auto rtl:left-5 text-[80px] font-black leading-none select-none pointer-events-none italic"
+                    style={{ color: member.accent, opacity: 0.04 }}
+                  >
+                    {member.initials}
+                  </div>
+
+                  {/* Avatar + meta */}
+                  <div className="flex items-center gap-5">
+                    <div
+                      className="relative w-[60px] h-[60px] rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:scale-105"
+                      style={{
+                        background: `linear-gradient(135deg, ${member.accent}18, ${member.accent}08)`,
+                        border: `1px solid ${member.accent}30`,
+                      }}
+                      aria-hidden="true"
+                    >
+                      <span className="text-lg font-black" style={{ color: member.accent, opacity: 0.8 }}>
+                        {member.initials}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.3em] block mb-1" style={{ color: member.accent, opacity: 0.45 }}>
+                        {member.id}
+                      </span>
+                      <h3
+                        className="text-base font-black text-white/85 leading-tight tracking-tight group-hover:text-white transition-colors duration-300"
+                        itemProp="name"
+                      >
+                        <a
+                          rel="author"
+                          href={`/about#${member.id.toLowerCase()}`}
+                          className="hover:text-gold-400 transition-colors duration-300"
+                          aria-label={`${member.name} — ${member.role} at Trilogy Trading LLC`}
+                        >
+                          {member.name}
+                        </a>
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Role */}
+                  <div className="h-px bg-white/[0.05]" />
+                  <div>
+                    <p
+                      className="text-[0.6875rem] font-black uppercase tracking-[0.3em] mb-3"
+                      style={{ color: member.accent, opacity: 0.55 }}
+                      itemProp="jobTitle"
+                    >
+                      {member.role}
+                    </p>
+                    <p
+                      className="text-sm text-white/65 leading-relaxed font-light group-hover:text-white/65 transition-colors duration-500"
+                      itemProp="description"
+                    >
+                      {member.bio}
+                    </p>
+                    <meta itemProp="worksFor" content="Trilogy Supplies Commercial Agencies Trading LLC" />
+                  </div>
+
+                  {/* Footer */}
+                  <div className="mt-auto flex items-center gap-2">
+                    <Check size={11} className="text-emerald-400/60" aria-hidden="true" />
+                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/60">
+                      {member.tenure}
+                    </span>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════
+            TIMELINE
+        ══════════════════════════════════════════════════ */}
+        <section aria-label="Company history — milestones from 2009 to 2026" className="section-lazy py-28 px-6 relative overflow-hidden">
+          <div className="absolute inset-0 pointer-events-none opacity-[0.015]"
+            style={{
+              backgroundImage: 'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
+              backgroundSize: '80px 80px',
+            }}
+          />
+
+          <div className="max-w-4xl mx-auto relative z-10">
+
+            <motion.div {...fadeUp(0)} className="text-center mb-20">
+              <div className="flex items-center justify-center gap-3 mb-5">
+                <Landmark size={16} className="text-gold-400/40" />
+                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/40">RECORD LOG — 03</span>
+              </div>
+              <h2
+                className="font-black text-white tracking-tight leading-none"
+                style={{ fontSize: 'clamp(36px, 5vw, 68px)' }}
+              >
+                {t('about.history_prefix')}{' '}
+                <span className="italic text-gold-400">
+                  {t('about.history_title2')}
+                </span>
+              </h2>
+            </motion.div>
+
+            {/* Timeline */}
+            <div className="relative">
+              {/* Center line */}
+              <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 hidden md:block"
+                style={{ background: 'linear-gradient(to bottom, transparent, var(--gold-15) 10%, var(--gold-15) 90%, transparent)' }} />
+
+              <div className="space-y-16">
                 {MILESTONE_YEARS.map((year, idx) => {
-                  const isEven = idx % 2 === 0
+                  const isLeft = idx % 2 === 0
                   return (
                     <motion.div
                       key={year}
-                      initial={{ opacity: 0, y: 50 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                      className={`relative flex items-center ${isEven ? 'flex-row' : 'flex-row-reverse'} gap-20 group`}
+                      {...fadeUp(idx * 0.07)}
+                      className={`relative grid md:grid-cols-[1fr_64px_1fr] gap-0 items-center group ${isLeft ? '' : 'md:[&>:first-child]:order-3 md:[&>:last-child]:order-1'}`}
                     >
-                       {/* Year Marker */}
-                       <div className="relative p-12 rounded-[4rem] bg-[#0a1222] border border-white/5 shadow-2xl group-hover:border-gold-500/30 transition-all duration-700 min-w-[200px] text-center">
-                          <span className="text-5xl font-black text-white/10 group-hover:text-gold-500/20 transition-all duration-700 absolute top-[-30px] left-1/2 -translate-x-1/2">{year}</span>
-                          <span className="text-4xl font-black text-white group-hover:text-gold-500 transition-colors uppercase tracking-widest">{year}</span>
-                       </div>
+                      {/* Text */}
+                      <div className={`md:pr-10 rtl:md:pl-10 rtl:md:pr-0 ${isLeft ? '' : 'md:pl-10 md:pr-0 md:text-right rtl:md:pl-0 rtl:md:pr-10 rtl:md:text-left'}`}>
+                        <p className="text-lg font-black text-white/80 mb-1.5 tracking-tight group-hover:text-white transition-colors duration-300">
+                          {t(`about.milestones.${year}.event`)}
+                        </p>
+                        <p className="text-sm text-white/65 leading-relaxed font-light group-hover:text-white/60 transition-colors duration-500">
+                          {t(`about.milestones.${year}.detail`)}
+                        </p>
+                      </div>
 
-                       {/* Content Arrow/Line */}
-                       <div className="hidden md:block w-32 h-px bg-white/5 relative">
-                          <div className="absolute top-1/2 left-0 w-2 h-2 rounded-full bg-gold-500 -translate-x-1 -translate-y-1 animate-pulse" />
-                       </div>
+                      {/* Year node */}
+                      <div className="hidden md:flex flex-col items-center">
+                        <div
+                          className="w-14 h-14 rounded-full flex items-center justify-center z-10 relative shrink-0"
+                          style={{
+                            background: '#060b14',
+                            border: '1px solid var(--gold-25)',
+                            boxShadow: '0 0 24px var(--gold-08)',
+                          }}
+                        >
+                          <span className="text-xs font-black font-mono text-gold-400/70">{year.slice(2)}</span>
+                        </div>
+                      </div>
 
-                       {/* Detail Panel */}
-                       <div className={`flex-1 text-left ${isEven ? '' : 'text-right'} max-w-md`}>
-                          <p className="text-2xl font-black text-white uppercase tracking-tight group-hover:text-gold-500 transition-colors mb-6">{t(`about.milestones.${year}.event`)}</p>
-                          <p className="text-lg text-white/25 leading-relaxed font-light group-hover:text-white/50 transition-colors italic font-serif">
-                             &ldquo;{t(`about.milestones.${year}.detail`)}&rdquo;
-                          </p>
-                       </div>
+                      {/* Year label on mobile + right side content */}
+                      <div className={`md:pl-10 rtl:md:pr-10 rtl:md:pl-0 ${isLeft ? '' : 'md:pr-10 md:pl-0 rtl:md:pr-0 rtl:md:pl-10'}`}>
+                        <div className="inline-flex items-center gap-2">
+                          <span
+                            className="text-2xl font-black font-mono text-white/60 group-hover:text-gold-400/25 transition-colors duration-500"
+                          >
+                            {year}
+                          </span>
+                        </div>
+                      </div>
                     </motion.div>
                   )
                 })}
-             </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* ── Global Footprint Matrix ────────────────────────── */}
-        <section className="py-48 px-6 bg-[rgba(255,255,255,0.01)] border-t border-white/5">
-           <div className="max-w-7xl mx-auto text-center space-y-32">
-              <div className="space-y-12">
-                 <div className="flex items-center justify-center gap-4">
-                   <Globe size={18} className="text-gold-500/40" />
-                   <span className="text-[11px] font-mono font-black text-gold-500/60 uppercase tracking-[0.4em]">Footprint_MAP_04</span>
-                 </div>
-                 <h2 className="font-display font-black text-4xl lg:text-8xl text-white uppercase tracking-tighter leading-none lowercase">
-                    strategic<br/>
-                    <span className="gradient-text-gold italic font-serif normal-case pr-4">{t('about.footprint_title2')}</span>
-                 </h2>
-              </div>
+        {/* ══════════════════════════════════════════════════
+            FOOTPRINT
+        ══════════════════════════════════════════════════ */}
+        <section aria-label="Geographic footprint — active trade markets across MENA" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
+          <div className="max-w-7xl mx-auto">
 
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
-                {markets.map((m) => (
-                  <motion.div
-                    key={m}
-                    whileHover={{ scale: 1.05, backgroundColor: 'rgba(212,175,55,0.05)', borderColor: 'rgba(212,175,55,0.3)' }}
-                    className="p-10 rounded-[3rem] border border-white/5 bg-white/[0.01] text-xs font-black uppercase tracking-[0.4em] text-white/30 hover:text-gold-500 transition-all duration-500 cursor-default"
+            <motion.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+              <div>
+                <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
+                  <Globe size={14} className="text-gold-400/40" />
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/40">FOOTPRINT MAP — 04</span>
+                </div>
+                <h2
+                  className="font-black text-white tracking-tight leading-none"
+                  style={{ fontSize: 'clamp(36px, 5vw, 68px)' }}
+                >
+                  {t('about.footprint_title1')}{' '}
+                  <span
+                    className="italic text-gold-400"
                   >
-                    {m}
-                  </motion.div>
-                ))}
+                    {t('about.footprint_title2')}
+                  </span>
+                </h2>
               </div>
+              <p className="text-white/65 text-sm max-w-xs font-light leading-relaxed">
+                {t('about.footprint_desc')}
+              </p>
+            </motion.div>
 
-              {/* Mega CTA Case */}
-              <div className="relative p-24 lg:p-40 rounded-[5rem] overflow-hidden bg-[#0a1222] group shadow-3xl">
-                 <div className="absolute inset-0 bg-[radial-gradient(100%_100%_at_100%_100%,rgba(212,175,55,0.1)_0%,transparent_100%)] pointer-events-none" />
-                 <div className="absolute inset-0 noise-overlay opacity-[0.02]" />
-                 
-                 <div className="relative z-10 space-y-16">
-                    <h3 className="font-display font-black text-4xl lg:text-8xl text-white uppercase tracking-tighter leading-none">
-                       {t('about.cta_title1')}<br/>
-                       <span className="gradient-text-gold">{t('about.cta_title2')}</span>
-                    </h3>
-                    <p className="text-xl md:text-2xl text-white/20 max-w-2xl mx-auto italic font-serif leading-relaxed">
-                       {t('about.cta_subtitle')}
-                    </p>
-                    <MagneticButton>
-                      <Link to="/contact" className="inline-flex items-center gap-6 px-16 py-8 rounded-[2rem] bg-gold-500 text-black font-black uppercase tracking-[0.4em] text-[11px] hover:bg-gold-400 group shadow-2xl transition-all">
-                        <span>{t('about.cta_button')}</span>
-                        <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform duration-500" />
-                      </Link>
-                    </MagneticButton>
-                 </div>
+            <motion.div {...fadeUp(0.1)} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-20">
+              {markets.map((m, i) => (
+                <motion.div
+                  key={m}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.04, duration: 0.5 }}
+                  className="group flex items-center gap-2.5 px-4 py-3.5 rounded-xl border border-white/[0.05] bg-navy-950 hover:border-gold-400/20 hover:bg-gold-400/[0.03] transition duration-300 cursor-default"
+                >
+                  <MapPin size={10} className="text-gold-400/30 group-hover:text-gold-400/60 transition-colors shrink-0" />
+                  <span className="text-xs font-black uppercase tracking-[0.2em] text-white/65 group-hover:text-white/60 transition-colors duration-300">{m}</span>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* CTA panel */}
+            <motion.div
+              {...fadeUp(0.15)}
+              className="relative rounded-[2rem] overflow-hidden p-14 md:p-20 text-center"
+              style={{
+                background: 'linear-gradient(135deg, #070d1b 0%, #060a14 100%)',
+                border: '1px solid var(--gold-10)',
+                boxShadow: '0 40px 120px rgba(0,0,0,0.5)',
+              }}
+            >
+              <div className="absolute inset-0 pointer-events-none"
+                style={{ background: 'radial-gradient(100% 100% at 100% 100%, var(--gold-06) 0%, transparent 60%)' }} />
+              <div className="absolute top-0 left-1/4 right-1/4 h-px"
+                style={{ background: 'linear-gradient(90deg, transparent, var(--gold-35), transparent)' }} />
+
+              <div className="relative z-10">
+                <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/40 block mb-6">{t('about.open_a_trade')}</span>
+                <h3
+                  className="font-black text-white tracking-tight leading-none mb-6"
+                  style={{ fontSize: 'clamp(32px, 5vw, 72px)' }}
+                >
+                  {t('about.cta_title1')}<br />
+                  <span className="text-gold-400">
+                    {t('about.cta_title2')}
+                  </span>
+                </h3>
+                <p className="text-white/65 text-base font-light max-w-md mx-auto leading-relaxed mb-10">
+                  {t('about.cta_subtitle')}
+                </p>
+                <MagneticButton>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] transition hover:scale-105"
+                    style={{
+                      background: 'var(--gradient-gold)',
+                      boxShadow: '0 12px 40px var(--gold-20)',
+                    }}
+                  >
+                    {t('about.cta_button')}
+                    <ArrowRight size={16} />
+                  </Link>
+                </MagneticButton>
               </div>
-           </div>
+            </motion.div>
+          </div>
         </section>
 
-        {/* ── Footer Terminal ── */}
-        <div className="py-40 text-center opacity-10 space-y-10">
-           <div className="flex flex-col items-center gap-4">
-              <span className="text-[10px] font-black uppercase tracking-[1em] text-white">TRILOGY TRADING LLC</span>
-              <div className="h-px w-64 bg-gradient-to-r from-transparent via-white to-transparent" />
-           </div>
-           <p className="font-display font-black text-[clamp(100px,25vw,400px)] tracking-tighter text-white select-none italic leading-none">TRILOGY</p>
-        </div>
       </div>
     </PageTransition>
   )

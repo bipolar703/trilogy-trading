@@ -1,0 +1,90 @@
+import { useEffect, useState } from 'react';
+
+const SLIDES_ALL = [
+  '/hero/ship-side.webp',
+  '/hero/port.webp',
+  '/hero/deal.webp',
+  '/hero/warehouse.webp',
+  '/hero/farm.webp',
+  '/hero/mining.webp',
+];
+
+const SLIDES_MOBILE = SLIDES_ALL.slice(0, 3);
+
+const DURATION = 5000;
+
+export default function TrilogyHeroVideo() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const SLIDES = isTouch ? SLIDES_MOBILE : SLIDES_ALL;
+  const [current, setCurrent] = useState(0);
+  const [loaded, setLoaded]   = useState<Set<number>>(new Set([0]));
+
+  useEffect(() => {
+    if (prefersReduced) return
+    const timer = setInterval(() => {
+      if (document.hidden) return
+      setCurrent((c) => {
+        const next = (c + 1) % SLIDES.length;
+        setLoaded((prev) => {
+          if (prev.has(next)) return prev;
+          const updated = new Set(prev);
+          updated.add(next);
+          return updated;
+        });
+        return next;
+      });
+    }, DURATION);
+    return () => clearInterval(timer);
+  }, [prefersReduced]);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-navy-950">
+      <style>{`
+        @keyframes kenBurns {
+          from { transform: scale(1.0); }
+          to   { transform: scale(1.12); }
+        }
+        .kb-slide {
+          position: absolute;
+          inset: 0;
+          animation: kenBurns ${DURATION}ms ease-in-out forwards;
+        }
+        .kb-slide img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+          display: block;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .kb-slide { animation: none !important; }
+        }
+      `}</style>
+
+      {SLIDES.map((src, i) =>
+        loaded.has(i) ? (
+          <div
+            key={src}
+            className="kb-slide transition-opacity duration-1000"
+            style={{
+              opacity: i === current ? 1 : 0,
+              zIndex:  i === current ? 1 : 0,
+            }}
+          >
+            <img
+              src={src}
+              alt=""
+              aria-hidden="true"
+              width={1920}
+              height={1080}
+              fetchPriority={i === 0 ? 'high' : 'low'}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding={i === 0 ? 'sync' : 'async'}
+            />
+          </div>
+        ) : null
+      )}
+    </div>
+  );
+}

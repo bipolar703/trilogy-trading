@@ -1,0 +1,217 @@
+/**
+ * Prerender static routes to plain HTML so AI crawlers and search engines
+ * can read page content without executing JavaScript.
+ *
+ * Runs after `vite build` (via the `postbuild` npm script). Starts `vite preview`,
+ * visits each route with a headless Chromium browser (Playwright, already a devDep),
+ * waits for React to render, captures the DOM, and writes each route as
+ * `dist/<route>/index.html`. Firebase Hosting serves directory index files before
+ * falling through to the SPA rewrite, so prerendered files are served directly.
+ *
+ * Dynamic routes (/blog/:slug, /blog/admin) are intentionally skipped — they
+ * depend on runtime Firestore data or auth state.
+ */
+
+import { chromium } from '@playwright/test'
+import { spawn } from 'node:child_process'
+import { promises as fs } from 'node:fs'
+import path from 'node:path'
+
+const PORT = 4173
+const BASE = `http://localhost:${PORT}`
+const DIST = path.resolve(process.cwd(), 'dist')
+const ENV_FILE = path.join(DIST, '..', '.env.local')
+
+interface PrerenderPost {
+  id: string
+  slug: string
+  title: string
+  excerpt: string
+  body: string
+  category: string
+  tags: string[]
+  publishedAt: string // ISO — Date not JSON-serializable
+  readTime: number
+  featured: boolean
+  imageUrl?: string
+}
+
+async function readEnvFile(filePath: string): Promise<Record<string, string>> {
+  let raw: string
+  try { raw = await fs.readFile(filePath, 'utf8') } catch { return {} }
+  const out: Record<string, string> = {}
+  for (const line of raw.split(/\r?\n/)) {
+    const t = line.trim()
+    if (!t || t.startsWith('#')) continue
+    const eq = t.indexOf('=')
+    if (eq === -1) continue
+    const key = t.slice(0, eq).trim()
+    let val = t.slice(eq + 1).trim()
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'")))
+      val = val.slice(1, -1)
+    if (key) out[key] = val
+  }
+  return out
+}
+
+async function fetchBlogPosts(projectId: string, apiKey: string): Promise<PrerenderPost[]> {
+  const url =
+    `https://firestore.googleapis.com/v1/projects/${projectId}` +
+    `/databases/(default)/documents/blogPosts?key=${apiKey}&pageSize=100`
+  try {
+    const res = await fetch(url)
+    if (!res.ok) return []
+    const data = await res.json() as { documents?: Array<{ name: string; fields?: Record<string, Record<string, unknown>> }> }
+    return (data.documents ?? [])
+      .map((doc) => {
+        const f = doc.fields ?? {}
+        const str = (k: string) => (f[k] as { stringValue?: string })?.stringValue ?? ''
+        const id = doc.name.split('/').pop() ?? ''
+        return {
+          id,
+          slug: str('slug'),
+          title: str('title'),
+          excerpt: str('excerpt'),
+          body: str('body'),
+          category: str('category') || 'market-insights',
+          tags: ((f.tags as { arrayValue?: { values?: Array<{ stringValue?: string }> } })?.arrayValue?.values ?? [])
+            .map((v) => v.stringValue ?? ''),
+          publishedAt: (f.publishedAt as { timestampValue?: string })?.timestampValue ?? new Date().toISOString(),
+          readTime: Number((f.readTime as { integerValue?: string; doubleValue?: number })?.integerValue ?? (f.readTime as { doubleValue?: number })?.doubleValue ?? 5),
+          featured: Boolean((f.featured as { booleanValue?: boolean })?.booleanValue),
+          imageUrl: str('imageUrl') || undefined,
+        } satisfies PrerenderPost
+      })
+      .filter((p) => p.slug)
+  } catch {
+    return []
+  }
+}
+
+/** Static routes to prerender. Order doesn't matter. */
+const ROUTES = [
+  '/',
+  '/products',
+  '/products/fertilizers',
+  '/products/metals',
+  '/products/construction',
+  '/products/energy',
+  '/products/srf',
+  '/products/sulphur',
+  '/services',
+  '/projects',
+  '/markets',
+  '/about',
+  '/contact',
+  '/track',
+  '/blog',
+]
+
+async function waitForServer(url: string, retries = 30): Promise<void> {
+  for (let i = 0; i < retries; i++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(2000) })
+      if (res.ok || res.status === 404) return
+    } catch {}
+    await new Promise((r) => setTimeout(r, 500))
+  }
+  throw new Error(`[prerender] Preview server at ${url} did not start within 15 s`)
+}
+
+async function main(): Promise<void> {
+  // Allow CI/CD environments that don't have Playwright browsers to skip prerendering.
+  // Set SKIP_PRERENDER=1 in Vercel (or any other host) build environment variables.
+  if (process.env.SKIP_PRERENDER === '1') {
+    console.log('[prerender] SKIP_PRERENDER=1 — skipping prerender step')
+    return
+  }
+
+  // Fetch blog posts from Firestore REST API so /blog can be prerendered with real content.
+  // REST API bypasses App Check (which requires reCAPTCHA, unusable in headless Chrome).
+  const fileEnv = await readEnvFile(ENV_FILE)
+  const projectId = process.env.VITE_FIREBASE_PROJECT_ID ?? fileEnv.VITE_FIREBASE_PROJECT_ID
+  const apiKey = process.env.VITE_FIREBASE_API_KEY ?? fileEnv.VITE_FIREBASE_API_KEY
+  let blogPosts: PrerenderPost[] = []
+  if (projectId && apiKey) {
+    blogPosts = await fetchBlogPosts(projectId, apiKey)
+    console.log(`[prerender] Fetched ${blogPosts.length} blog post(s) for /blog prerender`)
+  } else {
+    console.warn('[prerender] Firebase env vars missing — /blog will prerender without posts')
+  }
+
+  const isWindows = process.platform === 'win32'
+  const previewCmd = isWindows ? 'npx.cmd' : 'npx'
+  const server = spawn(previewCmd, ['vite', 'preview', '--port', String(PORT)], {
+    stdio: 'pipe',
+    shell: false,
+  })
+
+  server.stderr?.on('data', (d) => process.stderr.write(d))
+
+  try {
+    await waitForServer(BASE)
+    console.log('[prerender] Preview server ready')
+
+    const browser = await chromium.launch()
+    const context = await browser.newContext({
+      userAgent:
+        'Mozilla/5.0 (compatible; Prerenderer/1.0; +https://trilogytradingllc.com)',
+    })
+
+    // Inject blog posts before every page load so Blog.tsx can read them from
+    // window.__PRERENDER_BLOG_POSTS__ and skip the App-Check-gated Firestore call.
+    if (blogPosts.length > 0) {
+      await context.addInitScript((posts) => {
+        (window as unknown as Record<string, unknown>).__PRERENDER_BLOG_POSTS__ = posts
+      }, blogPosts)
+    }
+
+    const page = await context.newPage()
+
+    // Suppress console noise from Firebase / analytics SDK calls
+    page.on('console', () => {})
+    page.on('pageerror', () => {})
+
+    for (const route of ROUTES) {
+      const url = `${BASE}${route}`
+      try {
+        await page.goto(url, { waitUntil: 'load', timeout: 20_000 })
+
+        // Wait for React to mount at least one child inside #root
+        await page.waitForSelector('#root > *', { timeout: 8_000 }).catch(() => {})
+
+        if (route === '/blog') {
+          // Wait for loading spinner to disappear — signals posts (or error) rendered
+          await page.waitForSelector('.animate-spin', { state: 'detached', timeout: 12_000 }).catch(() => {})
+        }
+
+        // Brief settle — lets Framer Motion and i18n finish their first paint
+        await page.waitForTimeout(600)
+
+        const html = await page.content()
+
+        // Root route → overwrite dist/index.html
+        // Other routes → create dist/<route>/index.html
+        const routeDir = route === '/' ? DIST : path.join(DIST, route)
+        await fs.mkdir(routeDir, { recursive: true })
+        const outFile = path.join(routeDir, 'index.html')
+        await fs.writeFile(outFile, html, 'utf8')
+
+        const rel = path.relative(DIST, outFile).replace(/\\/g, '/')
+        console.log(`[prerender] ✓  ${route.padEnd(32)} → dist/${rel}`)
+      } catch (err) {
+        console.warn(`[prerender] ⚠  ${route} — skipped (${(err as Error).message})`)
+      }
+    }
+
+    await browser.close()
+    console.log(`[prerender] Done — ${ROUTES.length} routes processed`)
+  } finally {
+    server.kill()
+  }
+}
+
+main().catch((err) => {
+  console.error('[prerender] Fatal error:', err)
+  process.exit(1)
+})

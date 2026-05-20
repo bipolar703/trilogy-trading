@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Cookie, Shield } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 type ConsentState = 'accepted' | 'declined' | null
 
 export default function CookieBanner() {
+  const { t } = useTranslation()
   const [consent, setConsent] = useState<ConsentState>(null)
   const [showDetails, setShowDetails] = useState(false)
 
@@ -34,7 +36,7 @@ export default function CookieBanner() {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 2 }}
         className="fixed bottom-0 left-0 right-0 z-[60] p-4 md:p-6"
       >
-        <div className="max-w-5xl mx-auto rounded-2xl bg-[#05070a]/98 border border-white/[0.08] backdrop-blur-2xl shadow-[0_-20px_60px_rgba(0,0,0,0.5)] p-6 md:p-8">
+        <div className="max-w-5xl mx-auto rounded-2xl bg-navy-850/98 border border-white/[0.08] backdrop-blur-2xl shadow-[0_-20px_60px_rgba(0,0,0,0.5)] p-6 md:p-8">
           <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
 
             {/* Icon */}
@@ -45,41 +47,40 @@ export default function CookieBanner() {
             {/* Text */}
             <div className="flex-1 min-w-0">
               <p className="text-white/80 text-sm font-medium mb-1">
-                We use cookies to improve your experience
+                {t('cookie_banner.heading')}
               </p>
               <p className="text-white/35 text-xs font-light leading-relaxed">
-                We use essential cookies for site functionality and analytics cookies to understand how you use our platform.
+                {t('cookie_banner.description')}
                 {' '}
                 <button
                   onClick={() => setShowDetails(!showDetails)}
                   className="text-gold-500/60 hover:text-gold-400 underline underline-offset-2 transition-colors"
                 >
-                  {showDetails ? 'Hide details' : 'Learn more'}
+                  {showDetails ? t('cookie_banner.hide_details') : t('cookie_banner.learn_more')}
                 </button>
               </p>
 
               <AnimatePresence>
                 {showDetails && (
                   <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.25 }}
                   >
                     <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {[
-                        { icon: Shield, title: 'Essential', desc: 'Required for the site to function. Cannot be disabled.', always: true },
-                        { icon: Cookie, title: 'Analytics', desc: 'Help us understand page views and user flows anonymously.', always: false },
-                        { icon: Cookie, title: 'Preferences', desc: 'Remember your language and display settings.', always: false },
+                        { icon: Shield, titleKey: 'cookie_banner.essential', descKey: 'cookie_banner.essential_desc', always: true },
+                        { icon: Cookie, titleKey: 'cookie_banner.analytics', descKey: 'cookie_banner.analytics_desc', always: false },
+                        { icon: Cookie, titleKey: 'cookie_banner.preferences', descKey: 'cookie_banner.preferences_desc', always: false },
                       ].map(item => (
-                        <div key={item.title} className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                        <div key={item.titleKey} className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
                           <div className="flex items-center gap-2 mb-1.5">
                             <item.icon size={12} className="text-gold-500/50" />
-                            <span className="text-[10px] font-black uppercase tracking-widest text-white/40">{item.title}</span>
-                            {item.always && <span className="ml-auto text-[8px] font-black uppercase tracking-widest text-emerald-400/60">Always On</span>}
+                            <span className="text-xs font-black uppercase tracking-widest text-white/40">{t(item.titleKey)}</span>
+                            {item.always && <span className="ml-auto text-[0.6875rem] font-black uppercase tracking-widest text-emerald-400/60">{t('cookie_banner.always_on')}</span>}
                           </div>
-                          <p className="text-[10px] text-white/25 font-light leading-relaxed">{item.desc}</p>
+                          <p className="text-xs text-white/50 font-light leading-relaxed">{t(item.descKey)}</p>
                         </div>
                       ))}
                     </div>
@@ -92,15 +93,15 @@ export default function CookieBanner() {
             <div className="flex items-center gap-3 shrink-0">
               <button
                 onClick={decline}
-                className="px-5 py-2.5 rounded-xl border border-white/[0.08] text-white/30 text-[10px] font-black uppercase tracking-widest hover:border-white/20 hover:text-white/50 transition-all"
+                className="px-5 py-2.5 rounded-xl border border-white/[0.08] text-white/55 text-xs font-black uppercase tracking-widest hover:border-white/20 hover:text-white/50 transition"
               >
-                Decline
+                {t('cookie_banner.decline')}
               </button>
               <button
                 onClick={accept}
-                className="px-6 py-2.5 rounded-xl bg-gold-500 text-black text-[10px] font-black uppercase tracking-widest hover:bg-gold-400 transition-colors shadow-[0_0_20px_rgba(212,175,55,0.2)]"
+                className="px-6 py-2.5 rounded-xl bg-gold-500 text-black text-xs font-black uppercase tracking-widest hover:bg-gold-400 transition-colors shadow-[0_0_20px_var(--gold-20)]"
               >
-                Accept All
+                {t('cookie_banner.accept')}
               </button>
             </div>
           </div>

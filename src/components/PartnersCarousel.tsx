@@ -20,25 +20,25 @@ const ROW2 = [...PARTNERS.slice(6), ...PARTNERS.slice(6)]
 
 export default function PartnersCarousel() {
   return (
-    <section className="py-20 bg-[#050d1a] border-y border-white/[0.04] overflow-hidden">
+    <section className="py-20 bg-navy-950 border-y border-white/[0.04] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 mb-10">
-        <p className="text-center text-[9px] font-black uppercase tracking-[0.35em] text-white/15">
+        <p className="text-center text-[0.6875rem] font-black uppercase tracking-[0.35em] text-white/40">
           Global Network — Verified Supply Partners
         </p>
       </div>
 
       {/* Row 1 — scrolls left */}
       <div className="relative mb-4">
-        <div className="flex animate-scroll-left gap-6 w-max">
+        <div className="flex animate-scroll-left gap-6 w-max" >
           {ROW1.map((partner, i) => (
             <div
               key={i}
-              className="shrink-0 flex flex-col items-center justify-center px-8 py-4 rounded-xl border border-white/[0.05] bg-white/[0.02] hover:border-gold-500/20 hover:bg-gold-500/[0.03] transition-all duration-300 cursor-default min-w-[160px]"
+              className="shrink-0 flex flex-col items-center justify-center px-8 py-4 rounded-xl border border-white/[0.05] bg-white/[0.02] hover:border-gold-500/20 hover:bg-gold-500/[0.03] transition duration-300 cursor-default min-w-[160px]"
             >
-              <span className="text-[13px] font-black text-white/30 tracking-tight whitespace-nowrap hover:text-white/50 transition-colors">
+              <span className="text-[0.8125rem] font-black text-white/55 tracking-tight whitespace-nowrap hover:text-white/50 transition-colors">
                 {partner.name}
               </span>
-              <span className="text-[8px] font-black uppercase tracking-[0.25em] text-white/15 mt-1">
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mt-1">
                 {partner.category}
               </span>
             </div>
@@ -51,16 +51,16 @@ export default function PartnersCarousel() {
 
       {/* Row 2 — scrolls right */}
       <div className="relative">
-        <div className="flex animate-scroll-right gap-6 w-max">
+        <div className="flex animate-scroll-right gap-6 w-max" >
           {ROW2.map((partner, i) => (
             <div
               key={i}
-              className="shrink-0 flex flex-col items-center justify-center px-8 py-4 rounded-xl border border-white/[0.05] bg-white/[0.02] hover:border-gold-500/20 hover:bg-gold-500/[0.03] transition-all duration-300 cursor-default min-w-[160px]"
+              className="shrink-0 flex flex-col items-center justify-center px-8 py-4 rounded-xl border border-white/[0.05] bg-white/[0.02] hover:border-gold-500/20 hover:bg-gold-500/[0.03] transition duration-300 cursor-default min-w-[160px]"
             >
-              <span className="text-[13px] font-black text-white/30 tracking-tight whitespace-nowrap hover:text-white/50 transition-colors">
+              <span className="text-[0.8125rem] font-black text-white/55 tracking-tight whitespace-nowrap hover:text-white/50 transition-colors">
                 {partner.name}
               </span>
-              <span className="text-[8px] font-black uppercase tracking-[0.25em] text-white/15 mt-1">
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mt-1">
                 {partner.category}
               </span>
             </div>

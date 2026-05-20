@@ -1,12 +1,13 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { motion, AnimatePresence } from 'framer-motion'
+import { getSEO } from '@/utils/seo'
+import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, Globe2, TrendingUp, Users, DollarSign, X, MapPin } from 'lucide-react'
-import AnimatedHeader from '@/components/AnimatedHeader'
+import { ArrowRight, ArrowUpRight, Globe2, TrendingUp, Users, DollarSign, X, MapPin, Zap } from 'lucide-react'
 import PageTransition from '@/components/PageTransition'
 import SEO from '@/components/SEO'
 import { MENA_MARKETS } from '@/data/siteData'
+import { useStructuredData } from '@/hooks/useStructuredData'
 
 const REGION_FILTERS = ['All', 'Gulf', 'Levant', 'North Africa'] as const
 
@@ -23,16 +24,35 @@ const STATUS_STYLE: Record<string, string> = {
   emerging: 'text-amber-400',
 }
 
+const REGION_COLORS: Record<string, string> = {
+  Gulf:         'text-gold-400 bg-gold-400/10 border-gold-400/20',
+  Levant:       'text-sky-400 bg-sky-400/10 border-sky-400/20',
+  'North Africa': 'text-amber-400 bg-amber-400/10 border-amber-400/20',
+}
+
 function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]; index: number; onClick: () => void }) {
+  const { t } = useTranslation()
   const ref = useRef<HTMLDivElement>(null)
   const vol = VOLUME_STYLE[market.tradeVolume] ?? VOLUME_STYLE['Medium']
   const pct  = VOLUME_PCT[market.tradeVolume] ?? 45
+  const regionColor = REGION_COLORS[market.region] ?? REGION_COLORS['Gulf']
 
+  const rafRef = useRef(0)
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() }
+  }
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return
     const rect = ref.current.getBoundingClientRect()
-    ref.current.style.setProperty('--mx', `${e.clientX - rect.left}px`)
-    ref.current.style.setProperty('--my', `${e.clientY - rect.top}px`)
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    cancelAnimationFrame(rafRef.current)
+    rafRef.current = requestAnimationFrame(() => {
+      if (ref.current) {
+        ref.current.style.setProperty('--mx', `${x}px`)
+        ref.current.style.setProperty('--my', `${y}px`)
+      }
+    })
   }
 
   const flagEmoji = market.flag.split('').map(c => String.fromCodePoint(c.charCodeAt(0) + 127397)).join('')
@@ -45,75 +65,96 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ delay: index * 0.04, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      role="button"
+      tabIndex={0}
+      aria-haspopup="dialog"
+      aria-label={market.name}
+      onKeyDown={handleKeyDown}
       onMouseMove={handleMouseMove}
       onClick={onClick}
-      className="group relative p-7 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-gold-500/25 transition-all duration-500 backdrop-blur-md cursor-pointer overflow-hidden"
+      className="group relative p-7 rounded-2xl bg-navy-900 border border-white/[0.06] hover:border-gold-400/20 transition-[border-color,box-shadow,transform] duration-300 cursor-pointer overflow-hidden"
     >
       {/* Spotlight */}
       <div
-        className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-400 rounded-3xl"
-        style={{ background: 'radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgba(212,175,55,0.07), transparent 80%)' }}
+        className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-400 rounded-2xl"
+        style={{ background: 'radial-gradient(300px circle at var(--mx,50%) var(--my,50%), var(--gold-06), transparent 80%)' }}
       />
 
       {/* Header */}
-      <div className="flex items-start justify-between mb-5">
-        <div className="flex items-center gap-3">
-          <span className="text-3xl select-none leading-none">{flagEmoji}</span>
-          <div>
-            <h3 className="text-white font-bold text-lg leading-tight group-hover:text-gold-400 transition-colors duration-300">
+      <div className="flex items-start justify-between mb-6">
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <span className="text-3xl select-none leading-none">{flagEmoji}</span>
+            <h3 className="font-black text-2xl text-white leading-none group-hover:text-gold-400 transition-colors duration-300">
               {market.name}
             </h3>
-            <p className="text-[8px] font-black uppercase tracking-[0.3em] text-white/20 mt-0.5">{market.region}</p>
           </div>
+          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[0.6875rem] font-black uppercase tracking-[0.2em] ${regionColor}`}>
+            {market.region}
+          </span>
         </div>
-        <div className="flex flex-col items-end gap-1.5">
-          <span className={`text-[8px] font-black uppercase tracking-widest ${STATUS_STYLE[market.status]}`}>
-            ● {market.status}
-          </span>
-          <span className={`inline-flex px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-widest border ${vol.badge}`}>
-            {market.tradeVolume}
-          </span>
+        <span className={`text-[0.6875rem] font-black uppercase tracking-widest ${STATUS_STYLE[market.status]}`}>
+          ● {market.status}
+        </span>
+      </div>
+
+      {/* Data chips — GDP + Population */}
+      <div className="flex gap-2 mb-5">
+        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+          <DollarSign size={9} className="text-gold-500/50" />
+          <span className="text-xs font-black text-white/50 tracking-wide">{market.gdp}</span>
+          <span className="text-[0.6875rem] font-black uppercase tracking-widest text-white/50">GDP</span>
+        </div>
+        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+          <Users size={9} className="text-gold-500/50" />
+          <span className="text-xs font-black text-white/50 tracking-wide">{market.population}</span>
+          <span className="text-[0.6875rem] font-black uppercase tracking-widest text-white/50">Pop.</span>
         </div>
       </div>
 
-      {/* Volume bar */}
-      <div className="mb-5 space-y-1.5">
-        <div className="flex justify-between text-[7px] font-black uppercase tracking-widest text-white/15">
-          <span>Trade Activity</span>
-          <span className="font-mono">{pct}%</span>
-        </div>
-        <div className="h-0.5 bg-white/[0.04] rounded-full overflow-hidden">
-          <motion.div
-            className={`h-full ${vol.bar} rounded-full`}
-            initial={{ width: 0 }}
-            animate={{ width: `${pct}%` }}
-            transition={{ delay: 0.3 + index * 0.04, duration: 0.8, ease: 'easeOut' }}
-          />
-        </div>
-      </div>
-
-      {/* Key commodities */}
+      {/* Key products */}
       <div className="flex flex-wrap gap-1.5 mb-5">
         {market.keyProducts.slice(0, 3).map(p => (
-          <span key={p} className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[8px] font-mono text-white/35 group-hover:border-gold-500/15 transition-colors">
+          <span key={p} className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[0.6875rem] font-mono text-white/40 group-hover:border-gold-500/15 transition-colors">
             {p}
           </span>
         ))}
         {market.keyProducts.length > 3 && (
-          <span className="px-2 py-0.5 rounded-md bg-white/[0.02] border border-white/[0.04] text-[8px] font-mono text-white/15">
+          <span className="px-2 py-0.5 rounded-md bg-white/[0.02] border border-white/[0.04] text-[0.6875rem] font-mono text-white/50">
             +{market.keyProducts.length - 3}
           </span>
         )}
       </div>
 
+      {/* Highlight */}
+      <p className="text-[0.6875rem] text-white/55 leading-relaxed font-light italic mb-5">
+        <span aria-hidden="true" className="text-gold-400/30 font-serif not-italic mr-1.5">"</span>{market.highlight}
+      </p>
+
+      {/* Trade volume bar */}
+      <div className="space-y-1.5 mb-5">
+        <div className="flex justify-between text-[0.6875rem] font-black uppercase tracking-widest text-white/40">
+          <span>{t('markets_page.trade_activity')}</span>
+          <span className={`${vol.badge.split(' ')[0]} font-black`}>{market.tradeVolume}</span>
+        </div>
+        <div className="h-0.5 bg-white/[0.04] rounded-full overflow-hidden">
+          <motion.div
+            className={`h-full w-full origin-left ${vol.bar} rounded-full`}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: pct / 100 }}
+            transition={{ delay: 0.3 + index * 0.04, duration: 0.8, ease: 'easeOut' }}
+          />
+        </div>
+      </div>
+
       {/* Footer */}
       <div className="flex items-center justify-between pt-4 border-t border-white/[0.04] group-hover:border-gold-500/10 transition-colors">
-        <div className="flex items-center gap-1.5 text-[8px] font-mono text-white/20">
+        <div className="flex items-center gap-1.5 text-[0.6875rem] font-mono text-white/50">
           <MapPin size={8} />
           <span>{market.currency}</span>
         </div>
         <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span className="text-[8px] font-black uppercase tracking-widest text-gold-500/60">Explore</span>
+          <span className="text-[0.6875rem] font-black uppercase tracking-widest text-gold-500/60">{t('markets_page.explore')}</span>
           <ArrowUpRight size={11} className="text-gold-500/60" />
         </div>
       </div>
@@ -121,10 +162,166 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
   )
 }
 
+function WhyMENASection() {
+  const { t } = useTranslation()
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+
+  const stats = [
+    { value: '$3.2T', label: t('markets_page.combined_gdp'), desc: 'Across active MENA markets', icon: DollarSign },
+    { value: '400M+', label: t('markets_page.consumers'), desc: 'Addressable population base', icon: Users },
+    { value: '3', label: t('markets_page.continents'), desc: 'Strategic trade crossroads', icon: Globe2 },
+  ]
+
+  return (
+    <div ref={ref} className="section-lazy my-24">
+      <div className="text-center mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-[0.6875rem] font-black uppercase tracking-[0.3em] mb-6"
+        >
+          <Zap size={11} />
+          {t('markets_page.why_mena_badge')}
+        </motion.div>
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="font-display font-black text-3xl md:text-4xl text-white tracking-tight"
+        >
+          {t('markets_page.why_title')}
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-4 text-white/35 max-w-xl mx-auto text-sm leading-relaxed font-light"
+        >
+          {t('markets_page.why_desc')}
+        </motion.p>
+      </div>
+
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-10 sm:gap-20 pt-6 border-t border-white/[0.04]">
+        {stats.map(({ value, label, desc }, i) => (
+          <motion.div
+            key={label}
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.55, delay: 0.15 + i * 0.1 }}
+            className="text-center"
+          >
+            <p className="font-display font-black text-5xl text-white tracking-tight leading-none mb-2">{value}</p>
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-gold-400/70 mb-1">{label}</p>
+            <p className="text-[0.6875rem] text-white/40 font-light">{desc}</p>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function TradeOpportunitiesSection() {
+  const { t } = useTranslation()
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-60px' })
+
+  const opportunities = [
+    { country: 'Iraq',         demand: ['Steel Rebar', 'Cement', 'HDPE'], focus: 'Reconstruction', pct: 92 },
+    { country: 'Saudi Arabia', demand: ['Petrochemicals', 'Steel', 'LPG'], focus: 'Vision 2030', pct: 88 },
+    { country: 'Egypt',        demand: ['Urea', 'DAP', 'Gas Oil'], focus: 'Agriculture', pct: 80 },
+    { country: 'Jordan',       demand: ['Fertilizers', 'Cement', 'Fuel Oil'], focus: 'Infrastructure', pct: 65 },
+    { country: 'Libya',        demand: ['Cement', 'Steel Rebar', 'Fuel Oil'], focus: 'Post-Conflict', pct: 55 },
+    { country: 'UAE',          demand: ['Metals', 'Energy', 'Petrochemicals'], focus: 'Re-export Hub', pct: 72 },
+  ]
+
+  return (
+    <div ref={ref} className="section-lazy my-24">
+      <div className="flex items-center gap-4 mb-10">
+        <div className="h-px flex-1 bg-white/[0.04]" />
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50 whitespace-nowrap"
+        >
+          {t('markets_page.trade_opportunities')}
+        </motion.span>
+        <div className="h-px flex-1 bg-white/[0.04]" />
+      </div>
+
+      <div className="space-y-3">
+        {opportunities.map(({ country, demand, focus, pct }, i) => (
+          <motion.div
+            key={country}
+            initial={{ opacity: 0, x: -16 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.5, delay: i * 0.07 }}
+            className="group flex items-center gap-5 p-5 rounded-xl bg-navy-900 border border-white/[0.05] hover:border-gold-400/15 transition duration-300"
+          >
+            <div className="w-28 shrink-0">
+              <p className="font-black text-white text-sm group-hover:text-gold-400 transition-colors duration-300">{country}</p>
+              <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50 mt-0.5">{focus}</p>
+            </div>
+            <div className="flex flex-wrap gap-1.5 flex-1">
+              {demand.map(d => (
+                <span key={d} className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[0.6875rem] font-mono text-white/35 group-hover:border-gold-500/15 transition-colors">
+                  {d}
+                </span>
+              ))}
+            </div>
+            <div className="shrink-0 hidden md:block">
+              <span className={`px-2 py-1 rounded-md text-[0.6875rem] font-black uppercase tracking-[0.2em] border ${
+                pct >= 80 ? 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20' :
+                pct >= 60 ? 'text-gold-400 bg-gold-400/10 border-gold-400/20' :
+                            'text-sky-400 bg-sky-400/10 border-sky-400/20'
+              }`}>
+                {pct >= 80 ? 'HIGH' : pct >= 60 ? 'ACTIVE' : 'GROWTH'}
+              </span>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function Markets() {
+  useStructuredData('/markets')
   const { t } = useTranslation()
   const [activeRegion, setActiveRegion] = useState<typeof REGION_FILTERS[number]>('All')
   const [selectedMarket, setSelectedMarket] = useState<typeof MENA_MARKETS[0] | null>(null)
+
+  const heroRef = useRef<HTMLDivElement>(null)
+  const heroInView = useInView(heroRef, { once: true })
+  const modalRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!selectedMarket) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setSelectedMarket(null); return }
+      if (e.key !== 'Tab') return
+      const modal = modalRef.current
+      if (!modal) return
+      const focusable = Array.from(
+        modal.querySelectorAll<HTMLElement>('a[href], button, [tabindex]:not([tabindex="-1"])')
+      ).filter(el => !el.hidden)
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus() }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus() }
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    const timer = setTimeout(() => {
+      modalRef.current?.querySelector<HTMLElement>('button[aria-label="Close"]')?.focus()
+    }, 30)
+    return () => { document.removeEventListener('keydown', onKey); clearTimeout(timer) }
+  }, [selectedMarket])
 
   const filtered = activeRegion === 'All'
     ? MENA_MARKETS
@@ -132,31 +329,98 @@ export default function Markets() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-[#05070a]">
+      <div className="min-h-screen bg-navy-950">
         <SEO
           title="MENA Markets | Trilogy Strategic Supply"
           description="Explore Trilogy Trading LLC's active markets across the MENA region — Jordan, Iraq, Saudi Arabia, Egypt, UAE and more."
           path="/markets"
+          keywords={getSEO('/markets').keywords.join(', ')}
+          dateModified="2026-04-22"
         />
 
-        <AnimatedHeader
-          badge={t('markets_page.badge')}
-          title={<><span className="text-white">{t('markets_page.title1')} </span><span className="gradient-text-gold">{t('markets_page.title2')}</span></>}
-          subtitle={t('markets_page.subtitle')}
-          minHeight="380px"
-        />
+        {/* ── Custom hero ──────────────────────────────────────── */}
+        <div
+          ref={heroRef}
+          className="relative overflow-hidden border-b border-white/[0.05]"
+          style={{ minHeight: '420px' }}
+        >
+          {/* background radial */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,var(--gold-07),transparent_55%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(212,175,55,0.04),transparent_55%)] pointer-events-none" />
+          {/* dot pattern */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
+            }}
+          />
 
-        <main className="max-w-7xl mx-auto px-6 py-24">
+          <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-24 flex flex-col items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={heroInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-[0.6875rem] font-black uppercase tracking-[0.3em] mb-8"
+            >
+              <Globe2 size={11} />
+              {t('markets_page.badge')}
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={heroInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="font-display font-black text-5xl md:text-7xl text-white tracking-tight leading-none mb-6"
+            >
+              MENA{' '}
+              <em className="not-italic text-gold-400 italic">Markets</em>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={heroInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="text-white/40 max-w-lg text-base leading-relaxed font-light"
+            >
+              {t('markets_page.subtitle')}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={heroInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-wrap items-center gap-6 gap-y-4 mt-10"
+            >
+              <div className="text-center">
+                <p className="font-display font-black text-2xl text-white">{MENA_MARKETS.length}+</p>
+                <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.active_markets')}</p>
+              </div>
+              <div className="w-px h-8 bg-white/[0.1] hidden sm:block" />
+              <div className="text-center">
+                <p className="font-display font-black text-2xl text-white">$3.2T</p>
+                <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.combined_gdp')}</p>
+              </div>
+              <div className="w-px h-8 bg-white/[0.1] hidden sm:block" />
+              <div className="text-center">
+                <p className="font-display font-black text-2xl text-white">400M+</p>
+                <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.consumers')}</p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        <main className="max-w-7xl mx-auto px-6 py-20">
 
           {/* Region filters */}
-          <div className="flex flex-wrap gap-2 justify-center mb-16">
+          <div className="flex flex-wrap gap-2 justify-center mb-14">
             {REGION_FILTERS.map(region => (
               <button
                 key={region}
                 onClick={() => setActiveRegion(region)}
-                className={`relative px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${
+                className={`relative px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition duration-300 ${
                   activeRegion === region
-                    ? 'text-black shadow-[0_0_24px_rgba(212,175,55,0.3)]'
+                    ? 'text-black shadow-[0_0_24px_var(--gold-30)]'
                     : 'bg-white/[0.03] border border-white/[0.07] text-white/35 hover:text-white/60 hover:border-white/15'
                 }`}
               >
@@ -176,15 +440,15 @@ export default function Markets() {
           {/* Count label */}
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px flex-1 bg-white/[0.04]" />
-            <span className="text-[9px] font-black uppercase tracking-[0.4em] text-white/20">
-              {filtered.length} Market{filtered.length !== 1 ? 's' : ''}
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50">
+              {filtered.length !== 1 ? t('markets_page.markets_count_other', { count: filtered.length }) : t('markets_page.markets_count_one', { count: filtered.length })}
             </span>
             <div className="h-px flex-1 bg-white/[0.04]" />
           </div>
 
           {/* Market cards grid */}
-          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            <AnimatePresence mode="popLayout">
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <AnimatePresence>
               {filtered.map((market, idx) => (
                 <MarketCard
                   key={market.id}
@@ -196,62 +460,38 @@ export default function Markets() {
             </AnimatePresence>
           </motion.div>
 
-          {/* Summary stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-5"
-          >
-            {[
-              { icon: Globe2,     label: 'Active Markets',    value: `${MENA_MARKETS.length}+` },
-              { icon: TrendingUp, label: 'Combined GDP',       value: '$3T+' },
-              { icon: Users,      label: 'Population Reach',   value: '400M+' },
-              { icon: DollarSign, label: 'Avg. Response Time', value: '24h' },
-            ].map(({ icon: Icon, label, value }, i) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.6 }}
-                className="group p-7 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-gold-500/20 text-center transition-all duration-400"
-              >
-                <div className="w-10 h-10 rounded-2xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-500">
-                  <Icon size={16} className="text-gold-500/70" />
-                </div>
-                <p className="text-3xl font-black text-white mb-1 font-display">{value}</p>
-                <p className="text-[8px] font-black uppercase tracking-[0.3em] text-white/20">{label}</p>
-              </motion.div>
-            ))}
-          </motion.div>
+          {/* Why MENA section */}
+          <WhyMENASection />
+
+          {/* Trade opportunities section */}
+          <TradeOpportunitiesSection />
 
           {/* CTA */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-24 p-12 md:p-16 rounded-[3rem] border border-white/[0.06] bg-white/[0.015] text-center relative overflow-hidden"
+            className="mt-8 p-12 md:p-16 rounded-[3rem] border border-white/[0.06] bg-white/[0.015] text-center relative overflow-hidden"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(212,175,55,0.05),transparent_60%)] pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,var(--gold-05),transparent_60%)] pointer-events-none" />
             <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
             <div className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-[9px] font-black uppercase tracking-[0.3em]">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-[0.6875rem] font-black uppercase tracking-[0.3em]">
                 <TrendingUp size={11} />
-                New Market Entry
+                {t('markets_page.new_market_entry_badge')}
               </div>
               <h2 className="font-display font-black text-3xl md:text-4xl text-white tracking-tight">
-                Ready to enter a new market?
+                {t('markets_page.new_market_entry_title')}
               </h2>
               <p className="text-white/35 max-w-lg mx-auto font-light text-base leading-relaxed">
-                Our regional trade specialists provide end-to-end market entry support — from regulatory guidance to first-delivery logistics.
+                {t('markets_page.new_market_entry_desc')}
               </p>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black font-black text-[11px] uppercase tracking-[0.25em] hover:scale-105 active:scale-95 transition-all shadow-[0_16px_40px_rgba(212,175,55,0.2)]"
+                className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black font-black text-[0.6875rem] uppercase tracking-[0.25em] hover:scale-105 active:scale-95 transition shadow-[0_16px_40px_var(--gold-20)]"
                 style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e)' }}
               >
-                Request Market Entry Brief <ArrowRight size={16} />
+                {t('markets_page.request_brief')} <ArrowRight size={16} />
               </Link>
             </div>
           </motion.div>
@@ -269,6 +509,10 @@ export default function Markets() {
                 className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50"
               />
               <motion.div
+                ref={modalRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="markets-modal-title"
                 initial={{ opacity: 0, y: 40, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 20, scale: 0.97 }}
@@ -281,7 +525,8 @@ export default function Markets() {
                 {/* Close */}
                 <button
                   onClick={() => setSelectedMarket(null)}
-                  className="absolute top-5 right-5 w-8 h-8 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-white/30 hover:text-white hover:border-white/20 transition-all"
+                  aria-label="Close"
+                  className="absolute top-5 right-5 w-11 h-11 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-white/55 hover:text-white hover:border-white/20 transition"
                 >
                   <X size={14} />
                 </button>
@@ -292,38 +537,39 @@ export default function Markets() {
                     {selectedMarket.flag.split('').map(c => String.fromCodePoint(c.charCodeAt(0) + 127397)).join('')}
                   </span>
                   <div>
-                    <h2 className="text-2xl font-black text-white tracking-tight">{selectedMarket.name}</h2>
-                    <p className="text-[9px] font-black uppercase tracking-[0.25em] text-gold-500/60 mt-0.5">
+                    <h2 id="markets-modal-title" className="text-2xl font-black text-white tracking-tight">{selectedMarket.name}</h2>
+                    <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-gold-500/60 mt-0.5">
                       {selectedMarket.region} · {selectedMarket.currency}
                     </p>
                   </div>
                 </div>
 
                 {/* Highlight */}
-                <p className="text-white/50 text-sm leading-relaxed mb-8 font-light italic border-l-2 border-gold-500/30 pl-4">
+                <p className="relative text-white/50 text-sm leading-relaxed mb-8 font-light italic pl-4">
+                  <span aria-hidden="true" className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-gold-400 opacity-70" />
                   {selectedMarket.highlight}
                 </p>
 
                 {/* Stats row */}
                 <div className="grid grid-cols-3 gap-3 mb-8">
                   {[
-                    { label: 'GDP', value: selectedMarket.gdp },
-                    { label: 'Population', value: selectedMarket.population },
-                    { label: 'Trade Volume', value: selectedMarket.tradeVolume },
+                    { label: t('markets_page.modal_gdp'), value: selectedMarket.gdp },
+                    { label: t('markets_page.modal_population'), value: selectedMarket.population },
+                    { label: t('markets_page.modal_trade_volume'), value: selectedMarket.tradeVolume },
                   ].map(s => (
                     <div key={s.label} className="text-center p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
                       <p className="text-white font-black text-base">{s.value}</p>
-                      <p className="text-[8px] font-black uppercase tracking-widest text-white/25 mt-1">{s.label}</p>
+                      <p className="text-[0.6875rem] font-black uppercase tracking-widest text-white/50 mt-1">{s.label}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* Key products */}
                 <div className="mb-8">
-                  <p className="text-[8px] font-black uppercase tracking-[0.3em] text-white/25 mb-3">Key Commodities</p>
+                  <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mb-3">{t('markets_page.modal_key_commodities')}</p>
                   <div className="flex flex-wrap gap-2">
                     {selectedMarket.keyProducts.map(p => (
-                      <span key={p} className="px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-[9px] text-gold-300 font-bold">
+                      <span key={p} className="px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-[0.6875rem] text-gold-300 font-bold">
                         {p}
                       </span>
                     ))}
@@ -334,10 +580,10 @@ export default function Markets() {
                 <Link
                   to={`/contact?product=${selectedMarket.keyProducts[0].toLowerCase().replace(/\s+/g, '-')}`}
                   onClick={() => setSelectedMarket(null)}
-                  className="flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-black font-black text-[11px] uppercase tracking-widest hover:opacity-90 transition-opacity"
+                  className="flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-black font-black text-[0.6875rem] uppercase tracking-widest hover:opacity-90 transition-opacity"
                   style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e)' }}
                 >
-                  Request Quote for {selectedMarket.name} <ArrowRight size={14} />
+                  {t('markets_page.modal_cta', { name: selectedMarket.name })} <ArrowRight size={14} />
                 </Link>
               </motion.div>
             </>

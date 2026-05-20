@@ -1,0 +1,10 @@
+{
+  "name": "trilogy-trading-starter",
+  "description": "React/TypeScript starter for Trilogy Trading LLC. Full-stack frontend with Tailwind, Firebase Data Connect, Framer Motion, and a gold-on-dark design system.",
+  "version": "0.1.0",
+  "author": {
+    "email": "zexc66@gmail.com"
+  },
+  "repository": "local",
+  "skills": "./.claude/skills"
+}

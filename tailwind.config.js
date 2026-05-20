@@ -6,8 +6,10 @@ export default {
       colors: {
         navy: {
           950: '#050d1a',
-          900: '#0f172a',
-          800: '#111827',
+          900: '#060b14',
+          850: '#05070a',
+          800: '#0a1222',
+          750: '#111827',
           700: '#1f2937',
           600: '#374151',
         },
@@ -25,9 +27,10 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        display: ['"Bodoni Moda"', 'Georgia', 'serif'],
+        serif:   ['"Bodoni Moda"', 'Georgia', 'serif'],
         body: ['"Source Sans 3"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       backgroundImage: {
         'gold-gradient': 'linear-gradient(135deg, #d4af37, #b8860b, #92400e)',
@@ -70,13 +73,13 @@ export default {
         'gold-sm': '0 4px 12px rgba(212,175,55,0.15)',
         'gold-lg': '0 20px 40px rgba(212,175,55,0.2)',
       },
-      safelist: [
-        'bg-gold-gradient',
-        'text-gold-400',
-        'border-gold-400',
-        'shadow-gold',
-      ],
     },
   },
+  safelist: [
+    'bg-gold-gradient',
+    'text-gold-400',
+    'border-gold-400',
+    'shadow-gold',
+  ],
   plugins: [],
 }

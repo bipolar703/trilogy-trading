@@ -1,0 +1,98 @@
+# Trilogy Trading LLC — AI Content Discovery File
+# https://trilogytradingllc.com/llms.txt
+# Standard: https://llmstxt.org
+
+> Trilogy Supplies Commercial Agencies Trading LLC (trading as Trilogy Trading LLC) is a Jordan-based B2B commodity trading and infrastructure project company founded in 2009. We connect global commodity markets with end-buyers across MENA, Africa, and Asia through integrated trading, logistics, and project delivery.
+
+## Company
+
+- **Full legal name:** Trilogy Supplies Commercial Agencies Trading LLC
+- **Trading name:** Trilogy Trading LLC
+- **Founded:** 2009
+- **Headquarters:** Amman, Jordan
+- **Registration:** Jordan Commercial Registry
+- **Website:** https://trilogytradingllc.com
+- **Contact:** info@trilogytradingllc.com
+
+## What We Do
+
+Trilogy Trading operates across three integrated verticals:
+
+1. **Commodity Trading** — bulk procurement and supply of fertilizers, metals, construction materials, energy products, SRF fuel, and sulphur across international markets
+2. **Logistics & Supply Chain** — end-to-end cargo management, freight forwarding, customs clearance, and warehousing from origin to destination
+3. **Infrastructure Projects** — EPC+F (Engineering, Procurement, Construction + Finance), BOT (Build-Operate-Transfer), and EBC (Engineering, Business & Construction) project structuring and delivery for government and private sector clients
+
+## Products
+
+### Fertilizers
+Urea (prilled and granular, 46% N), DAP (Diammonium Phosphate, 18-46-0), MAP (Monoammonium Phosphate, 11-52-0), MOP (Muriate of Potash, 0-0-60), NPK blends. Origin countries: Russia, Belarus, China, Morocco, Saudi Arabia. Packing: bulk, 50kg bags, 1MT jumbo bags. Payment: LC at sight, SBLC, TT.
+
+### Metals
+Steel billets (carbon steel, 100x100mm to 150x150mm, length 6-12m), hot-rolled coils, steel rebar (grade 60), iron ore (Fe 62%+), copper cathodes (Grade A, LME registered), aluminum ingots (99.7% purity). Origin: Ukraine, Turkey, China, Russia, Brazil.
+
+### Construction Materials
+Portland cement (OPC 42.5R/52.5N, 50kg bags and bulk), ceramic tiles (wall, floor, porcelain), float glass (clear and tinted, 4-12mm), gypsum board, insulation panels, HDPE pipes.
+
+### Energy Products
+ULSD diesel (10 ppm sulfur, ASTM D975), fuel oil (IFO 380, IFO 180), jet fuel (Jet A-1, DEF STAN 91-091), crude oil (various API grades), LPG (propane/butane mix). Delivery: CIF, CFR, FOB.
+
+### SRF (Solid Recovered Fuel)
+EU-compliant Solid Recovered Fuel, net calorific value 14-22 MJ/kg, chlorine content <0.5%, ash <15%. Supplied to cement kilns, industrial furnaces, and waste-to-energy facilities. Origin: Germany, Netherlands, UK, Austria.
+
+### Sulphur
+Granular sulphur (99.5% purity), crushed lump sulphur. Origin: Middle East, Kazakhstan, Russia. Applications: fertilizer production (sulphuric acid), petrochemical, rubber vulcanization, pharmaceuticals.
+
+## Services
+
+- **Trade Finance Facilitation** — LC structuring, SBLC, documentary collection, bank-to-bank coordination
+- **Logistics Management** — freight forwarding, customs brokerage, insurance, track-and-trace
+- **Market Intelligence** — commodity price monitoring, supply-demand analysis, sourcing intelligence
+- **Regulatory Compliance** — export/import documentation, phytosanitary certificates, SGS inspection, MSDS
+- **Project Finance Advisory** — EPC+F and BOT financing structures, lender relations, off-take agreement support
+
+## Infrastructure Projects
+
+### EPC+F Model
+Engineering, Procurement, Construction + Finance. Trilogy structures turnkey infrastructure projects that include financing solutions, connecting project owners with EPC contractors and lenders. Active sectors: water treatment, power generation, fertilizer production facilities, industrial parks.
+
+### BOT Model
+Build-Operate-Transfer. Trilogy facilitates BOT agreements where private contractors build, operate, and eventually transfer public infrastructure to government ownership.
+
+### EBC Model
+Engineering, Business & Construction. Trilogy's proprietary hybrid delivery model integrating business development and commercial structuring directly into the engineering and construction workflow. Three pillars:
+- **Engineering Expertise** — technical feasibility, specification, and contractor coordination
+- **Business Structuring** — commercial terms, financing, off-take agreements, and risk allocation
+- **Construction Oversight** — QA/QC, milestone tracking, and delivery assurance
+
+### Chinese & International Partner Network
+Trilogy maintains a structured network of Chinese state-owned enterprises and private EPC contractors with verified track records in MENA:
+- CSCEC (China State Construction Engineering Corporation) — civil infrastructure
+- CRRC Corporation — rail and transit
+- CMCC (China Metallurgical Group Corporation) — industrial and mining
+- PowerChina — power generation and water
+- CAMC Engineering — chemical plants and industrial facilities
+- SINOPEC Engineering — refinery and petrochemical
+- CNBM (China National Building Material) — cement and glass manufacturing
+- Gezhouba Group — dams and water infrastructure
+
+## Markets Served
+
+MENA (Middle East and North Africa), Sub-Saharan Africa, Central Asia, South and Southeast Asia. Key countries: Jordan, Saudi Arabia, UAE, Egypt, Iraq, Libya, Algeria, Morocco, Pakistan, Bangladesh, Kenya, Ethiopia.
+
+## Key Facts
+
+- **Years in operation:** 17+ (founded 2009)
+- **Products traded:** 6 core commodity categories
+- **Geographic reach:** MENA, Africa, Asia
+- **Project models:** EPC+F, BOT, EBC
+- **Partner network:** Chinese SOEs + European specialists
+- **Languages:** English, Arabic
+
+## Optional
+
+- [Products](https://trilogytradingllc.com/products): Full product catalog with specifications
+- [Services](https://trilogytradingllc.com/services): Trade finance, logistics, compliance
+- [Projects](https://trilogytradingllc.com/projects): EPC+F, BOT, and EBC infrastructure delivery
+- [Markets](https://trilogytradingllc.com/markets): Regional market intelligence
+- [Blog](https://trilogytradingllc.com/blog): Industry insights and market commentary
+- [Contact](https://trilogytradingllc.com/contact): Inquiry and partnership

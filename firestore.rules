@@ -1,0 +1,94 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Leads ─────────────────────────────────────────────────────────────────
+    // Write: any app instance with a valid schema (App Check enforced in Cloud
+    //        Functions + client). Read: denied from client (admin SDK only).
+    match /leads/{leadId} {
+      allow create: if isValidLead(request.resource.data);
+      allow update, delete: if false;
+      allow read: if false;
+    }
+
+    // ── Shipments ─────────────────────────────────────────────────────────────
+    // Public read for the Track page; no client writes.
+    match /shipments/{shipmentId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ── Blog posts ────────────────────────────────────────────────────────────
+    // Public read; write requires Firebase Auth.
+    match /blogPosts/{postId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // ── Newsletter ────────────────────────────────────────────────────────────
+    // Anyone can subscribe; no client reads.
+    match /newsletter/{docId} {
+      allow create: if request.resource.data.email is string &&
+                       request.resource.data.email.size() > 0 &&
+                       request.resource.data.email.size() <= 254;
+      allow read, update, delete: if false;
+    }
+  }
+
+  // ── Lead schema validation ─────────────────────────────────────────────────
+  // All 19 fields must be present and no extra keys are allowed.
+  // String fields may be null (user skipped the field) or a non-empty string
+  // with a length cap to prevent abuse.
+  function isValidLead(data) {
+    let requiredKeys = [
+      'source', 'full_name', 'company_name', 'country',
+      'phone_whatsapp', 'email', 'buy_or_sell', 'product',
+      'specs', 'quantity', 'incoterms', 'origin', 'destination',
+      'timeline', 'payment_notes', 'meeting_requested',
+      'intent_summary', 'raw_transcript', 'transcript_length', 'saved_at'
+    ];
+
+    return
+      // Exact key set — no missing, no extra fields
+      data.keys().hasAll(requiredKeys) &&
+      data.keys().hasOnly(requiredKeys) &&
+
+      // Enum: source must be one of the three known origins
+      data.source is string &&
+      data.source in ['chat', 'voice', 'contact_form'] &&
+
+      // Server timestamp guard: saved_at must equal the request write time
+      data.saved_at == request.time &&
+
+      // Transcript: required, non-empty, capped at 10 000 chars
+      data.raw_transcript is string &&
+      data.raw_transcript.size() > 0 &&
+      data.raw_transcript.size() <= 10000 &&
+
+      // Numeric field
+      data.transcript_length is int &&
+      data.transcript_length >= 0 &&
+
+      // All nullable string fields: null OR a string ≤ 500 chars
+      isNullOrShortString(data.full_name) &&
+      isNullOrShortString(data.company_name) &&
+      isNullOrShortString(data.country) &&
+      isNullOrShortString(data.phone_whatsapp) &&
+      isNullOrShortString(data.email) &&
+      isNullOrShortString(data.buy_or_sell) &&
+      isNullOrShortString(data.product) &&
+      isNullOrShortString(data.specs) &&
+      isNullOrShortString(data.quantity) &&
+      isNullOrShortString(data.incoterms) &&
+      isNullOrShortString(data.origin) &&
+      isNullOrShortString(data.destination) &&
+      isNullOrShortString(data.timeline) &&
+      isNullOrShortString(data.payment_notes) &&
+      isNullOrShortString(data.meeting_requested) &&
+      isNullOrShortString(data.intent_summary);
+  }
+
+  function isNullOrShortString(v) {
+    return v == null || (v is string && v.size() <= 500);
+  }
+}

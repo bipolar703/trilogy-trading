@@ -1,0 +1,376 @@
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { useRef, useState, useEffect, useCallback } from 'react';
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  Images,
+  Globe,
+  MousePointer2,
+} from 'lucide-react';
+import TextReveal from '@/components/TextReveal';
+import { type ProductMeta } from '@/data/productData';
+import { PRODUCT_CATEGORIES } from '@/data/siteData';
+
+type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
+
+/* ─── Pozzolana Photo Gallery ────────────────────────────── */
+function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: string[]; title?: string }) {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const [showHint, setShowHint] = useState(false);
+  const hintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const close = useCallback(() => setLightbox(null), []);
+  const prev = useCallback(() => setLightbox(i => i != null ? (i - 1 + images.length) % images.length : 0), [images.length]);
+  const next = useCallback(() => setLightbox(i => i != null ? (i + 1) % images.length : 0), [images.length]);
+
+  const openLightbox = useCallback((index: number) => {
+    setLightbox(index);
+    setShowHint(true);
+    if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+    hintTimerRef.current = setTimeout(() => setShowHint(false), 3000);
+  }, []);
+
+  useEffect(() => () => { if (hintTimerRef.current) clearTimeout(hintTimerRef.current); }, []);
+
+  useEffect(() => {
+    if (lightbox == null) return;
+    const h = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'ArrowRight') next();
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [lightbox, close, prev, next]);
+
+  useEffect(() => {
+    document.body.style.overflow = lightbox != null ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [lightbox]);
+
+  return (
+    <section className="max-w-7xl mx-auto px-6 py-20">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="text-center mb-10"
+      >
+        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/50 block mb-3">Real Product Photos</span>
+        <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight flex items-center justify-center gap-3">
+          <Images size={28} className="text-gold-400/60" />
+          {title}
+        </h2>
+      </motion.div>
+
+      {/* Grid: large hero + smaller tiles */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7, delay: 0.1 }}
+        className="grid grid-cols-3 grid-rows-2 gap-2 h-[480px]"
+      >
+        {/* Hero — spans 1 col × 2 rows (left third, full height) */}
+        <button className="col-span-1 row-span-2 relative overflow-hidden rounded-2xl group" onClick={() => openLightbox(0)} aria-label={`View ${title} — image 1 of ${images.length}`}>
+          <img src={images[0]} alt={`${title} — image 1`} loading="lazy" className="w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/50 backdrop-blur-md border border-white/10 rounded-lg px-2.5 py-1.5">
+            <Images size={11} className="text-gold-400" />
+            <span className="text-[0.6875rem] font-mono font-bold text-white/70">{images.length} photos</span>
+          </div>
+        </button>
+
+        {/* 4 tiles filling right 2 cols × 2 rows */}
+        {images.slice(1, 5).map((src, i) => (
+          <button
+            key={i}
+            className="relative overflow-hidden rounded-2xl group"
+            onClick={() => openLightbox(i + 1)}
+            aria-label={`View ${title} — image ${i + 2} of ${images.length}`}
+          >
+            <img src={src} alt={`${title} — image ${i + 2}`} loading="lazy" className="w-full h-full object-cover brightness-65 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
+            {i === 3 && images.length > 5 && (
+              <div className="absolute inset-0 bg-black/60 flex items-center justify-center rounded-2xl">
+                <span className="text-white font-black text-2xl">+{images.length - 5}</span>
+              </div>
+            )}
+          </button>
+        ))}
+      </motion.div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightbox != null && (
+          <motion.div
+            className="fixed inset-0 z-[9999] flex flex-col bg-black/95 backdrop-blur-xl"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="flex items-center justify-between px-6 py-4 shrink-0">
+              <span className="text-xs font-mono text-white/55">{lightbox + 1} / {images.length}</span>
+              <div className="flex items-center gap-4">
+                <AnimatePresence>
+                  {showHint && (
+                    <motion.span
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="text-[0.6875rem] font-mono text-white/50 tracking-widest pointer-events-none"
+                    >
+                      ← → navigate · Esc close
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+                <button onClick={close} aria-label="Close image gallery" className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition">
+                  <X size={16} />
+                </button>
+              </div>
+            </div>
+            <div className="relative flex-1 flex items-center justify-center px-14 min-h-0">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={lightbox}
+                  src={images[lightbox]}
+                  alt={`${title} — photo ${lightbox + 1} of ${images.length}`}
+                  loading="lazy"
+                  className="max-w-full max-h-full rounded-2xl object-contain shadow-[0_30px_80px_rgba(0,0,0,0.8)]"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.2 }}
+                />
+              </AnimatePresence>
+              <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition">
+                <ChevronLeft size={20} />
+              </button>
+              <button onClick={next} className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition">
+                <ChevronRight size={20} />
+              </button>
+            </div>
+            <div className="flex gap-2 justify-center px-6 py-4 shrink-0 overflow-x-auto">
+              {images.map((src, i) => (
+                <button key={i} onClick={() => setLightbox(i)} className={`shrink-0 w-14 h-10 rounded-lg overflow-hidden border-2 transition ${i === lightbox ? 'border-gold-400 opacity-100' : 'border-transparent opacity-40 hover:opacity-70'}`}>
+                  <img src={src} alt={`${title} — thumbnail ${i + 1}`} loading="lazy" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
+
+/* ─── ProductHero Props ───────────────────────────────────── */
+export interface ProductHeroProps {
+  productId: string;
+  product: ProductCategory;
+  meta: ProductMeta;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
+export default function ProductHero({ productId, meta, title, subtitle, description }: ProductHeroProps) {
+  const { t, i18n } = useTranslation();
+  const isAr = i18n.language === 'ar';
+  const containerRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const heroY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0, 400]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.3], shouldReduceMotion ? [1, 1] : [1, 1.1]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
+
+  return (
+    <>
+      {/* ─── Luxury Hero Section ────────────────────────────── */}
+      <section ref={containerRef} className="relative h-screen flex items-center justify-center overflow-visible">
+        {/* Parallax Background */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+        <motion.div
+          style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
+          className="absolute inset-0"
+        >
+          {meta.image ? (
+            <div className="relative w-full h-full">
+              <img
+                src={meta.image}
+                alt={title}
+                className="w-full h-full object-cover saturate-[0.7] brightness-[0.35] contrast-[1.1]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#05070a] via-transparent to-[#05070a]" />
+            </div>
+          ) : (
+              <div className="w-full h-full bg-navy-850" />
+          )}
+        </motion.div>
+        </div>
+
+        {/* Institutional Grid Glow */}
+        <div className="absolute inset-0 z-[1] opacity-[0.03] pointer-events-none"
+          style={{ backgroundImage: 'linear-gradient(var(--gold-20) 1px, transparent 1px), linear-gradient(90deg, var(--gold-20) 1px, transparent 1px)', backgroundSize: '100px 100px' }}
+        />
+
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 pt-24">
+          <motion.div
+             initial={{ opacity: 0, scale: 0.98 }}
+             animate={{ opacity: 1, scale: 1 }}
+             transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className={`flex items-center gap-6 mb-16 ${isAr ? 'flex-row-reverse' : ''}`}>
+              <Link to="/products" className={`group flex items-center gap-4 px-6 py-3 rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-xl hover:border-gold-500/30 transition shadow-2xl ${isAr ? 'flex-row-reverse' : ''}`}>
+                <ArrowLeft size={16} className={`text-white/50 group-hover:text-gold-500 transition ${isAr ? 'rotate-180 group-hover:translate-x-1' : 'group-hover:-translate-x-1'}`} />
+                <span className="text-xs font-black uppercase tracking-[0.3em] text-white/55 group-hover:text-white transition-colors">{t('product_detail.labels.back_to_portfolio', { defaultValue: 'PORTFOLIO' })}</span>
+              </Link>
+              <div className={`h-px flex-1 bg-gradient-to-r from-gold-500/20 via-transparent to-transparent ${isAr ? 'rotate-180' : ''}`} />
+            </div>
+
+            <div className="grid lg:grid-cols-12 gap-16 items-end relative">
+              <div className="lg:col-span-8">
+                <h1 className={`text-[clamp(48px,12vw,160px)] font-black leading-none tracking-tighter text-white mb-10 uppercase font-display select-none overflow-visible py-2 ${isAr ? 'text-right' : 'text-left'}`}>
+                  <TextReveal>{title}</TextReveal>
+                </h1>
+              </div>
+              <div className="lg:col-span-4 pb-12">
+                 <motion.div
+                   initial={{ opacity: 0, x: 30 }}
+                   animate={{ opacity: 1, x: 0 }}
+                   transition={{ duration: 1.2, delay: 0.6 }}
+                   className="bg-navy-900/80 border border-white/[0.08] backdrop-blur-sm overflow-hidden"
+                 >
+                    {/* Card header */}
+                    <div className={`flex items-center justify-between px-8 py-4 border-b border-white/[0.06] ${isAr ? 'flex-row-reverse' : ''}`}>
+                       <div className={`flex items-center gap-3 ${isAr ? 'flex-row-reverse' : ''}`}>
+                          <Globe size={13} className="text-gold-500" />
+                          <span className="text-[0.625rem] font-black uppercase tracking-[0.45em] text-gold-500">{t(`products_page.sectors.${meta.sector.toLowerCase()}`, { defaultValue: meta.sector })}</span>
+                       </div>
+                       <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
+                    </div>
+
+                    <div className={`px-8 pt-8 pb-6 ${isAr ? 'text-right' : ''}`}>
+                       <p className={`text-[0.9375rem] text-white/45 font-light leading-relaxed font-body text-pretty ${isAr ? 'leading-loose' : ''}`}>
+                          {description}
+                       </p>
+                    </div>
+
+                    {/* Data grid */}
+                    <div className="grid grid-cols-2 border-t border-white/[0.05]">
+                      {[
+                        { label: t('product_detail.labels.classification'), value: subtitle },
+                        { label: t('product_detail.labels.market_status'), value: t('product_detail.values.dynamic_allocation') },
+                        { label: t('product_detail.labels.base_origin'), value: meta.origin[0] },
+                        { label: 'Security', value: 'SGS / UCP 600' },
+                      ].map((item, i) => (
+                        <div
+                          key={item.label}
+                          className={`px-8 py-5 ${i % 2 === 0 ? (isAr ? 'border-l border-white/[0.04]' : 'border-r border-white/[0.04]') : ''} ${i >= 2 ? 'border-t border-white/[0.04]' : ''} ${isAr ? 'text-right' : ''}`}
+                        >
+                          <span className="text-[0.5875rem] font-black uppercase tracking-[0.35em] text-white/25 block mb-2">{item.label}</span>
+                          <p className="text-[0.8125rem] font-bold text-white/70 uppercase tracking-wide leading-tight">{item.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                 </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Interactive Mouse Hint */}
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className={`absolute bottom-12 hidden lg:flex flex-col items-center gap-4 opacity-30 group ${isAr ? 'left-12' : 'right-12'}`}
+        >
+           <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white vertical-text uppercase">{t('product_detail.scroll_down', { defaultValue: 'Scroll to Explore' })}</span>
+           <MousePointer2 size={16} className="text-white" />
+        </motion.div>
+      </section>
+
+      {/* ─── Product Definition — AI-extractable prose & specs ─── */}
+      <section aria-label={`${title} product overview`} className="relative z-10 border-t border-white/[0.05]">
+        <article itemScope itemType="https://schema.org/Product">
+          <meta itemProp="name" content={title} />
+          <meta itemProp="brand" content="Trilogy Supplies Commercial Agencies Trading LLC" />
+
+          <div className="max-w-[1400px] mx-auto">
+            {/* Section identifier */}
+            <div className={`flex items-baseline justify-between px-6 py-4 border-b border-white/[0.04] ${isAr ? 'flex-row-reverse' : ''}`}>
+              <span className="text-[0.6125rem] font-black uppercase tracking-[0.5em] text-gold-400/40">Product Overview</span>
+              <span className="text-[0.5875rem] font-mono text-white/15 uppercase tracking-widest hidden md:block">{productId?.toUpperCase()} / SPEC-SHEET</span>
+            </div>
+
+            {/* Two-column: description + spec rows */}
+            <div className="grid lg:grid-cols-5 divide-y lg:divide-y-0 divide-white/[0.04]">
+              <div className={`lg:col-span-2 px-6 py-10 ${isAr ? 'lg:border-l border-white/[0.04] lg:order-2' : 'lg:border-r border-white/[0.04]'}`}>
+                <p className={`text-white/45 text-[0.9375rem] leading-[1.75] max-w-[55ch] font-body ${isAr ? 'text-right' : ''}`} itemProp="description">
+                  {description}
+                </p>
+              </div>
+
+              <dl className={`lg:col-span-3 ${isAr ? 'lg:order-1' : ''}`}>
+                {[
+                  { label: 'Origin', abbr: undefined as string | undefined, value: meta.origin.join(', ') },
+                  { label: 'Minimum Order', abbr: undefined, value: meta.minOrder },
+                  { label: 'Lead Time', abbr: undefined, value: meta.leadTime },
+                  { label: 'Incoterms', abbr: 'International Commercial Terms', value: meta.incoterms.join(', ') },
+                  { label: 'Inspection', abbr: undefined, value: meta.inspection },
+                  { label: 'Sector', abbr: undefined, value: meta.sector },
+                ].map(({ label, abbr: abbrTitle, value }) => (
+                  <div
+                    key={label}
+                    className={`flex items-baseline justify-between gap-8 px-6 py-4 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.012] transition-colors group cursor-default ${isAr ? 'flex-row-reverse' : ''}`}
+                  >
+                    <dt className="text-[0.5875rem] font-black uppercase tracking-[0.4em] text-white/30 group-hover:text-white/45 transition-colors shrink-0">
+                      {abbrTitle ? <abbr title={abbrTitle} className="no-underline">{label}</abbr> : label}
+                    </dt>
+                    <dd className={`text-[0.8125rem] font-semibold text-white/60 uppercase tracking-wide leading-tight group-hover:text-white/80 transition-colors ${isAr ? 'text-left' : 'text-right'}`}>
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      {/* ─── Fertilizers Photo Gallery ────── */}
+      {productId === 'fertilizers' && meta?.images && meta.images.length > 0 && (
+        <PozzolanaGallery images={meta.images} title="Fertilizers Gallery" />
+      )}
+
+      {/* ─── Pozzolana Photo Gallery ────── */}
+      {productId === 'construction' && meta?.images && meta.images.length > 0 && (
+        <PozzolanaGallery images={meta.images} />
+      )}
+
+      {/* ─── SRF Photo Gallery ────── */}
+      {productId === 'srf' && meta?.images && meta.images.length > 0 && (
+        <PozzolanaGallery images={meta.images} title="SRF / RDF Gallery" />
+      )}
+
+      {/* ─── Metals Photo Gallery ────── */}
+      {productId === 'metals' && meta?.images && meta.images.length > 0 && (
+        <PozzolanaGallery images={meta.images} title="Metals Gallery" />
+      )}
+
+      {/* ─── Sulphur Photo Gallery ────── */}
+      {productId === 'sulphur' && meta?.images && meta.images.length > 0 && (
+        <PozzolanaGallery images={meta.images} title="Sulphur Gallery" />
+      )}
+    </>
+  );
+}

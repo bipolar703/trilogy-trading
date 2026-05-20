@@ -1,0 +1,202 @@
+/**
+ * Sitemap generator — runs at build time (via `npm run sitemap` or as a `prebuild` hook).
+ *
+ * Reads blog posts from Firestore via the REST API (no SDK, plain fetch) and emits
+ * `public/sitemap.xml` containing both static routes and dynamic /blog/:slug entries.
+ *
+ * Falls back gracefully to a static-only sitemap when Firebase env vars are absent
+ * or the REST request fails — the build should never break because the network is down.
+ */
+
+import { promises as fs } from 'node:fs'
+import path from 'node:path'
+
+const BASE_URL = 'https://trilogytradingllc.com'
+const PROJECT_ROOT = path.resolve(process.cwd())
+const ENV_FILE = path.join(PROJECT_ROOT, '.env.local')
+const OUTPUT_PATH = path.join(PROJECT_ROOT, 'public', 'sitemap.xml')
+
+interface FirestoreField {
+  stringValue?: string
+  timestampValue?: string
+}
+
+interface FirestoreDocument {
+  name: string
+  fields?: Record<string, FirestoreField>
+}
+
+interface FirestoreListResponse {
+  documents?: FirestoreDocument[]
+}
+
+interface BlogEntry {
+  slug: string
+  publishedAt: string // ISO date string
+}
+
+interface SitemapEntry {
+  loc: string
+  lastmod: string
+  changefreq: string
+  priority: string
+}
+
+/**
+ * Parse a `KEY=VALUE` style env file. Comment lines (starting with `#`) and
+ * blank lines are skipped. Quoted values are unwrapped. Missing file → {}.
+ */
+async function readEnvFile(filePath: string): Promise<Record<string, string>> {
+  let raw: string
+  try {
+    raw = await fs.readFile(filePath, 'utf8')
+  } catch {
+    return {}
+  }
+
+  const result: Record<string, string> = {}
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (!trimmed || trimmed.startsWith('#')) continue
+    const eq = trimmed.indexOf('=')
+    if (eq === -1) continue
+    const key = trimmed.slice(0, eq).trim()
+    let value = trimmed.slice(eq + 1).trim()
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1)
+    }
+    if (key) result[key] = value
+  }
+  return result
+}
+
+/**
+ * Fetch published blog post slugs + publishedAt timestamps via the Firestore REST API.
+ * Returns an empty array on any failure (logged) so the build proceeds with static-only.
+ */
+async function fetchBlogEntries(projectId: string, apiKey: string): Promise<BlogEntry[]> {
+  const url =
+    `https://firestore.googleapis.com/v1/projects/${projectId}` +
+    `/databases/(default)/documents/blogPosts` +
+    `?key=${apiKey}&pageSize=100`
+
+  try {
+    const res = await fetch(url)
+    if (!res.ok) {
+      const text = await res.text()
+      console.warn(`[sitemap] Firestore REST returned ${res.status}: ${text}`)
+      return []
+    }
+    const data = (await res.json()) as FirestoreListResponse
+    const docs = data.documents ?? []
+    const entries: BlogEntry[] = []
+    for (const doc of docs) {
+      const slug = doc.fields?.slug?.stringValue
+      const publishedAt = doc.fields?.publishedAt?.timestampValue
+      if (slug) {
+        entries.push({
+          slug,
+          publishedAt: publishedAt ?? new Date().toISOString(),
+        })
+      }
+    }
+    return entries
+  } catch (err) {
+    console.warn('[sitemap] Failed to fetch Firestore blog posts:', err)
+    return []
+  }
+}
+
+function todayIso(): string {
+  return new Date().toISOString().slice(0, 10)
+}
+
+function buildSitemapEntries(blogEntries: BlogEntry[]): SitemapEntry[] {
+  const today = todayIso()
+  const staticDefault: { path: string; changefreq: string; priority: string }[] = [
+    { path: '/',                       changefreq: 'daily',   priority: '1.0' },
+    { path: '/products',               changefreq: 'monthly', priority: '0.8' },
+    { path: '/products/fertilizers',   changefreq: 'monthly', priority: '0.8' },
+    { path: '/products/metals',        changefreq: 'monthly', priority: '0.8' },
+    { path: '/products/construction',  changefreq: 'monthly', priority: '0.7' },
+    { path: '/products/energy',        changefreq: 'monthly', priority: '0.7' },
+    { path: '/products/srf',           changefreq: 'monthly', priority: '0.7' },
+    { path: '/products/sulphur',       changefreq: 'monthly', priority: '0.7' },
+    { path: '/services',               changefreq: 'monthly', priority: '0.8' },
+    { path: '/projects',               changefreq: 'monthly', priority: '0.8' },
+    { path: '/markets',                changefreq: 'monthly', priority: '0.7' },
+    { path: '/about',                  changefreq: 'monthly', priority: '0.7' },
+    { path: '/contact',                changefreq: 'monthly', priority: '0.7' },
+    { path: '/blog',                   changefreq: 'weekly',  priority: '0.9' },
+  ]
+
+  const entries: SitemapEntry[] = staticDefault.map((s) => ({
+    loc: `${BASE_URL}${s.path}`,
+    lastmod: today,
+    changefreq: s.changefreq,
+    priority: s.priority,
+  }))
+
+  for (const post of blogEntries) {
+    entries.push({
+      loc: `${BASE_URL}/blog/${post.slug}`,
+      lastmod: post.publishedAt.slice(0, 10),
+      changefreq: 'monthly',
+      priority: '0.8',
+    })
+  }
+
+  return entries
+}
+
+function renderSitemap(entries: SitemapEntry[]): string {
+  const lines: string[] = []
+  lines.push('<?xml version="1.0" encoding="UTF-8"?>')
+  lines.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+  for (const e of entries) {
+    lines.push('  <url>')
+    lines.push(`    <loc>${e.loc}</loc>`)
+    lines.push(`    <lastmod>${e.lastmod}</lastmod>`)
+    lines.push(`    <changefreq>${e.changefreq}</changefreq>`)
+    lines.push(`    <priority>${e.priority}</priority>`)
+    lines.push('  </url>')
+  }
+  lines.push('</urlset>')
+  lines.push('')
+  return lines.join('\n')
+}
+
+async function main(): Promise<void> {
+  const fileEnv = await readEnvFile(ENV_FILE)
+  const projectId = process.env.VITE_FIREBASE_PROJECT_ID ?? fileEnv.VITE_FIREBASE_PROJECT_ID
+  const apiKey = process.env.VITE_FIREBASE_API_KEY ?? fileEnv.VITE_FIREBASE_API_KEY
+
+  let blogEntries: BlogEntry[] = []
+  if (!projectId || !apiKey) {
+    console.warn(
+      '[sitemap] VITE_FIREBASE_PROJECT_ID or VITE_FIREBASE_API_KEY not set — emitting static-only sitemap.',
+    )
+  } else {
+    blogEntries = await fetchBlogEntries(projectId, apiKey)
+  }
+
+  const entries = buildSitemapEntries(blogEntries)
+  const xml = renderSitemap(entries)
+
+  await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true })
+  await fs.writeFile(OUTPUT_PATH, xml, 'utf8')
+
+  console.log(
+    `[sitemap] Wrote ${entries.length} URLs (${blogEntries.length} blog post${
+      blogEntries.length === 1 ? '' : 's'
+    }) to ${OUTPUT_PATH}`,
+  )
+}
+
+main().catch((err) => {
+  console.error('[sitemap] Fatal error:', err)
+  process.exit(1)
+})

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -15,66 +15,113 @@ export default function Navbar() {
   const { i18n, t } = useTranslation()
   const isAr = i18n.language === 'ar'
   const toggleLang = () => i18n.changeLanguage(isAr ? 'en' : 'ar')
+  const hamburgerRef = useRef<HTMLButtonElement>(null)
+  const drawerRef = useRef<HTMLDivElement>(null)
 
-  // Map siteData href keys to translation keys
+  const closeMenu = useCallback(() => {
+    setOpen(false)
+    hamburgerRef.current?.focus()
+  }, [])
+
   const NAV_KEYS: Record<string, string> = {
-    '/':         'nav.home',
-    '/products': 'nav.products',
-    '/services': 'nav.services',
-    '/markets':  'nav.markets',
-    '/about':    'nav.about',
-    '/contact':  'nav.contact',
-    '/track':    'nav.track',
+    '/':          'nav.home',
+    '/products':  'nav.products',
+    '/services':  'nav.services',
+    '/projects':  'nav.projects',
+    '/markets':   'nav.markets',
+    '/about':     'nav.about',
+    '/contact':   'nav.contact',
+    '/track':     'nav.track',
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 20)
+        ticking = false
+      })
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => { setOpen(false) }, [pathname])
 
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { closeMenu(); return }
+      if (e.key !== 'Tab') return
+      const drawer = drawerRef.current
+      if (!drawer) return
+      const focusable = Array.from(
+        drawer.querySelectorAll<HTMLElement>('a[href], button, [tabindex]:not([tabindex="-1"])')
+      ).filter(el => !el.closest('[hidden]'))
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus() }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus() }
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, closeMenu])
+
   return (
     <header className="fixed top-0 inset-x-0 z-[60] pointer-events-none">
-      <div className="pointer-events-auto">
+      <div className="pointer-events-auto min-h-[40px]">
         <LiveTicker />
       </div>
-      
+
+      {/* transition would animate backdrop-filter as it appears, forcing the
+          browser to recomposite every frame for 700 ms after crossing 20 px of
+          scroll. Scoping to the specific properties that actually change keeps
+          the GPU out of it until backdrop-blur is fully settled. */}
       <nav
-        className={`pointer-events-auto transition-all duration-700 w-full left-0 right-0 ${
+        className={`pointer-events-auto transition-[background-color,border-color,padding,box-shadow] duration-500 w-full left-0 right-0 ${
           scrolled
-            ? 'glass-premium py-2 shadow-2xl saturate-[1.8] border-b border-white/[0.08]'
+            ? 'bg-navy-950/95 backdrop-blur-xl border-b border-white/[0.05] py-2 shadow-2xl'
             : 'bg-transparent py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 md:h-20">
+          <div className="flex items-center justify-between h-14 md:h-16">
+
             {/* Logo */}
-            <Link to="/" className="flex items-center shrink-0 pr-4" aria-label="Trilogy Trading Home">
-              <Logo height={64} />
+            <Link to="/" className="flex items-center shrink-0" aria-label="Trilogy Trading Home">
+              <Logo height={72} />
             </Link>
 
-            {/* Desktop links + Actions */}
-            <div className="hidden md:flex items-center gap-8">
-              <ul className="flex items-center gap-1">
+            {/* Thin vertical separator after logo */}
+            <div className="hidden md:block w-px h-5 bg-white/[0.06] mx-6 shrink-0" />
+
+            {/* Desktop links */}
+            <div className="hidden md:flex items-center flex-1 gap-0">
+              <ul className="flex items-center">
                 {NAV_LINKS.map((link) => {
                   const isActive = pathname === link.href
                   return (
-                    <li key={link.href} className="relative z-10">
+                    <li key={link.href} className="relative">
                       <Link
                         to={link.href}
-                        className={`relative px-4 py-2 block rounded-lg text-sm font-medium transition-colors duration-200 ${
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`relative px-4 py-2 pb-3 block text-xs font-black uppercase tracking-[0.3em] transition-colors duration-200 ${
                           isActive
                             ? 'text-gold-400'
-                            : 'text-white/70 hover:text-white hover:bg-white/5'
+                            : 'text-white/40 hover:text-white/80'
                         }`}
                       >
                         {t(NAV_KEYS[link.href] ?? link.href, link.label)}
                         {isActive && (
                           <motion.div
                             layoutId="navbar-indicator"
-                            className="absolute inset-0 bg-gold-400/10 rounded-lg -z-10 border border-gold-500/20 shadow-[0_0_15px_rgba(212,175,55,0.1)]"
+                            className="absolute bottom-0 left-0 right-0 h-px bg-gold-400"
                             transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                           />
                         )}
@@ -84,51 +131,68 @@ export default function Navbar() {
                 })}
               </ul>
 
-              {/* Track Live link — desktop only, beside nav */}
+              {/* Track Live link — desktop only */}
               <Link
                 to="/track"
-                className={`relative flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                  pathname === '/track' ? 'text-gold-400' : 'text-white/50 hover:text-white/80'
+                aria-current={pathname === '/track' ? 'page' : undefined}
+                className={`relative flex items-center gap-2 px-4 py-2 pb-3 text-xs font-black uppercase tracking-[0.3em] transition-colors duration-200 ${
+                  pathname === '/track'
+                    ? 'text-gold-400'
+                    : 'text-emerald-400/50 hover:text-emerald-400/80'
                 }`}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.8)] animate-pulse" />
-                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Track</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                <span>{t(NAV_KEYS['/track'] ?? '/track', 'Track')}</span>
+                {pathname === '/track' && (
+                  <motion.div
+                    layoutId="track-indicator"
+                    className="absolute bottom-0 left-0 right-0 h-px bg-gold-400"
+                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                  />
+                )}
               </Link>
+            </div>
 
-              <div className="flex items-center gap-6 pl-6 border-l border-white/10">
-                 {/* Language Toggle */}
-                <MagneticButton>
-                  <button
-                    onClick={toggleLang}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 hover:border-gold-500/30 bg-white/[0.03] hover:bg-gold-500/[0.05] transition-all group"
-                    aria-label="Toggle language"
-                  >
-                    <span className="text-[10px] font-black uppercase tracking-widest text-white/50 group-hover:text-gold-400 transition-colors">
-                      {isAr ? 'EN' : 'AR'}
-                    </span>
-                  </button>
-                </MagneticButton>
+            {/* Right-side actions */}
+            <div className="hidden md:flex items-center gap-4 pl-6 border-l border-white/[0.06] rtl:pl-0 rtl:pr-6 rtl:border-l-0 rtl:border-r rtl:border-r-white/[0.06]">
+              {/* Language Toggle */}
+              <MagneticButton>
+                <button
+                  onClick={toggleLang}
+                  className="text-[0.6875rem] font-black tracking-[0.3em] uppercase border border-white/[0.08] px-3 py-1.5 rounded-lg text-white/50 hover:text-white/80 hover:border-gold-400/40 transition"
+                  aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
+                >
+                  {isAr ? 'EN' : 'AR'}
+                </button>
+              </MagneticButton>
 
-                {/* CTA */}
-                <MagneticButton>
-                  <Link
-                    to="/contact"
-                    className="btn-primary flex items-center gap-3 px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] border border-white/10 hover:border-gold-500/30 shadow-none transition-all group"
-                  >
-                    {t('nav.cta')}
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </MagneticButton>
-              </div>
+              {/* CTA */}
+              <MagneticButton>
+                <Link
+                  to="/contact"
+                  className="group relative flex items-center gap-2 text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] px-6 py-2.5 rounded-full overflow-hidden transition duration-500 hover:scale-[1.05] active:scale-[0.97] rtl:flex-row-reverse"
+                  style={{
+                    background: 'linear-gradient(135deg,#d4af37 0%,#f0d060 50%,#c9a227 100%)',
+                    boxShadow: '0 0 0 1px var(--gold-20), 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',
+                  }}
+                >
+                  <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                  {t('nav.cta')}
+                  <ArrowRight size={12} className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
+                </Link>
+              </MagneticButton>
             </div>
 
             {/* Mobile hamburger */}
             <button
-              className="md:hidden p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+              ref={hamburgerRef}
+              className="md:hidden p-2 rounded-lg text-white/50 hover:text-white/90 hover:bg-white/[0.04] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 min-h-[44px] min-w-[44px] flex items-center justify-center"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
             >
-              {open ? <X size={22} /> : <Menu size={22} />}
+              {open ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
@@ -137,46 +201,79 @@ export default function Navbar() {
         <AnimatePresence>
           {open && (
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="md:hidden overflow-hidden glass-premium saturate-[1.8] border-t border-white/5 origin-top"
+              id="mobile-menu"
+              ref={drawerRef}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              // Solid bg — drawer is 98 % opaque so backdrop-blur blurs 2 % of
+              // the content behind it. The visual effect is invisible but the
+              // GPU layer it creates is real. Use opaque navy instead.
+              className="md:hidden bg-navy-950 border-t border-white/[0.05]"
             >
-              <ul className="px-4 py-4 space-y-1">
+              <ul className="px-4 py-5 space-y-0.5">
                 {NAV_LINKS.map((link) => {
                   const isActive = pathname === link.href
                   return (
                     <li key={link.href}>
                       <Link
                         to={link.href}
-                        className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`flex items-center justify-between min-h-[44px] text-xs font-black uppercase tracking-[0.3em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rounded-lg px-2 ${
                           isActive
-                            ? 'text-gold-400 bg-gold-400/10 border border-gold-500/10'
-                            : 'text-white/70 hover:text-white hover:bg-white/5'
+                            ? 'text-gold-400'
+                            : 'text-white/40 hover:text-white/80'
                         }`}
                       >
                         {t(NAV_KEYS[link.href] ?? link.href, link.label)}
+                        {isActive && <span className="w-1 h-1 rounded-full bg-gold-400 shrink-0" />}
                       </Link>
                     </li>
                   )
                 })}
-                <li>
-                  <button
-                    onClick={toggleLang}
-                    className="w-full flex items-center justify-center gap-1.5 px-4 py-3 rounded-lg border border-white/10 hover:border-gold-500/30 bg-white/[0.03] hover:bg-gold-500/[0.05] transition-all mt-1"
-                    aria-label="Toggle language"
-                  >
-                    <span className="text-[10px] font-black uppercase tracking-widest text-white/50">
-                      {isAr ? 'EN' : 'AR'}
-                    </span>
-                  </button>
-                </li>
+
+                {/* Track Live — mobile */}
                 <li>
                   <Link
-                    to="/contact"
-                    className="btn-primary block text-center px-4 py-4 rounded-xl mt-4 text-[10px] uppercase font-black tracking-widest border border-white/10 shadow-none"
+                    to="/track"
+                    aria-current={pathname === '/track' ? 'page' : undefined}
+                    className={`flex items-center justify-between gap-2 min-h-[44px] text-xs font-black uppercase tracking-[0.3em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rounded-lg px-2 ${
+                      pathname === '/track'
+                        ? 'text-gold-400'
+                        : 'text-emerald-400/50 hover:text-emerald-400/80'
+                    }`}
                   >
+                    <span className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                      {t(NAV_KEYS['/track'] ?? '/track', 'Track')}
+                    </span>
+                    {pathname === '/track' && <span className="w-1 h-1 rounded-full bg-gold-400 shrink-0" />}
+                  </Link>
+                </li>
+
+                <li className="pt-4 border-t border-white/[0.05]">
+                  <button
+                    onClick={toggleLang}
+                    className="w-full min-h-[44px] text-[0.6875rem] font-black tracking-[0.3em] uppercase border border-white/[0.08] px-4 py-3 rounded-lg text-white/50 hover:text-white/80 hover:border-gold-400/40 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60"
+                    aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
+                  >
+                    {isAr ? 'EN' : 'AR'}
+                  </button>
+                </li>
+
+                <li className="pt-2">
+                  <Link
+                    to="/contact"
+                    className="group relative flex items-center justify-center gap-2 min-h-[44px] text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] px-4 py-3.5 rounded-full overflow-hidden transition duration-500 active:scale-[0.97] w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rtl:flex-row-reverse"
+                    style={{
+                      background: 'linear-gradient(135deg,#d4af37 0%,#f0d060 50%,#c9a227 100%)',
+                      boxShadow: '0 0 0 1px var(--gold-20), 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',
+                    }}
+                  >
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                     {t('nav.cta')}
+                    <ArrowRight size={12} className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                 </li>
               </ul>

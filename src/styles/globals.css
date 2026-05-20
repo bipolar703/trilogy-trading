@@ -1,6 +1,5 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -26,9 +25,53 @@
   --shadow-gold-sm: 0 4px 12px rgba(212, 175, 55, 0.15);
   --shadow-gold-lg: 0 20px 40px rgba(212, 175, 55, 0.2);
 
-  --font-display: 'Playfair Display', Georgia, serif;
+  /* Gold alpha variants — preferred over inline rgba(212,175,55,X) */
+  --gold-03: rgba(212, 175, 55, 0.03);
+  --gold-04: rgba(212, 175, 55, 0.04);
+  --gold-05: rgba(212, 175, 55, 0.05);
+  --gold-06: rgba(212, 175, 55, 0.06);
+  --gold-07: rgba(212, 175, 55, 0.07);
+  --gold-08: rgba(212, 175, 55, 0.08);
+  --gold-10: rgba(212, 175, 55, 0.10);
+  --gold-12: rgba(212, 175, 55, 0.12);
+  --gold-15: rgba(212, 175, 55, 0.15);
+  --gold-20: rgba(212, 175, 55, 0.20);
+  --gold-22: rgba(212, 175, 55, 0.22);
+  --gold-25: rgba(212, 175, 55, 0.25);
+  --gold-30: rgba(212, 175, 55, 0.30);
+  --gold-35: rgba(212, 175, 55, 0.35);
+  --gold-40: rgba(212, 175, 55, 0.40);
+  --gold-45: rgba(212, 175, 55, 0.45);
+  --gold-50: rgba(212, 175, 55, 0.50);
+  --gold-60: rgba(212, 175, 55, 0.60);
+  --gold-70: rgba(212, 175, 55, 0.70);
+  --gold-80: rgba(212, 175, 55, 0.80);
+  --gold-90: rgba(212, 175, 55, 0.90);
+
+  --font-display: 'Bodoni Moda', Georgia, serif;
   --font-body: 'Source Sans 3', sans-serif;
+
+  /* Ticker status colors — referenced by PriceTicker and other live-data components */
+  --tick-up:      #22c55e;
+  --tick-dn:      #ff5555;
+  --tick-neutral: #6b7280;
+
+  /* Ticker chrome — used exclusively by PriceTicker */
+  --tick-bg:     #080e1c;
+  --tick-border: rgba(212, 175, 55, 0.18);
+  --tick-label:  #94a3b8;
+  --tick-price:  #e2e8f0;
+  --tick-live:   #f59e0b;
+  --tick-font:   ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Accent palette tokens — used by LogisticsPath and other non-gold accents */
+  --color-blue-400:    #60a5fa;
+  --color-emerald-400: #34d399;
+  --color-violet-400:  #a78bfa;
+  --color-pink-400:    #f472b6;
+  --color-orange-400:  #fb923c;
 }
+
 
 /* ─── Base ───────────────────────────────────────────────── */
 *,
@@ -42,6 +85,14 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   scrollbar-gutter: stable;
+  /* Prevent iOS Safari from auto-scaling text on rotation — eliminates CLS */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Snap smooth scroll back to instant for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
@@ -58,6 +109,22 @@ body {
 ::selection {
   background-color: rgba(212, 175, 55, 0.4);
   color: #ffffff;
+}
+
+/* ─── Global typography defaults ─────────────────────────── */
+p {
+  text-wrap: pretty;
+}
+
+blockquote {
+  text-wrap: pretty;
+}
+
+/* Enable ligatures and kerning on display / serif text */
+h1, h2, h3, h4, h5, h6,
+.font-display, .font-serif {
+  font-feature-settings: 'liga' 1, 'kern' 1;
+  font-kerning: normal;
 }
 
 /* ─── Typography helpers ─────────────────────────────────── */
@@ -85,26 +152,9 @@ body {
   text-wrap: pretty;
 }
 
-.gradient-text-gold {
-  background: var(--gradient-gold-shine);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: #d4af37; /* Fallback color for visibility */
-  -webkit-text-fill-color: transparent;
-  animation: shine 8s linear infinite;
-}
 
 .bg-radial-gradient {
   background: radial-gradient(circle at center, var(--tw-gradient-from) 0%, var(--tw-gradient-to) 100%);
-}
-
-.glass-premium {
-  background: rgba(5, 7, 10, 0.6);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
 }
 
 .noise-overlay {
@@ -146,6 +196,11 @@ body {
   }
 }
 
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 /* ─── Animated header background ─────────────────────────── */
 .header-bg {
   background:
@@ -182,7 +237,7 @@ body {
 
 /* ─── Card effects ───────────────────────────────────────── */
 .card-gold-hover {
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
   border: 1px solid transparent;
   position: relative;
   overflow: hidden;
@@ -192,15 +247,16 @@ body {
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.08), transparent);
-  transition: left 0.5s ease;
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
 }
 
 .card-gold-hover:hover::before {
-  left: 100%;
+  transform: translateX(100%);
 }
 
 .card-gold-hover:hover {
@@ -214,7 +270,7 @@ body {
   background: var(--gradient-gold);
   color: #fff;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease;
   position: relative;
   overflow: hidden;
 }
@@ -223,15 +279,16 @@ body {
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.5s ease;
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
 }
 
 .btn-primary:hover::before {
-  left: 100%;
+  transform: translateX(100%);
 }
 
 .btn-primary:hover {
@@ -245,7 +302,7 @@ body {
   color: var(--color-gold-400);
   background: transparent;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .btn-secondary:hover {
@@ -266,10 +323,15 @@ body {
   background: linear-gradient(180deg, #d4af37, #b8860b);
   border: 3px solid #050d1a;
   border-radius: 10px;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #f2ea79, #d4af37);
+}
+
+/* ─── Reduced motion — disable CSS pulse globally ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse { animation: none; }
 }
 
 /* ─── Focus ring ─────────────────────────────────────────── */
@@ -327,6 +389,8 @@ body {
 .delay-300 { animation-delay: 300ms; }
 .delay-400 { animation-delay: 400ms; }
 .delay-500 { animation-delay: 500ms; }
+
+
 .delay-600 { animation-delay: 600ms; }
 
 /* ─── Ticker animation ───────────────────────────────────── */
@@ -341,6 +405,12 @@ body {
 }
 .animate-ticker:hover {
   animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* ─── Trade route dash animation ────────────────────────── */
@@ -370,6 +440,56 @@ body {
 .animate-scroll-right:hover {
   animation-play-state: paused;
 }
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-left,
+  .animate-scroll-right { animation: none; }
+}
+
+/* ─── Premium shimmer (loading states) ──────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 0%,
+    rgba(255,255,255,0.09) 40%,
+    rgba(255,255,255,0.03) 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ─── Shake (form validation error) ─────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-6px); }
+  30%       { transform: translateX(6px); }
+  45%       { transform: translateX(-4px); }
+  60%       { transform: translateX(4px); }
+  75%       { transform: translateX(-2px); }
+  90%       { transform: translateX(2px); }
+}
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ─── Gold shimmer (primary CTA buttons) ────────────────── */
+@keyframes gold-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.btn-gold-shimmer {
+  background-image: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(212, 175, 55, 0.18) 50%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  animation: gold-shimmer 3s ease-in-out infinite;
+}
 
 /* ════════════════════════════════════════════════════════════
    RTL / ARABIC — Comprehensive Layout Support
@@ -387,7 +507,7 @@ body {
 [dir='rtl'] code,
 [dir='rtl'] pre,
 [dir='rtl'] .tabular-nums {
-  font-family: 'JetBrains Mono', 'Courier New', monospace !important;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace !important;
   direction: ltr;
   unicode-bidi: embed;
 }
@@ -533,85 +653,105 @@ body {
   font-weight: 800;
 }
 
+/* ── 17. Scrollbar gutter ────────────────────────────────────── */
+[dir='rtl'] {
+  scrollbar-gutter: stable both-edges;
+}
+
+/* ── 18. Generic flip class for arrow/chevron elements ──────── */
+[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+  display: inline-block;
+}
+
+/* ── 19. Ticker scrolls right-to-left ───────────────────────── */
+[dir='rtl'] .ticker-inner {
+  animation-direction: reverse;
+}
+
+/* ── 20. Border utilities — swap left/right ─────────────────── */
+[dir='rtl'] .border-l   { border-left: none;  border-right-width: 1px; }
+[dir='rtl'] .border-r   { border-right: none; border-left-width: 1px; }
+[dir='rtl'] .border-l-2 { border-left: none;  border-right-width: 2px; }
+[dir='rtl'] .rounded-l-xl { border-radius: 0 0.75rem 0.75rem 0; }
+[dir='rtl'] .rounded-r-xl { border-radius: 0.75rem 0 0 0.75rem; }
+
+/* ── 21. Preserve LTR utility class ─────────────────────────── */
+[dir='rtl'] .ltr-keep {
+  direction: ltr;
+  unicode-bidi: embed;
+  text-align: left;
+}
+
+/* ── 22. Input placeholder alignment ────────────────────────── */
+[dir='rtl'] input::placeholder,
+[dir='rtl'] textarea::placeholder {
+  text-align: right;
+}
+
+/* ── 23. Slightly larger body text for Arabic readability ───── */
+[dir='rtl'] p,
+[dir='rtl'] li {
+  font-size: 1.0125em;
+}
+
 @layer base {
   .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-heading: 'Bodoni Moda', Georgia, serif;
+    --font-sans: 'Source Sans 3', sans-serif;
   }
-  :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-  }
+  /* ── Trilogy Navy/Gold theme override for shadcn tokens ── */
+  :root,
   .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: 215 47% 5%;        /* #050d1a navy-950 */
+    --foreground: 210 40% 92%;       /* soft white */
+    --card: 217 46% 8%;              /* #0a1222 */
+    --card-foreground: 210 40% 92%;
+    --popover: 217 46% 8%;
+    --popover-foreground: 210 40% 92%;
+    --primary: 43 62% 52%;           /* #d4af37 gold-400 */
+    --primary-foreground: 215 47% 5%;
+    --secondary: 217 40% 13%;        /* navy card bg */
+    --secondary-foreground: 210 40% 80%;
+    --muted: 217 40% 10%;
+    --muted-foreground: 210 20% 45%;
+    --accent: 43 62% 52%;            /* gold accent */
+    --accent-foreground: 215 47% 5%;
+    --destructive: 0 72% 51%;
+    --border: 210 20% 100% / 0.07;
+    --input: 210 20% 100% / 0.06;
+    --ring: 43 62% 52%;              /* gold focus ring */
+    --radius: 1rem;
   }
   * {
-    @apply border-border outline-ring/50;
+    border-color: rgba(255,255,255,0.07);
+    outline-color: rgba(212,175,55,0.5);
   }
-  body {
-    @apply bg-background text-foreground;
+}
+
+@media (pointer: coarse) {
+  /* Disable preserve-3d tilt on touch devices — no pointer to track */
+  * { transform-style: flat !important; }
+
+  /* Prevent pull-to-refresh overscroll bounce — PWA feels more native */
+  body { overscroll-behavior-y: contain; }
+
+  /* Eliminate the 300ms tap delay and disable double-tap-zoom on interactive
+     elements. Modern iOS no longer needs this for viewport-width pages, but
+     it remains necessary on some Android WebViews and older devices. */
+  a, button, [role="button"], [role="tab"], label, select {
+    touch-action: manipulation;
   }
-  html {
-    @apply font-sans;
-  }
+}
+
+/* ─── content-visibility — 2026 render deferral ──────────────
+   Apply to any section that sits below the fold. The browser skips
+   layout+paint for off-screen sections until they are near the viewport.
+   contain-intrinsic-block-size gives a rough height estimate so the
+   scrollbar thumb size stays accurate before the section is rendered.
+   The `auto` keyword caches the real size after first paint, so the
+   estimate only matters on the very first load. */
+.section-lazy {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 700px;
 }

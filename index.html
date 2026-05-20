@@ -3,34 +3,199 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport-fit=cover extends the canvas under iPhone notch/Dynamic Island -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Declare dark scheme early so browser paints dark scrollbars/UI before CSS loads -->
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#050d1a" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Trilogy Supplies" />
-    <meta name="robots" content="index,follow" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <title>Trilogy Supplies Commercial Agencies Trading LLC</title>
-    <meta name="description" content="Connecting MENA buyers with world-class suppliers of fertilizers, metals, energy products, and construction materials." />
+    <meta name="description" content="Trilogy Supplies Commercial Agencies Trading LLC is a Jordan-based B2B commodity trader founded in 2009, supplying phosphate fertilizers, steel, energy products, and construction materials to buyers across 11 MENA countries. ISO 9001:2015 certified, SGS and Intertek inspected, with 500+ completed contracts." />
     <!-- Open Graph -->
-    <meta property="og:title" content="Trilogy Supplies Commercial Agencies Trading LLC — Trusted B2B Commodity Trading for MENA Markets" />
-    <meta property="og:description" content="Connecting MENA buyers with world-class suppliers of fertilizers, metals, energy products, and construction materials." />
+    <meta property="og:title" content="Trilogy Supplies Commercial Agencies Trading LLC — B2B Commodity Trading for MENA Markets Since 2009" />
+    <meta property="og:description" content="Jordan-based B2B commodity trader founded 2009. Supplying fertilizers, metals, energy, and construction materials to buyers across 11 MENA countries. ISO 9001:2015 certified. 500+ contracts delivered." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Trilogy Supplies Commercial Agencies Trading LLC" />
+    <meta property="og:url" content="https://trilogytradingllc.com/" />
+    <meta property="og:image" content="https://trilogytradingllc.com/hero/ship-side.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trilogy Trading LLC — B2B Commodity Trading MENA" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_JO" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Trilogy Supplies Commercial Agencies Trading LLC" />
     <meta name="twitter:description" content="Trusted B2B Commodity Trading for MENA Markets" />
-    <!-- Google Fonts: Playfair Display + Source Sans 3 + Cairo (Arabic) -->
+    <meta name="twitter:image" content="https://trilogytradingllc.com/hero/ship-side.webp" />
+    <meta name="twitter:image:alt" content="Trilogy Trading LLC — B2B Commodity Trading MENA" />
+    <!-- Keywords -->
+    <meta name="keywords" content="commodity trading, MENA, fertilizers, urea, DAP, metals, steel, construction materials, energy products, SRF, sulphur, Jordan, B2B trading, Incoterms 2020, letter of credit, trade finance" />
+    <!-- GEO meta -->
+    <meta name="geo.region" content="JO-AM" />
+    <meta name="geo.placename" content="Amman, Jordan" />
+    <meta name="geo.position" content="31.9665;35.8695" />
+    <meta name="ICBM" content="31.9665, 35.8695" />
+    <!-- AI content discovery -->
+    <link rel="alternate" type="text/plain" title="LLMs.txt — AI content index" href="/llms.txt" />
+    <!-- Canonical + hreflang — static so bots see them without JS execution -->
+    <link rel="canonical" href="https://trilogytradingllc.com/" />
+    <link rel="alternate" hreflang="en" href="https://trilogytradingllc.com/" />
+    <link rel="alternate" hreflang="ar" href="https://trilogytradingllc.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://trilogytradingllc.com/" />
+    <!-- Google Tag Manager (deferred — does not block parsing) -->
+    <script>window.dataLayer=window.dataLayer||[];</script>
+    <!-- Google Fonts: Playfair Display + Source Sans 3 + JetBrains Mono + Noto Sans Arabic + Cairo (Arabic/RTL) -->
+    <!-- Preload first hero image for LCP -->
+    <link rel="preload" as="image" href="/hero/ship-side.webp" fetchpriority="high" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700&family=Source+Sans+3:wght@300;400;600;700&family=Noto+Sans+Arabic:wght@400;700&family=Cairo:wght@400;700&display=optional"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700&family=Source+Sans+3:wght@300;400;600;700&family=Noto+Sans+Arabic:wght@400;700&family=Cairo:wght@400;700&display=optional"
+      />
+    </noscript>
+    <!-- Organization Schema — static for AI crawler visibility (GPTBot, ClaudeBot, PerplexityBot) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://trilogytradingllc.com/#organization",
+      "name": "Trilogy Supplies Commercial Agencies Trading LLC",
+      "alternateName": "Trilogy Trading LLC",
+      "legalName": "Trilogy Supplies Commercial Agencies Trading LLC",
+      "url": "https://trilogytradingllc.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://trilogytradingllc.com/logo-en.png",
+        "width": 200,
+        "height": 60,
+        "caption": "Trilogy Trading LLC logo"
+      },
+      "image": "https://trilogytradingllc.com/hero/ship-side.webp",
+      "description": "B2B commodity trading company specializing in phosphates, fertilizers, metals, energy, agricultural goods, and petrochemicals serving MENA and global markets.",
+      "foundingDate": "2009",
+      "foundingLocation": { "@type": "Place", "name": "Amman, Jordan" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Wasfi Al Tal Street",
+        "addressLocality": "Amman",
+        "addressRegion": "Amman Governorate",
+        "addressCountry": "JO"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 31.9665,
+        "longitude": 35.8695
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+962796564791",
+        "contactType": "sales",
+        "email": "info@trilogytradingllc.com",
+        "availableLanguage": ["English", "Arabic", "Chinese"]
+      },
+      "telephone": "+962-79-656-4791",
+      "email": "info@trilogytradingllc.com",
+      "areaServed": ["Middle East", "North Africa", "Global"],
+      "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 10, "maxValue": 49 },
+      "knowsAbout": [
+        "Phosphate trading", "DAP fertilizer", "Rock phosphate",
+        "Commodity trading MENA", "Fertilizer supply chain",
+        "Pozzolana volcanic tuff", "B2B commodity procurement",
+        "Metals and Steel Trading", "Energy Products Trading",
+        "Solid Recovered Fuel (SRF)", "Elemental Sulphur",
+        "Trade Finance", "Letters of Credit", "Incoterms 2020"
+      ],
+      "naics": "424690",
+      "isicV4": "4620",
+      "slogan": "Trusted B2B Commodity Trading for MENA Markets",
+      "sameAs": []
+    }
+    </script>
+    <!-- WebSite schema — enables Sitelinks searchbox -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://trilogytradingllc.com/#website",
+      "name": "Trilogy Supplies Commercial Agencies Trading LLC",
+      "alternateName": "Trilogy Trading LLC",
+      "url": "https://trilogytradingllc.com",
+      "description": "B2B commodity trading platform connecting MENA buyers with verified global suppliers of phosphates, fertilizers, metals, energy products, and construction materials.",
+      "publisher": { "@id": "https://trilogytradingllc.com/#organization" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://trilogytradingllc.com/products?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <!-- LocalBusiness overlay — openingHours, priceRange, hasMap for Knowledge Panel -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["LocalBusiness", "Organization"],
+      "@id": "https://trilogytradingllc.com/#localbusiness",
+      "name": "Trilogy Supplies Commercial Agencies Trading LLC",
+      "image": "https://trilogytradingllc.com/hero/ship-side.webp",
+      "url": "https://trilogytradingllc.com",
+      "telephone": "+962-79-656-4791",
+      "email": "info@trilogytradingllc.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Wasfi Al Tal Street",
+        "addressLocality": "Amman",
+        "addressRegion": "Amman Governorate",
+        "addressCountry": "JO"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 31.9665,
+        "longitude": 35.8695
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        }
+      ],
+      "priceRange": "$$",
+      "currenciesAccepted": "USD, EUR, JOD",
+      "paymentAccepted": "Letter of Credit, Bank Transfer, Standby Letter of Credit",
+      "parentOrganization": { "@id": "https://trilogytradingllc.com/#organization" }
+    }
+    </script>
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPZC7VLS"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PPZC7VLS');</script>
+    <!-- End Google Tag Manager -->
   </body>
 </html>

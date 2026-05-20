@@ -305,37 +305,272 @@ export const CONSTRUCTION_DATASHEETS: Datasheet[] = [
 
 export const METALS_DATASHEETS: Datasheet[] = [
   {
-    id: 'steel-rebar',
-    title: 'Steel Rebar',
-    grade: 'ASTM A615 / BS4449',
-    hsCode: '7214.20',
-    source: 'Emirates Steel / Turkish Mills\nISO 9001 · 14001',
-    type: 'Construction Metal · حديد تسليح · 钢筋',
+    id: 'hot-rolled-coil',
+    title: 'Hot Rolled Coil, Sheet & Plate',
+    grade: 'Q235B / SS400 / A36 / S235JR',
+    hsCode: '7208.37 / 7208.51',
+    source: 'Certified Chinese Mills\nChuangyuan Investment (Singapore)\nISO 9001 · SGS Inspected',
+    type: 'Flat Steel · صلب مسطح · 热轧钢卷',
     description: {
-      en: 'High-yield strength deformed steel rebar for concrete reinforcement. Conforms to ASTM A615 Grade 60 and BS4449 Grade 500B specifications. Available in standard lengths of 12 meters, uniquely suited for heavy civil and commercial infrastructure projects.',
-      ar: 'حديد تسليح عالي المقاومة للخرسانة. يتوافق مع مواصفات ASTM A615 الدرجة 60 وBS4449 الدرجة 500B. متوفر بأطوال قياسية تبلغ 12 مترًا، ومناسب خصيصًا لمشاريع البنية التحتية المدنية والتجارية الثقيلة.',
-      zh: '用于混凝土加固的高屈服强度变形钢筋。符合ASTM A615 60级和BS4449 500B级规格。标准长度为12米，特别适合重型民用和商业基础设施项目。'
+      en: 'Full-width hot rolled coils, sheets, and plates — including teardrop (checkered) surface patterns — produced at certified Chinese integrated mills. Conforms to Q235B, SS400, A36, and S235JR structural steel grades. Dimensions: coil/sheet 0.8–25mm × 900–2000mm; plate 6–100mm × up to 4500mm width × 12000mm length. Suitable for structural fabrication, shipbuilding, machinery, and civil construction.',
+      ar: 'ملفات وصفائح وألواح فولاذية مدلفنة على الساخن — بما في ذلك الأسطح المُعلَّمة (ماسية) — من مصانع صينية متكاملة ومعتمدة. تتوافق مع درجات الصلب الإنشائي Q235B وSS400 وA36 وS235JR. المقاسات: ملفات/صفائح 0.8–25مم × 900–2000مم؛ ألواح 6–100مم × حتى 4500مم عرضاً × 12000مم طولاً.',
+      zh: '热轧卷板（含花纹板）来自经认证的中国一体化钢厂。符合Q235B、SS400、A36、S235JR结构钢等级。规格：卷/板0.8–25mm×900–2000mm；中厚板6–100mm×宽至4500mm×长至12000mm。'
     },
     physical: [
-      { label: 'Grade', value: 'Grade 60 / 500B' },
-      { label: 'Standard', value: 'ASTM A615 / BS 4449' },
-      { label: 'Length', value: '12 Meters (Standard)' },
-      { label: 'Diameters', value: '8mm to 40mm' },
-      { label: 'Appearance', value: 'Ribbed Surface' },
+      { label: 'Thickness Range (Coil/Sheet)', value: '0.8–25mm' },
+      { label: 'Width (Coil/Sheet)', value: '900–2000mm' },
+      { label: 'Thickness (Plate)', value: '6–100mm' },
+      { label: 'Width (Plate)', value: '1000–4500mm' },
+      { label: 'Length (Plate)', value: '2000–12000mm' },
+      { label: 'Surface', value: 'Mill Scale / Teardrop / Pickled' },
+      { label: 'HS Code', value: '7208.37 / 7208.51' }
+    ],
+    chemical: [
+      { parameter: { en: 'Carbon (C)', ar: 'كربون', zh: '碳' }, value: '0.20% Max' },
+      { parameter: { en: 'Manganese (Mn)', ar: 'منغنيز', zh: '锰' }, value: '0.30–0.70%' },
+      { parameter: { en: 'Silicon (Si)', ar: 'سيليكون', zh: '硅' }, value: '0.30% Max' },
+      { parameter: { en: 'Phosphorus (P)', ar: 'فوسفور', zh: '磷' }, value: '0.045% Max' },
+      { parameter: { en: 'Sulfur (S)', ar: 'كبريت', zh: '硫' }, value: '0.045% Max' },
+      { parameter: { en: 'Nitrogen (N)', ar: 'نيتروجين', zh: '氮' }, value: '0.008% Max' }
+    ],
+    screens: [
+      { size: 'Yield Strength', spec: '235 MPa Min' },
+      { size: 'Tensile Strength', spec: '370–500 MPa' },
+      { size: 'Elongation', spec: '26% Min' }
+    ]
+  },
+  {
+    id: 'cold-rolled-coil',
+    title: 'Cold Rolled Coil & Sheet',
+    grade: 'SPCC / DC01 / Q195–Q235',
+    hsCode: '7209.17 / 7209.18',
+    source: 'Certified Chinese Cold Rolling Mills\nChuangyuan Investment (Singapore)\nISO 9001 · SGS Inspected',
+    type: 'Flat Steel · صلب مدلفن بارد · 冷轧钢卷',
+    description: {
+      en: 'Precision cold rolled coils and sheets with tight dimensional tolerance and superior surface finish. Produced to SPCC (JIS G3141) and DC01 (EN 10130) commercial quality grades from Q195–Q235 base steel. Dimensions: 0.30–2.60mm × 800–1500mm. Widely used in automotive panels, home appliances, roofing substrates, and precision fabrication.',
+      ar: 'ملفات وصفائح مدلفنة على البارد بتفاوتات بعدية دقيقة وسطح ممتاز. تُنتج وفق درجات SPCC (JIS G3141) وDC01 (EN 10130). المقاسات: 0.30–2.60مم × 800–1500مم.',
+      zh: '精密冷轧卷板，尺寸公差严格，表面光洁。执行SPCC（JIS G3141）和DC01（EN 10130）商业级标准。规格：0.30–2.60mm×800–1500mm。'
+    },
+    physical: [
+      { label: 'Thickness', value: '0.30–2.60mm' },
+      { label: 'Width', value: '800–1500mm' },
+      { label: 'Coil Weight', value: '3–15 MT' },
+      { label: 'Surface', value: 'Bright Annealed / Skin-Passed' },
+      { label: 'Tolerance', value: '±0.01mm thickness' },
+      { label: 'HS Code', value: '7209.17 / 7209.18' }
+    ],
+    chemical: [
+      { parameter: { en: 'Carbon (C)', ar: 'كربون', zh: '碳' }, value: '0.12% Max' },
+      { parameter: { en: 'Manganese (Mn)', ar: 'منغنيز', zh: '锰' }, value: '0.60% Max' },
+      { parameter: { en: 'Phosphorus (P)', ar: 'فوسفور', zh: '磷' }, value: '0.045% Max' },
+      { parameter: { en: 'Sulfur (S)', ar: 'كبريت', zh: '硫' }, value: '0.045% Max' },
+      { parameter: { en: 'Silicon (Si)', ar: 'سيليكون', zh: '硅' }, value: '—' }
+    ],
+    screens: [
+      { size: 'Yield Strength', spec: '140–280 MPa' },
+      { size: 'Tensile Strength', spec: '270–410 MPa' },
+      { size: 'Elongation (A80)', spec: '28% Min' }
+    ]
+  },
+  {
+    id: 'galvanized-coil',
+    title: 'Galvanized / Aluzinc Coil & Sheet',
+    grade: 'DX51D+Z / SGCC / Aluzinc AZ150',
+    hsCode: '7210.49 / 7210.61',
+    source: 'Certified Chinese Galvanizing Lines\nChuangyuan Investment (Singapore)\nISO 9001 · SGS Inspected',
+    type: 'Coated Steel · صلب مجلفن · 镀锌钢卷',
+    description: {
+      en: 'Hot-dip galvanized and Aluzinc (55% Al-Zn alloy) coated steel coils and sheets offering superior corrosion resistance. Base: cold rolled Q195–Q235. Galvanized coating weight Z60–Z275 (60–275 g/m²); Aluzinc AZ100–AZ185. Dimensions: 0.11–6.0mm × 750–1500mm. Includes corrugated roofing sheets. Applications: roofing, cladding, HVAC, agricultural structures, and automotive.',
+      ar: 'ملفات وصفائح فولاذية مغمورة في الزنك الساخن وملفات ألوزنك (سبيكة 55% ألومنيوم-زنك) بمقاومة تآكل فائقة. وزن الطلاء: Z60–Z275؛ ألوزنك AZ100–AZ185. المقاسات: 0.11–6.0مم × 750–1500مم.',
+      zh: '热镀锌及铝锌合金（55%Al-Zn）涂层卷板，耐蚀性优异。镀层重量Z60–Z275；铝锌AZ100–AZ185。规格：0.11–6.0mm×750–1500mm。'
+    },
+    physical: [
+      { label: 'Thickness', value: '0.11–6.0mm' },
+      { label: 'Width', value: '750–1500mm' },
+      { label: 'Coating (GI)', value: 'Z60–Z275 g/m²' },
+      { label: 'Coating (AZ)', value: 'AZ100–AZ185 g/m²' },
+      { label: 'Surface', value: 'Regular / Minimized Spangle' },
+      { label: 'HS Code', value: '7210.49 / 7210.61' }
+    ],
+    chemical: [
+      { parameter: { en: 'Carbon (C)', ar: 'كربون', zh: '碳' }, value: '0.12% Max' },
+      { parameter: { en: 'Manganese (Mn)', ar: 'منغنيز', zh: '锰' }, value: '0.60% Max' },
+      { parameter: { en: 'Phosphorus (P)', ar: 'فوسفور', zh: '磷' }, value: '0.10% Max' },
+      { parameter: { en: 'Sulfur (S)', ar: 'كبريت', zh: '硫' }, value: '0.045% Max' },
+      { parameter: { en: 'Titanium (Ti)', ar: 'تيتانيوم', zh: '钛' }, value: '0.30% Max' }
+    ],
+    screens: [
+      { size: 'Yield Strength', spec: '140–300 MPa' },
+      { size: 'Tensile Strength', spec: '270–420 MPa' },
+      { size: 'Elongation', spec: '22% Min' }
+    ]
+  },
+  {
+    id: 'ppgi-ppgl',
+    title: 'PPGI / PPGL Pre-Painted Steel',
+    grade: 'DX51D+Z+M / Polyester / PVDF',
+    hsCode: '7210.70',
+    source: 'Certified Chinese Color Coating Lines\nChuangyuan Investment (Singapore)\nISO 9001 · SGS Inspected',
+    type: 'Pre-Painted Steel · صلب مطلي · 彩涂钢卷',
+    description: {
+      en: 'Pre-painted galvanized (PPGI) and Aluzinc (PPGL) steel coils with polyester (PE) or PVDF coating systems. Top coat dry film thickness: 20–25μm (PE) / 25–27μm (PVDF); back coat: 5–7μm. Width: 750–1500mm; thickness: 0.10–2.0mm. RAL color range available. Used in roofing panels, wall cladding, sandwich panels, home appliances, and architectural applications.',
+      ar: 'ملفات فولاذية مطلية مسبقاً بالبوليستر (PE) أو PVDF على قاعدة مجلفنة أو ألوزنك. سُمك الطلاء العلوي: 20–25ميكرون (PE) / 25–27ميكرون (PVDF). العرض: 750–1500مم؛ السُمك: 0.10–2.0مم. ألوان RAL متوفرة.',
+      zh: '彩涂镀锌（PPGI）及铝锌（PPGL）卷板，涂层体系PE或PVDF。面漆干膜厚度20–25μm（PE）/25–27μm（PVDF）。宽750–1500mm，厚0.10–2.0mm。RAL色系可选。'
+    },
+    physical: [
+      { label: 'Thickness (base)', value: '0.10–2.0mm' },
+      { label: 'Width', value: '750–1500mm' },
+      { label: 'Top Coat', value: 'PE 20–25μm / PVDF 25–27μm' },
+      { label: 'Back Coat', value: '5–7μm' },
+      { label: 'Gloss Level', value: '30–80% (60° angle)' },
+      { label: 'HS Code', value: '7210.70' }
+    ],
+    chemical: [
+      { parameter: { en: 'Pencil Hardness', ar: 'صلابة القلم', zh: '铅笔硬度' }, value: '2H Min' },
+      { parameter: { en: 'T-bend (PE)', ar: 'انحناء T (PE)', zh: 'T弯（PE）' }, value: '2T' },
+      { parameter: { en: 'Salt Spray (PE)', ar: 'رش ملحي (PE)', zh: '盐雾试验（PE）' }, value: '500h' },
+      { parameter: { en: 'Salt Spray (PVDF)', ar: 'رش ملحي (PVDF)', zh: '盐雾试验（PVDF）' }, value: '1000h' },
+      { parameter: { en: 'UV Resistance (PVDF)', ar: 'مقاومة الأشعة فوق البنفسجية', zh: '紫外线耐候性（PVDF）' }, value: 'Excellent' }
+    ],
+    screens: [
+      { size: 'Yield Strength', spec: '140–350 MPa' },
+      { size: 'Tensile Strength', spec: '270–420 MPa' },
+      { size: 'Elongation', spec: '18% Min' }
+    ]
+  },
+  {
+    id: 'wire-rod',
+    title: 'Wire Rod',
+    grade: 'Q195 / Q215 / Q235 / SAE1006–SAE1018',
+    hsCode: '7213.91',
+    source: 'Certified Chinese Rod Mills\nChuangyuan Investment (Singapore)\nISO 9001 · SGS Inspected',
+    type: 'Long Steel · حديد طولي · 线材',
+    description: {
+      en: 'Hot rolled wire rod in coil form, produced from continuous casting billets at certified Chinese rod mills. Diameter range: 5.5–25mm. Grades: low-carbon Q195/Q215/Q235 and SAE1006–SAE1018. Applications include drawing wire, nails, welding electrodes, fasteners, mesh, and spring wire after further processing.',
+      ar: 'قضيب سلكي مدلفن على الساخن في شكل ملفات، يُنتج من سبائك الصب المستمر في مصانع أسلاك صينية معتمدة. القطر: 5.5–25مم. الدرجات: Q195/Q215/Q235 وSAE1006–SAE1018.',
+      zh: '热轧盘条，采用连铸坯在经认证的中国盘条厂生产。直径5.5–25mm，钢种Q195/Q215/Q235及SAE1006–SAE1018。'
+    },
+    physical: [
+      { label: 'Diameter', value: '5.5–25mm' },
+      { label: 'Coil Weight', value: '1.8–2.2 MT' },
+      { label: 'Coil OD', value: '950–1250mm' },
+      { label: 'Surface', value: 'Mill Scale / Pickled' },
+      { label: 'Tolerance (diameter)', value: '±0.30mm' },
+      { label: 'HS Code', value: '7213.91' }
+    ],
+    chemical: [
+      { parameter: { en: 'Carbon (C)', ar: 'كربون', zh: '碳' }, value: '0.14–0.22%' },
+      { parameter: { en: 'Manganese (Mn)', ar: 'منغنيز', zh: '锰' }, value: '0.30–0.65%' },
+      { parameter: { en: 'Silicon (Si)', ar: 'سيليكون', zh: '硅' }, value: '0.30% Max' },
+      { parameter: { en: 'Phosphorus (P)', ar: 'فوسفور', zh: '磷' }, value: '0.045% Max' },
+      { parameter: { en: 'Sulfur (S)', ar: 'كبريت', zh: '硫' }, value: '0.050% Max' }
+    ],
+    screens: [
+      { size: 'Yield Strength', spec: '235 MPa Min' },
+      { size: 'Tensile Strength', spec: '370–500 MPa' },
+      { size: 'Elongation', spec: '26% Min' }
+    ]
+  },
+  {
+    id: 'deformed-bar',
+    title: 'Deformed Bar / Rebar',
+    grade: 'HRB400 / HRB500 / B500B / Grade 60',
+    hsCode: '7214.20',
+    source: 'Certified Chinese Steel Mills\nChuangyuan Investment (Singapore)\nISO 9001 · SGS / Bureau Veritas',
+    type: 'Long Steel · حديد تسليح · 螺纹钢',
+    description: {
+      en: 'Hot rolled deformed (ribbed) steel bars for concrete reinforcement, produced to GB/T 1499.2 (HRB400/500), BS4449 (B500B), and ASTM A615 (Grade 60) standards. Diameter range: 6–50mm; length: 6–12 meters. Available in coil (up to 14mm) and straight bar form. Compliant with seismic design requirements. SGS/BV inspection at mill available.',
+      ar: 'قضبان فولاذية مشكَّلة (مضلَّعة) مدلفنة على الساخن لتسليح الخرسانة، تُنتج وفق معايير GB/T 1499.2 (HRB400/500) وBS4449 (B500B) وASTM A615 (الدرجة 60). القطر: 6–50مم؛ الطول: 6–12 متراً.',
+      zh: '热轧带肋钢筋，执行GB/T 1499.2（HRB400/500）、BS4449（B500B）及ASTM A615（60级）标准。直径6–50mm，长度6–12米，可盘条（≤14mm）或直条供货。'
+    },
+    physical: [
+      { label: 'Diameter', value: '6–50mm' },
+      { label: 'Length', value: '6000–12000mm' },
+      { label: 'Form', value: 'Straight Bar / Coil (≤14mm)' },
+      { label: 'Surface', value: 'Ribbed (deformed)' },
+      { label: 'Standard', value: 'GB/T 1499.2 / BS4449 / ASTM A615' },
       { label: 'HS Code', value: '7214.20' }
     ],
     chemical: [
-      { parameter: { en: 'Carbon (C)', ar: 'كربون', zh: '碳' }, value: '0.30% Max' },
-      { parameter: { en: 'Manganese (Mn)', ar: 'منغنيز', zh: '锰' }, value: '1.20% Max' },
-      { parameter: { en: 'Phosphorus (P)', ar: 'فوسفور', zh: '磷' }, value: '0.05% Max' },
-      { parameter: { en: 'Sulfur (S)', ar: 'كبريت', zh: '硫' }, value: '0.05% Max' },
-      { parameter: { en: 'Silicon (Si)', ar: 'سيليكون', zh: '硅' }, value: '0.30% Max' },
-      { parameter: { en: 'Carbon Equivalent (CEV)', ar: 'المكافئ الكربوني', zh: '碳当量' }, value: '0.51% Max' }
+      { parameter: { en: 'Carbon (C)', ar: 'كربون', zh: '碳' }, value: '0.25% Max' },
+      { parameter: { en: 'Manganese (Mn)', ar: 'منغنيز', zh: '锰' }, value: '1.60% Max' },
+      { parameter: { en: 'Silicon (Si)', ar: 'سيليكون', zh: '硅' }, value: '0.80% Max' },
+      { parameter: { en: 'Phosphorus (P)', ar: 'فوسفور', zh: '磷' }, value: '0.045% Max' },
+      { parameter: { en: 'Sulfur (S)', ar: 'كبريت', zh: '硫' }, value: '0.045% Max' },
+      { parameter: { en: 'Carbon Equivalent (CEV)', ar: 'المكافئ الكربوني', zh: '碳当量' }, value: '0.54% Max' }
     ],
     screens: [
-      { size: 'Yield Strength', spec: '420 MPa Min (Gr 60) / 500 MPa Min' },
-      { size: 'Tensile Strength', spec: '620 MPa Min' },
-      { size: 'Elongation', spec: '9% Min' }
+      { size: 'Yield Strength (HRB400)', spec: '400 MPa Min' },
+      { size: 'Tensile Strength', spec: '570 MPa Min' },
+      { size: 'Elongation', spec: '16% Min' },
+      { size: 'Ratio Rm/ReL', spec: '≥ 1.25' }
+    ]
+  },
+  {
+    id: 'h-beam',
+    title: 'H-Beam (Wide Flange)',
+    grade: 'Q235B / Q355B / SS400 / A36 / A572 Gr.50',
+    hsCode: '7216.33',
+    source: 'Certified Chinese Rolling Mills\nChuangyuan Investment (Singapore)\nISO 9001 · GB / JIS / ASTM',
+    type: 'Structural Steel · صلب إنشائي · H型钢',
+    description: {
+      en: 'Hot rolled wide-flange H-beams for structural framing, industrial buildings, bridges, and offshore applications. Size range: 100×100mm to 900×300mm (web height × flange width). Available to GB/T 11263, JIS G3192, and ASTM A992 / A572 Gr.50 standards. Mill certifications and third-party inspection by SGS/BV available on request.',
+      ar: 'عوارض H مدلفنة على الساخن للهياكل الإنشائية والمباني الصناعية والجسور. النطاق: 100×100مم إلى 900×300مم. متوفرة وفق GB/T 11263 وJIS G3192 وASTM A992.',
+      zh: '热轧宽翼缘H型钢，用于钢结构框架、工业厂房、桥梁及海洋工程。规格100×100mm至900×300mm，执行GB/T 11263、JIS G3192、ASTM A992/A572 Gr.50标准。'
+    },
+    physical: [
+      { label: 'Size Range', value: '100×100 – 900×300mm (H×B)' },
+      { label: 'Web Thickness (tw)', value: '6–16mm' },
+      { label: 'Flange Thickness (tf)', value: '8–28mm' },
+      { label: 'Length', value: '6000–12000mm' },
+      { label: 'Standard', value: 'GB/T 11263 / JIS G3192 / ASTM A992' },
+      { label: 'HS Code', value: '7216.33' }
+    ],
+    chemical: [
+      { parameter: { en: 'Carbon (C)', ar: 'كربون', zh: '碳' }, value: '0.20% Max' },
+      { parameter: { en: 'Manganese (Mn)', ar: 'منغنيز', zh: '锰' }, value: '0.30–0.70%' },
+      { parameter: { en: 'Silicon (Si)', ar: 'سيليكون', zh: '硅' }, value: '0.30% Max' },
+      { parameter: { en: 'Phosphorus (P)', ar: 'فوسفور', zh: '磷' }, value: '0.045% Max' },
+      { parameter: { en: 'Sulfur (S)', ar: 'كبريت', zh: '硫' }, value: '0.045% Max' }
+    ],
+    screens: [
+      { size: 'Yield Strength (Q235B)', spec: '235 MPa Min' },
+      { size: 'Yield Strength (Q355B)', spec: '355 MPa Min' },
+      { size: 'Tensile Strength', spec: '370–630 MPa' },
+      { size: 'Elongation', spec: '20% Min' }
+    ]
+  },
+  {
+    id: 'angle-channel',
+    title: 'Steel Angle & Channel',
+    grade: 'Q235B / SS400 / A36 — Equal / Unequal Angle; U-Channel',
+    hsCode: '7216.21 / 7216.10',
+    source: 'Certified Chinese Section Mills\nChuangyuan Investment (Singapore)\nISO 9001 · GB / JIS',
+    type: 'Structural Section · مقاطع إنشائية · 角钢/槽钢',
+    description: {
+      en: 'Hot rolled equal and unequal steel angles (25×25mm to 200×200mm) and U-channels (50×25mm to 300×90mm), produced to GB/T 706, JIS G3192, and ASTM A36 standards. Suitable for transmission towers, trusses, frames, brackets, and general fabrication. Available in 6m and 12m lengths or cut-to-length.',
+      ar: 'زوايا فولاذية متساوية وغير متساوية (25×25مم إلى 200×200مم) وقنوات U (50×25مم إلى 300×90مم)، مُنتجة وفق GB/T 706 وJIS G3192. مناسبة لأبراج الضغط العالي والجمالونات والهياكل العامة.',
+      zh: '热轧等边/不等边角钢（25×25mm至200×200mm）及U型槽钢（50×25mm至300×90mm），执行GB/T 706、JIS G3192及ASTM A36标准。'
+    },
+    physical: [
+      { label: 'Angle Size', value: '25×25 – 200×200mm' },
+      { label: 'Channel Size', value: '50×25 – 300×90mm' },
+      { label: 'Leg/Web Thickness', value: '3–24mm' },
+      { label: 'Length', value: '6000–12000mm' },
+      { label: 'Standard', value: 'GB/T 706 / JIS G3192 / ASTM A36' },
+      { label: 'HS Code', value: '7216.21 / 7216.10' }
+    ],
+    chemical: [
+      { parameter: { en: 'Carbon (C)', ar: 'كربون', zh: '碳' }, value: '0.20% Max' },
+      { parameter: { en: 'Manganese (Mn)', ar: 'منغنيز', zh: '锰' }, value: '0.30–0.70%' },
+      { parameter: { en: 'Silicon (Si)', ar: 'سيليكون', zh: '硅' }, value: '0.30% Max' },
+      { parameter: { en: 'Phosphorus (P)', ar: 'فوسفور', zh: '磷' }, value: '0.045% Max' },
+      { parameter: { en: 'Sulfur (S)', ar: 'كبريت', zh: '硫' }, value: '0.045% Max' }
+    ],
+    screens: [
+      { size: 'Yield Strength', spec: '235 MPa Min' },
+      { size: 'Tensile Strength', spec: '370–500 MPa' },
+      { size: 'Elongation', spec: '26% Min' }
     ]
   }
 ];

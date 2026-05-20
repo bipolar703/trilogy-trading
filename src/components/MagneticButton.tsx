@@ -1,39 +1,63 @@
-import React, { useRef } from 'react';
-import { motion, useSpring, useMotionValue } from 'framer-motion';
+import React, { useRef } from 'react'
+import { motion, useSpring, useMotionValue } from 'framer-motion'
+import { useTouchDevice } from '@/hooks/useTouchDevice'
 
-// ─── Design Spells: Magnetic Button ────────────────────────
-export default function MagneticButton({ children, className, onClick }: { children: React.ReactNode, className?: string, onClick?: () => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+type Props = {
+  children: React.ReactNode
+  className?: string
+  onClick?: () => void
+}
 
-  const springConfig = { stiffness: 150, damping: 15, mass: 0.1 };
-  const springX = useSpring(x, springConfig);
-  const springY = useSpring(y, springConfig);
+// ─── Magnetic Button ────────────────────────────────────────
+// Wraps children in an inline-block div that tracks mouse position,
+// then applies a spring transform to the inner motion.div.
+// getBoundingClientRect is cached on mouseenter to avoid forced layout
+// recalculation on every mousemove tick.
+export default function MagneticButton({ children, className, onClick }: Props) {
+  const isTouch = useTouchDevice()
+  const ref = useRef<HTMLDivElement>(null)
+  const rectRef = useRef<DOMRect | null>(null)
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const springConfig = { stiffness: 150, damping: 15, mass: 0.1 }
+  const sx = useSpring(x, springConfig)
+  const sy = useSpring(y, springConfig)
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const { clientX, clientY } = e;
-    const { left, top, width, height } = ref.current?.getBoundingClientRect() || { left: 0, top: 0, width: 0, height: 0 };
-    x.set((clientX - (left + width / 2)) * 0.3);
-    y.set((clientY - (top + height / 2)) * 0.3);
-  };
+  // Hooks above must always run — conditional rendering goes below them.
+  // On touch devices skip the motion.div wrapper: no mouse events fire and
+  // the spring machinery wastes memory for zero visible benefit.
+  if (isTouch) {
+    return (
+      <div onClick={onClick} style={{ display: 'inline-block' }} className={className}>
+        {children}
+      </div>
+    )
+  }
 
-  const reset = () => {
-    x.set(0);
-    y.set(0);
-  };
+  const handleEnter = () => {
+    rectRef.current = ref.current?.getBoundingClientRect() ?? null
+  }
+  const handleMove = (e: React.MouseEvent) => {
+    const r = rectRef.current
+    if (!r) return
+    x.set((e.clientX - (r.left + r.width / 2)) * 0.3)
+    y.set((e.clientY - (r.top + r.height / 2)) * 0.3)
+  }
+  const handleLeave = () => { x.set(0); y.set(0); rectRef.current = null }
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={reset}
+      onMouseEnter={handleEnter}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
       onClick={onClick}
-      style={{ x: springX, y: springY, display: 'inline-block' }}
+      style={{ display: 'inline-block' }}
       className={className}
     >
-      {children}
-    </motion.div>
-  );
+      <motion.div style={{ x: sx, y: sy, display: 'inline-block' }}>
+        {children}
+      </motion.div>
+    </div>
+  )
 }

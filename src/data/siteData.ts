@@ -4,6 +4,7 @@ export const SITE = {
   tagline: 'Trusted B2B Commodity Trading for MENA Markets',
   email: 'info@trilogytradingllc.com',
   phone: '+962796564791',
+  phones: ['+962796564791', '+962796872273', '+962799003707'],
   address: 'Amman, Jordan',
   linkedin: 'https://linkedin.com/company/trilogy-trading',
 }
@@ -13,7 +14,9 @@ export const NAV_LINKS = [
   { label: 'Home',     href: '/' },
   { label: 'Products', href: '/products' },
   { label: 'Services', href: '/services' },
+  { label: 'Projects', href: '/projects' },
   { label: 'Markets',  href: '/markets' },
+  { label: 'Blog',     href: '/blog' },
   { label: 'About',    href: '/about' },
   { label: 'Contact',  href: '/contact' },
 ]
@@ -31,9 +34,9 @@ export const PRODUCT_CATEGORIES = [
   {
     id: 'metals',
     icon: '⚙️',
-    title: 'Metals',
-    subtitle: 'Industrial grade',
-    items: ['Steel Rebar', 'Hot Rolled Coils', 'Aluminum Billets', 'Copper Wire'],
+    title: 'Metals & Steel',
+    subtitle: 'Chinese mill supply — GB/JIS/ASTM',
+    items: ['HR Coil/Plate', 'Cold Rolled Coil', 'Galvanized/Aluzinc', 'PPGI/PPGL', 'Wire Rod', 'Deformed Bar', 'H-Beam', 'Angle & Channel'],
     application: 'Construction' as const,
   },
   {
@@ -53,12 +56,20 @@ export const PRODUCT_CATEGORIES = [
     application: 'Energy' as const,
   },
   {
-    id: 'petrochemicals',
-    icon: '🛢️',
-    title: 'Petrochemicals',
-    subtitle: 'Industrial feedstocks',
-    items: ['HDPE', 'LDPE', 'PP Granules', 'PVC Resin', 'Bitumen'],
+    id: 'srf',
+    icon: '⚡',
+    title: 'Solid Recovered Fuel',
+    subtitle: 'SRF / RDF — EN 15359',
+    items: ['NCV 17.1 MJ/kg', 'Chlorine 0.11%', 'Biomass 64.4%', 'Ash 5.4%'],
     application: 'Energy' as const,
+  },
+  {
+    id: 'sulphur',
+    icon: '🟡',
+    title: 'Sulphur',
+    subtitle: 'Elemental — Iraqi origin',
+    items: ['Purity 99.5%+', 'Granular / Lump', 'Powder 200 mesh', 'FOB Basrah'],
+    application: 'Chemicals' as const,
   },
 ]
 

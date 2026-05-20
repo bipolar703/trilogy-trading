@@ -1,0 +1,272 @@
+/**
+ * Schema.org JSON-LD generator utilities
+ * Optimized for AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization).
+ *
+ * These generators produce dynamic schemas from runtime data, complementing the static
+ * schemas in src/data/structuredData.ts. Use generateProductSchema() in product pages
+ * to ensure schema reflects live PRODUCT_META data rather than hand-written snapshots.
+ */
+
+const BASE_URL = 'https://trilogytradingllc.com'
+
+// ─── Product Schema ────────────────────────────────────────────────────────────
+
+export interface ProductSchemaInput {
+  id: string
+  name: string
+  description: string
+  category: string
+  /** Raw spec strings from ProductMeta.specs (e.g. "DAP 18-46-0") */
+  specs?: string[]
+  origin?: string[]
+  incoterms?: string[]
+  inspection?: string
+  minOrder?: string
+  leadTime?: string
+  /** Image paths — absolute URLs or site-relative paths (e.g. "/fertilizers/1.webp") */
+  images?: string[]
+}
+
+/**
+ * Generates a Schema.org Product JSON-LD object from a ProductSchemaInput.
+ * Suitable for direct injection via useEffect or dangerouslySetInnerHTML.
+ *
+ * @example
+ * const meta = PRODUCT_META['fertilizers']
+ * const cat  = PRODUCT_CATEGORIES.find(c => c.id === 'fertilizers')
+ * injectSchema(generateProductSchema({ id: 'fertilizers', name: cat.title, ...meta }))
+ */
+export function generateProductSchema(product: ProductSchemaInput): Record<string, unknown> {
+  const resolveImageUrl = (path: string) =>
+    path.startsWith('http') ? path : `${BASE_URL}${path}`
+
+  const additionalProperty = [
+    ...(product.specs ?? []).map((spec) => ({
+      '@type': 'PropertyValue',
+      name: 'Specification',
+      value: spec,
+    })),
+    ...(product.origin?.length
+      ? [{ '@type': 'PropertyValue', name: 'Origins', value: product.origin.join(', ') }]
+      : []),
+    ...(product.incoterms?.length
+      ? [{ '@type': 'PropertyValue', name: 'Incoterms', value: product.incoterms.join(', ') }]
+      : []),
+    ...(product.inspection
+      ? [{ '@type': 'PropertyValue', name: 'Inspection', value: product.inspection }]
+      : []),
+    ...(product.minOrder
+      ? [{ '@type': 'PropertyValue', name: 'Minimum Order', value: product.minOrder }]
+      : []),
+    ...(product.leadTime
+      ? [{ '@type': 'PropertyValue', name: 'Lead Time', value: product.leadTime }]
+      : []),
+  ]
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${BASE_URL}/products/${product.id}#product`,
+    name: product.name,
+    description: product.description,
+    category: product.category,
+    url: `${BASE_URL}/products/${product.id}`,
+    ...(product.images?.length
+      ? { image: product.images.map(resolveImageUrl) }
+      : {}),
+    brand: {
+      '@type': 'Brand',
+      name: 'Trilogy Trading LLC',
+    },
+    offers: {
+      '@type': 'Offer',
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@id': `${BASE_URL}/#organization` },
+      description: product.minOrder
+        ? `Minimum order: ${product.minOrder}. Price on request — contact for quote.`
+        : 'Price on request — contact for quote.',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'USD',
+        description: 'Price on request (B2B). Contact for quotation.',
+      },
+    },
+    additionalProperty,
+  }
+}
+
+// ─── FAQ Schema ────────────────────────────────────────────────────────────────
+
+export interface FaqItem {
+  question: string
+  answer: string
+}
+
+/**
+ * Generates a Schema.org FAQPage JSON-LD object.
+ * Although Google restricts FAQPage rich results to gov/health sites (Aug 2023),
+ * this schema is read by AI models (ChatGPT, Perplexity, Claude) to understand
+ * Q&A structure and surface accurate answers in AI responses.
+ */
+export function generateFaqSchema(
+  items: FaqItem[],
+  id?: string,
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    ...(id ? { '@id': id } : {}),
+    mainEntity: items.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: answer,
+      },
+    })),
+  }
+}
+
+// ─── Breadcrumb Schema ─────────────────────────────────────────────────────────
+
+export interface BreadcrumbItem {
+  name: string
+  /** Absolute URL for the breadcrumb item */
+  url: string
+}
+
+/**
+ * Generates a Schema.org BreadcrumbList JSON-LD object.
+ * Items are automatically numbered starting at position 1.
+ */
+export function generateBreadcrumbSchema(
+  items: BreadcrumbItem[],
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  }
+}
+
+// ─── Route → Breadcrumb Map ────────────────────────────────────────────────────
+
+const HOME = { name: 'Home', url: BASE_URL }
+const PRODUCTS = { name: 'Products', url: `${BASE_URL}/products` }
+
+const PRODUCT_LABEL_MAP: Record<string, string> = {
+  fertilizers:  'Fertilizers',
+  metals:       'Metals & Steel',
+  construction: 'Construction Materials',
+  energy:       'Energy Products',
+  srf:          'Solid Recovered Fuel (SRF)',
+  sulphur:      'Sulphur',
+}
+
+const STATIC_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
+  '/':          [HOME],
+  '/products':  [HOME, PRODUCTS],
+  '/services':  [HOME, { name: 'Services',  url: `${BASE_URL}/services`  }],
+  '/markets':   [HOME, { name: 'Markets',   url: `${BASE_URL}/markets`   }],
+  '/about':     [HOME, { name: 'About',     url: `${BASE_URL}/about`     }],
+  '/contact':   [HOME, { name: 'Contact',   url: `${BASE_URL}/contact`   }],
+  '/track':     [HOME, { name: 'Track',     url: `${BASE_URL}/track`     }],
+  '/blog':      [HOME, { name: 'Blog',      url: `${BASE_URL}/blog`      }],
+}
+
+/**
+ * Returns breadcrumb items for any route, including dynamic /products/:id paths.
+ * Returns null for routes that cannot be mapped (e.g. 404).
+ */
+export function getBreadcrumbsForPath(pathname: string): BreadcrumbItem[] | null {
+  if (STATIC_BREADCRUMBS[pathname]) return STATIC_BREADCRUMBS[pathname]
+
+  if (pathname.startsWith('/products/')) {
+    const slug = pathname.replace('/products/', '')
+    const label = PRODUCT_LABEL_MAP[slug]
+      ?? (slug.charAt(0).toUpperCase() + slug.slice(1))
+    return [HOME, PRODUCTS, { name: label, url: `${BASE_URL}${pathname}` }]
+  }
+
+  if (pathname.startsWith('/blog/')) {
+    const slug = pathname.replace('/blog/', '')
+    // Use slug as label (readable fallback; real title resolved at runtime)
+    const label = slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    return [
+      HOME,
+      { name: 'Blog', url: `${BASE_URL}/blog` },
+      { name: label, url: `${BASE_URL}${pathname}` },
+    ]
+  }
+
+  return null
+}
+
+// ─── Article Schema ───────────────────────────────────────────────────────────
+
+export interface ArticleSchemaInput {
+  slug: string
+  title: string
+  excerpt: string
+  tags: string[]
+  publishedAt: Date
+  category: string
+  authorName?: string
+  authorTitle?: string
+}
+
+/**
+ * Generates a Schema.org BlogPosting JSON-LD object for a blog article.
+ * Helps Google understand article content; also read by AI crawlers (Perplexity, ChatGPT).
+ */
+export function generateArticleSchema(article: ArticleSchemaInput): Record<string, unknown> {
+  const url = `${BASE_URL}/blog/${article.slug}`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: article.title,
+    description: article.excerpt,
+    url,
+    datePublished: article.publishedAt.toISOString(),
+    dateModified: article.publishedAt.toISOString(),
+    keywords: article.tags.join(', '),
+    articleSection: article.category,
+    inLanguage: 'en',
+    author: {
+      '@type': 'Person',
+      name: article.authorName ?? 'Trilogy Trading Editorial Team',
+      jobTitle: article.authorTitle ?? 'Market Intelligence, Trilogy Trading LLC',
+      worksFor: {
+        '@id': `${BASE_URL}/#organization`,
+      },
+      url: `${BASE_URL}/about`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${BASE_URL}/#organization`,
+      name: 'Trilogy Supplies Commercial Agencies Trading LLC',
+      url: BASE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${BASE_URL}/favicon.svg`,
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
+    isPartOf: {
+      '@type': 'Blog',
+      '@id': `${BASE_URL}/blog#blog`,
+      name: 'Trilogy Market Intelligence',
+      url: `${BASE_URL}/blog`,
+    },
+  }
+}

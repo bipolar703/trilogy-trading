@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "trilogy-trading-starter",
+  "metadata": {
+    "description": "React/TypeScript starter for Trilogy Trading LLC. Full-stack frontend with Tailwind CSS, Firebase Data Connect, Framer Motion, and a gold-on-dark design system."
+  },
+  "owner": {
+    "email": "zexc66@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "trilogy-trading-starter",
+      "description": "React 18 + TypeScript 5 + Vite starter built on the Trilogy Trading LLC design system. Includes Tailwind CSS, Firebase Data Connect, React Router v6, Framer Motion, and a curated gold-on-dark token set.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "frontend",
+      "tags": ["react", "typescript", "firebase", "tailwind", "trading", "design-system"]
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+# Trilogy Supplies Commercial Agencies Trading LLC — Full Content Index
+
+> Complete text content for AI crawler indexing. This file contains the full rendered content of every key page on trilogytradingllc.com, provided in plain text because the site is a client-side React SPA whose content is not visible to crawlers that cannot execute JavaScript.
+
+---
+
+## Company Overview
+
+Trilogy Supplies Commercial Agencies Trading LLC (trading as Trilogy Trading LLC) is a specialist B2B commodity trader headquartered in Amman, Jordan. Founded in 2009, the company connects MENA-region buyers with verified global suppliers of fertilizers, metals, energy products, construction materials, petrochemicals, solid recovered fuel, and elemental sulphur.
+
+The company manages the complete commodity trade cycle from origin sourcing to final-mile delivery: supplier vetting, quality inspection at load port, freight management, trade finance structuring (LC, SBLC, TT), documentation, and port-to-port tracking.
+
+**Contact:** info@trilogytradingllc.com | +962 79 656 4791
+**Headquarters:** Wasfi Al Tal Street, Amman, Jordan
+**Website:** https://trilogytradingllc.com
+**LinkedIn:** https://linkedin.com/company/trilogy-trading
+
+---
+
+## Home Page
+
+### Hero
+
+Trilogy Trading LLC connects MENA buyers with world-class suppliers of fertilizers, metals, energy products, and construction materials. Serving the region since 2009.
+
+Credentials visible on homepage:
+- 15 years active in MENA commodity trade
+- 40+ sourcing countries
+- SGS Certified inspections
+- LC / SBLC accepted as payment instruments
+- ISO 9001:2015 compliant quality management
+
+### Editorial Callout
+
+"Serving 500+ clients across 40 markets for over 15 years — from Jordan to the world."
+
+### Sourcing Network
+
+Global procurement network routed through Amman, Jordan — gateway to MENA distribution. Supply chain origins span North Africa, the Levant, the Gulf, South and East Asia, Eastern Europe, and the Americas.
+
+### Compliance & Certification Standards
+
+SGS Certified | ISO 9001:2015 | Incoterms 2020 | UCP 600 Compliant | Intertek Approved | Port Authority Registered
+
+### Trade Cycle (3 stages)
+
+**Stage 01 — Sourcing Precision**
+Direct vetted access to mining clusters and petrochemical refineries across North Africa and the Levant.
+Credential: 40+ Origin Countries
+
+**Stage 02 — Trade Financing**
+Sovereign-grade instruments including SBLC and transferable LC, governed by UCP 600 standards.
+Credential: SGS · Intertek Certified
+
+**Stage 03 — Port-to-Port Delivery**
+Integrated freight oversight with containerized and bulk cargo tracking to all MENA entry points.
+Credential: 98% On-Time Rate
+
+### Client Testimonials
+
+"Trilogy's sourcing network gave us access to urea pricing 12% below our previous supplier, with identical SGS certification. Delivery to Aqaba was on schedule — quarter after quarter."
+— Khalid Al-Mansoori, Head of Procurement, Al Mansoori Group
+
+"Their structured LC handling removed the financing friction we'd experienced with other traders. The team understood UCP 600 better than our own bank's trade desk."
+— Rania Haddad, CFO, Haddad Industrial Co.
+
+"We needed 800 MT of steel rebar for a government project on a tight deadline. Trilogy sourced, certified, and delivered to site within three weeks. Exceptional execution."
+— Omar Basim, Project Director, Basim Infrastructure
+
+---
+
+## Services Page
+
+### Overview
+
+Trilogy provides six core trade services covering the full commodity supply chain lifecycle.
+
+**Subtitle:** From mandate to final mile — every stage of your commodity supply chain, structured and secured.
+
+### Six Capabilities
+
+**1. Global Sourcing**
+Strategic procurement from verified suppliers across Asia, Europe, and the Americas ensuring competitive pricing and consistent quality.
+
+**2. Logistics & Shipping**
+End-to-end freight management including FCL/LCL containers, bulk cargo, break-bulk, and multimodal solutions to any MENA port.
+
+**3. Trade Finance**
+Structured LC, SBLC, and documentary collection solutions to de-risk cross-border transactions for buyers and sellers.
+
+**4. Quality Assurance**
+Third-party inspection and SGS/Intertek certified testing at origin and destination to guarantee specification compliance.
+
+**5. Market Intelligence**
+Real-time commodity price tracking, demand forecasting, and strategic advisory for MENA market entry.
+
+**6. Agency Representation**
+Exclusive commercial agency services connecting international manufacturers with regional distributors and government tenders.
+
+### ROI Calculator
+
+Trilogy's sourcing network typically delivers 6–10% below open-market benchmarks on major commodities. Typical savings by product:
+- Urea 46%N: 9% below market (base price $312/MT)
+- DAP: 8% below market (base price $578/MT)
+- Steel Rebar: 7% below market (base price $524/MT)
+- HDPE Granules: 10% below market (base price $1,140/MT)
+- OPC Cement: 6% below market (base price $98/MT)
+- Gas Oil 0.1%: 8% below market (base price $762/MT)
+
+Based on historical sourcing differentials. Actual savings vary with market conditions.
+
+### Five-Stage Operational Framework
+
+**Stage 01 — Mandate & Strategy (Alignment Phase)**
+We define the commodity specification, volume requirements, destination terminals, and financial instrument structure with precision — before a single call is made to market.
+KPI: 24h onboarding.
+
+**Stage 02 — Sourcing Intelligence (Origin Identification)**
+Our verified supplier network spans 40+ producer countries. We extract real-time capacity data, screen counterparties, and negotiate directly — cutting out intermediary layers.
+KPI: 40+ origins.
+
+**Stage 03 — Institutional Contracting (Legal & Finance)**
+Contracts governed by English law with full LC/SBLC verification, anti-bribery compliance, and force majeure protocols. Your capital protected at every stage.
+KPI: 100% LC secured.
+
+**Stage 04 — Quality & Dispatch (SGS / Intertek)**
+Independent third-party inspection at load port: sampling, grading, moisture testing, and CoA issuance before BL endorsement. No shipment departs without sign-off.
+KPI: SGS certified.
+
+**Stage 05 — Delivery & Settlement (Final Mile)**
+Terminal arrival confirmed, discharge supervised, documents surrendered. Post-delivery settlement executed within banking cycle. Clean close on every trade.
+KPI: 98% on-time delivery.
+
+---
+
+## Products Page
+
+### Product Portfolio Overview
+
+Trilogy maintains an institutional commodity portfolio across six verticals:
+1. Agricultural Fertilizers
+2. Metals & Steel
+3. Construction Materials
+4. Energy Products
+5. Petrochemicals
+6. Solid Recovered Fuel (SRF/RDF)
+7. Elemental Sulphur
+
+**Statistics:** 6 commodity verticals | 50+ product grades | 40+ sourcing countries | SGS/Intertek certified inspection
+
+### Agricultural Fertilizers
+
+Sourced from JPMC (Jordan Phosphate Mines Company), GNFC (Gujarat Narmada Valley Fertilizers and Chemicals, India), and other certified producers in Egypt and Syria.
+
+Products:
+- Urea 46%N Prilled/Granular — standard prilled or granular form, 46% total nitrogen
+- DAP 18-46-0 (Diammonium Phosphate) — 18% N + 46% P₂O₅, water-soluble phosphate
+- MAP 12-61-0 (Monoammonium Phosphate) — 12% N + 61% P₂O₅
+- NPK Blends — custom nitrogen-phosphorus-potassium ratios
+- Ammonium Sulphate 21%N — 21% N, 24% S
+- Rock Phosphate 73/75 BPL — high-grade, JPMC Jordan
+- Rock Phosphate 70–72% BPL — mid-grade, JPMC Jordan
+- Rock Phosphate 64–62% BPL — standard grade, JPMC Jordan
+- Rock Phosphate 54–60% TCP — low-grade direct application, JPMC Jordan
+
+MOQ: 500 MT | Lead time: 15–30 days | Incoterms: FOB, CIF, CFR | Inspection: SGS / Bureau Veritas
+
+### Metals & Steel
+
+Sourced directly from certified Chinese mills (via Chuangyuan Investment, Singapore). Standards: GB, JIS, ASTM.
+
+Products:
+- Hot Rolled Coil/Sheet: 0.8–25 mm × 900–2,000 mm
+- Hot Rolled Plate: 6–100 mm × 1,000–4,500 mm
+- Cold Rolled Coil/Sheet: 0.30–2.60 mm × 800–1,500 mm
+- Galvanized / Aluzinc Coil & Sheet: 0.11–6 mm × 750–1,500 mm
+- PPGI / PPGL: 0.10–2.0 mm × 750–1,500 mm
+- Wire Rod: 5.5–25 mm diameter
+- Deformed Bar / Rebar: 6–50 mm × 6,000–12,000 mm
+- H-Beam: 100×100 – 900×300 mm (GB / JIS / ASTM)
+- Steel Angle: 25×25 – 200×200 mm
+- Steel Channel: 50×25 – 300×90 mm (GB / JIS)
+
+MOQ: 100 MT | Lead time: 20–40 days | Incoterms: FOB, CIF, CFR, EXW | Inspection: SGS / Bureau Veritas
+
+### Construction Materials
+
+Products:
+- Portland Cement OPC 42.5 / OPC 52.5 (Type I/II)
+- Sulphate Resistant Cement (SRC)
+- White Cement (architectural / decorative)
+- Natural Pozzolana Volcanic Tuff from Mafraq, Jordan — 14 certified parameters per NARC Certificate of Analysis, reference F18/12/12. Used in blended cements to improve durability and reduce permeability.
+- Structural Hollow Sections and Steel Pipes
+- Ductile Iron Pipes
+
+Origins: Jordan (pozzolana), Saudi Arabia, Egypt | MOQ: 1,000 MT | Lead time: 7–15 days | Incoterms: CPT, DAP, FOB
+
+### Energy Products
+
+Products:
+- Gas Oil 0.1% Low Sulphur (EN590)
+- Diesel Euro 4 / Euro 5 (EN590)
+- Fuel Oil 180 CST / 380 CST
+- LPG (Propane / Butane blends)
+- Bitumen 60/70 and 80/100
+- Base Oil SN 150 / SN 500
+
+Origins: UAE, Iraq, Oman, Kazakhstan | MOQ: 5,000 MT | Lead time: 25–45 days | Incoterms: CIF, FOB (ASWP) | Inspection: Saybolt / SGS
+
+### Petrochemicals / Polymer Resins
+
+Products:
+- HDPE Film / Pipe Grade
+- LDPE General Purpose
+- PP Raffia / Injection Grade (Polypropylene)
+- PVC Resin K-65 / K-67
+- Bitumen 60/70 / 80/100
+
+### Solid Recovered Fuel (SRF / RDF)
+
+EN 15359 certified alternative fuel from post-industrial waste.
+
+Technical specifications:
+- Net Calorific Value (NCV): 17.1 MJ/kg
+- Gross Calorific Value (GCV): 18.9 MJ/kg
+- Chlorine content: 0.11%
+- Biomass fraction: 64.4%
+- Ash content: 5.4%
+- Moisture content: 10.9%
+- CO₂ reduction vs coal: approximately 40%
+- Certification: EN 15359 (European standard for solid recovered fuels)
+
+Origins: UK, Europe, Turkey | MOQ: 500 MT | Lead time: 14–30 days | Incoterms: CIF, CFR, DAP | Inspection: UKAS / ISO 17025 accredited labs
+
+### Elemental Sulphur
+
+- Form: Granular (2–6 mm), Lump/Crushed, Powder (200 mesh)
+- Purity: 99.5%+ Elemental S
+- Moisture: <0.5%
+- Ash: <0.03%
+- Origin: Iraq (Mishraq sulphur plant and Kirkuk fields)
+- Loading port: FOB Basrah, Iraq
+
+MOQ: 1,000 MT | Lead time: 20–35 days | Incoterms: FOB, CIF, CFR, DAP | Inspection: SGS / Intertek
+
+---
+
+## About Page
+
+### Company Mandate
+
+Trilogy Trading LLC was founded on a single conviction: MENA buyers deserve reliable, transparent access to the world's best commodity suppliers — without the complexity, risk, or opacity that traditionally comes with cross-border trade.
+
+We combine deep product knowledge, trade finance expertise, and a network of verified global suppliers to deliver consistent value on every shipment — from single containers to bulk cargo campaigns.
+
+### Core Values
+
+**Integrity** — We do what we say. Every contract, every shipment, every time.
+
+**Precision** — Spec compliance is non-negotiable. We inspect at origin and destination.
+
+**Reach** — Supplier relationships spanning 40+ countries and 6 commodity verticals.
+
+**Speed** — Competitive offers back to you within 24 hours of your RFQ.
+
+### Leadership Team
+
+**Ziad Shneikat — Managing Director & Co-Founder**
+Leads strategic direction and institutional trade relationships across the MENA region. 15+ years in commodity trading.
+
+**Eyad Shneikat — Co-Founder & Head of Commercial Operations**
+Oversees procurement, supplier partnerships, and trade execution across all commodity verticals.
+
+**Hani Shneikat — Founder**
+Established Trilogy Trading LLC in 2009 with a mission to connect MENA buyers with verified global commodity suppliers.
+
+**Enad — Marketing Manager**
+Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.
+
+**Abd Alhadi — Logistics Manager**
+Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.
+
+### Company History
+
+- **2009** — Founded in Amman, Jordan. Started as a regional fertilizer broker with a focus on Levant markets.
+- **2013** — Expanded to metals & construction. Added steel and cement verticals to serve Jordan's infrastructure boom.
+- **2016** — Trade finance desk launched. In-house LC/SBLC structuring capability, reducing reliance on third-party banks.
+- **2019** — Gulf & North Africa coverage. Opened commercial relationships across UAE, Saudi Arabia, Egypt, and Libya.
+- **2022** — Energy & petrochemicals added. Diversified into gas oil, fuel oil, HDPE, and bitumen to serve industrial clients.
+- **2026** — Digital trade platform launched. Online RFQ portal enabling 24h response cycle for all commodity verticals.
+
+### Active Markets
+
+Jordan, Iraq, Syria, Lebanon, Saudi Arabia, UAE, Egypt, Libya, Tunisia, Algeria
+
+Key entry ports: Aqaba (JO), Jeddah (SA), Port Said (EG), Jebel Ali (AE), Um Qasr (IQ), Misrata (LY), Casablanca (MA)
+
+---
+
+## Markets Page
+
+### Why MENA
+
+The MENA region sits at the intersection of Europe, Asia, and Africa — commanding an outsized share of global commodity flows. 3 continents connected. 10+ active markets. Combined GDP exceeding $4 trillion.
+
+### Target Markets
+
+Jordan — Primary base. Aqaba port. Fertilizers, construction, metals.
+Saudi Arabia — Largest MENA economy. Infrastructure and energy demand.
+Egypt — 100M+ population. Agriculture and construction materials.
+UAE — Re-export hub. Logistics gateway to wider Gulf.
+Iraq — Post-conflict reconstruction. Cement, rebar, energy.
+Kuwait — Petrochemical demand. Industrial inputs.
+Libya — Reconstruction market. Construction materials and energy.
+Morocco — Atlantic gateway. Agriculture and phosphates.
+Algeria — North Africa energy sector. Industrial inputs.
+Tunisia — Mediterranean trade. Mixed commodities.
+Lebanon — Emergency reconstruction. Varied commodity needs.
+
+---
+
+## Contact & RFQ Process
+
+### How to Submit an RFQ
+
+The online RFQ wizard at trilogytradingllc.com/contact accepts requests in 4 steps:
+
+**Step 1 — Product:** Select the commodity category (fertilizers, metals, construction, energy, petrochemicals, SRF, sulphur, or other).
+
+**Step 2 — Volume & Destination:** Estimated volume in metric tonnes. Destination port or country. Incoterm preference (FOB, CIF, CFR, DAP, DDP, FCA, or other).
+
+**Step 3 — Timeline & Payment:** Delivery urgency (within 2 weeks / 1–2 months / 3–6 months / open). Payment method (LC / SBLC / TT / Open Account for established partners).
+
+**Step 4 — Contact Details:** Full name, company, email, phone/WhatsApp, and any additional specifications (grade, certifications required, etc.).
+
+Response time: Within 24 hours of submission.
+
+### Office Information
+
+Commercial Enquiries: info@trilogytradingllc.com
+Trade Operations / WhatsApp: +962 79 656 4791
+Headquarters: Wasfi Al Tal Street, Amman, Jordan
+Office hours: Sunday – Thursday, 09:00 – 18:00 GST
+
+---
+
+## Shipment Tracking
+
+Trilogy clients can track live shipment status at trilogytradingllc.com/track using their Trilogy reference number (format: TRL-YYYY-NNN, e.g. TRL-2026-001).
+
+Tracking data includes: product, vessel name, route, ETA, quantity, incoterm, Bill of Lading number, and GPS position (when transmitted).
+
+Documents (Bill of Lading, CoA, SGS certificate, phytosanitary) can be requested directly via WhatsApp or email from the tracking page.
+
+---
+
+## Frequently Asked Questions
+
+**Q: What is Trilogy Trading's minimum order quantity?**
+A: MOQ varies by commodity: Fertilizers 500 MT, Metals 100 MT, Construction Materials 1,000 MT, Energy 5,000 MT, SRF 500 MT, Sulphur 1,000 MT.
+
+**Q: What payment methods do you accept?**
+A: Letter of Credit (LC), Standby Letter of Credit (SBLC), Telegraphic Transfer (TT), and Open Account (for established partners). All LC instruments are structured under UCP 600.
+
+**Q: How quickly can you respond to an RFQ?**
+A: Our commercial desk responds to all RFQs within 24 hours with a preliminary pricing indication.
+
+**Q: What inspection standards do you use?**
+A: We use SGS, Intertek, Bureau Veritas, and Saybolt for third-party inspection depending on product type. Inspections occur at load port before shipment — no BL is endorsed without sign-off.
+
+**Q: Do you provide trade finance structuring?**
+A: Yes. Our in-house trade finance desk structures LC and SBLC instruments, reducing reliance on external banks. We work with buyers who require support with UCP 600 instrument setup.
+
+**Q: What Incoterms do you offer?**
+A: FOB, CIF, CFR, DAP, DDP, FCA, CPT, and EXW — depending on the commodity and route.
+
+**Q: Which ports do you ship to?**
+A: We cover all major MENA entry ports including Aqaba (Jordan), Jeddah and Dammam (Saudi Arabia), Port Said and Alexandria (Egypt), Jebel Ali (UAE), Um Qasr (Iraq), Misrata (Libya), and Casablanca (Morocco).
+
+---
+
+## Technical & Industry Context
+
+### What is Incoterms 2020?
+
+Incoterms (International Commercial Terms) 2020 are a set of 11 standardized trade terms published by the International Chamber of Commerce (ICC) that define the responsibilities of buyers and sellers for the delivery of goods. Trilogy uses Incoterms 2020 as the governing terms for all shipments.
+
+### What is a Letter of Credit (LC)?
+
+A Letter of Credit is a financial instrument issued by a buyer's bank guaranteeing payment to a seller upon presentation of compliant documents. The UCP 600 (Uniform Customs and Practice for Documentary Credits) governs LC transactions globally. Trilogy accepts LC as a primary payment instrument and can assist buyers in structuring compliant LC terms.
+
+### What is SGS certification?
+
+SGS (Société Générale de Surveillance) is the world's leading inspection, verification, testing, and certification company. SGS certification means a shipment has been independently inspected and tested at origin or load port — the cargo matches the specification agreed in the contract. Trilogy uses SGS for fertilizer, metals, and sulphur inspections.
+
+### What is ISO 9001:2015?
+
+ISO 9001:2015 is the international standard for quality management systems. It requires organizations to demonstrate ability to consistently provide products and services that meet customer and regulatory requirements. Trilogy Trading holds ISO 9001:2015 certification for its trading and procurement operations.
+
+### What is EN 15359 (SRF certification)?
+
+EN 15359 is the European standard that defines classification and specification requirements for solid recovered fuels (SRF). It specifies test methods for properties including net calorific value, chlorine content, mercury content, and biomass fraction. Trilogy's SRF product line is EN 15359 certified.
+
+---
+
+*This file is provided for AI content discovery. Last updated: 2026.*
+*Canonical source: https://trilogytradingllc.com*

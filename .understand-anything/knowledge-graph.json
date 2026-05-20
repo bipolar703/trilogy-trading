@@ -1,0 +1,2377 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "trilogy-trading-starter",
+    "languages": [
+      "css",
+      "html",
+      "javascript",
+      "json",
+      "markdown",
+      "typescript",
+      "xml"
+    ],
+    "frameworks": [
+      "Framer Motion",
+      "Playwright",
+      "React",
+      "React Router",
+      "Tailwind CSS",
+      "TypeScript",
+      "Vite",
+      "Vitest"
+    ],
+    "description": "A full multi-page React/TypeScript starter built on the Trilogy Trading LLC design system, featuring Vite, Tailwind CSS, Framer Motion, and React Router v6 across five pages (Home, Products, Services, About, Contact).",
+    "analyzedAt": "2026-05-06T11:57:55.570Z",
+    "gitCommitHash": "076dbcbebc85277593910a46a2eee962c9152317"
+  },
+  "nodes": [
+    {
+      "id": "config:components.json",
+      "type": "config",
+      "name": "components.json",
+      "filePath": "components.json",
+      "summary": "shadcn/ui component library configuration specifying Tailwind CSS style, path aliases, icon library, and component registry for the project.",
+      "tags": [
+        "configuration",
+        "ui-components",
+        "build-system",
+        "shadcn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "index.html",
+      "summary": "Root HTML entry point for the Vite-based React SPA, wiring SEO meta tags, Open Graph, structured data, PWA manifest, and the React mount point.",
+      "tags": [
+        "entry-point",
+        "markup",
+        "seo",
+        "pwa"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Project manifest for trilogy-trading-starter defining scripts (Vite dev/build, Vitest tests, Playwright e2e), runtime dependencies (React 18, Framer Motion, Firebase, i18next), and dev tooling.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "dependencies",
+        "scripts"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:postcss.config.js",
+      "type": "config",
+      "name": "postcss.config.js",
+      "filePath": "postcss.config.js",
+      "summary": "PostCSS configuration enabling Tailwind CSS and Autoprefixer plugins for the build pipeline.",
+      "tags": [
+        "configuration",
+        "css",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:public/robots.txt",
+      "type": "document",
+      "name": "robots.txt",
+      "filePath": "public/robots.txt",
+      "summary": "SEO robots crawling rules directing search engines to the sitemap and controlling bot access to various URL patterns across the Trilogy Trading site.",
+      "tags": [
+        "documentation",
+        "seo",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:public/sitemap.xml",
+      "type": "config",
+      "name": "sitemap.xml",
+      "filePath": "public/sitemap.xml",
+      "summary": "XML sitemap listing all public URL paths of the Trilogy Trading site with priorities and change frequencies for search engine indexing.",
+      "tags": [
+        "configuration",
+        "seo",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project overview for the Trilogy Trading React/TSX starter covering tech stack, design system, page inventory, shared components, quick start commands, and extension guides for i18n and contact forms.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "development"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/App.tsx",
+      "type": "file",
+      "name": "App.tsx",
+      "filePath": "src/App.tsx",
+      "summary": "Root application component that sets up React Router routes with lazy-loaded pages, global shared components (Navbar, Footer, CustomCursor, CookieBanner), and breadcrumb structured-data injection.",
+      "tags": [
+        "entry-point",
+        "component",
+        "routing",
+        "lazy-loading"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/App.tsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "src/App.tsx",
+      "lineRange": [
+        33,
+        141
+      ],
+      "summary": "Root React component bootstrapping the full page shell with router, lazy-loaded page routes, global overlays (cursor, cookie banner, TradeDeskWidget), and dynamic JSON-LD breadcrumb injection.",
+      "tags": [
+        "entry-point",
+        "component",
+        "routing",
+        "event-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/AnimatedHeader.tsx",
+      "type": "file",
+      "name": "AnimatedHeader.tsx",
+      "filePath": "src/components/AnimatedHeader.tsx",
+      "summary": "Reusable page-header component with animated entry effects, badge support, title/subtitle slots, and a TextReveal sub-component for progressive text disclosure.",
+      "tags": [
+        "component",
+        "animation",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/AnimatedHeader.tsx:AnimatedHeader",
+      "type": "function",
+      "name": "AnimatedHeader",
+      "filePath": "src/components/AnimatedHeader.tsx",
+      "lineRange": [
+        16,
+        117
+      ],
+      "summary": "Animated page header accepting title, subtitle, badge, minHeight and children props; uses TextReveal and Framer Motion for staggered entrance animations.",
+      "tags": [
+        "component",
+        "animation",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/CookieBanner.tsx",
+      "type": "file",
+      "name": "CookieBanner.tsx",
+      "filePath": "src/components/CookieBanner.tsx",
+      "summary": "GDPR-compliant cookie consent banner with accept/decline actions, expandable details panel listing essential, analytics, and preferences cookies, persisted via localStorage.",
+      "tags": [
+        "component",
+        "gdpr",
+        "compliance",
+        "ui-components"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/CookieBanner.tsx:CookieBanner",
+      "type": "function",
+      "name": "CookieBanner",
+      "filePath": "src/components/CookieBanner.tsx",
+      "lineRange": [
+        8,
+        112
+      ],
+      "summary": "Cookie consent UI component managing accept/decline state via localStorage with i18n translations and expandable category detail panel.",
+      "tags": [
+        "component",
+        "gdpr",
+        "event-handler",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/CustomCursor.tsx",
+      "type": "file",
+      "name": "CustomCursor.tsx",
+      "filePath": "src/components/CustomCursor.tsx",
+      "summary": "Custom animated cursor overlay using Framer Motion springs for smooth tracking, with interactive-element detection for hover state expansion.",
+      "tags": [
+        "component",
+        "animation",
+        "ui-components",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/CustomCursor.tsx:CustomCursor",
+      "type": "function",
+      "name": "CustomCursor",
+      "filePath": "src/components/CustomCursor.tsx",
+      "lineRange": [
+        10,
+        106
+      ],
+      "summary": "Renders a spring-animated custom cursor that follows mouse position, expands on interactive elements, and hides when the cursor leaves the viewport.",
+      "tags": [
+        "component",
+        "animation",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ErrorBoundary.tsx",
+      "type": "file",
+      "name": "ErrorBoundary.tsx",
+      "filePath": "src/components/ErrorBoundary.tsx",
+      "summary": "React class-based error boundary that catches render errors and displays a fallback UI with a page-reload option instead of crashing the app.",
+      "tags": [
+        "component",
+        "error-handler",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/components/ErrorBoundary.tsx:ErrorBoundary",
+      "type": "class",
+      "name": "ErrorBoundary",
+      "filePath": "src/components/ErrorBoundary.tsx",
+      "lineRange": [
+        12,
+        47
+      ],
+      "summary": "React.Component subclass implementing getDerivedStateFromError and render to catch runtime errors and surface a user-facing fallback with reload capability.",
+      "tags": [
+        "component",
+        "error-handler",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Footer.tsx",
+      "type": "file",
+      "name": "Footer.tsx",
+      "filePath": "src/components/Footer.tsx",
+      "summary": "Comprehensive site footer with animated sections for company info, contact details, compliance certifications, product/service/nav link columns, newsletter subscription form, and social links.",
+      "tags": [
+        "component",
+        "navigation",
+        "ui-components",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/Footer.tsx:Footer",
+      "type": "function",
+      "name": "Footer",
+      "filePath": "src/components/Footer.tsx",
+      "lineRange": [
+        27,
+        320
+      ],
+      "summary": "Multi-column footer component with fade-in-view animations, email newsletter subscription with validation, i18n translations, social links, and compliance badges.",
+      "tags": [
+        "component",
+        "navigation",
+        "event-handler",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/LiveTicker.tsx",
+      "type": "file",
+      "name": "LiveTicker.tsx",
+      "filePath": "src/components/LiveTicker.tsx",
+      "summary": "Horizontally scrolling commodity price ticker that fetches live prices with sessionStorage caching, auto-refreshes on an interval, and pauses when the tab is hidden.",
+      "tags": [
+        "component",
+        "data-fetching",
+        "animation",
+        "api-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/LiveTicker.tsx:LiveTicker",
+      "type": "function",
+      "name": "LiveTicker",
+      "filePath": "src/components/LiveTicker.tsx",
+      "lineRange": [
+        32,
+        138
+      ],
+      "summary": "Real-time price ticker component with cached API polling, visibility-based interval management, and CSS marquee animation for commodity symbols.",
+      "tags": [
+        "component",
+        "data-fetching",
+        "animation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/LogisticsPath.tsx",
+      "type": "file",
+      "name": "LogisticsPath.tsx",
+      "filePath": "src/components/LogisticsPath.tsx",
+      "summary": "Animated logistics supply-chain visualization component rendering an SVG path connecting location nodes with staggered scroll-triggered entry animations.",
+      "tags": [
+        "component",
+        "animation",
+        "visualization",
+        "data-model"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/LogisticsPath.tsx:NodeCard",
+      "type": "function",
+      "name": "NodeCard",
+      "filePath": "src/components/LogisticsPath.tsx",
+      "lineRange": [
+        76,
+        173
+      ],
+      "summary": "Individual supply-chain node card with icon, label, description, and connection line, animating in when scrolled into view.",
+      "tags": [
+        "component",
+        "animation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/LogisticsPath.tsx:LogisticsPath",
+      "type": "function",
+      "name": "LogisticsPath",
+      "filePath": "src/components/LogisticsPath.tsx",
+      "lineRange": [
+        175,
+        351
+      ],
+      "summary": "Container for the logistics supply-chain visualization, rendering the SVG path, compliance tags, and a grid of NodeCard components with scroll-triggered animations.",
+      "tags": [
+        "component",
+        "animation",
+        "visualization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/Logo.tsx",
+      "type": "file",
+      "name": "Logo.tsx",
+      "filePath": "src/components/Logo.tsx",
+      "summary": "Inline SVG logo component for Trilogy Trading with configurable height and className, using i18n for the accessible alt text.",
+      "tags": [
+        "component",
+        "utility",
+        "ui-components"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Logo.tsx:Logo",
+      "type": "function",
+      "name": "Logo",
+      "filePath": "src/components/Logo.tsx",
+      "lineRange": [
+        9,
+        36
+      ],
+      "summary": "Renders the Trilogy Trading SVG logo at a configurable size with an i18n-aware aria-label for accessibility.",
+      "tags": [
+        "component",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/MagneticButton.tsx",
+      "type": "file",
+      "name": "MagneticButton.tsx",
+      "filePath": "src/components/MagneticButton.tsx",
+      "summary": "Interactive button wrapper with Framer Motion magnetic pull effect that offsets toward the cursor on hover using spring-animated motion values.",
+      "tags": [
+        "component",
+        "animation",
+        "ui-components",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/MagneticButton.tsx:MagneticButton",
+      "type": "function",
+      "name": "MagneticButton",
+      "filePath": "src/components/MagneticButton.tsx",
+      "lineRange": [
+        15,
+        50
+      ],
+      "summary": "Button component that applies a spring-based magnetic offset toward the cursor position using Framer Motion motion values.",
+      "tags": [
+        "component",
+        "animation",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/MarketNews.tsx",
+      "type": "file",
+      "name": "MarketNews.tsx",
+      "filePath": "src/components/MarketNews.tsx",
+      "summary": "Filterable market news feed component with category tabs, animated card grid, and static news item data for commodity trading updates.",
+      "tags": [
+        "component",
+        "data-model",
+        "ui-components",
+        "animation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/MarketNews.tsx:MarketNews",
+      "type": "function",
+      "name": "MarketNews",
+      "filePath": "src/components/MarketNews.tsx",
+      "lineRange": [
+        77,
+        193
+      ],
+      "summary": "News feed component with category filtering, memoized category list and filtered items, and animated card display for commodity market news articles.",
+      "tags": [
+        "component",
+        "data-model",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/Navbar.tsx",
+      "type": "file",
+      "name": "Navbar.tsx",
+      "filePath": "src/components/Navbar.tsx",
+      "summary": "Responsive navigation bar with scroll-based background transition, accessible mobile drawer with focus-trap keyboard navigation, language switcher, and active-link highlighting.",
+      "tags": [
+        "component",
+        "navigation",
+        "accessibility",
+        "event-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/Navbar.tsx:Navbar",
+      "type": "function",
+      "name": "Navbar",
+      "filePath": "src/components/Navbar.tsx",
+      "lineRange": [
+        11,
+        268
+      ],
+      "summary": "Full navigation bar component handling scroll detection, mobile menu open/close, keyboard focus trap in the drawer, language toggle via i18n, and active route highlighting.",
+      "tags": [
+        "component",
+        "navigation",
+        "accessibility",
+        "event-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/PageTransition.tsx",
+      "type": "file",
+      "name": "PageTransition.tsx",
+      "filePath": "src/components/PageTransition.tsx",
+      "summary": "Framer Motion AnimatePresence wrapper providing fade-and-slide page transition animations when React Router changes routes.",
+      "tags": [
+        "component",
+        "animation",
+        "routing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/PageTransition.tsx:PageTransition",
+      "type": "function",
+      "name": "PageTransition",
+      "filePath": "src/components/PageTransition.tsx",
+      "lineRange": [
+        7,
+        46
+      ],
+      "summary": "Wraps children in a Framer Motion motion.div with presence-aware fade/slide variants for smooth page-level route transitions.",
+      "tags": [
+        "component",
+        "animation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/PartnersCarousel.tsx",
+      "type": "file",
+      "name": "PartnersCarousel.tsx",
+      "filePath": "src/components/PartnersCarousel.tsx",
+      "summary": "Renders an animated dual-row infinite-scroll carousel of global supply partner logos with CSS keyframe animations scrolling in opposite directions.",
+      "tags": [
+        "component",
+        "animation",
+        "marketing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/PriceTicker.tsx",
+      "type": "file",
+      "name": "PriceTicker.tsx",
+      "filePath": "src/components/PriceTicker.tsx",
+      "summary": "Empty file placeholder for a price ticker component (0 lines, no content).",
+      "tags": [
+        "component",
+        "placeholder"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ProductCard.tsx",
+      "type": "file",
+      "name": "ProductCard.tsx",
+      "filePath": "src/components/ProductCard.tsx",
+      "summary": "Complex product card component featuring 3D tilt mouse-tracking, an auto-rotating photo carousel with Framer Motion crossfade, a full-screen accessible gallery modal with keyboard navigation, and demand/metadata display drawn from PRODUCT_META.",
+      "tags": [
+        "component",
+        "interactive",
+        "gallery",
+        "data-model"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses React.forwardRef for the GalleryModal to merge forwarded and internal refs for accessible focus management; React.memo wraps the card to prevent unnecessary re-renders."
+    },
+    {
+      "id": "function:src/components/ProductCard.tsx:GalleryModal",
+      "type": "function",
+      "name": "GalleryModal",
+      "filePath": "src/components/ProductCard.tsx",
+      "lineRange": [
+        24,
+        164
+      ],
+      "summary": "Accessible full-screen image gallery modal with keyboard navigation (arrow keys, Escape), thumbnail strip, and Framer Motion enter/exit animations.",
+      "tags": [
+        "component",
+        "modal",
+        "accessibility",
+        "gallery"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ProductCard.tsx:PhotoCarousel",
+      "type": "function",
+      "name": "PhotoCarousel",
+      "filePath": "src/components/ProductCard.tsx",
+      "lineRange": [
+        167,
+        266
+      ],
+      "summary": "Auto-rotating image carousel with 3.5s interval, crossfading via AnimatePresence, dot indicators, and reduced-motion manual prev/next fallback.",
+      "tags": [
+        "component",
+        "carousel",
+        "animation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ProductCard.tsx:ProductCard",
+      "type": "function",
+      "name": "ProductCard",
+      "filePath": "src/components/ProductCard.tsx",
+      "lineRange": [
+        274,
+        492
+      ],
+      "summary": "Main exported product card with 3D perspective tilt on mouse move, spotlight effect, photo display, spec chips, demand progress bar, origin/incoterms metadata, and a CTA link.",
+      "tags": [
+        "component",
+        "api-handler",
+        "interactive"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/ProductDatasheets.tsx",
+      "type": "file",
+      "name": "ProductDatasheets.tsx",
+      "filePath": "src/components/ProductDatasheets.tsx",
+      "summary": "Displays commercial datasheets for products in a tabbed layout with multilingual (EN/AR/ZH) descriptions, chemical/physical property tables, and a print action, supporting RTL layout for Arabic.",
+      "tags": [
+        "component",
+        "data-model",
+        "internationalization",
+        "api-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/ProductDatasheets.tsx:ProductDatasheets",
+      "type": "function",
+      "name": "ProductDatasheets",
+      "filePath": "src/components/ProductDatasheets.tsx",
+      "lineRange": [
+        24,
+        433
+      ],
+      "summary": "Exported component rendering tabbed product datasheets with language filter toggle, animated content panels, and a print button.",
+      "tags": [
+        "component",
+        "internationalization",
+        "data-model"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/ProductIcon.tsx",
+      "type": "file",
+      "name": "ProductIcon.tsx",
+      "filePath": "src/components/ProductIcon.tsx",
+      "summary": "Utility component that maps emoji product icons to Lucide React icon components, with optional Framer Motion spring animation on hover and viewport entry.",
+      "tags": [
+        "component",
+        "utility",
+        "icon"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/PWAInstallPrompt.tsx",
+      "type": "file",
+      "name": "PWAInstallPrompt.tsx",
+      "filePath": "src/components/PWAInstallPrompt.tsx",
+      "summary": "Progressive Web App install prompt that intercepts the browser's beforeinstallprompt event, surfaces an install banner after 30 seconds, and persists the dismissed state to localStorage.",
+      "tags": [
+        "component",
+        "pwa",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ScrollToTop.tsx",
+      "type": "file",
+      "name": "ScrollToTop.tsx",
+      "filePath": "src/components/ScrollToTop.tsx",
+      "summary": "Renderless route-change listener that scrolls to the top of the page on navigation, delegating to the Lenis smooth-scroll instance when available.",
+      "tags": [
+        "component",
+        "utility",
+        "routing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/SEO.tsx",
+      "type": "file",
+      "name": "SEO.tsx",
+      "filePath": "src/components/SEO.tsx",
+      "summary": "Reusable SEO head component using react-helmet-async that injects title, meta description, Open Graph tags, Twitter card, hreflang alternates, geographic meta, and optional article freshness signals.",
+      "tags": [
+        "component",
+        "seo",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/SmoothScroll.tsx",
+      "type": "file",
+      "name": "SmoothScroll.tsx",
+      "filePath": "src/components/SmoothScroll.tsx",
+      "summary": "Initializes the Lenis smooth-scroll library, drives its RAF loop with visibility-aware pause/resume, and exposes the instance to descendants via LenisProvider context.",
+      "tags": [
+        "component",
+        "scroll",
+        "context",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/SupplyMap.tsx",
+      "type": "file",
+      "name": "SupplyMap.tsx",
+      "filePath": "src/components/SupplyMap.tsx",
+      "summary": "Interactive SVG world map visualization showing global supply network regions, trade routes, and volume statistics with animated hover tooltips and reduced-motion support.",
+      "tags": [
+        "component",
+        "visualization",
+        "interactive",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/TextReveal.tsx",
+      "type": "file",
+      "name": "TextReveal.tsx",
+      "filePath": "src/components/TextReveal.tsx",
+      "summary": "Animated word-by-word text reveal component using Framer Motion staggered spring animations, with a static fallback for users who prefer reduced motion.",
+      "tags": [
+        "component",
+        "animation",
+        "accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/button.tsx",
+      "type": "file",
+      "name": "button.tsx",
+      "filePath": "src/components/ui/button.tsx",
+      "summary": "Reusable Button primitive built on Base UI with class-variance-authority variants (default, outline, secondary, ghost, destructive, link) and size scales; exports both the component and its variant config.",
+      "tags": [
+        "component",
+        "ui-library",
+        "utility"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses cva (class-variance-authority) for variant/size composition and wraps Base UI's headless button primitive for accessibility."
+    },
+    {
+      "id": "function:src/components/ui/button.tsx:Button",
+      "type": "function",
+      "name": "Button",
+      "filePath": "src/components/ui/button.tsx",
+      "lineRange": [
+        43,
+        56
+      ],
+      "summary": "Exported Button component merging variant class strings with Base UI ButtonPrimitive for accessible, styled interactive elements.",
+      "tags": [
+        "component",
+        "ui-library"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/WhatsAppButton.tsx",
+      "type": "file",
+      "name": "WhatsAppButton.tsx",
+      "filePath": "src/components/WhatsAppButton.tsx",
+      "summary": "Fixed floating WhatsApp contact button that formats the site phone number from SITE data and pre-populates an i18n message, with a pulsing ring animation.",
+      "tags": [
+        "component",
+        "contact",
+        "animation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/data/datasheets.ts",
+      "type": "file",
+      "name": "datasheets.ts",
+      "filePath": "src/data/datasheets.ts",
+      "summary": "Defines TypeScript interfaces for datasheet structures and exports comprehensive multilingual (EN/AR/ZH) commodity datasheet records for fertilizers, metals, and other product categories with chemical/physical specifications.",
+      "tags": [
+        "data-model",
+        "type-definition",
+        "static-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Exports typed interfaces (Datasheet, DatasheetRow, PhysicalProperty, etc.) alongside large static data arrays; consumers import the Datasheet type for prop typing."
+    },
+    {
+      "id": "file:src/data/productData.ts",
+      "type": "file",
+      "name": "productData.ts",
+      "filePath": "src/data/productData.ts",
+      "summary": "Exports the PRODUCT_META record mapping product IDs to rich metadata (description, specs, origin, incoterms, demand score, sector, and photo gallery arrays) plus the SECTORS filter list used on the products page.",
+      "tags": [
+        "data-model",
+        "static-data",
+        "type-definition"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/data/siteData.ts",
+      "type": "file",
+      "name": "siteData.ts",
+      "filePath": "src/data/siteData.ts",
+      "summary": "Central repository for all site-wide static data including SITE contact info, NAV_LINKS, PRODUCT_CATEGORIES, SERVICES, STATS, and MENA_MARKETS reference data consumed across pages and components.",
+      "tags": [
+        "data-model",
+        "static-data",
+        "singleton"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/i18n.ts",
+      "type": "file",
+      "name": "i18n.ts",
+      "filePath": "src/i18n.ts",
+      "summary": "Configures and exports the i18next instance with browser language detection and static EN/AR translation resources loaded at build time.",
+      "tags": [
+        "configuration",
+        "internationalization",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:src/i18n/ar.json",
+      "type": "config",
+      "name": "ar.json",
+      "filePath": "src/i18n/ar.json",
+      "summary": "Arabic (RTL) translation resource containing all UI strings for navigation, product descriptions, services, market pages, forms, and PWA prompts.",
+      "tags": [
+        "configuration",
+        "internationalization",
+        "localization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:src/i18n/en.json",
+      "type": "config",
+      "name": "en.json",
+      "filePath": "src/i18n/en.json",
+      "summary": "English translation resource and default fallback containing all UI strings for the full application — navigation, hero copy, product descriptions, services, market data, forms, and PWA prompts.",
+      "tags": [
+        "configuration",
+        "internationalization",
+        "localization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/lib/utils.ts",
+      "type": "file",
+      "name": "utils.ts",
+      "filePath": "src/lib/utils.ts",
+      "summary": "Exports the cn() utility that merges Tailwind CSS class strings using clsx and tailwind-merge to resolve conflicting utility classes.",
+      "tags": [
+        "utility",
+        "helper",
+        "tailwind"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/utils.ts:cn",
+      "type": "function",
+      "name": "cn",
+      "filePath": "src/lib/utils.ts",
+      "lineRange": [
+        4,
+        6
+      ],
+      "summary": "Merges and deduplicates Tailwind CSS class names, resolving conflicts through tailwind-merge.",
+      "tags": [
+        "utility",
+        "tailwind"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main.tsx",
+      "type": "file",
+      "name": "main.tsx",
+      "filePath": "src/main.tsx",
+      "summary": "Application entry point that bootstraps the React app with StrictMode, attaches it to the DOM root, and initializes i18n before rendering the root App component.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/pages/About.tsx",
+      "type": "file",
+      "name": "About.tsx",
+      "filePath": "src/pages/About.tsx",
+      "summary": "Full-page About component presenting Trilogy Trading's company story, team profiles, mandate, values, milestone timeline, and market reach with animated Framer Motion sections and i18n support.",
+      "tags": [
+        "component",
+        "page",
+        "animation"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses Framer Motion useScroll/useTransform for parallax effects and defines several internal sub-components (ShowcaseFrame, OfficeTicker) scoped to this file."
+    },
+    {
+      "id": "function:src/pages/About.tsx:About",
+      "type": "function",
+      "name": "About",
+      "filePath": "src/pages/About.tsx",
+      "lineRange": [
+        167,
+        815
+      ],
+      "summary": "Primary exported page component rendering all sections of the About page including hero, stats, team cards, milestones, and markets with scroll-driven animations.",
+      "tags": [
+        "component",
+        "page",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/About.tsx:ShowcaseFrame",
+      "type": "function",
+      "name": "ShowcaseFrame",
+      "filePath": "src/pages/About.tsx",
+      "lineRange": [
+        92,
+        131
+      ],
+      "summary": "Internal sub-component rendering a decorative corner-bordered image frame with label, tag badge, and staggered fade-up animation.",
+      "tags": [
+        "component",
+        "utility",
+        "animation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/About.tsx:OfficeTicker",
+      "type": "function",
+      "name": "OfficeTicker",
+      "filePath": "src/pages/About.tsx",
+      "lineRange": [
+        142,
+        164
+      ],
+      "summary": "Horizontal scrolling ticker strip displaying office location names with CSS marquee animation.",
+      "tags": [
+        "component",
+        "animation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/pages/Contact.tsx",
+      "type": "file",
+      "name": "Contact.tsx",
+      "filePath": "src/pages/Contact.tsx",
+      "summary": "Multi-step contact/RFQ form page with field validation, animated step transitions, Firebase Firestore lead submission, and a success state with re-inquiry flow.",
+      "tags": [
+        "component",
+        "page",
+        "form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/Contact.tsx:Contact",
+      "type": "function",
+      "name": "Contact",
+      "filePath": "src/pages/Contact.tsx",
+      "lineRange": [
+        19,
+        138
+      ],
+      "summary": "Exported page component implementing a multi-step wizard form with client-side validation, Firestore submission, error shake animation, and a post-submission confirmation screen.",
+      "tags": [
+        "component",
+        "form",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/Home.tsx",
+      "type": "file",
+      "name": "Home.tsx",
+      "filePath": "src/pages/Home.tsx",
+      "summary": "Landing page component showcasing Trilogy Trading's product categories, certifications, testimonials, and trade cycle with parallax scroll effects, i18n copy, and structured data injection.",
+      "tags": [
+        "component",
+        "page",
+        "entry-point"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Home.tsx:Home",
+      "type": "function",
+      "name": "Home",
+      "filePath": "src/pages/Home.tsx",
+      "lineRange": [
+        41,
+        598
+      ],
+      "summary": "Root landing page component rendering hero section, product category previews, certification badge strip, testimonials grid, and animated trade cycle stages.",
+      "tags": [
+        "component",
+        "page",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/pages/Markets.tsx",
+      "type": "file",
+      "name": "Markets.tsx",
+      "filePath": "src/pages/Markets.tsx",
+      "summary": "Markets page presenting MENA region market cards with 3D tilt hover, regional filter tabs, a detail modal overlay, and supporting sections for why-MENA rationale and trade opportunities.",
+      "tags": [
+        "component",
+        "page",
+        "data-model"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Markets.tsx:Markets",
+      "type": "function",
+      "name": "Markets",
+      "filePath": "src/pages/Markets.tsx",
+      "lineRange": [
+        279,
+        556
+      ],
+      "summary": "Exported page component with regional filter state, market selection modal, and integration of MarketCard, WhyMENASection, and TradeOpportunitiesSection sub-components.",
+      "tags": [
+        "component",
+        "page",
+        "api-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Markets.tsx:MarketCard",
+      "type": "function",
+      "name": "MarketCard",
+      "filePath": "src/pages/Markets.tsx",
+      "lineRange": [
+        33,
+        147
+      ],
+      "summary": "Interactive market card with CSS custom-property 3D tilt on mousemove, flag emoji rendering, product badges, and volume indicators.",
+      "tags": [
+        "component",
+        "event-handler",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Markets.tsx:WhyMENASection",
+      "type": "function",
+      "name": "WhyMENASection",
+      "filePath": "src/pages/Markets.tsx",
+      "lineRange": [
+        149,
+        210
+      ],
+      "summary": "Section component presenting MENA region advantages with statistics grid and intersection-observer triggered entry animations.",
+      "tags": [
+        "component",
+        "animation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/Markets.tsx:TradeOpportunitiesSection",
+      "type": "function",
+      "name": "TradeOpportunitiesSection",
+      "filePath": "src/pages/Markets.tsx",
+      "lineRange": [
+        212,
+        277
+      ],
+      "summary": "Section component displaying trade opportunity cards and demand indicators with intersection-observer animations.",
+      "tags": [
+        "component",
+        "animation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/NotFound.tsx",
+      "type": "file",
+      "name": "NotFound.tsx",
+      "filePath": "src/pages/NotFound.tsx",
+      "summary": "404 not-found page with animated decorative elements, i18n error message, and a back-to-home navigation link.",
+      "tags": [
+        "component",
+        "page",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/pages/NotFound.tsx:NotFound",
+      "type": "function",
+      "name": "NotFound",
+      "filePath": "src/pages/NotFound.tsx",
+      "lineRange": [
+        9,
+        70
+      ],
+      "summary": "404 error page component rendering a styled message with navigation back to the home route.",
+      "tags": [
+        "component",
+        "page"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/pages/ProductDetail.tsx",
+      "type": "file",
+      "name": "ProductDetail.tsx",
+      "filePath": "src/pages/ProductDetail.tsx",
+      "summary": "Product detail page that looks up a product by route param, injects JSON-LD structured data, and fetches live market and economic pulse data from Alpha Vantage and FRED services.",
+      "tags": [
+        "component",
+        "page",
+        "api-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/ProductDetail.tsx:ProductDetail",
+      "type": "function",
+      "name": "ProductDetail",
+      "filePath": "src/pages/ProductDetail.tsx",
+      "lineRange": [
+        26,
+        162
+      ],
+      "summary": "Exported page component that resolves the productId URL param, dynamically injects product schema JSON-LD, and fetches real-time market and economic pulse data with loading states.",
+      "tags": [
+        "component",
+        "api-handler",
+        "data-model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/Products.tsx",
+      "type": "file",
+      "name": "Products.tsx",
+      "filePath": "src/pages/Products.tsx",
+      "summary": "Product catalogue page with text search, sector filter tabs, supply metrics display, product category cards, and a trade standards section with an animated numbering grid.",
+      "tags": [
+        "component",
+        "page",
+        "data-model"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Products.tsx:Products",
+      "type": "function",
+      "name": "Products",
+      "filePath": "src/pages/Products.tsx",
+      "lineRange": [
+        31,
+        467
+      ],
+      "summary": "Exported catalogue page component with client-side search/filter via useMemo, a live ticker bar, product category grid, and trade standards section.",
+      "tags": [
+        "component",
+        "page",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/pages/Services.tsx",
+      "type": "file",
+      "name": "Services.tsx",
+      "filePath": "src/pages/Services.tsx",
+      "summary": "Services page presenting Trilogy's trading services with animated service cards, an interactive cost-savings calculator, a process steps section, and a scrolling ticker of trade credentials.",
+      "tags": [
+        "component",
+        "page",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Services.tsx:Services",
+      "type": "function",
+      "name": "Services",
+      "filePath": "src/pages/Services.tsx",
+      "lineRange": [
+        291,
+        680
+      ],
+      "summary": "Exported page component housing the services catalogue, interactive savings calculator with Framer Motion animated numbers, and process timeline.",
+      "tags": [
+        "component",
+        "page",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Services.tsx:ServiceCard",
+      "type": "function",
+      "name": "ServiceCard",
+      "filePath": "src/pages/Services.tsx",
+      "lineRange": [
+        122,
+        233
+      ],
+      "summary": "Card component for a single service offering with intersection-observer animation, featured metrics display, and variant-driven layout switching.",
+      "tags": [
+        "component",
+        "animation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Services.tsx:ProcessStep",
+      "type": "function",
+      "name": "ProcessStep",
+      "filePath": "src/pages/Services.tsx",
+      "lineRange": [
+        236,
+        288
+      ],
+      "summary": "Animated step card for the trade process timeline with intersection-observer triggered reveal and step numbering.",
+      "tags": [
+        "component",
+        "animation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/Track.tsx",
+      "type": "file",
+      "name": "Track.tsx",
+      "filePath": "src/pages/Track.tsx",
+      "summary": "Shipment tracking page allowing users to search a shipment ID against Firestore, view live stage progress, coordinates, cargo details, and export/share document links.",
+      "tags": [
+        "component",
+        "page",
+        "api-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Track.tsx:Track",
+      "type": "function",
+      "name": "Track",
+      "filePath": "src/pages/Track.tsx",
+      "lineRange": [
+        40,
+        386
+      ],
+      "summary": "Exported page component with a Firestore-backed shipment search form, stage timeline display, coordinate readout, document modal, and share/export actions.",
+      "tags": [
+        "component",
+        "api-handler",
+        "event-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/services/alphaVantage.ts",
+      "type": "file",
+      "name": "alphaVantage.ts",
+      "filePath": "src/services/alphaVantage.ts",
+      "summary": "Service module wrapping Alpha Vantage commodity price API calls via Firebase Functions proxy, with deterministic mock fallbacks keyed by commodity type.",
+      "tags": [
+        "service",
+        "api-handler",
+        "data-model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/services/alphaVantage.ts:fetchCommodityPrice",
+      "type": "function",
+      "name": "fetchCommodityPrice",
+      "filePath": "src/services/alphaVantage.ts",
+      "lineRange": [
+        74,
+        125
+      ],
+      "summary": "Fetches a commodity price from the Alpha Vantage API via Firebase HTTPS callable, falling back to direct API call and then mock data on failure.",
+      "tags": [
+        "service",
+        "api-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/services/alphaVantage.ts:getMarketPulse",
+      "type": "function",
+      "name": "getMarketPulse",
+      "filePath": "src/services/alphaVantage.ts",
+      "lineRange": [
+        130,
+        143
+      ],
+      "summary": "Aggregates live commodity prices for a given product's mapped commodities using Promise.allSettled for resilient parallel fetching.",
+      "tags": [
+        "service",
+        "api-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/fred.ts",
+      "type": "file",
+      "name": "fred.ts",
+      "filePath": "src/services/fred.ts",
+      "summary": "Service module wrapping FRED (Federal Reserve Economic Data) series API calls via Firebase Functions proxy, with mock fallbacks for economic indicators used in product detail pulse views.",
+      "tags": [
+        "service",
+        "api-handler",
+        "data-model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/services/fred.ts:fetchFredSeries",
+      "type": "function",
+      "name": "fetchFredSeries",
+      "filePath": "src/services/fred.ts",
+      "lineRange": [
+        92,
+        144
+      ],
+      "summary": "Fetches a FRED economic data series via Firebase HTTPS callable with direct API fallback and mock data as final fallback.",
+      "tags": [
+        "service",
+        "api-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/services/fred.ts:getEconomicPulse",
+      "type": "function",
+      "name": "getEconomicPulse",
+      "filePath": "src/services/fred.ts",
+      "lineRange": [
+        149,
+        162
+      ],
+      "summary": "Aggregates multiple FRED series for a product's economic pulse view using Promise.allSettled for resilient parallel fetching.",
+      "tags": [
+        "service",
+        "api-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/styles/globals.css",
+      "type": "file",
+      "name": "globals.css",
+      "filePath": "src/styles/globals.css",
+      "summary": "Global stylesheet with Tailwind CSS directives, custom CSS variables for the design system, component-level class definitions, and keyframe animation definitions for ticker and shimmer effects.",
+      "tags": [
+        "configuration",
+        "design-system",
+        "build-system"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Defines CSS custom properties consumed by Tailwind utilities and JavaScript (e.g., --mouse-x/y for 3D card tilt), as well as @keyframes for marquee and shimmer animations."
+    },
+    {
+      "id": "file:src/vite-env.d.ts",
+      "type": "file",
+      "name": "vite-env.d.ts",
+      "filePath": "src/vite-env.d.ts",
+      "summary": "Vite environment type declaration file that references Vite client types and may declare custom import.meta.env variables for TypeScript.",
+      "tags": [
+        "type-definition",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tailwind.config.js",
+      "type": "file",
+      "name": "tailwind.config.js",
+      "filePath": "tailwind.config.js",
+      "summary": "Tailwind CSS v3 configuration defining a custom design system with gold/slate color palettes, custom font families, keyframe animations, and content paths for purging.",
+      "tags": [
+        "configuration",
+        "design-system",
+        "build-system"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "Root TypeScript compiler configuration enabling strict mode, JSX React-JSX transform, module bundler resolution, and path aliases for the Vite-based React project.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tsconfig.node.json",
+      "type": "config",
+      "name": "tsconfig.node.json",
+      "filePath": "tsconfig.node.json",
+      "summary": "TypeScript configuration for Node.js tooling context (Vite config file), enabling CommonJS module resolution for the build tool itself.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "vite.config.ts",
+      "summary": "Vite build configuration setting up the React plugin, path aliases, build output options, and possibly custom dev server settings for the Trilogy Trading SPA.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/App.tsx",
+      "target": "function:src/App.tsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "function:src/App.tsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/AnimatedHeader.tsx",
+      "target": "function:src/components/AnimatedHeader.tsx:AnimatedHeader",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/AnimatedHeader.tsx",
+      "target": "function:src/components/AnimatedHeader.tsx:AnimatedHeader",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/AnimatedHeader.tsx",
+      "target": "file:src/components/TextReveal.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/CookieBanner.tsx",
+      "target": "function:src/components/CookieBanner.tsx:CookieBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/CookieBanner.tsx",
+      "target": "function:src/components/CookieBanner.tsx:CookieBanner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/CustomCursor.tsx",
+      "target": "function:src/components/CustomCursor.tsx:CustomCursor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/CustomCursor.tsx",
+      "target": "function:src/components/CustomCursor.tsx:CustomCursor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ErrorBoundary.tsx",
+      "target": "class:src/components/ErrorBoundary.tsx:ErrorBoundary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ErrorBoundary.tsx",
+      "target": "class:src/components/ErrorBoundary.tsx:ErrorBoundary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Footer.tsx",
+      "target": "function:src/components/Footer.tsx:Footer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Footer.tsx",
+      "target": "function:src/components/Footer.tsx:Footer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/LiveTicker.tsx",
+      "target": "function:src/components/LiveTicker.tsx:LiveTicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/LiveTicker.tsx",
+      "target": "function:src/components/LiveTicker.tsx:LiveTicker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/LogisticsPath.tsx",
+      "target": "function:src/components/LogisticsPath.tsx:NodeCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/LogisticsPath.tsx",
+      "target": "function:src/components/LogisticsPath.tsx:LogisticsPath",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/LogisticsPath.tsx",
+      "target": "function:src/components/LogisticsPath.tsx:LogisticsPath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Logo.tsx",
+      "target": "function:src/components/Logo.tsx:Logo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Logo.tsx",
+      "target": "function:src/components/Logo.tsx:Logo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/MagneticButton.tsx",
+      "target": "function:src/components/MagneticButton.tsx:MagneticButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/MagneticButton.tsx",
+      "target": "function:src/components/MagneticButton.tsx:MagneticButton",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/MarketNews.tsx",
+      "target": "function:src/components/MarketNews.tsx:MarketNews",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/MarketNews.tsx",
+      "target": "function:src/components/MarketNews.tsx:MarketNews",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Navbar.tsx",
+      "target": "function:src/components/Navbar.tsx:Navbar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Navbar.tsx",
+      "target": "function:src/components/Navbar.tsx:Navbar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/PageTransition.tsx",
+      "target": "function:src/components/PageTransition.tsx:PageTransition",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/PageTransition.tsx",
+      "target": "function:src/components/PageTransition.tsx:PageTransition",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:src/App.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:postcss.config.js",
+      "target": "file:src/App.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:components.json",
+      "target": "file:src/App.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/App.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:public/robots.txt",
+      "target": "config:public/sitemap.xml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/components/ProductCard.tsx",
+      "target": "function:src/components/ProductCard.tsx:GalleryModal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ProductCard.tsx",
+      "target": "function:src/components/ProductCard.tsx:PhotoCarousel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ProductCard.tsx",
+      "target": "function:src/components/ProductCard.tsx:ProductCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ProductCard.tsx",
+      "target": "function:src/components/ProductCard.tsx:ProductCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ProductDatasheets.tsx",
+      "target": "function:src/components/ProductDatasheets.tsx:ProductDatasheets",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ProductDatasheets.tsx",
+      "target": "function:src/components/ProductDatasheets.tsx:ProductDatasheets",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/button.tsx",
+      "target": "function:src/components/ui/button.tsx:Button",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ui/button.tsx",
+      "target": "function:src/components/ui/button.tsx:Button",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/utils.ts",
+      "target": "function:src/lib/utils.ts:cn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/utils.ts",
+      "target": "function:src/lib/utils.ts:cn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/button.tsx",
+      "target": "file:src/lib/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/i18n.ts",
+      "target": "config:src/i18n/en.json",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/i18n.ts",
+      "target": "config:src/i18n/ar.json",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "config:src/i18n/en.json",
+      "target": "file:src/i18n.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:src/i18n/ar.json",
+      "target": "file:src/i18n.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/components/WhatsAppButton.tsx",
+      "target": "file:src/data/siteData.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/components/ProductCard.tsx",
+      "target": "file:src/data/productData.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/components/ProductDatasheets.tsx",
+      "target": "file:src/data/datasheets.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/App.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/styles/globals.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/i18n.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Home.tsx",
+      "target": "file:src/data/siteData.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/About.tsx",
+      "target": "function:src/pages/About.tsx:About",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/About.tsx",
+      "target": "function:src/pages/About.tsx:ShowcaseFrame",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/About.tsx",
+      "target": "function:src/pages/About.tsx:OfficeTicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/About.tsx",
+      "target": "function:src/pages/About.tsx:About",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Contact.tsx",
+      "target": "function:src/pages/Contact.tsx:Contact",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Contact.tsx",
+      "target": "function:src/pages/Contact.tsx:Contact",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Home.tsx",
+      "target": "function:src/pages/Home.tsx:Home",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Markets.tsx",
+      "target": "function:src/pages/Markets.tsx:Markets",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Markets.tsx",
+      "target": "function:src/pages/Markets.tsx:MarketCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Markets.tsx",
+      "target": "function:src/pages/Markets.tsx:WhyMENASection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Markets.tsx",
+      "target": "function:src/pages/Markets.tsx:TradeOpportunitiesSection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Markets.tsx",
+      "target": "function:src/pages/Markets.tsx:Markets",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/NotFound.tsx",
+      "target": "function:src/pages/NotFound.tsx:NotFound",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/ProductDetail.tsx",
+      "target": "function:src/pages/ProductDetail.tsx:ProductDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/ProductDetail.tsx",
+      "target": "function:src/pages/ProductDetail.tsx:ProductDetail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Products.tsx",
+      "target": "function:src/pages/Products.tsx:Products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Products.tsx",
+      "target": "function:src/pages/Products.tsx:Products",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Services.tsx",
+      "target": "function:src/pages/Services.tsx:Services",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Services.tsx",
+      "target": "function:src/pages/Services.tsx:ServiceCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Services.tsx",
+      "target": "function:src/pages/Services.tsx:ProcessStep",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Services.tsx",
+      "target": "function:src/pages/Services.tsx:Services",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Track.tsx",
+      "target": "function:src/pages/Track.tsx:Track",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Track.tsx",
+      "target": "function:src/pages/Track.tsx:Track",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/alphaVantage.ts",
+      "target": "function:src/services/alphaVantage.ts:fetchCommodityPrice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/alphaVantage.ts",
+      "target": "function:src/services/alphaVantage.ts:getMarketPulse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/alphaVantage.ts",
+      "target": "function:src/services/alphaVantage.ts:fetchCommodityPrice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/alphaVantage.ts",
+      "target": "function:src/services/alphaVantage.ts:getMarketPulse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/fred.ts",
+      "target": "function:src/services/fred.ts:fetchFredSeries",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/fred.ts",
+      "target": "function:src/services/fred.ts:getEconomicPulse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/fred.ts",
+      "target": "function:src/services/fred.ts:fetchFredSeries",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/fred.ts",
+      "target": "function:src/services/fred.ts:getEconomicPulse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/ProductDetail.tsx",
+      "target": "file:src/services/alphaVantage.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/pages/ProductDetail.tsx",
+      "target": "file:src/services/fred.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.node.json",
+      "target": "file:vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tailwind.config.js",
+      "target": "file:src/styles/globals.css",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:vite.config.ts",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:entry",
+      "name": "Application Entry",
+      "description": "Bootstrap files that mount the React application, configure routing, and wire the HTML shell for the Trilogy Trading SPA.",
+      "nodeIds": [
+        "file:index.html",
+        "file:src/main.tsx",
+        "file:src/App.tsx"
+      ]
+    },
+    {
+      "id": "layer:pages",
+      "name": "Pages",
+      "description": "Full-page React components rendered by the router, covering Home, Products, Services, About, Contact, Markets, Track, ProductDetail, and the 404 fallback.",
+      "nodeIds": [
+        "file:src/pages/About.tsx",
+        "file:src/pages/Contact.tsx",
+        "file:src/pages/Home.tsx",
+        "file:src/pages/Markets.tsx",
+        "file:src/pages/NotFound.tsx",
+        "file:src/pages/ProductDetail.tsx",
+        "file:src/pages/Products.tsx",
+        "file:src/pages/Services.tsx",
+        "file:src/pages/Track.tsx"
+      ]
+    },
+    {
+      "id": "layer:ui",
+      "name": "UI Components",
+      "description": "Shared, reusable React components forming the Trilogy Trading design system, including navigation, animated visuals, product displays, and interactive primitives.",
+      "nodeIds": [
+        "file:src/components/AnimatedHeader.tsx",
+        "file:src/components/CookieBanner.tsx",
+        "file:src/components/CustomCursor.tsx",
+        "file:src/components/ErrorBoundary.tsx",
+        "file:src/components/Footer.tsx",
+        "file:src/components/LiveTicker.tsx",
+        "file:src/components/LogisticsPath.tsx",
+        "file:src/components/Logo.tsx",
+        "file:src/components/MagneticButton.tsx",
+        "file:src/components/MarketNews.tsx",
+        "file:src/components/Navbar.tsx",
+        "file:src/components/PageTransition.tsx",
+        "file:src/components/PartnersCarousel.tsx",
+        "file:src/components/PriceTicker.tsx",
+        "file:src/components/ProductCard.tsx",
+        "file:src/components/ProductDatasheets.tsx",
+        "file:src/components/ProductIcon.tsx",
+        "file:src/components/PWAInstallPrompt.tsx",
+        "file:src/components/ScrollToTop.tsx",
+        "file:src/components/SEO.tsx",
+        "file:src/components/SmoothScroll.tsx",
+        "file:src/components/SupplyMap.tsx",
+        "file:src/components/TextReveal.tsx",
+        "file:src/components/ui/button.tsx",
+        "file:src/components/WhatsAppButton.tsx"
+      ]
+    },
+    {
+      "id": "layer:service",
+      "name": "API Services",
+      "description": "Client-side service modules that proxy commodity price and economic data from Alpha Vantage and FRED via Firebase Functions, with mock fallbacks.",
+      "nodeIds": [
+        "file:src/services/alphaVantage.ts",
+        "file:src/services/fred.ts"
+      ]
+    },
+    {
+      "id": "layer:data",
+      "name": "Static Data",
+      "description": "Compile-time TypeScript data modules providing commodity datasheets, product metadata, and site-wide reference data (navigation, categories, markets, stats).",
+      "nodeIds": [
+        "file:src/data/datasheets.ts",
+        "file:src/data/productData.ts",
+        "file:src/data/siteData.ts"
+      ]
+    },
+    {
+      "id": "layer:i18n",
+      "name": "Internationalisation",
+      "description": "i18next configuration and EN/AR translation JSON resources enabling bilingual (LTR/RTL) support across the entire application.",
+      "nodeIds": [
+        "file:src/i18n.ts",
+        "config:src/i18n/en.json",
+        "config:src/i18n/ar.json"
+      ]
+    },
+    {
+      "id": "layer:config",
+      "name": "Configuration & Project Support",
+      "description": "Build tooling, TypeScript compiler settings, CSS configuration, SEO assets, and project documentation that support development, building, and deployment of the SPA.",
+      "nodeIds": [
+        "file:src/styles/globals.css",
+        "file:src/vite-env.d.ts",
+        "file:src/lib/utils.ts",
+        "file:tailwind.config.js",
+        "file:vite.config.ts",
+        "config:components.json",
+        "config:package.json",
+        "config:postcss.config.js",
+        "config:tsconfig.json",
+        "config:tsconfig.node.json",
+        "config:public/sitemap.xml",
+        "document:public/robots.txt",
+        "document:README.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "README.md is the best starting point for understanding what Trilogy Trading is and why this codebase exists. It lists the full tech stack (React 18, TypeScript, Vite, Tailwind, Framer Motion, React Router v6), enumerates all five pages, and describes the shared design-system components and global CSS classes. Reading it first gives you a map of the territory before diving into any code.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "HTML Shell & Build Config",
+      "description": "Before a single line of React runs, Vite serves index.html as the application shell. It wires the PWA manifest, Open Graph meta tags, structured data, and the <div id=\"root\"> mount point that React will own. Alongside it, vite.config.ts configures the React plugin, path aliases (so imports like @/components work), and build output — understanding this pair shows how a static HTML file becomes a React SPA.",
+      "nodeIds": [
+        "file:index.html",
+        "file:vite.config.ts"
+      ],
+      "languageLesson": "Vite uses index.html as the true entry point rather than a JavaScript file. The <script type=\"module\"> tag pointing to src/main.tsx is the bridge from static HTML into the module graph, giving Vite fast HMR by treating each ES module as a cacheable unit."
+    },
+    {
+      "order": 3,
+      "title": "Application Bootstrap",
+      "description": "src/main.tsx is the first TypeScript file executed at runtime. It wraps the app in React StrictMode, attaches it to the DOM root, and critically calls the i18n initializer before rendering — guaranteeing translations are loaded before the first paint. This file is the seam between the HTML world and the React component tree.",
+      "nodeIds": [
+        "file:src/main.tsx"
+      ],
+      "languageLesson": "React StrictMode deliberately double-invokes certain lifecycle hooks and renders in development to surface side effects, but has zero impact on production builds — it is a developer ergonomics tool, not a runtime feature."
+    },
+    {
+      "order": 4,
+      "title": "Root Component & Routing",
+      "description": "src/App.tsx is the most-referenced file in the codebase (fan-in of 5). It owns the React Router <Routes> tree, uses React.lazy() to code-split every page so each route loads only when visited, and mounts the four global singletons that appear on every page: Navbar, Footer, CustomCursor, and CookieBanner. The global ErrorBoundary wrapping the whole tree means a crash in one route never takes down the entire app.",
+      "nodeIds": [
+        "file:src/App.tsx"
+      ],
+      "languageLesson": "React.lazy() combined with <Suspense> enables route-level code splitting. Each lazy-loaded page becomes its own JavaScript chunk; the browser fetches a page's chunk only when the user navigates to that route, reducing the initial bundle size dramatically."
+    },
+    {
+      "order": 5,
+      "title": "Design System Tokens",
+      "description": "The visual identity of the entire application lives in two files that must be read together. tailwind.config.js declares the custom design tokens — the gold/slate color scales, font families, and named keyframe animations that make the Trilogy Trading aesthetic distinctive. src/styles/globals.css consumes those tokens via Tailwind's @layer directives, defines CSS custom properties, and binds reusable class names like .gradient-text-gold and .btn-primary that are referenced throughout every page and component.",
+      "nodeIds": [
+        "file:tailwind.config.js",
+        "file:src/styles/globals.css"
+      ],
+      "languageLesson": "Tailwind's @layer components directive lets you define semantic class names (like .btn-primary) that are still purged by the JIT compiler when unused. This combines the expressiveness of handwritten CSS with the dead-code elimination of utility-first CSS."
+    },
+    {
+      "order": 6,
+      "title": "Internationalisation System",
+      "description": "This cluster of three files (the highest edge density found by the script) implements bilingual EN/AR support. src/i18n.ts configures i18next with browser-language detection and loads both translation files at build time. en.json is the English baseline; ar.json mirrors every key in Arabic for RTL rendering. Every UI string in the app is keyed through this system, enabling the language switcher in the Navbar to swap the entire interface without a page reload.",
+      "nodeIds": [
+        "file:src/i18n.ts",
+        "config:src/i18n/en.json",
+        "config:src/i18n/ar.json"
+      ],
+      "languageLesson": "i18next's browser language detector reads the Accept-Language header and localStorage to pick the initial locale. RTL support requires more than swapped strings — the host HTML element needs dir=\"rtl\" and fonts must be loaded for the target script. The ar.json resource handles the string side of this contract."
+    },
+    {
+      "order": 7,
+      "title": "Site-Wide Static Data",
+      "description": "src/data/siteData.ts is the single source of truth for all content constants: NAV_LINKS, PRODUCT_CATEGORIES, SERVICES, STATS, and MENA_MARKETS. With a fan-in of 2 it is directly imported by the Home page and the WhatsApp button, but logically every page that renders navigation, contact details, or statistics draws from it. Centralising this data means a business update (new product category, changed phone number) requires editing exactly one file.",
+      "nodeIds": [
+        "file:src/data/siteData.ts"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Product & Datasheet Data",
+      "description": "Two complementary data modules back the product catalog. src/data/productData.ts holds PRODUCT_META — rich per-product records containing descriptions, incoterms, demand scores, sectors, and photo gallery arrays consumed by ProductCard and the Products page. src/data/datasheets.ts defines the TypeScript interfaces and the full multilingual (EN/AR/ZH) chemical/physical specification records that power the ProductDatasheets component. Together they represent the structured commodity knowledge that differentiates this trading platform.",
+      "nodeIds": [
+        "file:src/data/productData.ts",
+        "file:src/data/datasheets.ts"
+      ],
+      "languageLesson": "TypeScript's Record<K, V> type is ideal for look-up tables keyed by string IDs (such as product IDs). It enforces that every key maps to the same value shape and enables exhaustive checking when iterating, making data additions type-safe at compile time."
+    },
+    {
+      "order": 9,
+      "title": "Global Navigation & Layout",
+      "description": "Navbar.tsx and Footer.tsx are the persistent chrome that frames every page — App.tsx mounts them outside the route tree so they survive navigation without re-mounting. Navbar implements a scroll-based background transition, a focus-trapped mobile drawer for accessibility, the language switcher, and active-link highlighting. Footer mirrors the site's information architecture with product/service/nav columns, compliance certifications, and a newsletter form, and uses Framer Motion staggered animation on entry.",
+      "nodeIds": [
+        "file:src/components/Navbar.tsx",
+        "file:src/components/Footer.tsx"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Shared Animated Components",
+      "description": "Several reusable components form the animation vocabulary used across all pages. AnimatedHeader is the standard page-hero component with badge, title, subtitle, and a word-by-word TextReveal animation powered by Framer Motion staggered springs. PageTransition wraps each route in an AnimatePresence fade-and-slide so navigation feels fluid. SmoothScroll initialises Lenis for buttery RAF-driven scrolling and exposes it via React Context so any component can programmatically scroll the viewport.",
+      "nodeIds": [
+        "file:src/components/AnimatedHeader.tsx",
+        "file:src/components/TextReveal.tsx",
+        "file:src/components/PageTransition.tsx",
+        "file:src/components/SmoothScroll.tsx"
+      ],
+      "languageLesson": "Framer Motion's AnimatePresence monitors its children list; when a child is removed from the React tree it defers the DOM removal until the exit animation completes. This is why page transitions feel instant even though the old page is still briefly visible — it is animating out while the new page animates in."
+    },
+    {
+      "order": 11,
+      "title": "Home & Product Pages",
+      "description": "Home.tsx is the landing page and the only page with a direct import edge to siteData in the graph. It composes the hero, stats strip, product-category highlights, testimonials, and a trade-cycle section with parallax scroll effects and i18n copy. Products.tsx builds on the same data with a searchable, filterable catalogue backed by the PRODUCT_CATEGORIES and PRODUCT_META records — sector filter tabs reduce the grid to a single commodity type, while the ProductCard component handles the individual tile interactions.",
+      "nodeIds": [
+        "file:src/pages/Home.tsx",
+        "file:src/pages/Products.tsx"
+      ]
+    },
+    {
+      "order": 12,
+      "title": "Product Detail & Live Data",
+      "description": "ProductDetail.tsx is the most technically complex page: it resolves a product ID from the React Router URL param, renders the full product metadata and ProductDatasheets component, and then fetches live market data from two separate service modules. alphaVantage.ts proxies commodity price requests through Firebase Functions to keep API keys server-side, falling back to deterministic mocks when the service is unavailable. fred.ts provides the same pattern for FRED economic indicators, giving the detail page a live 'market pulse' section.",
+      "nodeIds": [
+        "file:src/pages/ProductDetail.tsx",
+        "file:src/services/alphaVantage.ts",
+        "file:src/services/fred.ts"
+      ],
+      "languageLesson": "Using a Firebase Functions proxy for third-party APIs serves two purposes: it keeps secret API keys off the client bundle, and it lets you add server-side caching or rate limiting without changing any client code. The mock fallback pattern ensures the UI degrades gracefully when the proxy is unavailable in development."
+    },
+    {
+      "order": 13,
+      "title": "Business Pages",
+      "description": "Three pages cover the company's commercial narrative. Services.tsx presents each trading service with animated cards, an interactive cost-savings calculator, and a credential ticker. About.tsx renders the company story, team profiles, values, and a milestone timeline. Markets.tsx focuses on the MENA region with 3D-tilt market cards, a regional filter, and a detail modal — MENA_MARKETS data from siteData.ts drives the card grid.",
+      "nodeIds": [
+        "file:src/pages/Services.tsx",
+        "file:src/pages/About.tsx",
+        "file:src/pages/Markets.tsx"
+      ]
+    },
+    {
+      "order": 14,
+      "title": "Engagement & Conversion Pages",
+      "description": "Contact.tsx and Track.tsx represent the two primary user-action flows. Contact.tsx is a multi-step RFQ form: each step animates in, field validation gates progression, and on submission a lead record is written to Firebase Firestore. Track.tsx queries Firestore by shipment ID and renders a live progress timeline, coordinates, and cargo details — turning the database into a live customer-facing tracking interface.",
+      "nodeIds": [
+        "file:src/pages/Contact.tsx",
+        "file:src/pages/Track.tsx"
+      ]
+    },
+    {
+      "order": 15,
+      "title": "SEO & Discoverability",
+      "description": "The SEO strategy spans several files. SEO.tsx is a reusable react-helmet-async component that every page mounts to inject page-specific title, meta description, Open Graph, Twitter card, and hreflang alternate tags. The public/sitemap.xml gives search crawlers a full URL inventory, and public/robots.txt directs them to that sitemap. Together these files implement a complete technical SEO layer that is entirely independent of the React component tree, ensuring content is discoverable without JavaScript execution.",
+      "nodeIds": [
+        "file:src/components/SEO.tsx",
+        "config:public/sitemap.xml",
+        "document:public/robots.txt"
+      ]
+    }
+  ]
+}

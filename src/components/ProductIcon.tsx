@@ -50,7 +50,7 @@ export const ProductIcon = ({
     <motion.div
       initial={{ scale: 0.8, opacity: 0, rotate: -10 }}
       whileInView={{ scale: 1, opacity: 1, rotate: 0 }}
-      whileHover={{ scale: 1.1, rotate: 5, filter: 'drop-shadow(0 0 8px rgba(212, 175, 55, 0.4))' }}
+      whileHover={{ scale: 1.1, rotate: 5, filter: 'drop-shadow(0 0 8px var(--gold-40))' }}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       className={`inline-flex items-center justify-center ${className}`}
     >

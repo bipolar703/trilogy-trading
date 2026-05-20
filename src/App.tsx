@@ -1,16 +1,21 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect, lazy, Suspense } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { useEffect, useState, lazy, Suspense } from 'react'
+import { generateBreadcrumbSchema, getBreadcrumbsForPath } from '@/utils/schema'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { reportWebVitals } from '@/lib/analytics'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import CustomCursor from '@/components/CustomCursor'
 import SmoothScroll from '@/components/SmoothScroll'
+import { useTouchDevice } from '@/hooks/useTouchDevice'
 import WhatsAppButton from '@/components/WhatsAppButton'
-import CookieBanner from '@/components/CookieBanner'
-import PWAInstallPrompt from '@/components/PWAInstallPrompt'
+const TradeDeskWidget = lazy(() => import('@/components/TradeDeskWidget'))
+const CookieBanner     = lazy(() => import('@/components/CookieBanner'))
+const PWAInstallPrompt = lazy(() => import('@/components/PWAInstallPrompt'))
 import ScrollToTop from '@/components/ScrollToTop'
 import ErrorBoundary from '@/components/ErrorBoundary'
+import { MessageSquare, X } from 'lucide-react'
 
 const Home     = lazy(() => import('./pages/Home'))
 const Products = lazy(() => import('./pages/Products'))
@@ -20,22 +25,66 @@ const About    = lazy(() => import('./pages/About'))
 const Contact  = lazy(() => import('./pages/Contact'))
 const Track    = lazy(() => import('./pages/Track'))
 const ProductDetail = lazy(() => import('./pages/ProductDetail'))
+const SRFProduct    = lazy(() => import('./pages/SRFProduct'))
+const Projects = lazy(() => import('./pages/Projects'))
+const Blog     = lazy(() => import('./pages/Blog'))
+const BlogPost = lazy(() => import('./pages/BlogPost'))
+const BlogAdmin = lazy(() => import('./pages/BlogAdmin'))
+const Login    = lazy(() => import('./pages/Login'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
+function PageSpinner() {
+  return (
+    <div className="min-h-[calc(100dvh-8rem)] flex items-center justify-center">
+      <div className="w-8 h-8 border-2 border-gold-500/20 border-t-gold-500 rounded-full animate-spin" />
+    </div>
+  )
+}
+
 export default function App() {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const location = useLocation()
+  const isTouch = useTouchDevice()
+  // Tracks whether TradeDeskWidget (and its 282 KB Gemini chunk) has been mounted.
+  // Starts false — the shell button is shown instead. On first click the real
+  // widget mounts with the panel already open, saving Gemini from the critical path.
+  const [tradeDeskMounted, setTradeDeskMounted] = useState(false)
+  const [tradeDeskDismissed, setTradeDeskDismissed] = useState(false)
 
   useEffect(() => {
     document.documentElement.lang = i18n.language
     document.documentElement.dir = i18n.language === 'ar' ? 'rtl' : 'ltr'
   }, [i18n.language])
 
+  // Report Core Web Vitals once on mount (CLS, INP, LCP, FCP, TTFB).
+  useEffect(() => { reportWebVitals() }, [])
+
+  // Global BreadcrumbList — injected on every route change so all pages
+  // (including /track, 404, etc.) carry navigation context for AI crawlers.
+  useEffect(() => {
+    const items = getBreadcrumbsForPath(location.pathname)
+    if (!items) return
+
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.setAttribute('data-breadcrumb', 'global')
+    script.textContent = JSON.stringify(generateBreadcrumbSchema(items))
+    document.head.appendChild(script)
+
+    return () => {
+      document.head.querySelectorAll('script[data-breadcrumb="global"]').forEach((s) => s.remove())
+    }
+  }, [location.pathname])
+
   return (
     <SmoothScroll>
-      <div className="flex flex-col min-h-screen bg-[#05070a]">
-        {/* 🧾 Design Spells: Global Grain Texture Overlay */}
-        <div className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+      <div className="flex flex-col min-h-screen bg-navy-850">
+        {/* Grain texture — hidden on mobile: fixed mix-blend-overlay forces an extra
+            compositor layer on every scroll frame, which tanks paint performance. */}
+        <div
+          className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] mix-blend-overlay hidden md:block"
+          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
+        />
         
         {/* Skip-to-content link for keyboard/screen-reader users */}
         <a
@@ -45,37 +94,76 @@ export default function App() {
           Skip to main content
         </a>
 
-        <CustomCursor />
+        {!isTouch && <CustomCursor />}
 
         <ScrollToTop />
         <Navbar />
       <main id="main-content" className="flex-1 pt-32 lg:pt-36">
         <ErrorBoundary>
-          <Suspense fallback={
-            <div className="min-h-screen flex items-center justify-center bg-[#050d1a]">
-              <div className="w-8 h-8 border-2 border-gold-500/20 border-t-gold-500 rounded-full animate-spin" />
-            </div>
-          }>
-            <AnimatePresence mode="wait">
-              <Routes location={location} key={location.pathname}>
-                <Route path="/"          element={<Home />} />
-                <Route path="/products"  element={<Products />} />
-                <Route path="/products/:productId" element={<ProductDetail />} />
-                <Route path="/services"  element={<Services />} />
-                <Route path="/markets"   element={<Markets />} />
-                <Route path="/about"     element={<About />} />
-                <Route path="/contact"   element={<Contact />} />
-                <Route path="/track"     element={<Track />} />
-                <Route path="*"          element={<NotFound />} />
-              </Routes>
-            </AnimatePresence>
-          </Suspense>
+          {/* AnimatePresence is the outer boundary so route exits animate while
+              the new chunk downloads. Each Route wraps its own Suspense so the
+              old page stays visible (and exits cleanly) instead of being
+              replaced by a global spinner on every navigation. */}
+          {/* mode="sync": both exit and enter animate simultaneously.
+              PageTransition sets position:absolute on the exiting page so it's
+              taken out of flow — the entering page never causes a layout shift. */}
+          <AnimatePresence mode="sync">
+            <Routes location={location} key={location.pathname}>
+              <Route path="/"          element={<Suspense fallback={<PageSpinner />}><Home /></Suspense>} />
+              <Route path="/products"  element={<Suspense fallback={<PageSpinner />}><Products /></Suspense>} />
+              <Route path="/products/srf"       element={<Suspense fallback={<PageSpinner />}><SRFProduct /></Suspense>} />
+              <Route path="/products/:productId" element={<Suspense fallback={<PageSpinner />}><ProductDetail /></Suspense>} />
+              <Route path="/services"  element={<Suspense fallback={<PageSpinner />}><Services /></Suspense>} />
+              <Route path="/projects"  element={<Suspense fallback={<PageSpinner />}><Projects /></Suspense>} />
+              <Route path="/markets"   element={<Suspense fallback={<PageSpinner />}><Markets /></Suspense>} />
+              <Route path="/about"     element={<Suspense fallback={<PageSpinner />}><About /></Suspense>} />
+              <Route path="/contact"   element={<Suspense fallback={<PageSpinner />}><Contact /></Suspense>} />
+              <Route path="/track"     element={<Suspense fallback={<PageSpinner />}><Track /></Suspense>} />
+              <Route path="/blog"      element={<Suspense fallback={<PageSpinner />}><Blog /></Suspense>} />
+              <Route path="/login"      element={<Suspense fallback={<PageSpinner />}><Login /></Suspense>} />
+              <Route path="/blog/admin" element={<Suspense fallback={<PageSpinner />}><BlogAdmin /></Suspense>} />
+              <Route path="/blog/:slug" element={<Suspense fallback={<PageSpinner />}><BlogPost /></Suspense>} />
+              <Route path="*"          element={<Suspense fallback={<PageSpinner />}><NotFound /></Suspense>} />
+            </Routes>
+          </AnimatePresence>
         </ErrorBoundary>
       </main>
       <Footer />
       <WhatsAppButton />
-      <CookieBanner />
-      <PWAInstallPrompt />
+      {tradeDeskMounted ? (
+        <Suspense fallback={null}>
+          <TradeDeskWidget defaultOpen />
+        </Suspense>
+      ) : !tradeDeskDismissed && (
+        // Lightweight shell button — visually identical to the real toggle.
+        // Mounts TradeDeskWidget (and downloads the 282 KB Gemini chunk) only on first click.
+        <div className="fixed bottom-24 right-5 z-50 flex items-center gap-1">
+          <motion.button
+            onClick={() => setTradeDeskMounted(true)}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.93 }}
+            className="flex items-center gap-2.5 px-5 py-3.5 rounded-2xl shadow-xl transition-shadow"
+            style={{
+              background: 'linear-gradient(135deg,#c9a84c,#a67c32)',
+              boxShadow: '0 8px 32px rgba(201,168,76,0.35)',
+            }}
+            aria-label={t('chat.open_button')}
+          >
+            <MessageSquare size={17} className="text-black" />
+            <span className="text-sm font-bold tracking-wide text-black">{t('chat.open_button')}</span>
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+          </motion.button>
+          <button
+            onClick={() => setTradeDeskDismissed(true)}
+            className="w-6 h-6 flex items-center justify-center rounded-full bg-black/40 text-white/60 hover:bg-black/60 hover:text-white transition"
+            aria-label="Dismiss Trade Desk button"
+          >
+            <X size={12} />
+          </button>
+        </div>
+      )}
+      <Suspense fallback={null}><CookieBanner /></Suspense>
+      <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
     </div>
     </SmoothScroll>
   )

@@ -51,7 +51,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
   };
 
   return (
-    <section className="relative py-24 px-6 overflow-hidden bg-[#05070a]">
+    <section className="relative py-24 px-6 overflow-hidden bg-navy-850">
       {/* Background Decorative Elements */}
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-500/20 to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-500/20 to-transparent" />
@@ -66,15 +66,15 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
               className={`flex items-center gap-3 ${isAr ? 'flex-row-reverse' : ''}`}
             >
               <div className="h-px w-8 bg-gold-500" />
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-gold-500">
+              <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-500">
                 {t('common.datasheets.title')}
               </span>
             </motion.div>
             <h2 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase font-display leading-[0.9]">
               {isAr ? (
-                <>أوراق البيانات <span className="gradient-text-gold italic font-serif lowercase">التجارية</span></>
+                <>أوراق البيانات <span className="text-gold-400 italic font-serif lowercase">التجارية</span></>
               ) : (
-                <>Commercial <span className="gradient-text-gold italic font-serif lowercase">Datasheets</span></>
+                <>Commercial <span className="text-gold-400 italic font-serif lowercase">Datasheets</span></>
               )}
             </h2>
             <p className={`text-white/40 text-sm max-w-xl font-light leading-relaxed ${isAr ? 'mr-auto' : 'ml-0'}`}>
@@ -88,7 +88,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
               <button
                 key={l}
                 onClick={() => setLang(l)}
-                className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
+                className={`px-6 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition ${
                   lang === l 
                     ? 'bg-gold-500 text-black' 
                     : 'text-white/40 hover:text-white hover:bg-white/5'
@@ -106,12 +106,12 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
             <button
               key={ds.id}
               onClick={() => setActiveTab(idx)}
-              className={`flex-shrink-0 group relative px-8 py-6 transition-all rounded-t-3xl overflow-hidden ${
+              className={`flex-shrink-0 group relative px-8 py-6 transition rounded-t-3xl overflow-hidden ${
                 isAr ? 'text-right' : 'text-left'
               } ${
                 activeTab === idx 
                   ? 'bg-white/[0.03] text-white' 
-                  : 'text-white/30 hover:text-white/60'
+                  : 'text-white/55 hover:text-white/60'
               }`}
             >
               {activeTab === idx && (
@@ -121,7 +121,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                 />
               )}
               <div className="relative z-10">
-                <span className="block text-[8px] font-black uppercase tracking-[0.4em] text-gold-500/50 mb-2">{ds.grade}</span>
+                <span className="block text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-500/50 mb-2">{ds.grade}</span>
                 <span className="text-lg font-bold tracking-tight uppercase">{ds.title}</span>
                 {activeTab === idx && (
                   <motion.div 
@@ -148,10 +148,10 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
             <div className="flex flex-col xl:flex-row justify-between items-start gap-12 pt-8">
               <div className="space-y-6 flex-1">
                 <div className={`flex items-center gap-4 ${isAr ? 'flex-row-reverse' : ''}`}>
-                  <div className="px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-[10px] font-black text-gold-500 uppercase tracking-widest">
+                  <div className="px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-xs font-black text-gold-500 uppercase tracking-widest">
                     {currentDatasheet.type}
                   </div>
-                  <span className="text-white/20 font-mono text-[10px] uppercase">
+                  <span className="text-white/50 font-mono text-xs uppercase">
                     {t('common.datasheets.hs_code')}: {currentDatasheet.hsCode}
                   </span>
                 </div>
@@ -166,7 +166,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     <motion.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
                       <div className="flex items-center gap-2 text-gold-500/50">
                         <Globe2 size={12} />
-                        <span className="text-[9px] font-black uppercase tracking-[0.3em]">ENGLISH_PROTOCOL</span>
+                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em]">ENGLISH_PROTOCOL</span>
                       </div>
                       <p className="text-white/50 text-sm font-light leading-relaxed font-serif italic">{currentDatasheet.description.en}</p>
                     </motion.div>
@@ -174,7 +174,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                   {(lang === 'ar' || lang === 'all') && (
                     <motion.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 dir-rtl">
                       <div className="flex items-center justify-end gap-2 text-gold-500/50">
-                        <span className="text-[9px] font-black uppercase tracking-[0.3em] font-sans">البروتوكول العربي</span>
+                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] font-sans">البروتوكول العربي</span>
                         <Globe2 size={12} />
                       </div>
                       <p className="text-white/50 text-base font-medium leading-relaxed text-right font-arabic">{currentDatasheet.description.ar}</p>
@@ -184,7 +184,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     <motion.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
                       <div className="flex items-center gap-2 text-gold-500/50">
                         <Globe2 size={12} />
-                        <span className="text-[9px] font-black uppercase tracking-[0.3em]">中文协议</span>
+                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em]">中文协议</span>
                       </div>
                       <p className="text-white/50 text-sm font-light leading-relaxed font-chinese">{currentDatasheet.description.zh}</p>
                     </motion.div>
@@ -198,14 +198,14 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     <FlaskConical size={120} />
                   </div>
                   <div className={isAr ? 'text-right' : 'text-left'}>
-                    <span className="text-[9px] font-black uppercase tracking-[0.4em] text-white/20 block mb-4">
+                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50 block mb-4">
                       {t('common.datasheets.certified_source')}
                     </span>
                     <p className="text-sm font-bold text-white/80 whitespace-pre-line leading-relaxed">{currentDatasheet.source}</p>
                   </div>
                   <button 
                     onClick={handlePrint}
-                    className="w-full py-4 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center gap-3 text-[10px] font-black uppercase tracking-[0.3em] text-white hover:bg-gold-500 hover:text-black transition-all"
+                    className="w-full py-4 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-white hover:bg-gold-500 hover:text-black transition"
                   >
                     <Printer size={16} />
                     {t('common.datasheets.export_print')}
@@ -230,12 +230,12 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                   <motion.div 
                     key={i}
                     variants={itemVariants}
-                    className={`p-6 rounded-2xl bg-white/[0.01] border border-white/[0.05] hover:border-gold-500/30 transition-all group ${isAr ? 'text-right' : 'text-left'}`}
+                    className={`p-6 rounded-2xl bg-white/[0.01] border border-white/[0.05] hover:border-gold-500/30 transition group ${isAr ? 'text-right' : 'text-left'}`}
                   >
-                    <span className={`block text-[8px] font-black uppercase tracking-widest text-white/20 group-hover:text-gold-500/50 transition-colors mb-2`}>
+                    <span className={`block text-[0.6875rem] font-black uppercase tracking-widest text-white/50 group-hover:text-gold-500/50 transition-colors mb-2`}>
                       {prop.label}
                     </span>
-                    <span className="text-[13px] font-bold text-white/80 group-hover:text-white">{prop.value}</span>
+                    <span className="text-[0.8125rem] font-bold text-white/80 group-hover:text-white">{prop.value}</span>
                   </motion.div>
                 ))}
               </div>
@@ -259,16 +259,16 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-white/5 border-b border-white/10">
-                        <th className={`p-6 text-[10px] font-black uppercase tracking-widest text-white/30 ${isAr ? 'text-right' : ''}`}>
+                        <th className={`p-6 text-xs font-black uppercase tracking-widest text-white/55 ${isAr ? 'text-right' : ''}`}>
                           {t('common.datasheets.table.parameter')}
                         </th>
                         {lang === 'all' && (
                           <>
-                            <th className="p-6 text-[10px] font-black uppercase tracking-widest text-white/30 text-right">العارضة</th>
-                            <th className="p-6 text-[10px] font-black uppercase tracking-widest text-white/30">中文参数</th>
+                            <th className="p-6 text-xs font-black uppercase tracking-widest text-white/55 text-right">العارضة</th>
+                            <th className="p-6 text-xs font-black uppercase tracking-widest text-white/55">中文参数</th>
                           </>
                         )}
-                        <th className={`p-6 text-[10px] font-black uppercase tracking-widest text-gold-500 text-right ${isAr ? 'text-left' : ''}`}>
+                        <th className={`p-6 text-xs font-black uppercase tracking-widest text-gold-500 text-right ${isAr ? 'text-left' : ''}`}>
                           {t('common.datasheets.table.value')}
                         </th>
                       </tr>
@@ -307,10 +307,10 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                       <table className="w-full text-left">
                         <thead>
                           <tr className="bg-white/5 border-b border-white/10">
-                            <th className={`p-5 text-[10px] font-black uppercase tracking-widest text-white/30 ${isAr ? 'text-right' : ''}`}>
+                            <th className={`p-5 text-xs font-black uppercase tracking-widest text-white/55 ${isAr ? 'text-right' : ''}`}>
                               {t('common.datasheets.table.particle_metric')}
                             </th>
-                            <th className={`p-5 text-[10px] font-black uppercase tracking-widest text-gold-500 text-right ${isAr ? 'text-left' : ''}`}>
+                            <th className={`p-5 text-xs font-black uppercase tracking-widest text-gold-500 text-right ${isAr ? 'text-left' : ''}`}>
                               {t('common.datasheets.table.spec')}
                             </th>
                           </tr>
@@ -341,11 +341,11 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     <div className="rounded-3xl border border-white/5 bg-white/[0.01] overflow-hidden h-96 overflow-y-auto no-scrollbar relative">
                       <table className="w-full text-left">
                         <thead className="sticky top-0 z-10">
-                          <tr className="bg-[#0a1222] border-b border-white/10">
-                            <th className={`p-5 text-[10px] font-black uppercase tracking-widest text-white/30 ${isAr ? 'text-right' : ''}`}>
+                          <tr className="bg-navy-800 border-b border-white/10">
+                            <th className={`p-5 text-xs font-black uppercase tracking-widest text-white/55 ${isAr ? 'text-right' : ''}`}>
                               {t('common.datasheets.table.element')}
                             </th>
-                            <th className={`p-5 text-[10px] font-black uppercase tracking-widest text-gold-500 text-right ${isAr ? 'text-left' : ''}`}>
+                            <th className={`p-5 text-xs font-black uppercase tracking-widest text-gold-500 text-right ${isAr ? 'text-left' : ''}`}>
                               {t('common.datasheets.table.typical')}
                             </th>
                           </tr>
@@ -377,10 +377,10 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                       <table className="w-full text-left">
                         <thead>
                           <tr className="bg-white/5 border-b border-white/10">
-                            <th className={`p-5 text-[10px] font-black uppercase tracking-widest text-white/30 ${isAr ? 'text-right' : ''}`}>
+                            <th className={`p-5 text-xs font-black uppercase tracking-widest text-white/55 ${isAr ? 'text-right' : ''}`}>
                               {t('common.datasheets.table.element')}
                             </th>
-                            <th className={`p-5 text-[10px] font-black uppercase tracking-widest text-gold-500 text-right ${isAr ? 'text-left' : ''}`}>
+                            <th className={`p-5 text-xs font-black uppercase tracking-widest text-gold-500 text-right ${isAr ? 'text-left' : ''}`}>
                               {t('common.datasheets.table.value')}
                             </th>
                           </tr>
@@ -402,16 +402,16 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
           </motion.div>
         </AnimatePresence>
 
-        <div className={`mt-24 p-12 rounded-[4rem] bg-[#0a1222]/40 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8 ${isAr ? 'flex-row-reverse' : ''}`}>
+        <div className={`mt-24 p-12 rounded-[4rem] bg-navy-800/40 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8 ${isAr ? 'flex-row-reverse' : ''}`}>
           <div className={`flex items-center gap-6 ${isAr ? 'flex-row-reverse text-right' : 'text-left'}`}>
-            <div className="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center text-white/20">
+            <div className="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center text-white/50">
               <FileText size={32} />
             </div>
             <div>
               <h5 className="text-xl font-bold text-white uppercase tracking-tight">
                 {t('common.datasheets.custom_blend.title')}
               </h5>
-              <p className="text-sm text-white/30 font-light">
+              <p className="text-sm text-white/55 font-light">
                 {t('common.datasheets.custom_blend.desc')}
               </p>
             </div>
@@ -419,7 +419,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
           <MagneticButton>
             <Link 
               to="/contact?type=custom_spec"
-              className="px-12 py-5 rounded-2xl bg-gold-500 text-black font-black uppercase tracking-[0.3em] text-[11px] hover:scale-105 active:scale-95 transition-all shadow-2xl flex items-center gap-3"
+              className="px-12 py-5 rounded-2xl bg-gold-500 text-black font-black uppercase tracking-[0.3em] text-[0.6875rem] hover:scale-105 active:scale-95 transition shadow-2xl flex items-center gap-3"
             >
               {t('common.datasheets.custom_blend.button')}
               <ArrowRight size={16} className={isAr ? 'rotate-180' : ''} />

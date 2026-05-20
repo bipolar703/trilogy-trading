@@ -1,4 +1,71 @@
 User-agent: *
 Allow: /
 
+# ── AI crawlers — explicitly allowed ──────────────────────────────────────────
+# GPTBot (OpenAI / ChatGPT)
+User-agent: GPTBot
+Allow: /
+
+# OAI-SearchBot (OpenAI web search)
+User-agent: OAI-SearchBot
+Allow: /
+
+# ClaudeBot / Claude-Web (Anthropic)
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+
+# PerplexityBot (Perplexity AI)
+User-agent: PerplexityBot
+Allow: /
+
+# Google-Extended (Google Gemini / AI Overviews training)
+User-agent: Google-Extended
+Allow: /
+
+# GoogleOther (Google AI crawling and research)
+User-agent: GoogleOther
+Allow: /
+
+# Googlebot-News (Google News / AIO)
+User-agent: Googlebot-News
+Allow: /
+
+# Applebot-Extended (Apple Intelligence)
+User-agent: Applebot-Extended
+Allow: /
+
+# Bytespider (ByteDance / TikTok AI)
+User-agent: Bytespider
+Allow: /
+
+# CCBot (Common Crawl — base training data for many LLMs)
+User-agent: CCBot
+Allow: /
+
+# Meta-ExternalAgent (Meta AI)
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Timpibot (Timpi search engine)
+User-agent: Timpibot
+Allow: /
+
+# ChatGPT-User (ChatGPT browsing mode)
+User-agent: ChatGPT-User
+Allow: /
+
+# Amazonbot (Amazon Alexa / AI)
+User-agent: Amazonbot
+Allow: /
+
+# Cohere-ai (Cohere Command / AI)
+User-agent: Cohere-ai
+Allow: /
+
+# FacebookBot (Meta AI link preview)
+User-agent: FacebookBot
+Allow: /
+
 Sitemap: https://trilogytradingllc.com/sitemap.xml
