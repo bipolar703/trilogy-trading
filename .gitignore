@@ -56,4 +56,4 @@ vite.config.ts.timestamp-*
 
 .vercel
 .env*.local
-pnpm-lock.yaml
+# pnpm-lock.yaml is intentionally tracked so Vercel CI gets a frozen install
