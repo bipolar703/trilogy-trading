@@ -30,14 +30,19 @@ if (getApps().length === 0) {
 const ALLOWED_ORIGINS = new Set([
   'https://trilogy-trading.web.app',
   'https://trilogy-trading.firebaseapp.com',
+  'https://onyx-park-464719-g2.web.app',
+  'https://onyx-park-464719-g2.firebaseapp.com',
   'https://www.trilogytradingllc.com',
   'https://trilogytradingllc.com',
 ]);
 
 const LOCALHOST_PATTERN = /^https?:\/\/localhost(:\d+)?$/;
+const VERCEL_PATTERN    = /^https:\/\/[a-z0-9-]+(\.vercel\.app)$/;
 
 function isAllowedOrigin(origin: string): boolean {
-  return ALLOWED_ORIGINS.has(origin) || LOCALHOST_PATTERN.test(origin);
+  return ALLOWED_ORIGINS.has(origin)
+    || LOCALHOST_PATTERN.test(origin)
+    || VERCEL_PATTERN.test(origin);
 }
 
 // ─── CORS ─────────────────────────────────────────────────────────────────────

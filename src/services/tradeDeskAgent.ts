@@ -26,6 +26,7 @@ function getFirebaseFunctions() {
   return _functions;
 }
 
+
 // ─── Dev-only SDK client ──────────────────────────────────────────────────────
 // Used for direct Gemini calls in development.
 // In production, all chat goes through the Cloud Function proxy and the voice
@@ -129,14 +130,11 @@ export function createTradeDeskAgent(instanceId = 'default'): TradeDeskAgent {
         const response = await chat.sendMessage({ message: text });
         reply = response.text ?? '';
       } else {
-        const response = await fetch('/api/geminiChat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ history: chatHistory, message: text }),
-        });
-        if (!response.ok) throw new Error(`Chat proxy error: ${response.status}`);
-        const data = await response.json() as { text: string };
-        reply = data.text ?? '';
+        const fn = httpsCallable<{ history: ChatContent[]; message: string }, { text: string }>(
+          getFirebaseFunctions(), 'geminiChat'
+        );
+        const result = await fn({ history: chatHistory, message: text });
+        reply = result.data.text ?? '';
       }
 
       // Append both turns so context is preserved across calls.
@@ -206,11 +204,9 @@ ${transcript}`,
     }
   }
 
-  const response = await fetch('/api/geminiExtractRFQ', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ transcript }),
-  });
-  if (!response.ok) return {};
-  return response.json() as Promise<Record<string, string | null>>;
+  const fn = httpsCallable<{ transcript: string }, Record<string, string | null>>(
+    getFirebaseFunctions(), 'geminiExtractRFQ'
+  );
+  const result = await fn({ transcript });
+  return result.data;
 }

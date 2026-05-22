@@ -1,8 +1,7 @@
-import { onRequest } from 'firebase-functions/v2/https';
+import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { defineSecret } from 'firebase-functions/params';
 import { GoogleGenAI } from '@google/genai';
 import { SYSTEM_PROMPT } from './config/systemPrompt';
-import { cors, rateLimit, verifyAppCheck } from './corsMiddleware';
 
 export { fredProxy } from './fredProxy';
 export { alphaVantageProxy } from './alphaVantageProxy';
@@ -12,35 +11,18 @@ const GEMINI_API_KEY = defineSecret('GEMINI_API_KEY');
 
 const CHAT_MODEL = 'gemini-2.5-flash';
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 interface ChatContent {
   role: string;
   parts: [{ text: string }];
 }
 
-// ─── /api/geminiChat ──────────────────────────────────────────────────────────
-// Accepts: { history: ChatContent[], message: string }
-// Returns: { text: string }
-export const geminiChat = onRequest(
-  { secrets: [GEMINI_API_KEY], timeoutSeconds: 30 },
-  async (req, res) => {
-    if (!cors(req, res))                    return;
-    if (!rateLimit(req, res))               return;
-    if (!(await verifyAppCheck(req, res)))  return;
-
-    if (req.method !== 'POST') {
-      res.status(405).json({ error: 'Method Not Allowed' });
-      return;
-    }
-
-    const { history, message } = req.body as {
-      history: ChatContent[];
-      message: string;
-    };
+export const geminiChat = onCall(
+  { secrets: [GEMINI_API_KEY], timeoutSeconds: 30, enforceAppCheck: true },
+  async (request) => {
+    const { history, message } = request.data as { history: ChatContent[]; message: string };
 
     if (!message || typeof message !== 'string') {
-      res.status(400).json({ error: 'message is required' });
-      return;
+      throw new HttpsError('invalid-argument', 'message is required');
     }
 
     try {
@@ -56,34 +38,21 @@ export const geminiChat = onRequest(
       });
 
       const response = await chat.sendMessage({ message });
-      res.json({ text: response.text ?? '' });
+      return { text: response.text ?? '' };
     } catch (err) {
       console.error('[geminiChat] error:', err);
-      res.status(500).json({ error: 'Gemini request failed' });
+      throw new HttpsError('internal', 'Gemini request failed');
     }
   }
 );
 
-// ─── /api/geminiExtractRFQ ────────────────────────────────────────────────────
-// Accepts: { transcript: string }
-// Returns: Record<string, string | null>
-export const geminiExtractRFQ = onRequest(
-  { secrets: [GEMINI_API_KEY], timeoutSeconds: 30 },
-  async (req, res) => {
-    if (!cors(req, res))                    return;
-    if (!rateLimit(req, res))               return;
-    if (!(await verifyAppCheck(req, res)))  return;
-
-    if (req.method !== 'POST') {
-      res.status(405).json({ error: 'Method Not Allowed' });
-      return;
-    }
-
-    const { transcript } = req.body as { transcript: string };
+export const geminiExtractRFQ = onCall(
+  { secrets: [GEMINI_API_KEY], timeoutSeconds: 30, enforceAppCheck: true },
+  async (request) => {
+    const { transcript } = request.data as { transcript: string };
 
     if (!transcript || typeof transcript !== 'string') {
-      res.json({});
-      return;
+      return {};
     }
 
     try {
@@ -111,13 +80,13 @@ ${transcript}`,
       const raw = response.text ?? '{}';
       const match = raw.match(/\{[\s\S]*\}/);
       try {
-        res.json(JSON.parse(match?.[0] ?? '{}'));
+        return JSON.parse(match?.[0] ?? '{}');
       } catch {
-        res.json({});
+        return {};
       }
     } catch (err) {
       console.error('[geminiExtractRFQ] error:', err);
-      res.json({});
+      return {};
     }
   }
 );
