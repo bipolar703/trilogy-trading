@@ -118,6 +118,7 @@ export default defineConfig({
           // Group all firebase sub-packages together so none leak into index
           'firebase':        [
             'firebase/app',
+            'firebase/auth',
             'firebase/firestore',
             'firebase/functions',
             'firebase/analytics',

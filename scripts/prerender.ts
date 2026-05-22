@@ -186,7 +186,8 @@ async function main(): Promise<void> {
         }
 
         // Brief settle — lets Framer Motion and i18n finish their first paint
-        await page.waitForTimeout(600)
+        await page.waitForLoadState('networkidle').catch(() => {});
+        await new Promise((r) => setTimeout(r, 300));
 
         const html = await page.content()
 
@@ -200,7 +201,11 @@ async function main(): Promise<void> {
         const rel = path.relative(DIST, outFile).replace(/\\/g, '/')
         console.log(`[prerender] ✓  ${route.padEnd(32)} → dist/${rel}`)
       } catch (err) {
-        console.warn(`[prerender] ⚠  ${route} — skipped (${(err as Error).message})`)
+        const criticalRoutes = ['/', '/products', '/about', '/contact', '/services'];
+        if (criticalRoutes.includes(route)) {
+          throw new Error(`[prerender] Critical route ${route} failed: ${(err as Error).message}`);
+        }
+        console.warn(`[prerender] ⚠  ${route} — skipped (${(err as Error).message})`);
       }
     }
 

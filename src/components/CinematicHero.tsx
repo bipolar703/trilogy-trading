@@ -139,14 +139,14 @@ const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: bool
 
 /* ─── Live data ticker card ─────────────────────────────── */
 const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof LIVE_DATA[0]; delay: number; visible: boolean }) {
+  const isTouch = useTouchDevice()
   return (
     <motion.div
-      role="img"
       aria-label={`${item.code}: ${item.price}, ${item.up ? 'up' : 'down'} ${item.change}`}
       initial={{ opacity: 0, y: 12, scale: 0.97 }}
       animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="flex items-center gap-3 px-3 py-2 rounded-lg border border-white/[0.06] bg-navy-950/80 backdrop-blur-xl"
+      className={`flex items-center gap-3 px-3 py-2 rounded-lg border border-white/[0.06] ${isTouch ? 'bg-navy-900/90' : 'bg-navy-950/80 backdrop-blur-xl'}`}
     >
       <div className="flex flex-col min-w-0">
         <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.2em] text-white/55 leading-none mb-0.5">

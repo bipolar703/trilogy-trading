@@ -15,7 +15,8 @@
     "test:e2e:ui": "playwright test --ui",
     "test:all": "vitest run && playwright test",
     "sitemap": "vite-node scripts/generate-sitemap.ts",
-    "prebuild": "vite-node scripts/generate-sitemap.ts"
+    "prebuild": "vite-node scripts/generate-sitemap.ts",
+    "check:prompt-sync": "node -e \"const fs=require('fs');const a=fs.readFileSync('src/config/systemPrompt.ts','utf8');const b=fs.readFileSync('functions/src/config/systemPrompt.ts','utf8');if(a!==b){console.error('ERROR: systemPrompt.ts is out of sync between src/ and functions/src/');process.exit(1);}console.log('systemPrompt.ts in sync.');\""
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",

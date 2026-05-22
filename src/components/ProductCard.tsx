@@ -364,10 +364,10 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
     <>
       <motion.div
         ref={ref}
-        initial={{ opacity: 0, y: 40 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        transition={{ delay: index * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ delay: index * 0.07, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className="group relative flex flex-col bg-navy-800/80 border border-white/[0.06] hover:border-gold-400/25 hover:shadow-[0_12px_60px_rgba(0,0,0,0.65)] transition-[border-color,box-shadow] duration-500 rounded-[2rem] shadow-[0_4px_40px_rgba(0,0,0,0.5)] overflow-hidden"

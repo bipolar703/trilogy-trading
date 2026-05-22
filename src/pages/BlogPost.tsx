@@ -218,6 +218,8 @@ export default function BlogPost() {
                   <img
                     src={post.imageUrl}
                     alt={post.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto object-cover"
                   />
                 </div>

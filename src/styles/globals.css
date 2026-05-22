@@ -432,9 +432,11 @@ h1, h2, h3, h4, h5, h6,
 }
 .animate-scroll-left {
   animation: scroll-left 30s linear infinite;
+  will-change: transform;
 }
 .animate-scroll-right {
   animation: scroll-right 30s linear infinite;
+  will-change: transform;
 }
 .animate-scroll-left:hover,
 .animate-scroll-right:hover {
@@ -442,7 +444,7 @@ h1, h2, h3, h4, h5, h6,
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-scroll-left,
-  .animate-scroll-right { animation: none; }
+  .animate-scroll-right { animation: none; will-change: auto; }
 }
 
 /* ─── Premium shimmer (loading states) ──────────────────── */

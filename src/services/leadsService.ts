@@ -49,7 +49,11 @@ async function sendEmailNotification(lead: LeadRecord): Promise<void> {
   if (!serviceId || !templateId || !publicKey) return; // not configured — skip silently
 
   const params = {
-    source:       lead.source === 'voice' ? '🎙️ Voice Call' : '💬 Chat',
+    source:       lead.source === 'voice'
+      ? '🎙️ Voice Call'
+      : lead.source === 'contact_form'
+      ? '📋 Contact Form'
+      : '💬 Chat',
     full_name:    lead.full_name    ?? '—',
     company_name: lead.company_name ?? '—',
     country:      lead.country      ?? '—',
@@ -88,7 +92,8 @@ export async function saveLeadToFirestore(
 
   const raw_transcript = messages
     .map((m) => `${m.role === 'user' ? 'Customer' : 'Agent'}: ${m.text}`)
-    .join('\n');
+    .join('\n')
+    .slice(0, 10_000);
 
   let rfq: Record<string, string | null> = {};
   try {
@@ -198,8 +203,21 @@ export async function saveContactLead(form: ContactFormData): Promise<string | n
     payment_notes:    form.payment   || null,
     meeting_requested: null,
     intent_summary:   form.message   || null,
-    raw_transcript:   `Contact form — ${form.product} — ${form.message || ''}`.trim(),
-    transcript_length: 0,
+    raw_transcript: [
+      'Contact form submission',
+      `Name: ${form.name}`,
+      `Company: ${form.company}`,
+      `Email: ${form.email}`,
+      `Phone: ${form.phone}`,
+      `Product: ${form.product}`,
+      `Volume: ${form.volume}`,
+      `Destination: ${form.destination}`,
+      `Incoterm: ${form.incoterm}`,
+      `Timeline: ${form.timeline}`,
+      `Payment: ${form.payment}`,
+      `Message: ${form.message}`,
+    ].join('\n').slice(0, 10_000),
+    transcript_length: 1,
     saved_at: serverTimestamp(),
   };
 

@@ -29,7 +29,7 @@ service cloud.firestore {
     // Anyone can subscribe; no client reads.
     match /newsletter/{docId} {
       allow create: if request.resource.data.email is string &&
-                       request.resource.data.email.size() > 0 &&
+                       request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') &&
                        request.resource.data.email.size() <= 254;
       allow read, update, delete: if false;
     }

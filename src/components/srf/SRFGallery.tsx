@@ -130,7 +130,7 @@ export default function SRFGallery() {
             <div className="flex gap-2 justify-center px-6 py-4 shrink-0 overflow-x-auto">
               {SRF_PHOTOS.map((src, i) => (
                 <button key={i} onClick={() => setLightbox(i)} className={`shrink-0 w-14 h-10 rounded-lg overflow-hidden border-2 transition ${i === lightbox ? 'border-emerald-400 opacity-100' : 'border-transparent opacity-40 hover:opacity-70'}`}>
-                  <img src={src} alt={`SRF photo ${i + 1}`} className="w-full h-full object-cover" />
+                  <img src={src} alt={`SRF photo ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>

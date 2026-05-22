@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { useTouchDevice } from '@/hooks/useTouchDevice';
 
 const SLIDES_ALL = [
   '/hero/ship-side.webp',
@@ -22,8 +24,8 @@ function heroSrcset(src: string): string {
 const SIZES = '(max-width: 768px) 768px, (max-width: 1200px) 1200px, 1920px'
 
 export default function TrilogyHeroVideo() {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const prefersReduced = useReducedMotion() ?? false;
+  const isTouch = useTouchDevice();
   const SLIDES = isTouch ? SLIDES_MOBILE : SLIDES_ALL;
   const [current, setCurrent] = useState(0);
   const [loaded, setLoaded]   = useState<Set<number>>(new Set([0]));

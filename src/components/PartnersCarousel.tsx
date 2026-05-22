@@ -45,8 +45,8 @@ export default function PartnersCarousel() {
           ))}
         </div>
         {/* Edge fade masks */}
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#050d1a] to-transparent pointer-events-none z-10" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#050d1a] to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-navy-950 to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-navy-950 to-transparent pointer-events-none z-10" />
       </div>
 
       {/* Row 2 — scrolls right */}
@@ -66,8 +66,8 @@ export default function PartnersCarousel() {
             </div>
           ))}
         </div>
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#050d1a] to-transparent pointer-events-none z-10" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#050d1a] to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-navy-950 to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-navy-950 to-transparent pointer-events-none z-10" />
       </div>
     </section>
   )
