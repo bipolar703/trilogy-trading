@@ -1,4 +1,9 @@
 {
+  "build": {
+    "env": {
+      "SKIP_PRERENDER": "1"
+    }
+  },
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ],
