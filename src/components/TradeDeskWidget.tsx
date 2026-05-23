@@ -333,6 +333,13 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
             inputSourceRef.current = ctx.createMediaStreamSource(micStream);
             processorRef.current = ctx.createScriptProcessor(4096, 1, 1);
 
+            // Chrome requires ScriptProcessorNode to be connected to an output
+            // or onaudioprocess will never fire. Use a silent gain to avoid echo.
+            const silentGain = ctx.createGain();
+            silentGain.gain.value = 0;
+            processorRef.current.connect(silentGain);
+            silentGain.connect(ctx.destination);
+
             processorRef.current.onaudioprocess = (e) => {
               const data = e.inputBuffer.getChannelData(0);
               let sum = 0;
