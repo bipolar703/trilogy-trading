@@ -1,4 +1,4 @@
-const CHAT_MODEL = 'gemini-2.5-flash-preview-05-20';
+const CHAT_MODEL = 'gemini-2.5-flash';
 
 const EXTRACT_PROMPT = `You are a data extractor. From the conversation below, extract all available RFQ fields into a JSON object. Use null for any field not mentioned. Return ONLY valid JSON — no markdown, no explanation.
 
