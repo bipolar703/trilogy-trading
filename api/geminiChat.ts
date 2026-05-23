@@ -1,6 +1,6 @@
 import { SYSTEM_PROMPT } from './_systemPrompt.js';
 
-const CHAT_MODEL = 'gemini-1.5-flash';
+const CHAT_MODEL = 'gemini-2.5-flash-preview-05-20';
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Access-Control-Allow-Origin', '*');
