@@ -27,19 +27,22 @@ function getFirebaseFunctions() {
 }
 
 
-// ─── Dev-only SDK client ──────────────────────────────────────────────────────
-// Used for direct Gemini calls in development.
-// In production, all chat goes through the Cloud Function proxy and the voice
-// key is fetched via geminiTokenExchange.
-let devGenAIInstance: GoogleGenAI | null = null;
+// ─── Client-side SDK client (dev + Vercel) ───────────────────────────────────
+// Used when VITE_GEMINI_API_KEY is available (local dev and Vercel deployments).
+// On Firebase Hosting, chat is proxied through the Cloud Function instead.
+let clientGenAIInstance: GoogleGenAI | null = null;
 
-function getDevClient(): GoogleGenAI {
-  if (!devGenAIInstance) {
+function getClientSDK(): GoogleGenAI {
+  if (!clientGenAIInstance) {
     const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-    if (!apiKey) throw new Error('VITE_GEMINI_API_KEY is not set in your .env.local file.');
-    devGenAIInstance = new GoogleGenAI({ apiKey });
+    if (!apiKey) throw new Error('VITE_GEMINI_API_KEY is not set.');
+    clientGenAIInstance = new GoogleGenAI({ apiKey });
   }
-  return devGenAIInstance;
+  return clientGenAIInstance;
+}
+
+function hasClientKey(): boolean {
+  return !!import.meta.env.VITE_GEMINI_API_KEY;
 }
 
 // ─── Voice API key (PROD: fetched from token exchange, DEV: from env) ─────────
@@ -116,8 +119,8 @@ export function createTradeDeskAgent(instanceId = 'default'): TradeDeskAgent {
     async sendMessage(text: string): Promise<string> {
       let reply: string;
 
-      if (import.meta.env.DEV) {
-        const client = getDevClient();
+      if (import.meta.env.DEV || hasClientKey()) {
+        const client = getClientSDK();
         const chat = client.chats.create({
           model: CHAT_MODEL,
           config: {
