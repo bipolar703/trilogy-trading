@@ -60,7 +60,7 @@ let cachedVoiceKey: { apiKey: string; expiresAt: number } | null = null;
  * Exposed for the voice Live session (WebSocket — cannot be proxied).
  */
 export async function getGenAIClient(): Promise<GoogleGenAI> {
-  if (import.meta.env.DEV) {
+  if (import.meta.env.DEV || hasClientKey()) {
     return getClientSDK();
   }
 
