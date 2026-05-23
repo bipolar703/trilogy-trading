@@ -61,7 +61,7 @@ let cachedVoiceKey: { apiKey: string; expiresAt: number } | null = null;
  */
 export async function getGenAIClient(): Promise<GoogleGenAI> {
   if (import.meta.env.DEV) {
-    return getDevClient();
+    return getClientSDK();
   }
 
   // Use cached key if still valid (with 60s safety margin)
@@ -180,7 +180,7 @@ export async function extractRFQ(
     .join('\n');
 
   if (import.meta.env.DEV) {
-    const client = getDevClient();
+    const client = getClientSDK();
     const response = await client.models.generateContent({
       model: CHAT_MODEL,
       contents: [
