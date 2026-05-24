@@ -500,9 +500,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
     const userMsgs = messages.filter((m) => m.role === 'user');
     if (userMsgs.length >= 1) {
       saveLeadToFirestore(messages, 'chat')
-        .then((id) => {
-          if (id) console.log('%c[Trilogy] Chat lead saved ✓', 'color:#c9a84c;font-weight:bold', id);
-        })
+        .then(() => {})
         .catch((err) => console.error('[Trilogy] Chat lead save error', err));
     }
     setOpen(false);

@@ -289,7 +289,7 @@ export default function About() {
             <div>
               <div className="flex items-center gap-3 mb-6 rtl:flex-row-reverse">
                 <div className="h-px w-8 bg-gold-400/30" />
-                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">MANDATE — 01</span>
+                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">MANDATE — 01</span>
               </div>
               <h2
                 className="font-black text-white tracking-tight leading-[0.9] mb-10"
@@ -388,7 +388,7 @@ export default function About() {
                 <motion.div {...fadeUp(0)}>
                   <div className="flex items-center gap-3 mb-8 rtl:flex-row-reverse">
                     <div className="h-px w-8 bg-gold-400/30" />
-                    <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">BEYOND COMMODITY TRADING — 03</span>
+                    <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">BEYOND COMMODITY TRADING — 03</span>
                   </div>
                   <h2
                     className="font-black text-white tracking-tight leading-[0.9] mb-8"
@@ -462,7 +462,7 @@ export default function About() {
               <div>
                 <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">IN THE FIELD — 02</span>
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">IN THE FIELD — 02</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-[0.92]"
@@ -546,7 +546,7 @@ export default function About() {
 
             <motion.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
               <div>
-                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/45 block mb-3">ETHOS — 02</span>
+                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70 block mb-3">ETHOS — 02</span>
                 <h2
                   className="font-black text-white uppercase tracking-tight leading-none"
                   style={{ fontSize: 'clamp(36px, 5vw, 68px)' }}

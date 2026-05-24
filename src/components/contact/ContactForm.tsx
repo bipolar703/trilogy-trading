@@ -63,7 +63,8 @@ const inputCls = (hasError?: boolean) =>
 
 // ─── Step indicator ───────────────────────────────────────────────
 function StepIndicator({ step }: { step: number }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isRTL = i18n.language === 'ar'
   const stepLabels = STEP_LABEL_KEYS.map(k => t(k))
   return (
     <div className="flex items-center w-full mb-10 relative px-2">
@@ -73,8 +74,12 @@ function StepIndicator({ step }: { step: number }) {
       {/* Gold progress track */}
       <div className="absolute top-[22px] left-[8%] right-[8%] h-[1px] z-0">
         <motion.div
-          className="h-full origin-left"
-          style={{ background: 'linear-gradient(90deg, var(--gold-80), var(--gold-20))' }}
+          className={`h-full ${isRTL ? 'origin-right' : 'origin-left'}`}
+          style={{
+            background: isRTL
+              ? 'linear-gradient(270deg, var(--gold-80), var(--gold-20))'
+              : 'linear-gradient(90deg, var(--gold-80), var(--gold-20))',
+          }}
           initial={{ scaleX: 0 }}
           animate={{ scaleX: (step - 1) / 3 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -217,7 +222,7 @@ export default function ContactForm({
             </motion.div>
 
             <div>
-              <p className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/50 mb-3">
+              <p className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 mb-3">
                 Trilogy Trading LLC
               </p>
               <h3 className="font-black text-3xl text-white mb-3">{t('contact.rfq_success_title')}</h3>

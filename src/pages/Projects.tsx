@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import SEO from '@/components/SEO'
 import PageTransition from '@/components/PageTransition'
@@ -193,17 +193,15 @@ const EBC_PILLARS = [
 /* ─── Sector ticker ──────────────────────────────────────── */
 function SectorTicker() {
   const items = [...TICKER_SECTORS, ...TICKER_SECTORS, ...TICKER_SECTORS]
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: false })
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <div ref={ref} className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
+    <div className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
       <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-[#060b14] to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-[#060b14] to-transparent z-10 pointer-events-none" />
       <motion.div
         className="flex items-center gap-14 whitespace-nowrap px-8"
-        animate={(!prefersReducedMotion && inView) ? { x: ['0%', '-33.33%'] } : {}}
+        animate={!prefersReducedMotion ? { x: ['0%', '-33.33%'] } : {}}
         transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
       >
         {items.map((s, i) => (
@@ -220,14 +218,11 @@ function SectorTicker() {
 
 /* ─── Capability card ────────────────────────────────────── */
 function CapabilityCard({ cap, index }: { cap: typeof EPCF_CAPABILITIES[0]; index: number }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
-
   return (
     <motion.div
-      ref={ref}
       initial={{ opacity: 0, y: 32 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.85, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ borderColor: `rgba(${cap.accent},0.28)` }}
       className="group relative flex flex-col gap-7 p-8 rounded-[1.5rem] border overflow-hidden cursor-default"
@@ -297,15 +292,13 @@ function CapabilityCard({ cap, index }: { cap: typeof EPCF_CAPABILITIES[0]; inde
 
 /* ─── BOT sector card ────────────────────────────────────── */
 function BotCard({ sector, index }: { sector: typeof BOT_SECTORS[0]; index: number }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
   const Icon = sector.icon
 
   return (
     <motion.div
-      ref={ref}
       initial={{ opacity: 0, y: 32 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.85, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ borderColor: `rgba(${sector.glow},0.22)` }}
       className={`group relative flex flex-col gap-6 p-8 rounded-[1.5rem] border overflow-hidden cursor-default bg-gradient-to-br ${sector.bg}`}
@@ -493,7 +486,7 @@ export default function Projects() {
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">WHAT WE DO</span>
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">WHAT WE DO</span>
                 </div>
                 {/* EPC+F vertical flow */}
                 <div className="space-y-2">
@@ -534,7 +527,7 @@ export default function Projects() {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">PILLARS — 01</span>
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">PILLARS — 01</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-none"
@@ -563,7 +556,7 @@ export default function Projects() {
             <motion.div {...fadeUp(0)} className="mb-16">
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-px w-8 bg-gold-400/30" />
-                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">SECTORS — 02</span>
+                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">SECTORS — 02</span>
               </div>
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                 <h2
@@ -603,7 +596,7 @@ export default function Projects() {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">NETWORK — 03</span>
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">NETWORK — 03</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-none"
@@ -719,7 +712,7 @@ export default function Projects() {
               <motion.div {...fadeUp(0)}>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">EBC MODEL — 04</span>
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">EBC MODEL — 04</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-[0.92] mb-8"
@@ -739,7 +732,7 @@ export default function Projects() {
                     className="relative p-5 rounded-xl border border-white/[0.06] overflow-hidden"
                     style={{ background: '#060c18' }}
                   >
-                    <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/50 mb-2">EPC+F</p>
+                    <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/70 mb-2">EPC+F</p>
                     <p className="text-xs text-white/40 font-light leading-relaxed">Engineering · Procurement · Construction · Finance</p>
                   </div>
                   <div
@@ -824,7 +817,7 @@ export default function Projects() {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/50">ADVANTAGE — 05</span>
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">ADVANTAGE — 05</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-none"

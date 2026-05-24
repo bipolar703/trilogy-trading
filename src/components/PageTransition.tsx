@@ -31,6 +31,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       initial="hidden"
       animate="show"
       exit="out"
+      className="relative"
       style={{
         pointerEvents: isPresent ? 'auto' : 'none',
         // Absolutely position the exiting page so the entering page

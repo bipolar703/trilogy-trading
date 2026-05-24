@@ -40,7 +40,7 @@ export default function SRFGallery() {
   return (
     <section aria-label="SRF/RDF product photo gallery" className="max-w-7xl mx-auto px-6 py-20">
       <motion.div {...fadeUp(0)} className="text-center mb-10">
-        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/50 block mb-3">Real Product Photos</span>
+        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Real Product Photos</span>
         <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight flex items-center justify-center gap-3">
           <Images size={28} className="text-emerald-400/60" />
           Photo Gallery

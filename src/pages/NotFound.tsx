@@ -37,7 +37,7 @@ const NotFound: React.FC = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
             {t('not_found.title')}
           </h2>
-          <p className="text-slate-400 text-lg font-light leading-relaxed max-w-md mx-auto">
+          <p className="text-white/50 text-lg font-light leading-relaxed max-w-md mx-auto">
             {t('not_found.subtitle')}
           </p>
         </motion.div>

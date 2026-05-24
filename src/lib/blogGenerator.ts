@@ -172,13 +172,13 @@ Return ONLY valid JSON with this exact shape (no markdown, no commentary):
     config: {
       systemInstruction: SYSTEM_PROMPT,
       temperature: 0.7,
-      maxOutputTokens: 2048,
+      maxOutputTokens: 8192,
       responseMimeType: 'application/json',
     },
   })
 
   const raw = response.text ?? ''
-  if (!raw.trim()) {
+if (!raw.trim()) {
     throw new Error('Gemini returned an empty response.')
   }
 

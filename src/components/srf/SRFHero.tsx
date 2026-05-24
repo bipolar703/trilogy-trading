@@ -243,7 +243,7 @@ export default function SRFHero() {
           <meta itemProp="name" content="Solid Recovered Fuel (SRF/RDF)" />
           <meta itemProp="brand" content="Trilogy Supplies Commercial Agencies Trading LLC" />
           <div className="max-w-3xl">
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/50 block mb-4">Product Overview</span>
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-4">Product Overview</span>
             <p className="text-white/60 text-base leading-relaxed mb-8" itemProp="description">
               <abbr title="Solid Recovered Fuel">SRF</abbr> (also classified as <abbr title="Refuse Derived Fuel">RDF</abbr>) is a processed
               waste-derived fuel produced from non-hazardous municipal and industrial waste. Trilogy Trading supplies{' '}
@@ -280,7 +280,7 @@ export default function SRFHero() {
       ════════════════════════════════════════════════ */}
       <section aria-label="Key advantages of SRF/RDF" className="relative max-w-7xl mx-auto px-6 pb-28">
         <motion.div {...fadeUp(0)} className="text-center mb-14">
-          <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/50 block mb-3">Key Advantages</span>
+          <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">Key Advantages</span>
           <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight">
             Why SRF/RDF?
           </h2>

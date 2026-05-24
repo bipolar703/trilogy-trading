@@ -20,7 +20,7 @@ import MagneticButton from '@/components/MagneticButton';
 import TextReveal from '@/components/TextReveal';
 const SupplyMap = React.lazy(() => import('@/components/SupplyMap'));
 import CinematicHero from '@/components/CinematicHero';
-const TrilogyHeroVideo = React.lazy(() => import('@/components/TrilogyHeroVideo'));
+import TrilogyHeroVideo from '@/components/TrilogyHeroVideo';
 const MarketNews = React.lazy(() => import('@/components/MarketNews'));
 const PartnersCarousel = React.lazy(() => import('@/components/PartnersCarousel'));
 import { useStructuredData } from '@/hooks/useStructuredData';
@@ -71,15 +71,16 @@ const Home: React.FC = () => {
       />
 
 
-      {/* Background Mesh — hidden on mobile: blur-[80px] + mix-blend-screen
-          forces expensive GPU filter compositing on every paint/scroll frame. */}
+      {/* Background Mesh — pure CSS radial gradients, no blur filter (avoids GPU compositing cost) */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-40 mix-blend-screen overflow-hidden hidden md:block"
-      >
-        <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] bg-[radial-gradient(circle_at_center,var(--gold-15),transparent_60%)] blur-[80px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-[radial-gradient(circle_at_center,rgba(30,41,59,0.5),transparent_60%)] blur-[80px]" />
-      </div>
+        className="absolute inset-0 pointer-events-none hidden md:block"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 70vw 70vw at -10% -20%, var(--gold-08) 0%, transparent 60%), ' +
+            'radial-gradient(ellipse 60vw 60vw at 110% 120%, rgba(30,41,59,0.2) 0%, transparent 60%)',
+        }}
+      />
 
       <main className="relative z-10 pb-20">
 
@@ -230,7 +231,7 @@ const Home: React.FC = () => {
                 <div className="absolute inset-0 pointer-events-none opacity-[0.09]"
                   style={{ background: 'radial-gradient(ellipse at 15% 45%, rgba(52,211,153,1) 0%, transparent 55%)' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-emerald-400/50 block mb-6">{t('home.products_section.sector_agriculture')}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-emerald-400/70 block mb-6">{t('home.products_section.sector_agriculture')}</span>
                   <h3 className="font-black text-white tracking-tight leading-[0.9] mb-4"
                     style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>
                     {t('products.fertilizers.title')}
@@ -262,7 +263,7 @@ const Home: React.FC = () => {
                 <div className="absolute inset-0 opacity-[0.025] pointer-events-none"
                   style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-blue-400/50 block mb-4">{t('home.products_section.sector_metals')}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-blue-400/70 block mb-4">{t('home.products_section.sector_metals')}</span>
                   <h3 className="text-3xl font-black text-white tracking-tight leading-[0.92] mb-3">
                     {t('products.metals.title')}
                   </h3>
@@ -285,7 +286,7 @@ const Home: React.FC = () => {
                 <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
                   style={{ background: 'radial-gradient(ellipse at 25% 75%, rgba(245,158,11,1) 0%, transparent 55%)' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-amber-400/50 block mb-4">{t('home.products_section.sector_construction')}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-amber-400/70 block mb-4">{t('home.products_section.sector_construction')}</span>
                   <h3 className="text-2xl font-black text-white tracking-tight leading-[0.95] mb-2">
                     {t('products.construction.title')}
                   </h3>
@@ -305,7 +306,7 @@ const Home: React.FC = () => {
                 <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
                   style={{ background: 'radial-gradient(ellipse at 70% 25%, rgba(234,179,8,1) 0%, transparent 50%)' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-yellow-400/50 block mb-4">{t('home.products_section.sector_energy')}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-yellow-400/70 block mb-4">{t('home.products_section.sector_energy')}</span>
                   <h3 className="text-2xl font-black text-white tracking-tight leading-[0.95] mb-2">
                     {t('products.energy.title')}
                   </h3>
@@ -325,7 +326,7 @@ const Home: React.FC = () => {
                 <div className="absolute inset-0 pointer-events-none opacity-[0.06]"
                   style={{ background: 'radial-gradient(ellipse at 55% 80%, rgba(20,184,166,1) 0%, transparent 55%)' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-teal-400/50 block mb-4">{t('home.products_section.sector_srf')}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-teal-400/70 block mb-4">{t('home.products_section.sector_srf')}</span>
                   <h3 className="text-2xl font-black text-white tracking-tight leading-[0.95] mb-2">
                     {t('products.srf.title')}
                   </h3>
@@ -348,7 +349,7 @@ const Home: React.FC = () => {
                     style={{ background: 'radial-gradient(ellipse at 85% 50%, #d4af37 0%, transparent 60%)' }} />
                 </div>
                 <div className="relative z-10 flex-1">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 block mb-4">{t('home.products_section.sector_sulphur')}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-4">{t('home.products_section.sector_sulphur')}</span>
                   <h3 className="font-black text-white tracking-tight leading-[0.9] mb-3"
                     style={{ fontSize: 'clamp(2rem, 4vw, 3.75rem)' }}>
                     {t('products.sulphur.title')}
@@ -660,7 +661,7 @@ const Home: React.FC = () => {
               className="space-y-10"
             >
               <div>
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-6">
+                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-6">
                   {t('home.cta.eyebrow')}
                 </span>
                 <h2 className="text-5xl md:text-8xl font-black tracking-tight leading-none flex items-center justify-center gap-4 flex-wrap pb-4">

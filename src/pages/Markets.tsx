@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getSEO } from '@/utils/seo'
-import { motion, AnimatePresence, useInView } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Globe2, TrendingUp, Users, DollarSign, X, MapPin, Zap } from 'lucide-react'
 import PageTransition from '@/components/PageTransition'
@@ -164,8 +164,6 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
 
 function WhyMENASection() {
   const { t } = useTranslation()
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
 
   const stats = [
     { value: '$3.2T', label: t('markets_page.combined_gdp'), desc: 'Across active MENA markets', icon: DollarSign },
@@ -174,11 +172,12 @@ function WhyMENASection() {
   ]
 
   return (
-    <div ref={ref} className="section-lazy my-24">
+    <div className="my-24">
       <div className="text-center mb-14">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-[0.6875rem] font-black uppercase tracking-[0.3em] mb-6"
         >
@@ -187,7 +186,8 @@ function WhyMENASection() {
         </motion.div>
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-display font-black text-3xl md:text-4xl text-white tracking-tight"
         >
@@ -195,7 +195,8 @@ function WhyMENASection() {
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-4 text-white/35 max-w-xl mx-auto text-sm leading-relaxed font-light"
         >
@@ -208,7 +209,8 @@ function WhyMENASection() {
           <motion.div
             key={label}
             initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.55, delay: 0.15 + i * 0.1 }}
             className="text-center"
           >
@@ -224,8 +226,6 @@ function WhyMENASection() {
 
 function TradeOpportunitiesSection() {
   const { t } = useTranslation()
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
 
   const opportunities = [
     { country: 'Iraq',         demand: ['Steel Rebar', 'Cement', 'HDPE'], focus: 'Reconstruction', pct: 92 },
@@ -237,12 +237,13 @@ function TradeOpportunitiesSection() {
   ]
 
   return (
-    <div ref={ref} className="section-lazy my-24">
+    <div className="my-24">
       <div className="flex items-center gap-4 mb-10">
         <div className="h-px flex-1 bg-white/[0.04]" />
         <motion.span
           initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
           className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50 whitespace-nowrap"
         >
@@ -256,7 +257,8 @@ function TradeOpportunitiesSection() {
           <motion.div
             key={country}
             initial={{ opacity: 0, x: -16 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5, delay: i * 0.07 }}
             className="group flex items-center gap-5 p-5 rounded-xl bg-navy-900 border border-white/[0.05] hover:border-gold-400/15 transition duration-300"
           >
@@ -293,8 +295,6 @@ export default function Markets() {
   const [activeRegion, setActiveRegion] = useState<typeof REGION_FILTERS[number]>('All')
   const [selectedMarket, setSelectedMarket] = useState<typeof MENA_MARKETS[0] | null>(null)
 
-  const heroRef = useRef<HTMLDivElement>(null)
-  const heroInView = useInView(heroRef, { once: true })
   const modalRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -340,7 +340,6 @@ export default function Markets() {
 
         {/* ── Custom hero ──────────────────────────────────────── */}
         <div
-          ref={heroRef}
           className="relative overflow-hidden border-b border-white/[0.05]"
           style={{ minHeight: '420px' }}
         >
@@ -359,7 +358,7 @@ export default function Markets() {
           <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-24 flex flex-col items-start">
             <motion.div
               initial={{ opacity: 0, y: 8 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-[0.6875rem] font-black uppercase tracking-[0.3em] mb-8"
             >
@@ -369,7 +368,7 @@ export default function Markets() {
 
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
               className="font-display font-black text-5xl md:text-7xl text-white tracking-tight leading-none mb-6"
             >
@@ -379,7 +378,7 @@ export default function Markets() {
 
             <motion.p
               initial={{ opacity: 0, y: 12 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-white/40 max-w-lg text-base leading-relaxed font-light"
             >
@@ -388,7 +387,7 @@ export default function Markets() {
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-wrap items-center gap-6 gap-y-4 mt-10"
             >

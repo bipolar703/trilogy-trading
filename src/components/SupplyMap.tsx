@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react'
-import { motion, AnimatePresence, useReducedMotion, useInView } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { MapPin } from 'lucide-react'
 import { useTouchDevice } from '@/hooks/useTouchDevice'
@@ -65,11 +65,10 @@ export default function SupplyMap() {
   const { t } = useTranslation()
   const activeRegion = REGIONS.find((r) => r.id === hovered) ?? null
 
-  const wrapperRef = useRef<HTMLDivElement>(null)
-  const inView = useInView(wrapperRef, { once: true, margin: '-80px' })
+  const [inView, setInView] = useState(false)
 
   return (
-    <div ref={wrapperRef} className="w-full select-none">
+    <div className="w-full select-none">
       {/* ── Header ── */}
       <div className="flex items-center justify-between mb-2 px-0.5">
         <div className="flex items-center gap-3">
@@ -95,7 +94,11 @@ export default function SupplyMap() {
       </div>
 
       {/* ── SVG Map — desktop only ── */}
-      <div className="relative w-full aspect-[2/1] rounded-2xl overflow-hidden border border-white/[0.07] shadow-[0_0_80px_rgba(212,175,55,0.06),inset_0_0_0_1px_rgba(255,255,255,0.04)] hidden md:block">
+      <motion.div
+        className="relative w-full aspect-[2/1] rounded-2xl overflow-hidden border border-white/[0.07] shadow-[0_0_80px_rgba(212,175,55,0.06),inset_0_0_0_1px_rgba(255,255,255,0.04)] hidden md:block"
+        onViewportEnter={() => setInView(true)}
+        viewport={{ once: true, margin: '-80px' }}
+      >
         <svg
           viewBox="0 0 1000 500"
           className="w-full h-full"
@@ -383,7 +386,7 @@ export default function SupplyMap() {
             NASA BLACK MARBLE — EARTH AT NIGHT
           </text>
         </svg>
-      </div>
+      </motion.div>
 
       {/* ── Mobile region list — shown on mobile only ── */}
       <div className="md:hidden grid grid-cols-2 gap-2 mt-2">
@@ -418,7 +421,7 @@ export default function SupplyMap() {
               </div>
               <div className="flex items-center justify-between mt-1.5">
                 <span className="text-[0.6875rem] font-mono text-white/50">{r.products.length} {t('supply_map.commodities')}</span>
-                <span className="text-[0.6875rem] font-mono text-gold-500/50">{r.routes} {t('supply_map.routes_label')}</span>
+                <span className="text-[0.6875rem] font-mono text-gold-500/70">{r.routes} {t('supply_map.routes_label')}</span>
               </div>
               <div className="mt-2 h-[2px] rounded-full bg-white/[0.04] overflow-hidden">
                 <motion.div

@@ -19,7 +19,7 @@ export default function SRFCompliance() {
       <section aria-label="Certifications and compliance standards" className="border-t border-white/[0.04] py-24 bg-[#070f1e]/40">
         <div className="max-w-5xl mx-auto px-6">
           <motion.div {...fadeUp(0)} className="text-center mb-14">
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/50 block mb-3">Certification & Compliance</span>
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Certification & Compliance</span>
             <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight">
               International Standards
             </h2>

@@ -28,7 +28,7 @@ export default function ContactSidebar() {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.45em] text-gold-400/50">{t('contact.console_badge')}</span>
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.45em] text-gold-400/70">{t('contact.console_badge')}</span>
             </div>
             <h2 className="font-black text-2xl text-white leading-[1.1] tracking-tight">
               {t('contact.establish')}{' '}

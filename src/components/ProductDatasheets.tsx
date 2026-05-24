@@ -121,7 +121,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                 />
               )}
               <div className="relative z-10">
-                <span className="block text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-500/50 mb-2">{ds.grade}</span>
+                <span className="block text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-500/70 mb-2">{ds.grade}</span>
                 <span className="text-lg font-bold tracking-tight uppercase">{ds.title}</span>
                 {activeTab === idx && (
                   <motion.div 
@@ -164,7 +164,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                 <div className={`grid gap-8 ${lang === 'all' ? 'lg:grid-cols-3' : 'grid-cols-1'}`}>
                   {(lang === 'en' || lang === 'all') && (
                     <motion.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
-                      <div className="flex items-center gap-2 text-gold-500/50">
+                      <div className="flex items-center gap-2 text-gold-500/70">
                         <Globe2 size={12} />
                         <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em]">ENGLISH_PROTOCOL</span>
                       </div>
@@ -173,7 +173,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                   )}
                   {(lang === 'ar' || lang === 'all') && (
                     <motion.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 dir-rtl">
-                      <div className="flex items-center justify-end gap-2 text-gold-500/50">
+                      <div className="flex items-center justify-end gap-2 text-gold-500/70">
                         <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] font-sans">البروتوكول العربي</span>
                         <Globe2 size={12} />
                       </div>
@@ -182,7 +182,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                   )}
                   {(lang === 'zh' || lang === 'all') && (
                     <motion.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
-                      <div className="flex items-center gap-2 text-gold-500/50">
+                      <div className="flex items-center gap-2 text-gold-500/70">
                         <Globe2 size={12} />
                         <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em]">中文协议</span>
                       </div>
@@ -232,7 +232,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     variants={itemVariants}
                     className={`p-6 rounded-2xl bg-white/[0.01] border border-white/[0.05] hover:border-gold-500/30 transition group ${isAr ? 'text-right' : 'text-left'}`}
                   >
-                    <span className={`block text-[0.6875rem] font-black uppercase tracking-widest text-white/50 group-hover:text-gold-500/50 transition-colors mb-2`}>
+                    <span className={`block text-[0.6875rem] font-black uppercase tracking-widest text-white/70 group-hover:text-gold-500/70 transition-colors mb-2`}>
                       {prop.label}
                     </span>
                     <span className="text-[0.8125rem] font-bold text-white/80 group-hover:text-white">{prop.value}</span>

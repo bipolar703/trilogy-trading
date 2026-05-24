@@ -95,7 +95,7 @@ export default function MarketNews() {
   )
 
   return (
-    <section className="py-32 bg-slate-950">
+    <section className="py-32 bg-navy-950">
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Header */}
@@ -109,7 +109,7 @@ export default function MarketNews() {
               <span className="text-white">{t('market_news.title1')}</span>
               <span className="text-gold-500 font-serif italic">{t('market_news.title2')}</span>
             </h2>
-            <p className="text-slate-400 max-w-lg text-lg font-light">
+            <p className="text-white/55 max-w-lg text-lg font-light">
               {t('market_news.subtitle')}
             </p>
           </div>
@@ -153,9 +153,9 @@ export default function MarketNews() {
                     {item.trend === 'up' ? (
                       <TrendingUp size={12} className="text-emerald-400" />
                     ) : (
-                      <Minus size={12} className="text-slate-500" />
+                      <Minus size={12} className="text-white/40" />
                     )}
-                    <span className={`text-[0.6875rem] font-black uppercase tracking-widest ${item.trend === 'up' ? 'text-emerald-400' : 'text-slate-500'}`}>
+                    <span className={`text-[0.6875rem] font-black uppercase tracking-widest ${item.trend === 'up' ? 'text-emerald-400' : 'text-white/40'}`}>
                       {item.tag}
                     </span>
                   </div>
@@ -167,7 +167,7 @@ export default function MarketNews() {
                 </h3>
 
                 {/* Summary */}
-                <p className="text-slate-500 text-sm font-light leading-relaxed mb-6 line-clamp-3">
+                <p className="text-white/45 text-sm font-light leading-relaxed mb-6 line-clamp-3">
                   {item.summary}
                 </p>
 
@@ -179,7 +179,7 @@ export default function MarketNews() {
                     <Clock size={10} />
                     <span>{item.readTime}</span>
                   </div>
-                  <ChevronRight size={14} className="text-slate-700 group-hover:text-gold-500 group-hover:translate-x-1 transition-[color,transform]" />
+                  <ChevronRight size={14} className="text-white/25 group-hover:text-gold-500 group-hover:translate-x-1 transition-[color,transform]" />
                 </div>
               </motion.article>
             ))}

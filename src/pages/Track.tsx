@@ -137,7 +137,7 @@ export default function Track() {
             {notFound && !result && !loading && (
               <motion.div key="notfound" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="text-center py-20">
-                <Package size={48} className="mx-auto text-slate-700 mb-6" />
+                <Package size={48} className="mx-auto text-white/25 mb-6" />
                 <h3 className="text-xl font-bold text-white mb-2">{t('track.not_found_title')}</h3>
                 <p className="text-white/40 mb-2">{t('track.not_found_desc', { ref: query.toUpperCase() })}</p>
                 <p className="text-white/50 text-sm mb-8">{t('track.not_found_hint')}</p>

@@ -9,7 +9,7 @@ export { geminiTokenExchange } from './geminiTokenExchange';
 
 const GEMINI_API_KEY = defineSecret('GEMINI_API_KEY');
 
-const CHAT_MODEL = 'gemini-2.5-flash';
+const CHAT_MODEL = 'gemini-2.0-flash';
 
 interface ChatContent {
   role: string;
@@ -17,7 +17,7 @@ interface ChatContent {
 }
 
 export const geminiChat = onCall(
-  { secrets: [GEMINI_API_KEY], timeoutSeconds: 30, enforceAppCheck: true },
+  { secrets: [GEMINI_API_KEY], timeoutSeconds: 30, enforceAppCheck: false },
   async (request) => {
     const { history, message } = request.data as { history: ChatContent[]; message: string };
 
@@ -27,27 +27,30 @@ export const geminiChat = onCall(
 
     try {
       const genAI = new GoogleGenAI({ apiKey: GEMINI_API_KEY.value() });
-      const chat = genAI.chats.create({
+      const contents = [
+        ...(history ?? []),
+        { role: 'user', parts: [{ text: message }] },
+      ];
+      const response = await genAI.models.generateContent({
         model: CHAT_MODEL,
+        contents,
         config: {
           systemInstruction: SYSTEM_PROMPT,
           temperature: 0.4,
           maxOutputTokens: 1024,
         },
-        history: history ?? [],
       });
-
-      const response = await chat.sendMessage({ message });
       return { text: response.text ?? '' };
     } catch (err) {
-      console.error('[geminiChat] error:', err);
-      throw new HttpsError('internal', 'Gemini request failed');
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error('[geminiChat] error:', msg);
+      throw new HttpsError('internal', msg);
     }
   }
 );
 
 export const geminiExtractRFQ = onCall(
-  { secrets: [GEMINI_API_KEY], timeoutSeconds: 30, enforceAppCheck: true },
+  { secrets: [GEMINI_API_KEY], timeoutSeconds: 30, enforceAppCheck: false },
   async (request) => {
     const { transcript } = request.data as { transcript: string };
 

@@ -23,7 +23,7 @@ export default function SRFApplications() {
   return (
     <section aria-label="Industrial applications of SRF/RDF" className="py-24 max-w-7xl mx-auto px-6">
       <motion.div {...fadeUp(0)} className="text-center mb-14">
-        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/50 block mb-3">Industrial Applications</span>
+        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">Industrial Applications</span>
         <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight">
           Usage Sectors
         </h2>

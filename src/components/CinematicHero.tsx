@@ -83,15 +83,15 @@ const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolea
       />
       {/* Center crosshair */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none">
-        <svg viewBox="0 0 600 600" className="w-full h-full opacity-[0.06]">
-          <circle cx="300" cy="300" r="280" fill="none" stroke="#d4af37" strokeWidth="0.5" />
-          <circle cx="300" cy="300" r="200" fill="none" stroke="#d4af37" strokeWidth="0.5" strokeDasharray="4 4" />
-          <circle cx="300" cy="300" r="120" fill="none" stroke="#d4af37" strokeWidth="0.5" />
-          <line x1="300" y1="0" x2="300" y2="600" stroke="#d4af37" strokeWidth="0.5" strokeDasharray="6 6" />
-          <line x1="0" y1="300" x2="600" y2="300" stroke="#d4af37" strokeWidth="0.5" strokeDasharray="6 6" />
+        <svg viewBox="0 0 600 600" className="w-full h-full opacity-[0.06]" style={{ color: 'var(--color-gold-400)' }}>
+          <circle cx="300" cy="300" r="280" fill="none" stroke="currentColor" strokeWidth="0.5" />
+          <circle cx="300" cy="300" r="200" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 4" />
+          <circle cx="300" cy="300" r="120" fill="none" stroke="currentColor" strokeWidth="0.5" />
+          <line x1="300" y1="0" x2="300" y2="600" stroke="currentColor" strokeWidth="0.5" strokeDasharray="6 6" />
+          <line x1="0" y1="300" x2="600" y2="300" stroke="currentColor" strokeWidth="0.5" strokeDasharray="6 6" />
           <motion.path
             d="M300,20 L300,580"
-            fill="none" stroke="#d4af37" strokeWidth="1"
+            fill="none" stroke="currentColor" strokeWidth="1"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={visible ? { pathLength: 1, opacity: 0.15 } : {}}
             transition={{ duration: 1.5, ease: 'easeInOut' }}
@@ -139,14 +139,13 @@ const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: bool
 
 /* ─── Live data ticker card ─────────────────────────────── */
 const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof LIVE_DATA[0]; delay: number; visible: boolean }) {
-  const isTouch = useTouchDevice()
   return (
     <motion.div
       aria-label={`${item.code}: ${item.price}, ${item.up ? 'up' : 'down'} ${item.change}`}
       initial={{ opacity: 0, y: 12, scale: 0.97 }}
       animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={`flex items-center gap-3 px-3 py-2 rounded-lg border border-white/[0.06] ${isTouch ? 'bg-navy-900/90' : 'bg-navy-950/80 backdrop-blur-xl'}`}
+      className="flex items-center gap-3 px-3 py-2 rounded-lg border border-white/[0.06] bg-navy-900/90"
     >
       <div className="flex flex-col min-w-0">
         <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.2em] text-white/55 leading-none mb-0.5">
@@ -316,7 +315,7 @@ export default function CinematicHero() {
 
         {/* Subtitle */}
         <motion.p
-          className="text-center text-white/70 text-lg md:text-xl max-w-2xl mx-auto font-bold leading-relaxed mb-12"
+          className="text-center text-white/70 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-12"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -336,7 +335,7 @@ export default function CinematicHero() {
               to="/products"
               className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95"
               style={{
-                background: 'linear-gradient(135deg, #d4af37 0%, #f5d060 50%, #c9993a 100%)',
+                background: 'var(--gradient-gold-btn)',
                 boxShadow: '0 12px 40px var(--gold-22)',
               }}
             >

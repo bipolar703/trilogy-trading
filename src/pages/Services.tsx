@@ -3,7 +3,7 @@ import SEO from '@/components/SEO'
 import { getSEO } from '@/utils/seo'
 import { useStructuredData } from '@/hooks/useStructuredData'
 import { Link } from 'react-router-dom'
-import { motion, useInView, useReducedMotion, useMotionValue, animate } from 'framer-motion'
+import { motion, useReducedMotion, useMotionValue, animate } from 'framer-motion'
 import PageTransition from '@/components/PageTransition'
 import {
   ArrowRight, Search, ShieldCheck, Truck, BarChart3, Scale, Zap,
@@ -87,15 +87,12 @@ function ServiceCard({ svc, index, variant = 'default' }: { svc: typeof SERVICES
   const featuredMetricsRaw = t('services_page.featured_metrics', { returnObjects: true })
   const featuredMetrics: string[] = Array.isArray(featuredMetricsRaw) ? featuredMetricsRaw : []
   const Icon = (SERVICE_ICONS[svc.title] || Zap) as React.ComponentType<{ size?: number; className?: string }>
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
-
   if (variant === 'wide') {
     return (
       <motion.div
-        ref={ref}
         initial={{ opacity: 0, y: 24 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
         className="group relative flex items-center gap-8 p-8 rounded-[1.5rem] border border-white/[0.06] bg-navy-900/80 hover:border-gold-400/25 transition-[border-color] duration-500 overflow-hidden cursor-default"
       >
@@ -124,9 +121,9 @@ function ServiceCard({ svc, index, variant = 'default' }: { svc: typeof SERVICES
   if (variant === 'featured') {
     return (
       <motion.div
-        ref={ref}
         initial={{ opacity: 0, y: 32 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.9, delay: 0, ease: [0.16, 1, 0.3, 1] }}
         className="group relative flex flex-col gap-0 p-10 rounded-[1.5rem] border border-white/[0.08] bg-navy-900/80 hover:border-gold-400/25 transition duration-500 overflow-hidden cursor-default h-full"
       >
@@ -166,9 +163,9 @@ function ServiceCard({ svc, index, variant = 'default' }: { svc: typeof SERVICES
 
   return (
     <motion.div
-      ref={ref}
       initial={{ opacity: 0, y: 32 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.8, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       className="group relative flex flex-col gap-7 p-8 rounded-[1.5rem] border border-white/[0.06] bg-navy-900/80 hover:border-gold-400/25 transition-[border-color] duration-500 overflow-hidden cursor-default"
     >
@@ -200,15 +197,13 @@ function ServiceCard({ svc, index, variant = 'default' }: { svc: typeof SERVICES
 /* ─── Process step ──────────────────────────────────────── */
 function ProcessStep({ step, index }: { step: typeof PROCESS_STEPS[0]; index: number }) {
   const { t } = useTranslation()
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
   const isRight = index % 2 !== 0
 
   return (
     <motion.div
-      ref={ref}
       initial={{ opacity: 0, x: isRight ? 30 : -30 }}
-      animate={inView ? { opacity: 1, x: 0 } : {}}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       className={`grid md:grid-cols-[1fr_80px_1fr] gap-0 items-start ${isRight ? 'md:[&>:first-child]:order-3 md:[&>:last-child]:order-1' : ''}`}
     >
@@ -236,7 +231,8 @@ function ProcessStep({ step, index }: { step: typeof PROCESS_STEPS[0]; index: nu
             className="w-px flex-1 min-h-[60px] origin-top"
             style={{ background: 'linear-gradient(to bottom, var(--gold-20), var(--gold-04))' }}
             initial={{ scaleY: 0 }}
-            animate={inView ? { scaleY: 1 } : {}}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           />
         )}
@@ -375,7 +371,7 @@ export default function Services() {
 
             <motion.div {...fadeUp(0)} className="flex items-end justify-between mb-14 border-b border-white/[0.05] pb-8">
               <div>
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 block mb-3">{t('services_page.grid_eyebrow')}</span>
+                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('services_page.grid_eyebrow')}</span>
                 <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
                   {t('services_page.grid_heading')}
                 </h2>
@@ -537,7 +533,7 @@ export default function Services() {
                       border: '1px solid var(--gold-20)',
                     }}
                   >
-                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 block mb-3">{t('services_page.calc_savings')}</span>
+                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('services_page.calc_savings')}</span>
                     <span ref={savingsRef} className="text-5xl font-black font-mono text-gold-400 tabular-nums block mb-2">
                       ${Math.round(savings).toLocaleString()}
                     </span>

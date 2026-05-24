@@ -31,6 +31,8 @@ export default {
         serif:   ['"Bodoni Moda"', 'Georgia', 'serif'],
         body: ['"Source Sans 3"', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+        'cta-display': ['"Big Shoulders Display"', 'sans-serif'],
+        'cta-serif':   ['"Cormorant Garamond"', 'Georgia', 'serif'],
       },
       backgroundImage: {
         'gold-gradient': 'linear-gradient(135deg, #d4af37, #b8860b, #92400e)',

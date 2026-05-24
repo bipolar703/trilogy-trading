@@ -1,6 +1,6 @@
-import { useRef, useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useInView } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   Mail, Phone, MapPin, Linkedin, MessageCircle,
   ArrowUpRight, Globe2, ShieldCheck, CheckCircle2,
@@ -33,8 +33,6 @@ export default function Footer() {
   const { t } = useTranslation()
   const complianceRaw = t('footer.compliance', { returnObjects: true })
   const compliance = Array.isArray(complianceRaw) ? complianceRaw : []
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -69,13 +67,13 @@ export default function Footer() {
 
   const fadeUp = (delay = 0) => ({
     initial: { opacity: 0, y: 20 },
-    animate: inView ? { opacity: 1, y: 0 } : {},
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-80px' },
     transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] as const },
   })
 
   return (
     <footer
-      ref={ref}
       className="relative overflow-hidden bg-navy-950 border-t border-white/[0.05]"
       aria-label="Site footer"
     >
@@ -108,7 +106,7 @@ export default function Footer() {
             {/* Live status dot */}
             <div className="flex items-center gap-2 mt-4 rtl:flex-row-reverse">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-emerald-400/50 rtl:tracking-normal">{t('footer.trade_desk_online')}</span>
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-emerald-400/70 rtl:tracking-normal">{t('footer.trade_desk_online')}</span>
             </div>
           </div>
 
@@ -120,7 +118,7 @@ export default function Footer() {
                 to="/contact"
                 className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-full overflow-hidden text-black text-xs font-black uppercase tracking-[0.35em] transition duration-500 hover:scale-[1.05] active:scale-[0.97] whitespace-nowrap rtl:flex-row-reverse rtl:tracking-normal"
                 style={{
-                  background: 'linear-gradient(135deg,#d4af37 0%,#f0d060 50%,#c9a227 100%)',
+                  background: 'var(--gradient-gold-btn)',
                   boxShadow: '0 0 0 1px var(--gold-25), 0 8px 40px rgba(201,168,76,0.45), inset 0 1px 0 rgba(255,255,255,0.28)',
                 }}
               >
@@ -147,7 +145,7 @@ export default function Footer() {
 
           {/* Column 1 — Contact */}
           <motion.div {...fadeUp(0.1)} className="space-y-6">
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 mb-5 block rtl:tracking-normal">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.nav_title', 'Company')}
             </span>
 
@@ -185,7 +183,7 @@ export default function Footer() {
 
           {/* Column 2 — Commodities */}
           <motion.div {...fadeUp(0.14)} className="space-y-4">
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 mb-5 block rtl:tracking-normal">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.commodities_title')}
             </span>
             <nav aria-label="Products">
@@ -207,7 +205,7 @@ export default function Footer() {
 
           {/* Column 3 — Services */}
           <motion.div {...fadeUp(0.18)} className="space-y-4">
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 mb-5 block rtl:tracking-normal">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.services_title')}
             </span>
             <nav aria-label="Services">
@@ -229,7 +227,7 @@ export default function Footer() {
 
           {/* Column 4 — Quick links + mini newsletter */}
           <motion.div {...fadeUp(0.22)} className="space-y-4">
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/50 mb-5 block rtl:tracking-normal">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.nav_title')}
             </span>
             <nav aria-label="Site navigation">
@@ -252,7 +250,7 @@ export default function Footer() {
             <div className="mt-6 pt-5 border-t border-white/[0.05]">
               <div className="flex items-center gap-2 mb-3 rtl:flex-row-reverse">
                 <Zap size={10} className="text-gold-400/50" />
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/50 rtl:tracking-normal">
+                <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/70 rtl:tracking-normal">
                   {t('footer.newsletter_title')}
                 </span>
               </div>

@@ -15,7 +15,7 @@
  *   if (!(await verifyAppCheck(req, res))) return;
  */
 
-import { Request, Response } from 'firebase-functions/v2/https';
+import type { Request, Response } from 'express';
 import { initializeApp, getApps }  from 'firebase-admin/app';
 import { getAppCheck } from 'firebase-admin/app-check';
 

@@ -396,21 +396,21 @@ export default function Products() {
         </section>
 
         {/* ── Trade Standards Strip ──────────────────────────── */}
-        <section aria-label="Trade certifications and standards" className="border-t border-white/[0.04] py-20 bg-[#070f1e]/60 mt-8">
+        <section aria-label="Trade certifications and standards" className="border-t border-white/[0.04] py-24 bg-[#070f1e]/60 mt-8">
           <div className="max-w-7xl mx-auto px-6">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="text-center mb-12"
+              className="text-center mb-16"
             >
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/50">{t('products_page.trade_infrastructure')}</span>
-              <h3 className="text-2xl font-black text-white/60 uppercase tracking-tight font-display mt-2">
+              <span className="block text-[0.65rem] font-mono font-bold uppercase tracking-[0.55em] text-gold-400/60 mb-3">{t('products_page.trade_infrastructure')}</span>
+              <h3 className="text-3xl font-bold text-white/90 uppercase tracking-[0.08em] font-display">
                 {t('products_page.institutional_standards')}
               </h3>
             </motion.div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {[
                 { icon: Shield,   title: t('products_page.trade_standards.iso_title'),       desc: t('products_page.trade_standards.iso_desc')       },
                 { icon: FileText, title: t('products_page.trade_standards.docs_title'),      desc: t('products_page.trade_standards.docs_desc')      },
@@ -423,19 +423,27 @@ export default function Products() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08, duration: 0.6 }}
                   viewport={{ once: true }}
-                  className="group relative flex flex-col gap-4 p-6 rounded-2xl bg-white/[0.015] border border-transparent hover:border-gold-400/15 hover:border-l-gold-400/40 hover:bg-[#0d1526]/60 transition duration-500 overflow-hidden"
+                  className="group relative flex flex-col p-8 rounded bg-white/[0.03] border border-white/[0.09] hover:border-white/[0.16] hover:bg-[#0a1628]/70 transition-all duration-500 overflow-hidden"
                 >
-                  {/* Number watermark */}
-                  <span className="absolute top-3 right-4 text-xs font-black text-white/[0.04] font-mono pointer-events-none select-none">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <div className="w-12 h-12 rounded-xl bg-gold-400/10 border border-gold-400/15 flex items-center justify-center group-hover:scale-105 group-hover:border-gold-400/30 transition duration-400">
-                    <Icon size={20} className="text-gold-400/60 group-hover:text-gold-400 transition-colors" />
+                  {/* Animated top accent — scaleX on hover */}
+                  <span
+                    aria-hidden
+                    className="absolute top-0 left-0 right-0 h-px bg-gold-400/70 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out pointer-events-none"
+                  />
+
+                  {/* Ordinal + icon row */}
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="text-[0.65rem] font-mono font-bold tracking-[0.2em] text-gold-400/50 group-hover:text-gold-400 transition-colors duration-300 tabular-nums">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <Icon size={15} className="text-white/[0.18] group-hover:text-gold-400/60 transition-colors duration-300" />
                   </div>
-                  <div>
-                    <h4 className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/70 mb-2 group-hover:text-gold-400 transition-colors">{title}</h4>
-                    <p className="text-sm text-white/50 leading-relaxed font-light">{desc}</p>
-                  </div>
+
+                  {/* Hairline rule */}
+                  <div className="h-px bg-white/[0.07] mb-6" />
+
+                  <h4 className="text-[0.65rem] font-black uppercase tracking-[0.32em] text-white/75 group-hover:text-white/95 transition-colors duration-300 mb-3 leading-snug">{title}</h4>
+                  <p className="text-[0.8125rem] text-white/40 group-hover:text-white/55 leading-relaxed font-light transition-colors duration-300">{desc}</p>
                 </motion.div>
               ))}
             </div>

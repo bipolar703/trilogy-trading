@@ -172,7 +172,7 @@ export default function Navbar() {
                   to="/contact"
                   className="group relative flex items-center gap-2 text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] px-6 py-2.5 rounded-full overflow-hidden transition duration-500 hover:scale-[1.05] active:scale-[0.97] rtl:flex-row-reverse"
                   style={{
-                    background: 'linear-gradient(135deg,#d4af37 0%,#f0d060 50%,#c9a227 100%)',
+                    background: 'var(--gradient-gold-btn)',
                     boxShadow: '0 0 0 1px var(--gold-20), 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',
                   }}
                 >
@@ -267,7 +267,7 @@ export default function Navbar() {
                     to="/contact"
                     className="group relative flex items-center justify-center gap-2 min-h-[44px] text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] px-4 py-3.5 rounded-full overflow-hidden transition duration-500 active:scale-[0.97] w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rtl:flex-row-reverse"
                     style={{
-                      background: 'linear-gradient(135deg,#d4af37 0%,#f0d060 50%,#c9a227 100%)',
+                      background: 'var(--gradient-gold-btn)',
                       boxShadow: '0 0 0 1px var(--gold-20), 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',
                     }}
                   >
