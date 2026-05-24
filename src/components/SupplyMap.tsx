@@ -264,22 +264,9 @@ export default function SupplyMap() {
             return (
               <g
                 key={`node-${r.id}`}
-                tabIndex={0}
-                role="button"
-                aria-label={r.label}
-                aria-pressed={active}
                 onMouseEnter={() => setHovered(r.id)}
                 onMouseLeave={() => setHovered(null)}
-                onFocus={() => setHovered(r.id)}
-                onBlur={() => setHovered(null)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    setHovered(h => h === r.id ? null : r.id)
-                  }
-                }}
                 style={{ cursor: 'pointer' }}
-                className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
               >
                 <circle cx={r.cx} cy={r.cy} r="24" fill="transparent" />
                 <motion.circle cx={r.cx} cy={r.cy} r="18"
@@ -314,6 +301,18 @@ export default function SupplyMap() {
                   className="uppercase tracking-widest pointer-events-none transition duration-300">
                   {r.label}
                 </text>
+                {/* Accessible keyboard button overlaid via foreignObject */}
+                <foreignObject x={r.cx - 22} y={r.cy - 22} width={44} height={44}>
+                  <button
+                    style={{ width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }}
+                    className="focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-gold-400"
+                    aria-label={`View trade route: ${r.label}`}
+                    aria-pressed={active}
+                    onFocus={() => setHovered(r.id)}
+                    onBlur={() => setHovered(null)}
+                    onClick={() => setHovered(h => h === r.id ? null : r.id)}
+                  />
+                </foreignObject>
               </g>
             )
           })}

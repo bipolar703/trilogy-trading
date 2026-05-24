@@ -92,8 +92,8 @@ export default function LiveTicker() {
       aria-live="off"
     >
       <span className="sr-only">Live commodity price updates. Use the main navigation to browse product categories.</span>
-      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#05070a] to-transparent z-10" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#05070a] to-transparent z-10" />
+      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-navy-950 to-transparent z-10" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-navy-950 to-transparent z-10" />
 
       <div
         className="flex gap-12 whitespace-nowrap px-12"

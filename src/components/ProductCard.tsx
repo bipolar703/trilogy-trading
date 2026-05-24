@@ -14,6 +14,8 @@ const PREFERS_REDUCED_MOTION =
     ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
     : false
 
+const GOLD_RGB = '212,175,55' // mirrors --color-gold-400
+
 const iconMap: Record<string, React.ElementType> = {
   '🌱': Sprout, '🧪': Beaker, '⚙️': Cog, '🏗️': HardHat,
   '⚡': Zap, '🛢️': Droplets, '🌍': Globe2, '🚢': Factory, '📋': ShieldCheck,
@@ -48,9 +50,9 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
     }
   }, [forwardedRef])
 
-  // Shift focus to the dialog container on mount
+  // Shift focus to the first button in the dialog on mount (Fix 3 — WCAG 2.4.3)
   useEffect(() => {
-    innerRef.current?.focus()
+    innerRef.current?.querySelector('button')?.focus()
   }, [])
 
   const prev = useCallback(() => setIdx((i) => (i - 1 + images.length) % images.length), [images.length])
@@ -184,7 +186,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
               i === idx ? 'border-gold-400 opacity-100 scale-105' : 'border-transparent opacity-40 hover:opacity-70'
             }`}
           >
-            <img src={src} alt={`${title} photo ${i + 1}`} loading="lazy" className="w-full h-full object-cover" />
+            <img src={src} alt={`${title} photo ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </button>
         ))}
       </div>
@@ -203,20 +205,35 @@ function PhotoCarousel({
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(PREFERS_REDUCED_MOTION)
 
+  // Fix 4 — stop auto-rotation when the card is off-screen (IntersectionObserver)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const visibleRef = useRef(false)
+  useEffect(() => {
+    const el = cardRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(([e]) => { visibleRef.current = e.isIntersecting }, { threshold: 0.1 })
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
   // Rotate every 3.5 s unless paused or reduced-motion is preferred
   useEffect(() => {
     if (paused || PREFERS_REDUCED_MOTION || images.length < 2) return
-    const id = setInterval(() => setCurrent((i) => (i + 1) % images.length), 3500)
+    const id = setInterval(() => {
+      if (!visibleRef.current) return
+      setCurrent((i) => (i + 1) % images.length)
+    }, 3500)
     return () => clearInterval(id)
   }, [paused, images.length])
 
   return (
     <div
+      ref={cardRef}
       role="button"
       tabIndex={0}
       aria-label={`Open ${title} photo gallery`}
       aria-live="off"
-      className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden rounded-t-[2rem] shrink-0 cursor-pointer"
+      className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden rounded-t-[2rem] shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset focus-visible:outline-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => { if (!PREFERS_REDUCED_MOTION) setPaused(false) }}
       onClick={() => onOpenGallery(current)}
@@ -382,7 +399,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
         {/* Sector accent strip */}
         <div
           className="absolute left-0 top-8 bottom-8 w-[3px] rounded-full z-20 pointer-events-none"
-          style={{ background: `rgba(${m?.accentRgb || '212,175,55'}, 0.55)`, boxShadow: `0 0 18px rgba(${m?.accentRgb || '212,175,55'}, 0.35)` }}
+          style={{ background: `rgba(${m?.accentRgb || GOLD_RGB}, 0.55)`, boxShadow: `0 0 18px rgba(${m?.accentRgb || GOLD_RGB}, 0.35)` }}
         />
 
         {/* ── Photo area ── */}
@@ -402,6 +419,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
               alt={title}
               loading="lazy"
               decoding="async"
+              fetchPriority="high"
               className="w-full h-full object-cover brightness-75 group-hover:brightness-90 scale-105 group-hover:scale-100 transition duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-navy-800" />
@@ -414,15 +432,15 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
         {/* Trade data strip */}
         <div className="flex items-stretch divide-x divide-white/[0.06] bg-[#030a15]/80 shrink-0 border-b border-white/[0.05]">
           <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
-            <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/30">Min Order</span>
+            <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/60">Min Order</span>
             <span className="text-[0.6875rem] font-mono font-bold text-white/65">{m?.minOrder}</span>
           </div>
           <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
-            <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/30">Lead Time</span>
+            <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/60">Lead Time</span>
             <span className="text-[0.6875rem] font-mono font-bold text-white/65">{m?.leadTime}</span>
           </div>
           <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
-            <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/30">Inspection</span>
+            <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/60">Inspection</span>
             <span className="text-[0.6875rem] font-mono font-bold text-emerald-400/70 truncate">{m?.inspection?.split(' / ')[0]}</span>
           </div>
         </div>
@@ -459,7 +477,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
             <h3 className="text-xl font-black tracking-tight text-white group-hover:text-gold-400 transition-colors duration-500 uppercase font-display leading-tight mb-1.5">
               {title}
             </h3>
-            <p className="text-white/35 text-[0.6875rem] leading-relaxed font-light line-clamp-2 group-hover:text-white/50 transition-colors duration-500">
+            <p className="text-white/60 text-[0.6875rem] leading-relaxed font-light line-clamp-2 group-hover:text-white/50 transition-colors duration-500">
               {subtitle}
             </p>
           </div>
@@ -468,7 +486,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
           {Array.isArray(items) && items.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mb-5">
               {items.slice(0, 4).map((item, i) => (
-                <span key={i} className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-[0.6875rem] font-mono text-white/35 group-hover:border-gold-400/15 group-hover:text-white/55 transition duration-500">
+                <span key={i} className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-[0.6875rem] font-mono text-white/60 group-hover:border-gold-400/15 group-hover:text-white/55 transition duration-500">
                   {item}
                 </span>
               ))}
@@ -485,7 +503,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
                   aria-label={`View ${title} photo ${i + 1}`}
                   className="relative flex-1 h-14 rounded-xl overflow-hidden border border-white/[0.06] hover:border-gold-400/40 transition duration-300 group/thumb"
                 >
-                  <img src={src} alt={`${title} photo ${i + 1}`} loading="lazy" className="w-full h-full object-cover brightness-60 group-hover/thumb:brightness-90 transition duration-300" />
+                  <img src={src} alt={`${title} photo ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-60 group-hover/thumb:brightness-90 transition duration-300" />
                   {i === 3 && photos.length > 4 && (
                     <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                       <span className="text-xs font-black text-white/80">+{photos.length - 4}</span>
@@ -522,22 +540,22 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
               to={cat.id === 'srf' ? '/products/srf' : `/products/${cat.id}`}
               className="group/btn flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/[0.07] hover:border-white/20 bg-transparent transition duration-300"
             >
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/35 group-hover/btn:text-white/60 transition-colors">
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/60 group-hover/btn:text-white/60 transition-colors">
                 Specs
               </span>
-              <ArrowUpRight size={11} className="text-white/25 group-hover/btn:text-white/50 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition duration-300" />
+              <ArrowUpRight size={11} className="text-white/60 group-hover/btn:text-white/50 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition duration-300" />
             </Link>
             <Link
               to={`/contact?product=${cat.id}`}
               className="group/rfq flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl transition duration-300 hover:brightness-110"
               style={{
-                background: `rgba(${m?.accentRgb || '212,175,55'}, 0.1)`,
-                border: `1px solid rgba(${m?.accentRgb || '212,175,55'}, 0.22)`,
+                background: `rgba(${m?.accentRgb || GOLD_RGB}, 0.1)`,
+                border: `1px solid rgba(${m?.accentRgb || GOLD_RGB}, 0.22)`,
               }}
             >
               <span
                 className="text-[0.6875rem] font-black uppercase tracking-[0.2em] opacity-70 group-hover/rfq:opacity-100 transition-opacity duration-300"
-                style={{ color: `rgb(${m?.accentRgb || '212,175,55'})` }}
+                style={{ color: `rgb(${m?.accentRgb || GOLD_RGB})` }}
               >
                 Request RFQ
               </span>

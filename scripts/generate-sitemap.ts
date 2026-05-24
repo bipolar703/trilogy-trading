@@ -11,7 +11,7 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 
-const BASE_URL = 'https://trilogytradingllc.com'
+const BASE_URL = 'https://www.trilogytradingllc.com'
 const PROJECT_ROOT = path.resolve(process.cwd())
 const ENV_FILE = path.join(PROJECT_ROOT, '.env.local')
 const OUTPUT_PATH = path.join(PROJECT_ROOT, 'public', 'sitemap.xml')

@@ -83,6 +83,7 @@ const Home: React.FC = () => {
       />
 
       <main className="relative z-10 pb-20">
+        <h1 className="sr-only">Trilogy Trading — Global Commodity Trading</h1>
 
         {/* ─── Cinematic Hero + Remotion Video Background ────── */}
         <div className="relative min-h-screen">
@@ -126,17 +127,7 @@ const Home: React.FC = () => {
         <section aria-label="About Trilogy Trading LLC" className="relative bg-navy-900 border-b border-white/[0.04] py-10">
           <div className="max-w-4xl mx-auto px-6">
             <p className="text-white/65 text-base leading-relaxed font-light text-center">
-              <strong className="text-white/75 font-semibold">Trilogy Trading LLC</strong>{' '}
-              is a Jordan-based <abbr title="Business-to-Business">B2B</abbr> commodity trading
-              company supplying phosphates, fertilizers, metals, energy commodities, and agricultural
-              goods to buyers across the{' '}
-              <abbr title="Middle East and North Africa">MENA</abbr> region and globally. Founded in
-              Amman, Jordan in 2009, we source directly from producers including{' '}
-              <abbr title="Jordan Phosphate Mines Company">JPMC</abbr> and{' '}
-              <abbr title="Gujarat Narmada Valley Fertilizers and Chemicals">GNFC</abbr> and have
-              completed 500+ contracts across 30+ countries since 2009. All shipments carry full{' '}
-              <abbr title="Certificate of Analysis">COA</abbr> documentation and third-party
-              inspection by <abbr title="Société Générale de Surveillance">SGS</abbr> or Intertek.
+              {t('home.about_paragraph')}
             </p>
           </div>
         </section>
@@ -588,17 +579,17 @@ const Home: React.FC = () => {
                     className="font-black text-white leading-[0.9] tracking-tight"
                     style={{ fontSize: 'clamp(2.5rem, 6vw, 5.5rem)' }}
                   >
-                    Build.{' '}
-                    <span className="italic text-gold-400">Operate.</span>
-                    <br />Transfer.
+                    {t('home.epcbot.heading_1')}{' '}
+                    <span className="italic text-gold-400">{t('home.epcbot.heading_2')}</span>
+                    <br />{t('home.epcbot.heading_3')}
                   </h2>
                 </motion.div>
                 <motion.p
                   initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-white/50 text-base font-light leading-[1.8] mb-10 max-w-lg"
+                  className="text-white/60 text-base font-light leading-[1.8] mb-10 max-w-lg"
                 >
-                  Beyond commodity trading — Trilogy Trading delivers integrated EPC+F and BOT solutions across energy, water, infrastructure, and reconstruction projects in the Middle East, Africa, and beyond.
+                  {t('home.epcbot.desc')}
                 </motion.p>
                 <motion.div
                   initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
@@ -608,7 +599,7 @@ const Home: React.FC = () => {
                     to="/projects"
                     className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl border border-gold-400/25 bg-gold-400/[0.04] text-gold-400 text-[0.6875rem] font-black uppercase tracking-[0.3em] hover:bg-gold-400/[0.08] hover:border-gold-400/45 transition duration-300"
                   >
-                    Explore Projects
+                    {t('home.epcbot.cta')}
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
                   </Link>
                 </motion.div>
@@ -616,27 +607,24 @@ const Home: React.FC = () => {
 
               {/* Right: sector tiles */}
               <div className="grid grid-cols-2 gap-3">
-                {[
-                  { label: 'Energy & Power', accent: '234,179,8',   sub: 'Solar · Grid · Storage' },
-                  { label: 'Water & Utilities', accent: '96,165,250', sub: 'Desalination · Treatment' },
-                  { label: 'Infrastructure', accent: '212,175,55',  sub: 'Smart Cities · Ports' },
-                  { label: 'Telecom & Digital', accent: '52,211,153', sub: 'Fiber · Data Centers' },
-                  { label: 'Reconstruction', accent: '251,146,60',  sub: 'Recovery · Rehabilitation' },
-                  { label: 'Industrial Zones', accent: '212,175,55', sub: 'Corridors · Logistics' },
-                ].map((tile, i) => (
-                  <motion.div
-                    key={tile.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-40px' }}
-                    transition={{ duration: 0.65, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                    className="group flex flex-col gap-2 p-5 rounded-xl border border-white/[0.06] bg-navy-900/60 hover:border-white/[0.12] transition-[border-color] duration-500 cursor-default"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${tile.accent},0.7)` }} />
-                    <span className="text-sm font-black text-white/80 tracking-tight">{tile.label}</span>
-                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/35">{tile.sub}</span>
-                  </motion.div>
-                ))}
+                {(t('home.epcbot.sectors', { returnObjects: true }) as Array<{ label: string; sub: string }>).map((tile, i) => {
+                  const ACCENTS = ['234,179,8', '96,165,250', '212,175,55', '52,211,153', '251,146,60', '212,175,55']
+                  const accent = ACCENTS[i] ?? '212,175,55'
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: '-40px' }}
+                      transition={{ duration: 0.65, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                      className="group flex flex-col gap-2 p-5 rounded-xl border border-white/[0.06] bg-navy-900/60 hover:border-white/[0.12] transition-[border-color] duration-500 cursor-default"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${accent},0.7)` }} />
+                      <span className="text-sm font-black text-white/80 tracking-tight">{tile.label}</span>
+                      <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/60">{tile.sub}</span>
+                    </motion.div>
+                  )
+                })}
               </div>
             </div>
           </div>

@@ -155,7 +155,7 @@ async function main(): Promise<void> {
     const browser = await chromium.launch()
     const context = await browser.newContext({
       userAgent:
-        'Mozilla/5.0 (compatible; Prerenderer/1.0; +https://trilogytradingllc.com)',
+        'Mozilla/5.0 (compatible; Prerenderer/1.0; +https://www.trilogytradingllc.com)',
     })
 
     // Inject blog posts before every page load so Blog.tsx can read them from
@@ -166,13 +166,19 @@ async function main(): Promise<void> {
       }, blogPosts)
     }
 
+    // Expand ROUTES with individual blog post slugs fetched from Firestore
+    const allRoutes = [...ROUTES]
+    for (const post of blogPosts) {
+      if (post.slug) allRoutes.push(`/blog/${post.slug}`)
+    }
+
     const page = await context.newPage()
 
     // Suppress console noise from Firebase / analytics SDK calls
     page.on('console', () => {})
     page.on('pageerror', () => {})
 
-    for (const route of ROUTES) {
+    for (const route of allRoutes) {
       const url = `${BASE}${route}`
       try {
         await page.goto(url, { waitUntil: 'load', timeout: 20_000 })
@@ -210,7 +216,7 @@ async function main(): Promise<void> {
     }
 
     await browser.close()
-    console.log(`[prerender] Done — ${ROUTES.length} routes processed`)
+    console.log(`[prerender] Done — ${allRoutes.length} routes processed`)
   } finally {
     server.kill()
   }

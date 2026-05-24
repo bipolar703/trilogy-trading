@@ -150,7 +150,7 @@ export default function ProductDetail() {
         <div className={`fixed bottom-12 z-50 pointer-events-none ${isAr ? 'right-12' : 'left-12'}`}>
            <div className={`px-6 py-3 rounded-full bg-navy-900/95 border border-white/10 shadow-2xl flex items-center gap-4 ${isAr ? 'flex-row-reverse' : ''}`}>
               <div className="w-2 h-2 rounded-full bg-gold-400" />
-              <span className="text-xs font-black uppercase tracking-[0.3em] text-white/80 uppercase">{title} Channel</span>
+              <span className="text-xs font-black uppercase tracking-[0.3em] text-white/80">{title} Channel</span>
            </div>
         </div>
 

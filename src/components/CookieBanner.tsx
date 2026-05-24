@@ -49,11 +49,12 @@ export default function CookieBanner() {
               <p className="text-white/80 text-sm font-medium mb-1">
                 {t('cookie_banner.heading')}
               </p>
-              <p className="text-white/35 text-xs font-light leading-relaxed">
+              <p className="text-white/60 text-xs font-light leading-relaxed">
                 {t('cookie_banner.description')}
                 {' '}
                 <button
                   onClick={() => setShowDetails(!showDetails)}
+                  aria-expanded={showDetails}
                   className="text-gold-500/60 hover:text-gold-400 underline underline-offset-2 transition-colors"
                 >
                   {showDetails ? t('cookie_banner.hide_details') : t('cookie_banner.learn_more')}
@@ -77,7 +78,7 @@ export default function CookieBanner() {
                         <div key={item.titleKey} className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
                           <div className="flex items-center gap-2 mb-1.5">
                             <item.icon size={12} className="text-gold-500/50" />
-                            <span className="text-xs font-black uppercase tracking-widest text-white/40">{t(item.titleKey)}</span>
+                            <span className="text-xs font-black uppercase tracking-widest text-white/60">{t(item.titleKey)}</span>
                             {item.always && <span className="ml-auto text-[0.6875rem] font-black uppercase tracking-widest text-emerald-400/60">{t('cookie_banner.always_on')}</span>}
                           </div>
                           <p className="text-xs text-white/50 font-light leading-relaxed">{t(item.descKey)}</p>

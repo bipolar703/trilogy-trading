@@ -20,6 +20,7 @@ const LIVE_DATA = [
 const LiveNumber = memo(function LiveNumber({ to, prefix = '', suffix = '' }: { to: number; prefix?: string; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const val = useMotionValue(0)
+  const [announced, setAnnounced] = useState('')
   useEffect(() => {
     const ctrl = animate(val, to, {
       duration: 1.8,
@@ -27,10 +28,18 @@ const LiveNumber = memo(function LiveNumber({ to, prefix = '', suffix = '' }: { 
       onUpdate(v) {
         if (ref.current) ref.current.textContent = prefix + Math.round(v).toString() + suffix
       },
+      onComplete() {
+        setAnnounced(prefix + to.toString() + suffix)
+      },
     })
     return ctrl.stop
   }, [to, prefix, suffix, val])
-  return <span ref={ref} role="status" aria-live="polite" aria-atomic="true">{prefix}0{suffix}</span>
+  return (
+    <>
+      <span ref={ref} aria-hidden="true">{prefix}0{suffix}</span>
+      <span className="sr-only" aria-live="polite" aria-atomic="true">{announced}</span>
+    </>
+  )
 })
 
 /* ─── Blueprint scan line ───────────────────────────────── */
@@ -45,7 +54,7 @@ const ScanLine = memo(function ScanLine({ active }: { active: boolean }) {
           initial={{ top: '-1%', opacity: 0 }}
           animate={{ top: '101%', opacity: [0, 0.6, 0.6, 0] }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.4, ease: 'linear', times: [0, 0.05, 0.95, 1] }}
+          transition={{ duration: 1.4, ease: 'linear', times: [0, 0.05, 0.95, 1], delay: 0.4 }}
         >
           <div className="w-full h-px bg-gold-400/50" />
           <div className="w-full h-8 -mt-4"
@@ -65,7 +74,7 @@ const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolea
       className="absolute inset-0 pointer-events-none"
       initial={{ opacity: 0 }}
       animate={{ opacity: visible ? 1 : 0 }}
-      transition={{ duration: 1.2 }}
+      transition={{ duration: 1.2, delay: 0.4 }}
     >
       {/* Main grid */}
       <div className="absolute inset-0 opacity-[0.022]"
@@ -82,7 +91,7 @@ const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolea
         }}
       />
       {/* Center crosshair */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[600px] w-full aspect-square pointer-events-none">
         <svg viewBox="0 0 600 600" className="w-full h-full opacity-[0.06]" style={{ color: 'var(--color-gold-400)' }}>
           <circle cx="300" cy="300" r="280" fill="none" stroke="currentColor" strokeWidth="0.5" />
           <circle cx="300" cy="300" r="200" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 4" />
@@ -125,7 +134,7 @@ const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: bool
             }
             transition={{
               duration: 1.0,
-              delay: i * 0.04,
+              delay: 0.5 + i * 0.04,
               ease: [0.16, 1, 0.3, 1],
             }}
           >
@@ -141,7 +150,7 @@ const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: bool
 const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof LIVE_DATA[0]; delay: number; visible: boolean }) {
   return (
     <motion.div
-      aria-label={`${item.code}: ${item.price}, ${item.up ? 'up' : 'down'} ${item.change}`}
+      aria-hidden="true"
       initial={{ opacity: 0, y: 12, scale: 0.97 }}
       animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -185,14 +194,16 @@ const AmbientOrbs = memo(function AmbientOrbs() {
       <motion.div
         className="absolute top-[-15%] right-[-5%] w-[70vw] h-[70vw] rounded-full"
         style={{ background: 'radial-gradient(circle, var(--gold-06) 0%, var(--gold-03) 40%, transparent 65%)' }}
-        animate={shouldAnimate ? { opacity: [0.7, 1, 0.7] } : false}
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        initial={{ opacity: 0 }}
+        animate={shouldAnimate ? { opacity: [0.7, 1, 0.7] } : { opacity: 0.7 }}
+        transition={{ duration: 18, repeat: shouldAnimate ? Infinity : 0, ease: 'easeInOut', delay: 0.5 }}
       />
       <motion.div
         className="absolute bottom-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full"
         style={{ background: 'radial-gradient(circle, rgba(30,41,80,0.35) 0%, rgba(30,41,80,0.1) 45%, transparent 65%)' }}
-        animate={shouldAnimate ? { opacity: [0.6, 1, 0.6] } : false}
-        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
+        initial={{ opacity: 0 }}
+        animate={shouldAnimate ? { opacity: [0.6, 1, 0.6] } : { opacity: 0.6 }}
+        transition={{ duration: 22, repeat: shouldAnimate ? Infinity : 0, ease: 'easeInOut', delay: 3.5 }}
       />
     </div>
   )
@@ -345,7 +356,7 @@ export default function CinematicHero() {
           </MagneticButton>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] text-white/45 hover:text-white hover:border-white/20 text-[0.6875rem] font-black uppercase tracking-[0.3em] transition"
+            className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] text-white/60 hover:text-white hover:border-white/20 text-[0.6875rem] font-black uppercase tracking-[0.3em] transition"
           >
             {t('home.hero.cta_quote')}
           </Link>
@@ -360,7 +371,7 @@ export default function CinematicHero() {
         >
           <div className="flex items-center gap-2 mr-2">
             <Activity size={11} className="text-emerald-400/60" />
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/40">Live Indicative</span>
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60">Live Indicative</span>
           </div>
           {LIVE_DATA.map((item, i) => (
             <DataCard key={item.code} item={item} delay={i * 0.07} visible={phase >= 3} />

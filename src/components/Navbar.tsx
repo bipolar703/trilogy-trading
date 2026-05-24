@@ -29,6 +29,7 @@ export default function Navbar() {
     '/services':  'nav.services',
     '/projects':  'nav.projects',
     '/markets':   'nav.markets',
+    '/blog':      'nav.blog',
     '/about':     'nav.about',
     '/contact':   'nav.contact',
     '/track':     'nav.track',
@@ -159,7 +160,7 @@ export default function Navbar() {
               <MagneticButton>
                 <button
                   onClick={toggleLang}
-                  className="text-[0.6875rem] font-black tracking-[0.3em] uppercase border border-white/[0.08] px-3 py-1.5 rounded-lg text-white/50 hover:text-white/80 hover:border-gold-400/40 transition"
+                  className="text-[0.6875rem] font-black tracking-[0.3em] uppercase border border-white/[0.08] px-3 py-1.5 rounded-lg text-white/50 hover:text-white/80 hover:border-gold-400/40 transition min-h-[44px] flex items-center"
                   aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
                 >
                   {isAr ? 'EN' : 'AR'}

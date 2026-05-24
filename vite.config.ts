@@ -112,21 +112,34 @@ export default defineConfig({
       // introduced, Vite will emit a warning instead of silently bundling ~7 MB.
       external: ['remotion', '@remotion/player'],
       output: {
-        manualChunks: {
-          'react-vendor':    ['react', 'react-dom', 'react-router-dom'],
-          'framer':          ['framer-motion'],
-          // Group all firebase sub-packages together so none leak into index
-          'firebase':        [
-            'firebase/app',
-            'firebase/auth',
-            'firebase/firestore',
-            'firebase/functions',
-            'firebase/analytics',
-            'firebase/app-check',
-          ],
-          'gemini':          ['@google/genai'],
-          'emailjs':         ['@emailjs/browser'],
-          'i18n':            ['i18next', 'react-i18next', 'i18next-browser-languagedetector'],
+        manualChunks(id) {
+          // ── Vendor groups ──────────────────────────────────────────────
+          if (['react', 'react-dom', 'react-router-dom'].some(p => id.includes(`/node_modules/${p}/`)))
+            return 'react-vendor'
+          if (id.includes('/node_modules/framer-motion/'))
+            return 'framer'
+          // Firebase — now fully deferred (no static imports in critical path),
+          // so this chunk won't be fetched until the first Firebase call.
+          if (id.includes('/node_modules/firebase/') || id.includes('/node_modules/@firebase/'))
+            return 'firebase'
+          if (id.includes('/node_modules/@google/genai'))
+            return 'gemini'
+          if (id.includes('/node_modules/@emailjs/'))
+            return 'emailjs'
+          if (id.includes('/node_modules/i18next') || id.includes('/node_modules/react-i18next'))
+            return 'i18n'
+          // web-vitals: small (~5 KB) but pollutes index — give it its own chunk
+          // so analytics.ts can import it without coupling to the main bundle.
+          if (id.includes('/node_modules/web-vitals'))
+            return 'web-vitals'
+          // lucide-react icons are tree-shaken per-icon by Rollup; grouping them
+          // prevents micro-chunks and keeps the icon set in one cacheable file.
+          if (id.includes('/node_modules/lucide-react'))
+            return 'lucide'
+          // Heavy static data — isolate from component code so component updates
+          // don't bust the data cache and vice-versa.
+          if (id.includes('/src/data/structuredData') || id.includes('/src/hooks/useStructuredData'))
+            return 'structured-data'
         },
       },
     },

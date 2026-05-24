@@ -97,7 +97,7 @@ function StepIndicator({ step }: { step: number }) {
               initial={false}
               animate={{
                 scale: active ? 1.1 : 1,
-                backgroundColor: done ? '#d4af37' : active ? 'var(--gold-10)' : '#04080f',
+                backgroundColor: done ? '#d4af37' : active ? 'var(--gold-10)' : 'var(--color-navy-950)',
                 borderColor: done ? 'var(--gold-80)' : active ? 'var(--gold-50)' : 'rgba(255,255,255,0.07)',
                 boxShadow: active ? '0 0 20px var(--gold-30), 0 0 40px var(--gold-10)' : 'none',
               }}
@@ -195,7 +195,7 @@ export default function ContactForm({
             key="success"
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex flex-col items-center justify-center text-center bg-navy-900 rounded-2xl border border-white/[0.06] p-16 gap-8 min-h-[500px]"
+            className="flex flex-col items-center justify-center text-center bg-navy-900 rounded-2xl border border-white/[0.06] p-16 gap-8 min-h-[400px] md:min-h-[500px]"
           >
             <motion.div
               initial={{ scale: 0, opacity: 0 }}

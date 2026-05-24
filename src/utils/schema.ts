@@ -7,7 +7,7 @@
  * to ensure schema reflects live PRODUCT_META data rather than hand-written snapshots.
  */
 
-const BASE_URL = 'https://trilogytradingllc.com'
+const BASE_URL = 'https://www.trilogytradingllc.com'
 
 // ─── Product Schema ────────────────────────────────────────────────────────────
 

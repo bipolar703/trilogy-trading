@@ -76,23 +76,23 @@ export default function ProductSpecsTable({
                           <div className={`flex items-center justify-between ${isAr ? 'flex-row-reverse' : ''}`}>
                              <div className={`flex items-center gap-4 ${isAr ? 'flex-row-reverse' : ''}`}>
                                 <Lock size={20} className="text-gold-500/60" />
-                                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/55 uppercase">{t('product_detail.labels.verification')}</span>
+                                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/60">{t('product_detail.labels.verification')}</span>
                              </div>
-                             <span className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-black text-emerald-400 uppercase tracking-widest uppercase">SGS COMPLIANT</span>
+                             <span className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-black text-emerald-400 uppercase tracking-widest">SGS COMPLIANT</span>
                           </div>
                           <div>
                              <h4 className="text-3xl font-black text-white mb-4 uppercase tracking-tight">{t('product_detail.compliance.title')}</h4>
-                             <p className="text-sm text-white/40 font-light leading-relaxed text-pretty">
+                             <p className="text-sm text-white/60 font-light leading-relaxed text-pretty">
                                 {t('product_detail.compliance.desc')}
                               </p>
                           </div>
                           <div className={`grid grid-cols-2 gap-10 pt-6 border-t border-white/[0.03] ${isAr ? 'flex-row-reverse' : ''}`}>
                              <div className="space-y-1">
-                                <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/40 block uppercase">Standard</span>
+                                <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60 block">Standard</span>
                                 <p className="text-sm font-bold text-white/70 uppercase">ASTM / ISO 9001:2015</p>
                              </div>
                              <div className="space-y-1">
-                                <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/40 block uppercase">Analysis Hub</span>
+                                <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60 block">Analysis Hub</span>
                                 <p className="text-sm font-bold text-white/70 uppercase">Saybolt / Intertek</p>
                              </div>
                           </div>
@@ -113,10 +113,10 @@ export default function ProductSpecsTable({
                             transition={{ delay: idx * 0.1 }}
                             className={`p-6 bg-white/[0.01] border border-white/[0.03] hover:bg-white/[0.03] transition group/info ${isAr ? 'text-right' : ''}`}
                           >
-                             <span className={`text-gold-500/30 group-hover/info:text-gold-500 transition-colors block mb-6 ${isAr ? 'flex justify-end' : ''}`}>{item.icon}</span>
+                             <span className={`text-gold-500/60 group-hover/info:text-gold-500 transition-colors block mb-6 ${isAr ? 'flex justify-end' : ''}`}>{item.icon}</span>
                              <div className="space-y-2">
-                                <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/40 block uppercase uppercase">{item.label}</span>
-                                <p className="text-[0.8125rem] font-bold text-white/80 leading-tight uppercase tracking-tight uppercase">{item.value}</p>
+                                <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60 block">{item.label}</span>
+                                <p className="text-[0.8125rem] font-bold text-white/80 leading-tight uppercase tracking-tight">{item.value}</p>
                              </div>
                           </motion.div>
                        ))}
@@ -148,11 +148,11 @@ export default function ProductSpecsTable({
                         transition={{ delay: i * 0.05, duration: 0.5 }}
                         className={`group flex items-center gap-6 py-5 px-6 hover:bg-white/[0.015] transition-colors ${isAr ? 'flex-row-reverse text-right' : ''}`}
                       >
-                        <span className="text-[0.5875rem] font-mono text-white/20 tabular-nums w-6 shrink-0 leading-none">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="text-[0.5875rem] font-mono text-white/60 tabular-nums w-6 shrink-0 leading-none">{String(i + 1).padStart(2, '0')}</span>
                         <p className="flex-1 text-[0.875rem] font-semibold text-white/70 leading-snug group-hover:text-white/90 transition-colors uppercase tracking-tight">
                           {t(`products.${productId}.specs.${i}`, { defaultValue: spec })}
                         </p>
-                        <span className="text-[0.5625rem] font-black uppercase tracking-widest text-gold-500/25 group-hover:text-gold-500/50 transition-colors shrink-0">SGS</span>
+                        <span className="text-[0.5625rem] font-black uppercase tracking-widest text-gold-500/60 group-hover:text-gold-500/80 transition-colors shrink-0">SGS</span>
                       </motion.div>
                     ))}
                  </div>
@@ -172,7 +172,7 @@ export default function ProductSpecsTable({
                   <div className={`flex-1 space-y-10 ${isAr ? 'text-right flex flex-col items-end' : ''}`}>
                     <div className="inline-flex items-center gap-4 px-5 py-2.5 rounded-full bg-gold-400/5 border border-gold-400/10 shadow-[0_0_20px_var(--gold-05)]">
                       <Activity size={16} className="text-gold-500" />
-                      <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-500 uppercase">{t('product_detail.intelligence.badge')}</span>
+                      <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-500">{t('product_detail.intelligence.badge')}</span>
                     </div>
                     <div className="space-y-4">
                        <h3 className="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase font-display mb-6">
@@ -203,8 +203,8 @@ export default function ProductSpecsTable({
                                       <Activity size={22} />
                                    </div>
                                    <div className={`space-y-1 ${isAr ? 'text-right' : ''}`}>
-                                      <span className="text-xs font-black uppercase tracking-[0.3em] text-white/55 block group-hover/ticker:text-gold-500/60 transition-colors uppercase tracking-[0.4em] uppercase">{key.replace('_', ' ')} INDEX</span>
-                                      <span className="text-2xl font-bold text-white tracking-tighter uppercase">{data.value} <span className="text-[0.6875rem] font-black text-white/55 uppercase">{data.unit}</span></span>
+                                      <span className="text-xs font-black uppercase tracking-[0.4em] text-white/60 block group-hover/ticker:text-gold-500/60 transition-colors">{key.replace('_', ' ')} INDEX</span>
+                                      <span className="text-2xl font-bold text-white tracking-tighter uppercase">{data.value} <span className="text-[0.6875rem] font-black text-white/60">{data.unit}</span></span>
                                  </div>
                                 </div>
                                 <div className={`flex items-center gap-2 px-4 py-1.5 text-[0.6875rem] font-black uppercase tracking-widest ${
@@ -239,7 +239,7 @@ export default function ProductSpecsTable({
                                          </span>
                                        )}
                                      </div>
-                                     <span className="text-sm font-black text-white uppercase tracking-tight max-w-[200px] block leading-tight uppercase">{data.title}</span>
+                                     <span className="text-sm font-black text-white uppercase tracking-tight max-w-[200px] block leading-tight">{data.title}</span>
                                   </div>
                                </div>
                                <div className={`text-right space-y-1 ${isAr ? 'text-left' : ''}`}>
@@ -267,7 +267,7 @@ export default function ProductSpecsTable({
                   {/* Demand Indicator */}
                   <div className={`w-full xl:w-56 border border-white/[0.06] shrink-0 ${isAr ? 'text-right' : ''}`}>
                     <div className={`px-6 py-3 border-b border-white/[0.06] flex items-center justify-between ${isAr ? 'flex-row-reverse' : ''}`}>
-                      <span className="text-[0.5875rem] font-black uppercase tracking-[0.45em] text-white/30">{t('product_detail.labels.market_engagement')}</span>
+                      <span className="text-[0.5875rem] font-black uppercase tracking-[0.45em] text-white/60">{t('product_detail.labels.market_engagement')}</span>
                       <span className="text-[0.5625rem] font-mono text-gold-500/40 uppercase">LIVE</span>
                     </div>
                     <div className="px-6 py-8">
@@ -285,7 +285,7 @@ export default function ProductSpecsTable({
                             transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
                           />
                         </div>
-                        <span className="text-[0.5625rem] font-mono text-white/20 uppercase tracking-widest">ALLOCATION_READY</span>
+                        <span className="text-[0.5625rem] font-mono text-white/60 uppercase tracking-widest">ALLOCATION_READY</span>
                       </div>
                     </div>
                   </div>
@@ -311,10 +311,10 @@ export default function ProductSpecsTable({
           <div className="relative h-[600px] bg-white/[0.02] border border-white/[0.05] overflow-hidden group">
              {/* Panel header */}
              <div className={`absolute top-0 left-0 right-0 z-20 border-b border-white/[0.05] px-10 py-4 flex items-center justify-between ${isAr ? 'flex-row-reverse' : ''}`}>
-                <span className="text-[0.5875rem] font-mono text-white/35 uppercase tracking-widest">TR_LOG / GLOBAL OPS</span>
+                <span className="text-[0.5875rem] font-mono text-white/60 uppercase tracking-widest">TR_LOG / GLOBAL OPS</span>
                 <div className={`flex items-center gap-2 ${isAr ? 'flex-row-reverse' : ''}`}>
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
-                  <span className="text-[0.5875rem] font-mono text-white/20 uppercase tracking-widest">ACTIVE</span>
+                  <span className="text-[0.5875rem] font-mono text-white/60 uppercase tracking-widest">ACTIVE</span>
                 </div>
              </div>
 

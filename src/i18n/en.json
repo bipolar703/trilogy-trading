@@ -5,8 +5,10 @@
     "services": "Services",
     "projects": "Projects",
     "markets": "Markets",
+    "blog": "Blog",
     "about": "About",
     "contact": "Contact",
+    "track": "Track",
     "cta": "Get in Touch"
   },
   "projects_page": {
@@ -32,9 +34,105 @@
     "cta_h1": "Let's Build",
     "cta_h1_gold": "Together.",
     "cta_desc": "For strategic partnerships, EPC+F cooperation, EBC structures, BOT opportunities, infrastructure development, investment partnerships, and international business collaboration — contact Trilogy Trading LLC.",
-    "cta_button": "Contact Our Team"
+    "cta_button": "Contact Our Team",
+    "cta_badge_line1": "Global",
+    "cta_badge_line2": "Projects",
+    "cta_tags": ["EPC+F", "BOT", "Infrastructure", "Investment", "Trade Finance"],
+    "ticker_sectors": ["Energy & Power", "Water & Utilities", "Infrastructure", "Telecommunications", "Reconstruction", "Industrial Zones"],
+    "hero_sectors_label": "Sectors Covered",
+    "hero_sectors": ["Energy", "Water", "Infrastructure", "Telecom", "Reconstruction"],
+    "kpi_sectors": "Sectors",
+    "kpi_countries": "Countries",
+    "kpi_projects": "Projects",
+    "kpi_framework": "Framework",
+    "what_we_do": "What We Do",
+    "epcf_step_e": "Engineering",
+    "epcf_step_p": "Procurement",
+    "epcf_step_c": "Construction",
+    "epcf_step_f": "Finance",
+    "epcf_editorial1": "EPC+F — Engineering, Procurement, Construction + Finance — is the integrated model through which Trilogy Trading coordinates and connects international engineering companies, EPC contractors, equipment manufacturers, investment groups, export credit agencies, and government stakeholders into cohesive project delivery frameworks.",
+    "epcf_editorial2": "Our BOT (Build-Operate-Transfer) model enables strategic infrastructure investments through government–investor–operator collaboration, delivering lasting economic value across energy, water, logistics, and urban development sectors.",
+    "epcf_caps_count": "4 Pillars",
+    "epcf_caps": [
+      { "title": "Project Development & Structuring", "items": ["Feasibility studies and project evaluation", "Commercial and technical coordination", "Financial modeling and investment structuring", "Public-private partnership support", "International consortium development"] },
+      { "title": "Procurement & Supply Chain",       "items": ["Global sourcing and supplier coordination", "Industrial equipment procurement", "Strategic commodity sourcing", "Logistics and international trade facilitation", "Customs and supply chain coordination"] },
+      { "title": "Construction Coordination",        "items": ["Coordination with international EPC contractors", "Infrastructure project management support", "Technical supervision partnerships", "Multi-country operational coordination", "Turnkey project facilitation"] },
+      { "title": "Financing & Investment",           "items": ["Investor engagement and financial partnerships", "Export financing coordination", "Development finance support", "Private and institutional investment facilitation", "Structured financing solutions"] }
+    ],
+    "bot_sector_data": [
+      { "title": "Energy & Power Generation",            "items": ["Renewable energy projects", "Solar and hybrid power plants", "Grid infrastructure development", "Energy storage systems"] },
+      { "title": "Water & Utilities",                    "items": ["Desalination plants", "Water treatment facilities", "Wastewater infrastructure", "Smart utility systems"] },
+      { "title": "Infrastructure & Urban Development",   "items": ["Smart cities", "Transportation infrastructure", "Industrial zones & economic corridors", "Ports and logistics hubs"] },
+      { "title": "Telecommunications & Digital",         "items": ["Fiber and communication networks", "Data centers", "Smart infrastructure technologies", "Digital transformation projects"] },
+      { "title": "Reconstruction & Development",         "items": ["Post-conflict reconstruction programs", "Integrated housing and urban redevelopment", "Sustainable infrastructure initiatives", "Economic recovery and industrial rehabilitation"] }
+    ],
+    "why_subtitle": "Five pillars that make Trilogy Trading the ideal partner for complex infrastructure initiatives.",
+    "why_pillars": [
+      { "title": "International Network",    "desc": "Deep regional connections across the Middle East, Africa, Asia, and global markets.",                                   "stat": "40+ Countries" },
+      { "title": "Project Coordination",     "desc": "Ability to orchestrate complex initiatives involving multiple international stakeholders.",                            "stat": "500+ Projects" },
+      { "title": "Commercial & Financial",   "desc": "Trade, investment, logistics, procurement, and financing within one strategic framework.",                            "stat": "EPC+F Model"   },
+      { "title": "Sustainable Vision",       "desc": "Projects aligned with economic growth, sustainability, innovation, and long-term development.",                       "stat": "BOT Structure" },
+      { "title": "Multi-Sector Experience",  "desc": "Infrastructure, industrial, energy, trade, logistics, reconstruction, and development sectors.",                     "stat": "10+ Sectors"   }
+    ],
+    "chinese_ecosystem": "Chinese Strategic Ecosystem",
+    "global_network": "Global Specialist Network",
+    "chinese_partners": [
+      "Large state-owned EPC contractors",
+      "EPC & engineering conglomerates",
+      "Infrastructure & civil engineering companies",
+      "Renewable energy developers & manufacturers",
+      "Power generation & grid solution providers",
+      "Water treatment & desalination technology",
+      "Industrial manufacturing groups",
+      "Telecommunications & smart infrastructure",
+      "Mining & heavy industry contractors",
+      "Export-oriented equipment suppliers"
+    ],
+    "global_specialist_sectors": [
+      "Energy & Renewable Technologies",
+      "Oil, Gas & Petrochemical Infrastructure",
+      "Water, Desalination & Environmental",
+      "Smart Cities & Digital Infrastructure",
+      "Logistics, Ports & Transportation",
+      "Industrial Zones & Economic Development",
+      "Reconstruction & Post-Conflict"
+    ],
+    "value_strip": [
+      "Chinese EPC Ecosystem Access",
+      "Multi-Sector Partnerships",
+      "Integrated E+F Structuring",
+      "Large-Scale Coordination",
+      "Government to Contractor Bridge"
+    ],
+    "ebc_heading1": "Engineering,",
+    "ebc_heading2": "Business",
+    "ebc_heading3": "& Construction",
+    "ebc_desc": "The EBC model integrates engineering design, business structuring, and construction execution into a unified project delivery framework — enhancing our ability to connect technical delivery with financial structuring and commercial viability across international infrastructure.",
+    "epcf_comp_sub": "Engineering · Procurement · Construction · Finance",
+    "ebc_comp_sub": "Engineering · Business · Construction",
+    "ebc_pillars": [
+      { "title": "Engineering",   "desc": "Design and technical development — feasibility studies, specifications, and engineering oversight from concept to delivery." },
+      { "title": "Business",      "desc": "Structuring, investment coordination, and commercial planning — connecting financing with project viability and stakeholder alignment." },
+      { "title": "Construction",  "desc": "Execution and project delivery — coordinating international contractors, timelines, and turnkey completion at scale." }
+    ]
   },
   "home": {
+    "about_paragraph": "Trilogy Trading LLC is a Jordan-based B2B commodity trading company supplying phosphates, fertilizers, metals, energy commodities, and agricultural goods to buyers across the MENA region and globally. Founded in Amman, Jordan in 2009, we source directly from producers including JPMC and GNFC and have completed 500+ contracts across 30+ countries since 2009. All shipments carry full COA documentation and third-party inspection by SGS or Intertek.",
+    "epcbot": {
+      "heading_1": "Build.",
+      "heading_2": "Operate.",
+      "heading_3": "Transfer.",
+      "desc": "Beyond commodity trading — Trilogy Trading delivers integrated EPC+F and BOT solutions across energy, water, infrastructure, and reconstruction projects in the Middle East, Africa, and beyond.",
+      "cta": "Explore Projects",
+      "sectors": [
+        { "label": "Energy & Power",     "sub": "Solar · Grid · Storage"       },
+        { "label": "Water & Utilities",  "sub": "Desalination · Treatment"     },
+        { "label": "Infrastructure",     "sub": "Smart Cities · Ports"         },
+        { "label": "Telecom & Digital",  "sub": "Fiber · Data Centers"         },
+        { "label": "Reconstruction",     "sub": "Recovery · Rehabilitation"    },
+        { "label": "Industrial Zones",   "sub": "Corridors · Logistics"        }
+      ]
+    },
     "hero": {
       "badge": "Jordan Headquartered • Global Reach",
       "title1": "Your Bridge to",
@@ -300,7 +398,51 @@
     "operations_desc": "From origin to destination — our operations span ports, warehouses, farmlands, and mineral sites across 40+ countries.",
     "history_prefix": "Legacy in",
     "open_a_trade": "Open a Trade",
-    "footprint_desc": "Active trade presence across key MENA import markets, serviced from our Amman hub."
+    "footprint_desc": "Active trade presence across key MENA import markets, serviced from our Amman hub.",
+    "quote_attribution": "CEO, Trilogy Trading LLC · Est. 2009",
+    "quote_author": "Ziad Shneikat · Co-Founder · Est. 2009",
+    "cert_tags": ["ISO 9001:2015", "SGS Inspected", "UCP 600", "40+ Countries"],
+    "iso_badge_line1": "ISO 9001",
+    "iso_badge_line2": "Certified",
+    "epcf_eyebrow": "Beyond Commodity Trading",
+    "epcf_projects": "Projects",
+    "epcf_desc": "Beyond commodity supply, Trilogy Trading delivers integrated Engineering, Procurement, Construction + Finance (EPC+F) and Build-Operate-Transfer (BOT) solutions — connecting governments, investors, and technical partners for large-scale infrastructure across energy, water, logistics, and urban development.",
+    "epcf_cta": "View EPC+F & BOT Projects",
+    "epcf_sectors": [
+      { "label": "Energy & Power",     "sub": "Solar · Hybrid · Grid" },
+      { "label": "Water & Utilities",  "sub": "Desalination · Treatment" },
+      { "label": "Infrastructure",     "sub": "Ports · Smart Cities · Corridors" },
+      { "label": "Telecommunications", "sub": "Fiber · Data Centers · Digital" },
+      { "label": "Reconstruction",     "sub": "Recovery · Rehabilitation" },
+      { "label": "Industrial Zones",   "sub": "Manufacturing · Logistics Hubs" }
+    ],
+    "showcase_frames": {
+      "port":         { "label": "Port Operations",          "tag": "AQABA · JORDAN" },
+      "ship":         { "label": "Maritime Freight",         "tag": "RED SEA CORRIDOR" },
+      "farm":         { "label": "Agri-Input Sourcing",      "tag": "ORIGIN SUPPLY" },
+      "warehouse":    { "label": "Storage & QC",             "tag": "SGS SUPERVISED" },
+      "mining":       { "label": "Mineral Extraction",       "tag": "BULK COMMODITIES" },
+      "construction": { "label": "Construction Materials",   "tag": "MENA PROJECTS" },
+      "sulphur":      { "label": "Sulphur — Iraqi Origin",   "tag": "BASRAH · IRAQ" },
+      "deal":         { "label": "Trade & Finance",          "tag": "LC · SBLC · TT" }
+    },
+    "value_credentials": [
+      "ISO 9001:2015 · UCP 600",
+      "SGS · Intertek Certified",
+      "Incoterms 2020 · 40+ Countries",
+      "14–45 Day Lead Time"
+    ],
+    "team_members": {
+      "TR_CEO_01": { "role": "Managing Director & Co-Founder", "bio": "15+ years in commodity trading across the MENA region. Leads strategic direction and institutional trade relationships for fertilizers, metals, and energy verticals.", "tenure": "Co-Founder · Est. 2009" },
+      "TR_CMO_04": { "role": "Co-Founder & Head of Commercial", "bio": "Oversees procurement, supplier partnerships, and trade execution across all commodity verticals. Deep network across GCC buyers and MENA distributors.", "tenure": "Co-Founder · Est. 2009" },
+      "TR_FND_02": { "role": "Founder", "bio": "Visionary behind Trilogy Trading LLC. Established the company in 2009 with a mission to connect MENA buyers with verified global commodity suppliers.", "tenure": "Founder · Est. 2009" },
+      "TR_MKT_05": { "role": "Marketing Manager", "bio": "Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.", "tenure": "Marketing" },
+      "TR_OPS_08": { "role": "Logistics Manager", "bio": "Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.", "tenure": "Logistics" },
+      "TR_PRM_09": { "role": "PR Manager", "bio": "Leads public relations strategy, media outreach, and stakeholder communications across MENA. Builds and maintains Trilogy's institutional reputation with partners, press, and industry bodies.", "tenure": "Public Relations" }
+    },
+    "ticker_status_online": "ONLINE",
+    "ticker_status_active": "ACTIVE",
+    "ticker_status_syncing": "SYNCING"
   },
   "contact": {
     "badge": "Get in Touch",
@@ -543,7 +685,57 @@
     "modal_gdp": "GDP",
     "modal_population": "Population",
     "modal_trade_volume": "Trade Volume",
-    "modal_key_commodities": "Key Commodities"
+    "modal_key_commodities": "Key Commodities",
+    "hero_title_suffix": "Markets",
+    "pop_abbr": "Pop.",
+    "region_all": "All",
+    "region_gulf": "Gulf",
+    "region_levant": "Levant",
+    "region_north_africa": "North Africa",
+    "status_active": "Active",
+    "status_emerging": "Emerging",
+    "volume_very_high": "Very High",
+    "volume_high": "High",
+    "volume_medium": "Medium",
+    "volume_low": "Low",
+    "why_stat_desc_gdp": "Across active MENA markets",
+    "why_stat_desc_pop": "Addressable population base",
+    "why_stat_desc_geo": "Strategic trade crossroads",
+    "trade_label_high": "HIGH",
+    "trade_label_active": "ACTIVE",
+    "trade_label_growth": "GROWTH",
+    "trade_opportunities_data": [
+      { "country": "Iraq",         "demand": ["Steel Rebar", "Cement", "HDPE"],            "focus": "Reconstruction"  },
+      { "country": "Saudi Arabia", "demand": ["Petrochemicals", "Steel", "LPG"],           "focus": "Vision 2030"     },
+      { "country": "Egypt",        "demand": ["Urea", "DAP", "Gas Oil"],                   "focus": "Agriculture"     },
+      { "country": "Jordan",       "demand": ["Fertilizers", "Cement", "Fuel Oil"],        "focus": "Infrastructure"  },
+      { "country": "Libya",        "demand": ["Cement", "Steel Rebar", "Fuel Oil"],        "focus": "Post-Conflict"   },
+      { "country": "UAE",          "demand": ["Metals", "Energy", "Petrochemicals"],       "focus": "Re-export Hub"   }
+    ],
+    "market_highlights": {
+      "jordan":   "Strategic Aqaba port hub for regional re-export. Strong infrastructure demand.",
+      "iraq":     "Largest reconstruction market in MENA. Massive infrastructure pipeline through 2030.",
+      "saudi":    "Vision 2030 driving unprecedented demand for construction and industrial inputs.",
+      "egypt":    "Largest Arab economy. Major agricultural buyer and energy transit corridor.",
+      "uae":      "Regional trade and finance hub. Jebel Ali port as primary distribution gateway.",
+      "libya":    "Post-conflict reconstruction creating significant demand for building materials.",
+      "algeria":  "Large domestic market with growing agricultural and infrastructure spend.",
+      "lebanon":  "Port of Beirut as historic Levant gateway. Recovery-phase demand for essentials.",
+      "tunisia":  "Active agricultural sector with strong fertilizer and crop protection demand.",
+      "kuwait":   "Ongoing urban development projects sustaining demand for building materials."
+    },
+    "market_key_products": {
+      "jordan":   ["Fertilizers", "Cement", "Steel Rebar", "Fuel Oil"],
+      "iraq":     ["Steel Rebar", "Cement", "HDPE", "NPK Blends"],
+      "saudi":    ["Petrochemicals", "Steel", "LPG"],
+      "egypt":    ["Urea", "DAP", "Gas Oil", "Bitumen"],
+      "uae":      ["Petrochemicals", "Metals", "Energy Products"],
+      "libya":    ["Cement", "Steel Rebar", "Fuel Oil", "Construction Materials"],
+      "algeria":  ["Fertilizers", "Steel"],
+      "lebanon":  ["Fuel Oil", "Gas Oil"],
+      "tunisia":  ["Fertilizers", "Cement"],
+      "kuwait":   ["Petrochemicals", "Steel", "Construction Materials"]
+    }
   },
   "supply_map": {
     "title": "Global Supply Network",

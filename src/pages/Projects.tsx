@@ -19,6 +19,7 @@ import {
   ShieldCheck,
   Layers,
   ChevronRight,
+  type LucideIcon,
 } from 'lucide-react'
 
 /* ─── Animation helper ─────────────────────────────────── */
@@ -29,176 +30,48 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
 })
 
-/* ─── Ticker data ──────────────────────────────────────── */
-const TICKER_SECTORS = [
-  { label: 'Energy & Power',     code: 'NRG', color: '#eab308' },
-  { label: 'Water & Utilities',  code: 'H2O', color: '#60a5fa' },
-  { label: 'Infrastructure',     code: 'INF', color: '#d4af37' },
-  { label: 'Telecommunications', code: 'TEL', color: '#34d399' },
-  { label: 'Reconstruction',     code: 'REC', color: '#fb923c' },
-  { label: 'Industrial Zones',   code: 'IND', color: '#a78bfa' },
+/* ─── Visual-only constants (no text) ─────────────────────── */
+const TICKER_VISUAL = [
+  { code: 'NRG', color: '#eab308' },
+  { code: 'H2O', color: '#60a5fa' },
+  { code: 'INF', color: '#d4af37' },
+  { code: 'TEL', color: '#34d399' },
+  { code: 'REC', color: '#fb923c' },
+  { code: 'IND', color: '#a78bfa' },
 ]
 
-/* ─── EPC+F capabilities ────────────────────────────────── */
-const EPCF_CAPABILITIES = [
-  {
-    num: '01',
-    title: 'Project Development & Structuring',
-    items: [
-      'Feasibility studies and project evaluation',
-      'Commercial and technical coordination',
-      'Financial modeling and investment structuring',
-      'Public-private partnership support',
-      'International consortium development',
-    ],
-    accent: '212,175,55',
-  },
-  {
-    num: '02',
-    title: 'Procurement & Supply Chain',
-    items: [
-      'Global sourcing and supplier coordination',
-      'Industrial equipment procurement',
-      'Strategic commodity sourcing',
-      'Logistics and international trade facilitation',
-      'Customs and supply chain coordination',
-    ],
-    accent: '96,165,250',
-  },
-  {
-    num: '03',
-    title: 'Construction Coordination',
-    items: [
-      'Coordination with international EPC contractors',
-      'Infrastructure project management support',
-      'Technical supervision partnerships',
-      'Multi-country operational coordination',
-      'Turnkey project facilitation',
-    ],
-    accent: '52,211,153',
-  },
-  {
-    num: '04',
-    title: 'Financing & Investment',
-    items: [
-      'Investor engagement and financial partnerships',
-      'Export financing coordination',
-      'Development finance support',
-      'Private and institutional investment facilitation',
-      'Structured financing solutions',
-    ],
-    accent: '251,146,60',
-  },
+const EPCF_ACCENTS = ['212,175,55', '96,165,250', '52,211,153', '251,146,60']
+
+const BOT_VISUAL = [
+  { icon: Zap,       accent: '234,179,8',  bg: 'from-[#0c0b03] to-[#120f04]', glow: '234,179,8'  },
+  { icon: Droplets,  accent: '96,165,250', bg: 'from-[#040810] to-[#060c1a]', glow: '96,165,250' },
+  { icon: Building2, accent: '212,175,55', bg: 'from-[#0a0902] to-[#100c03]', glow: '212,175,55' },
+  { icon: Network,   accent: '52,211,153', bg: 'from-[#030c0d] to-[#060f10]', glow: '52,211,153' },
+  { icon: RotateCcw, accent: '251,146,60', bg: 'from-[#0c0703] to-[#120a04]', glow: '251,146,60' },
 ]
 
-/* ─── BOT sectors ────────────────────────────────────────── */
-const BOT_SECTORS = [
-  {
-    icon: Zap,
-    title: 'Energy & Power Generation',
-    items: ['Renewable energy projects', 'Solar and hybrid power plants', 'Grid infrastructure development', 'Energy storage systems'],
-    accent: '234,179,8',
-    bg: 'from-[#0c0b03] to-[#120f04]',
-    glow: '234,179,8',
-  },
-  {
-    icon: Droplets,
-    title: 'Water & Utilities',
-    items: ['Desalination plants', 'Water treatment facilities', 'Wastewater infrastructure', 'Smart utility systems'],
-    accent: '96,165,250',
-    bg: 'from-[#040810] to-[#060c1a]',
-    glow: '96,165,250',
-  },
-  {
-    icon: Building2,
-    title: 'Infrastructure & Urban Development',
-    items: ['Smart cities', 'Transportation infrastructure', 'Industrial zones & economic corridors', 'Ports and logistics hubs'],
-    accent: '212,175,55',
-    bg: 'from-[#0a0902] to-[#100c03]',
-    glow: '212,175,55',
-  },
-  {
-    icon: Network,
-    title: 'Telecommunications & Digital',
-    items: ['Fiber and communication networks', 'Data centers', 'Smart infrastructure technologies', 'Digital transformation projects'],
-    accent: '52,211,153',
-    bg: 'from-[#030c0d] to-[#060f10]',
-    glow: '52,211,153',
-  },
-  {
-    icon: RotateCcw,
-    title: 'Reconstruction & Development',
-    items: ['Post-conflict reconstruction programs', 'Integrated housing and urban redevelopment', 'Sustainable infrastructure initiatives', 'Economic recovery and industrial rehabilitation'],
-    accent: '251,146,60',
-    bg: 'from-[#0c0703] to-[#120a04]',
-    glow: '251,146,60',
-  },
-]
+const WHY_ICONS = [Globe2, Layers, TrendingUp, ShieldCheck, Handshake]
 
-/* ─── Why Trilogy pillars ────────────────────────────────── */
-const WHY_PILLARS = [
-  { icon: Globe2,      title: 'International Network',   desc: 'Deep regional connections across the Middle East, Africa, Asia, and global markets.',                                         stat: '40+ Countries'  },
-  { icon: Layers,      title: 'Project Coordination',    desc: 'Ability to orchestrate complex initiatives involving multiple international stakeholders.',                                    stat: '500+ Projects'  },
-  { icon: TrendingUp,  title: 'Commercial & Financial',  desc: 'Trade, investment, logistics, procurement, and financing within one strategic framework.',                                    stat: 'EPC+F Model'    },
-  { icon: ShieldCheck, title: 'Sustainable Vision',      desc: 'Projects aligned with economic growth, sustainability, innovation, and long-term development.',                               stat: 'BOT Structure'  },
-  { icon: Handshake,   title: 'Multi-Sector Experience', desc: 'Infrastructure, industrial, energy, trade, logistics, reconstruction, and development sectors.',                              stat: '10+ Sectors'    },
-]
+const GLOBAL_SPECIALIST_ACCENTS = ['234,179,8', '251,146,60', '96,165,250', '52,211,153', '212,175,55', '167,139,250', '251,146,60']
 
-/* ─── Chinese & International partner data ──────────────── */
-const CHINESE_PARTNERS = [
-  'Large state-owned EPC contractors',
-  'EPC & engineering conglomerates',
-  'Infrastructure & civil engineering companies',
-  'Renewable energy developers & manufacturers',
-  'Power generation & grid solution providers',
-  'Water treatment & desalination technology',
-  'Industrial manufacturing groups',
-  'Telecommunications & smart infrastructure',
-  'Mining & heavy industry contractors',
-  'Export-oriented equipment suppliers',
-]
-
-const GLOBAL_SPECIALISTS = [
-  { sector: 'Energy & Renewable Technologies',         accent: '234,179,8'  },
-  { sector: 'Oil, Gas & Petrochemical Infrastructure', accent: '251,146,60' },
-  { sector: 'Water, Desalination & Environmental',     accent: '96,165,250' },
-  { sector: 'Smart Cities & Digital Infrastructure',   accent: '52,211,153' },
-  { sector: 'Logistics, Ports & Transportation',       accent: '212,175,55' },
-  { sector: 'Industrial Zones & Economic Development', accent: '167,139,250' },
-  { sector: 'Reconstruction & Post-Conflict',          accent: '251,146,60' },
-]
-
-/* ─── EBC model pillars ──────────────────────────────────── */
-const EBC_PILLARS = [
-  {
-    code: 'E',
-    title: 'Engineering',
-    desc: 'Design and technical development — feasibility studies, specifications, and engineering oversight from concept to delivery.',
-    accent: '212,175,55',
-  },
-  {
-    code: 'B',
-    title: 'Business',
-    desc: 'Structuring, investment coordination, and commercial planning — connecting financing with project viability and stakeholder alignment.',
-    accent: '96,165,250',
-  },
-  {
-    code: 'C',
-    title: 'Construction',
-    desc: 'Execution and project delivery — coordinating international contractors, timelines, and turnkey completion at scale.',
-    accent: '52,211,153',
-  },
+const EBC_VISUAL = [
+  { code: 'E', accent: '212,175,55' },
+  { code: 'B', accent: '96,165,250' },
+  { code: 'C', accent: '52,211,153' },
 ]
 
 /* ─── Sector ticker ──────────────────────────────────────── */
 function SectorTicker() {
+  const { t } = useTranslation()
+  const labels = t('projects_page.ticker_sectors', { returnObjects: true }) as string[]
+  const TICKER_SECTORS = TICKER_VISUAL.map((v, i) => ({ ...v, label: labels[i] ?? v.code }))
   const items = [...TICKER_SECTORS, ...TICKER_SECTORS, ...TICKER_SECTORS]
   const prefersReducedMotion = useReducedMotion()
 
   return (
     <div className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
-      <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-[#060b14] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-[#060b14] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
       <motion.div
         className="flex items-center gap-14 whitespace-nowrap px-8"
         animate={!prefersReducedMotion ? { x: ['0%', '-33.33%'] } : {}}
@@ -216,8 +89,11 @@ function SectorTicker() {
   )
 }
 
+type CapItem = { num: string; title: string; items: string[]; accent: string }
+type BotItem = { icon: LucideIcon; accent: string; bg: string; glow: string; title: string; items: string[] }
+
 /* ─── Capability card ────────────────────────────────────── */
-function CapabilityCard({ cap, index }: { cap: typeof EPCF_CAPABILITIES[0]; index: number }) {
+function CapabilityCard({ cap, index }: { cap: CapItem; index: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 32 }}
@@ -226,7 +102,7 @@ function CapabilityCard({ cap, index }: { cap: typeof EPCF_CAPABILITIES[0]; inde
       transition={{ duration: 0.85, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ borderColor: `rgba(${cap.accent},0.28)` }}
       className="group relative flex flex-col gap-7 p-8 rounded-[1.5rem] border overflow-hidden cursor-default"
-      style={{ background: '#060c18', borderColor: 'rgba(255,255,255,0.05)' }}
+      style={{ background: 'var(--color-navy-950)', borderColor: 'rgba(255,255,255,0.05)' }}
     >
       {/* Top shimmer */}
       <div
@@ -291,7 +167,7 @@ function CapabilityCard({ cap, index }: { cap: typeof EPCF_CAPABILITIES[0]; inde
 }
 
 /* ─── BOT sector card ────────────────────────────────────── */
-function BotCard({ sector, index }: { sector: typeof BOT_SECTORS[0]; index: number }) {
+function BotCard({ sector, index }: { sector: BotItem; index: number }) {
   const Icon = sector.icon
 
   return (
@@ -364,6 +240,52 @@ export default function Projects() {
   useStructuredData('/projects')
   const { t } = useTranslation()
   const containerRef = useRef<HTMLDivElement>(null)
+
+  /* Derived translated data */
+  type CapData  = { title: string; items: string[] }
+  type BotData  = { title: string; items: string[] }
+  type WhyData  = { title: string; desc: string; stat: string }
+  type EbcData  = { title: string; desc: string }
+
+  const epcfCapsText   = t('projects_page.epcf_caps',             { returnObjects: true }) as CapData[]
+  const botSectorText  = t('projects_page.bot_sector_data',       { returnObjects: true }) as BotData[]
+  const whyPillarsText = t('projects_page.why_pillars',           { returnObjects: true }) as WhyData[]
+  const chinesePartners   = t('projects_page.chinese_partners',       { returnObjects: true }) as string[]
+  const globalSectors     = t('projects_page.global_specialist_sectors', { returnObjects: true }) as string[]
+  const valueStrip        = t('projects_page.value_strip',            { returnObjects: true }) as string[]
+  const ebcPillarsText = t('projects_page.ebc_pillars',           { returnObjects: true }) as EbcData[]
+  const heroSectors    = t('projects_page.hero_sectors',          { returnObjects: true }) as string[]
+
+  const EPCF_CAPABILITIES = EPCF_ACCENTS.map((accent, i) => ({
+    num: String(i + 1).padStart(2, '0'),
+    title: epcfCapsText[i]?.title ?? '',
+    items: epcfCapsText[i]?.items ?? [],
+    accent,
+  }))
+
+  const BOT_SECTORS = BOT_VISUAL.map((v, i) => ({
+    ...v,
+    title: botSectorText[i]?.title ?? '',
+    items: botSectorText[i]?.items ?? [],
+  }))
+
+  const WHY_PILLARS = WHY_ICONS.map((icon, i) => ({
+    icon,
+    title: whyPillarsText[i]?.title ?? '',
+    desc:  whyPillarsText[i]?.desc  ?? '',
+    stat:  whyPillarsText[i]?.stat  ?? '',
+  }))
+
+  const GLOBAL_SPECIALISTS = GLOBAL_SPECIALIST_ACCENTS.map((accent, i) => ({
+    sector: globalSectors[i] ?? '',
+    accent,
+  }))
+
+  const EBC_PILLARS = EBC_VISUAL.map((v, i) => ({
+    ...v,
+    title: ebcPillarsText[i]?.title ?? '',
+    desc:  ebcPillarsText[i]?.desc  ?? '',
+  }))
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] })
   const wordmarkX = useTransform(scrollYProgress, [0, 1], [0, -120])
 
@@ -446,9 +368,9 @@ export default function Projects() {
               </motion.p>
               <motion.div {...fadeUp(0.18)} className="flex flex-col gap-4">
                 <div className="h-px bg-gradient-to-r from-gold-400/25 to-transparent" />
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/30">Sectors Covered</p>
+                <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/30">{t('projects_page.hero_sectors_label')}</p>
                 <div className="flex flex-wrap gap-2">
-                  {['Energy', 'Water', 'Infrastructure', 'Telecom', 'Reconstruction'].map((s) => (
+                  {heroSectors.map((s) => (
                     <span key={s} className="px-3 py-1.5 rounded-lg bg-gold-400/[0.05] border border-gold-400/[0.12] text-[0.6875rem] font-black uppercase tracking-[0.2em] text-gold-400/55">
                       {s}
                     </span>
@@ -463,12 +385,12 @@ export default function Projects() {
               className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04]"
             >
               {[
-                { value: '10+',   label: 'Sectors'   },
-                { value: '40+',   label: 'Countries' },
-                { value: '500+',  label: 'Projects'  },
-                { value: 'EPC+F', label: 'Framework' },
+                { value: '10+',   label: t('projects_page.kpi_sectors')   },
+                { value: '40+',   label: t('projects_page.kpi_countries') },
+                { value: '500+',  label: t('projects_page.kpi_projects')  },
+                { value: 'EPC+F', label: t('projects_page.kpi_framework') },
               ].map((kpi) => (
-                <div key={kpi.label} className="flex flex-col items-center justify-center py-8 px-6 bg-navy-950 hover:bg-[#070d1a] transition-colors duration-300">
+                <div key={kpi.label} className="flex flex-col items-center justify-center py-8 px-6 bg-navy-950 hover:bg-navy-950 transition-colors duration-300">
                   <span className="text-3xl font-black font-mono text-white tracking-tight mb-1">{kpi.value}</span>
                   <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/50">{kpi.label}</span>
                 </div>
@@ -486,15 +408,15 @@ export default function Projects() {
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">WHAT WE DO</span>
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('projects_page.what_we_do')}</span>
                 </div>
                 {/* EPC+F vertical flow */}
                 <div className="space-y-2">
                   {[
-                    { code: 'E',  label: 'Engineering'  },
-                    { code: 'P',  label: 'Procurement'  },
-                    { code: 'C',  label: 'Construction' },
-                    { code: '+F', label: 'Finance'      },
+                    { code: 'E',  label: t('projects_page.epcf_step_e') },
+                    { code: 'P',  label: t('projects_page.epcf_step_p') },
+                    { code: 'C',  label: t('projects_page.epcf_step_c') },
+                    { code: '+F', label: t('projects_page.epcf_step_f') },
                   ].map((step) => (
                     <div key={step.code} className="flex items-center gap-2.5">
                       <div className="w-7 h-7 rounded-lg bg-gold-400/[0.07] border border-gold-400/[0.16] flex items-center justify-center shrink-0">
@@ -507,10 +429,10 @@ export default function Projects() {
               </div>
               <div className="space-y-6">
                 <p className="text-white/75 text-xl font-light leading-[1.75]">
-                  <strong className="text-white font-black">EPC+F</strong> — Engineering, Procurement, Construction + Finance — is the integrated model through which Trilogy Trading coordinates and connects international engineering companies, EPC contractors, equipment manufacturers, investment groups, export credit agencies, and government stakeholders into cohesive project delivery frameworks.
+                  {t('projects_page.epcf_editorial1')}
                 </p>
                 <p className="text-white/50 text-base font-light leading-[1.8]">
-                  Our <strong className="text-white/70 font-semibold">BOT (Build-Operate-Transfer)</strong> model enables strategic infrastructure investments through government–investor–operator collaboration, delivering lasting economic value across energy, water, logistics, and urban development sectors.
+                  {t('projects_page.epcf_editorial2')}
                 </p>
               </div>
             </motion.div>
@@ -536,7 +458,7 @@ export default function Projects() {
                   {t('projects_page.epcf_heading')}
                 </h2>
               </div>
-              <span className="hidden md:block text-[0.6875rem] font-black font-mono text-white/25 uppercase tracking-widest">4 Pillars</span>
+              <span className="hidden md:block text-[0.6875rem] font-black font-mono text-white/25 uppercase tracking-widest">{t('projects_page.epcf_caps_count')}</span>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -617,15 +539,15 @@ export default function Projects() {
               <motion.div
                 {...fadeUp(0.06)}
                 className="relative rounded-[1.5rem] border border-white/[0.06] overflow-hidden"
-                style={{ background: '#06080f' }}
+                style={{ background: 'var(--color-navy-950)' }}
               >
                 <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 100% 0%, var(--gold-04) 0%, transparent 60%)' }} />
                 <div className="p-8 border-b border-white/[0.05] flex items-center justify-between">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/60">Chinese Strategic Ecosystem</span>
-                  <span className="text-[0.6875rem] font-black font-mono text-white/20">CN · {CHINESE_PARTNERS.length} Types</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/60">{t('projects_page.chinese_ecosystem')}</span>
+                  <span className="text-[0.6875rem] font-black font-mono text-white/20">CN · {chinesePartners.length} Types</span>
                 </div>
                 <ul className="p-8 space-y-3">
-                  {CHINESE_PARTNERS.map((partner, i) => (
+                  {chinesePartners.map((partner, i) => (
                     <motion.li
                       key={partner}
                       initial={{ opacity: 0, x: -12 }}
@@ -650,7 +572,7 @@ export default function Projects() {
                   {...fadeUp(0.1)}
                   className="px-6 py-4 rounded-xl border border-white/[0.05] bg-navy-900/50 flex items-center justify-between"
                 >
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/35">Global Specialist Network</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/35">{t('projects_page.global_network')}</span>
                   <span className="text-[0.6875rem] font-black font-mono text-white/20">GL · {GLOBAL_SPECIALISTS.length} Sectors</span>
                 </motion.div>
                 {GLOBAL_SPECIALISTS.map((s, i) => (
@@ -681,16 +603,10 @@ export default function Projects() {
               {...fadeUp(0.18)}
               className="mt-4 grid grid-cols-1 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04] bg-navy-950"
             >
-              {[
-                { label: 'Chinese EPC Ecosystem Access',    num: '01' },
-                { label: 'Multi-Sector Partnerships',       num: '02' },
-                { label: 'Integrated E+F Structuring',      num: '03' },
-                { label: 'Large-Scale Coordination',        num: '04' },
-                { label: 'Government to Contractor Bridge', num: '05' },
-              ].map((val) => (
-                <div key={val.label} className="group flex flex-col items-center justify-center py-6 px-4 hover:bg-[#070d1a] transition-colors duration-300 text-center gap-2">
-                  <span className="text-[0.5rem] font-black font-mono text-gold-400/20 group-hover:text-gold-400/45 transition-colors duration-300">{val.num}</span>
-                  <span className="text-[0.5625rem] font-black uppercase tracking-[0.18em] text-white/38 group-hover:text-white/60 transition-colors duration-300 leading-snug">{val.label}</span>
+              {valueStrip.map((label, i) => (
+                <div key={label} className="group flex flex-col items-center justify-center py-6 px-4 hover:bg-navy-950 transition-colors duration-300 text-center gap-2">
+                  <span className="text-[0.5rem] font-black font-mono text-gold-400/20 group-hover:text-gold-400/45 transition-colors duration-300">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[0.5625rem] font-black uppercase tracking-[0.18em] text-white/38 group-hover:text-white/60 transition-colors duration-300 leading-snug">{label}</span>
                 </div>
               ))}
             </motion.div>
@@ -718,22 +634,22 @@ export default function Projects() {
                   className="font-black text-white tracking-tight leading-[0.92] mb-8"
                   style={{ fontSize: 'clamp(2.5rem, 4.5vw, 5rem)' }}
                 >
-                  Engineering,{' '}
-                  <span className="italic text-gold-400">Business</span>
-                  <br />&amp; Construction
+                  {t('projects_page.ebc_heading1')}{' '}
+                  <span className="italic text-gold-400">{t('projects_page.ebc_heading2')}</span>
+                  <br />{t('projects_page.ebc_heading3')}
                 </h2>
                 <p className="text-white/55 text-base font-light leading-[1.8] mb-10 max-w-lg">
-                  The EBC model integrates engineering design, business structuring, and construction execution into a unified project delivery framework — enhancing our ability to connect technical delivery with financial structuring and commercial viability across international infrastructure.
+                  {t('projects_page.ebc_desc')}
                 </p>
 
                 {/* EPC+F vs EBC comparison */}
                 <div className="grid grid-cols-2 gap-3">
                   <div
                     className="relative p-5 rounded-xl border border-white/[0.06] overflow-hidden"
-                    style={{ background: '#060c18' }}
+                    style={{ background: 'var(--color-navy-950)' }}
                   >
                     <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/70 mb-2">EPC+F</p>
-                    <p className="text-xs text-white/40 font-light leading-relaxed">Engineering · Procurement · Construction · Finance</p>
+                    <p className="text-xs text-white/40 font-light leading-relaxed">{t('projects_page.epcf_comp_sub')}</p>
                   </div>
                   <div
                     className="relative p-5 rounded-xl border border-gold-400/[0.14] overflow-hidden"
@@ -741,7 +657,7 @@ export default function Projects() {
                   >
                     <div className="absolute top-0 right-0 w-16 h-16 pointer-events-none" style={{ background: 'radial-gradient(circle at 100% 0%, var(--gold-07) 0%, transparent 70%)' }} />
                     <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/80 mb-2">EBC</p>
-                    <p className="text-xs text-white/55 font-light leading-relaxed">Engineering · Business · Construction</p>
+                    <p className="text-xs text-white/55 font-light leading-relaxed">{t('projects_page.ebc_comp_sub')}</p>
                   </div>
                 </div>
               </motion.div>
@@ -757,7 +673,7 @@ export default function Projects() {
                     transition={{ duration: 0.75, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                     whileHover={{ borderColor: `rgba(${pillar.accent},0.28)` }}
                     className="group relative flex gap-5 p-7 rounded-[1.25rem] border overflow-hidden cursor-default"
-                    style={{ background: '#060c18', borderColor: 'rgba(255,255,255,0.05)' }}
+                    style={{ background: 'var(--color-navy-950)', borderColor: 'rgba(255,255,255,0.05)' }}
                   >
                     {/* Watermark letter */}
                     <div
@@ -829,7 +745,7 @@ export default function Projects() {
                 </h2>
               </div>
               <p className="text-white/45 text-sm font-light max-w-xs leading-relaxed">
-                Five pillars that make Trilogy Trading the ideal partner for complex infrastructure initiatives.
+                {t('projects_page.why_subtitle')}
               </p>
             </motion.div>
 
@@ -845,7 +761,7 @@ export default function Projects() {
                     transition={{ duration: 0.8, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] }}
                     whileHover={{ borderColor: 'var(--gold-20)' }}
                     className="group relative flex flex-col gap-5 p-7 rounded-[1.25rem] border overflow-hidden cursor-default"
-                    style={{ background: '#060c18', borderColor: 'rgba(255,255,255,0.05)' }}
+                    style={{ background: 'var(--color-navy-950)', borderColor: 'rgba(255,255,255,0.05)' }}
                   >
                     <div className="w-10 h-10 rounded-xl bg-gold-400/[0.06] border border-gold-400/[0.12] flex items-center justify-center text-gold-400/65 group-hover:text-gold-400 group-hover:bg-gold-400/10 group-hover:border-gold-400/25 transition-[color,background-color,border-color] duration-500 shrink-0">
                       <Icon size={18} />
@@ -881,7 +797,7 @@ export default function Projects() {
             <div
               className="relative rounded-[2.5rem] overflow-hidden p-14 md:p-20 text-center"
               style={{
-                background: 'linear-gradient(135deg, #070d1b 0%, #060a14 100%)',
+                background: 'linear-gradient(135deg, var(--color-navy-950) 0%, var(--color-navy-950) 100%)',
                 border: '1px solid var(--gold-12)',
                 boxShadow: '0 0 0 1px var(--gold-04), 0 40px 120px rgba(0,0,0,0.6)',
               }}
@@ -927,7 +843,7 @@ export default function Projects() {
               </div>
 
               <div className="relative z-10 mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
-                {['EPC+F', 'BOT', 'Infrastructure', 'Investment', 'Trade Finance'].map((tag) => (
+                {(t('projects_page.cta_tags', { returnObjects: true }) as string[]).map((tag) => (
                   <span key={tag} className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/30">{tag}</span>
                 ))}
               </div>
@@ -938,7 +854,7 @@ export default function Projects() {
                 style={{ background: 'var(--gradient-gold)', boxShadow: '0 16px 40px var(--gold-30)' }}
               >
                 <Globe2 size={22} className="text-black mb-2" />
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-black/80 text-center leading-tight">Global<br />Projects</p>
+                <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-black/80 text-center leading-tight">{t('projects_page.cta_badge_line1')}<br />{t('projects_page.cta_badge_line2')}</p>
               </div>
             </div>
           </motion.div>

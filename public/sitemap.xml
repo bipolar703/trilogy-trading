@@ -1,87 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://trilogytradingllc.com/</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/products</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/products</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/products/fertilizers</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/products/fertilizers</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/products/metals</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/products/metals</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/products/construction</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/products/construction</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/products/energy</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/products/energy</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/products/srf</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/products/srf</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/products/sulphur</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/products/sulphur</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/services</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/services</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/projects</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/projects</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/markets</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/markets</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/about</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/about</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/contact</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/contact</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trilogytradingllc.com/blog</loc>
-    <lastmod>2026-05-23</lastmod>
+    <loc>https://www.trilogytradingllc.com/blog</loc>
+    <lastmod>2026-05-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

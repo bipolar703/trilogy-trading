@@ -12,9 +12,6 @@
  * "(indicative)" instead of displaying them as live data.
  */
 
-import { getFunctions, httpsCallable } from 'firebase/functions';
-import { app } from '@/lib/firebase';
-
 const DEV_API_KEY = import.meta.env.VITE_FRED_API_KEY as string | undefined;
 const BASE_URL = 'https://api.stlouisfed.org/fred';
 
@@ -78,13 +75,6 @@ function getMockFallback(seriesId: string): FredSeriesInfo {
   };
 }
 
-// ─── Lazy Functions instance ──────────────────────────────────────────────────
-let _functions: ReturnType<typeof getFunctions> | null = null;
-function getFirebaseFunctions() {
-  if (!_functions) _functions = getFunctions(app);
-  return _functions;
-}
-
 /**
  * Fetch the latest values for a FRED series.
  *
@@ -97,10 +87,15 @@ export async function fetchFredSeries(seriesId: string): Promise<FredSeriesInfo 
   if (hit && Date.now() < hit.expiresAt) return hit.value;
 
   // ── Production path: Cloud Function proxy ──────────────────────────────────
+  // Firebase is dynamically imported so it never appears on the critical path.
   if (import.meta.env.PROD) {
     try {
+      const [{ getFunctions, httpsCallable }, { app }] = await Promise.all([
+        import('firebase/functions'),
+        import('@/lib/firebase'),
+      ])
       const call = httpsCallable<{ seriesId: string }, FredSeriesInfo>(
-        getFirebaseFunctions(),
+        getFunctions(app),
         'fredProxy'
       );
       const result = await call({ seriesId });

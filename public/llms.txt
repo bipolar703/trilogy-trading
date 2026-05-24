@@ -1,5 +1,5 @@
 # Trilogy Trading LLC — AI Content Discovery File
-# https://trilogytradingllc.com/llms.txt
+# https://www.trilogytradingllc.com/llms.txt
 # Standard: https://llmstxt.org
 
 > Trilogy Supplies Commercial Agencies Trading LLC (trading as Trilogy Trading LLC) is a Jordan-based B2B commodity trading and infrastructure project company founded in 2009. We connect global commodity markets with end-buyers across MENA, Africa, and Asia through integrated trading, logistics, and project delivery.
@@ -11,7 +11,7 @@
 - **Founded:** 2009
 - **Headquarters:** Amman, Jordan
 - **Registration:** Jordan Commercial Registry
-- **Website:** https://trilogytradingllc.com
+- **Website:** https://www.trilogytradingllc.com
 - **Contact:** info@trilogytradingllc.com
 
 ## What We Do
@@ -90,9 +90,9 @@ MENA (Middle East and North Africa), Sub-Saharan Africa, Central Asia, South and
 
 ## Optional
 
-- [Products](https://trilogytradingllc.com/products): Full product catalog with specifications
-- [Services](https://trilogytradingllc.com/services): Trade finance, logistics, compliance
-- [Projects](https://trilogytradingllc.com/projects): EPC+F, BOT, and EBC infrastructure delivery
-- [Markets](https://trilogytradingllc.com/markets): Regional market intelligence
-- [Blog](https://trilogytradingllc.com/blog): Industry insights and market commentary
-- [Contact](https://trilogytradingllc.com/contact): Inquiry and partnership
+- [Products](https://www.trilogytradingllc.com/products): Full product catalog with specifications
+- [Services](https://www.trilogytradingllc.com/services): Trade finance, logistics, compliance
+- [Projects](https://www.trilogytradingllc.com/projects): EPC+F, BOT, and EBC infrastructure delivery
+- [Markets](https://www.trilogytradingllc.com/markets): Regional market intelligence
+- [Blog](https://www.trilogytradingllc.com/blog): Industry insights and market commentary
+- [Contact](https://www.trilogytradingllc.com/contact): Inquiry and partnership

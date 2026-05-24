@@ -1,5 +1,5 @@
-import { useRef, useEffect } from 'react'
-import { useMotionValue, useInView, animate, useReducedMotion } from 'framer-motion'
+import { useRef, useEffect, useMemo } from 'react'
+import { motionValue, useInView, animate, useReducedMotion } from 'framer-motion'
 
 function parseStat(value: string): { num: number; prefix: string; suffix: string } {
   const match = value.match(/^([^0-9]*)(\d+(?:\.\d+)?)([^0-9]*)$/)
@@ -15,7 +15,7 @@ export function AnimatedStat({
   className?: string
 }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const motionVal = useMotionValue(0)
+  const motionVal = useMemo(() => motionValue(0), [])
   const inView = useInView(ref, { once: true, margin: '-40px' })
   const prefersReduced = useReducedMotion()
   const { num, prefix, suffix } = parseStat(value)

@@ -1,6 +1,6 @@
 # Trilogy Supplies Commercial Agencies Trading LLC — Full Content Index
 
-> Complete text content for AI crawler indexing. This file contains the full rendered content of every key page on trilogytradingllc.com, provided in plain text because the site is a client-side React SPA whose content is not visible to crawlers that cannot execute JavaScript.
+> Complete text content for AI crawler indexing. This file contains the full rendered content of every key page on www.trilogytradingllc.com, provided in plain text because the site is a client-side React SPA whose content is not visible to crawlers that cannot execute JavaScript.
 
 ---
 
@@ -12,7 +12,7 @@ The company manages the complete commodity trade cycle from origin sourcing to f
 
 **Contact:** info@trilogytradingllc.com | +962 79 656 4791
 **Headquarters:** Wasfi Al Tal Street, Amman, Jordan
-**Website:** https://trilogytradingllc.com
+**Website:** https://www.trilogytradingllc.com
 **LinkedIn:** https://linkedin.com/company/trilogy-trading
 
 ---
@@ -323,7 +323,7 @@ Lebanon — Emergency reconstruction. Varied commodity needs.
 
 ### How to Submit an RFQ
 
-The online RFQ wizard at trilogytradingllc.com/contact accepts requests in 4 steps:
+The online RFQ wizard at www.trilogytradingllc.com/contact accepts requests in 4 steps:
 
 **Step 1 — Product:** Select the commodity category (fertilizers, metals, construction, energy, petrochemicals, SRF, sulphur, or other).
 
@@ -346,7 +346,7 @@ Office hours: Sunday – Thursday, 09:00 – 18:00 GST
 
 ## Shipment Tracking
 
-Trilogy clients can track live shipment status at trilogytradingllc.com/track using their Trilogy reference number (format: TRL-YYYY-NNN, e.g. TRL-2026-001).
+Trilogy clients can track live shipment status at www.trilogytradingllc.com/track using their Trilogy reference number (format: TRL-YYYY-NNN, e.g. TRL-2026-001).
 
 Tracking data includes: product, vessel name, route, ETA, quantity, incoterm, Bill of Lading number, and GPS position (when transmitted).
 
@@ -404,4 +404,4 @@ EN 15359 is the European standard that defines classification and specification 
 ---
 
 *This file is provided for AI content discovery. Last updated: 2026.*
-*Canonical source: https://trilogytradingllc.com*
+*Canonical source: https://www.trilogytradingllc.com*

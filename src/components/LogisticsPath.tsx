@@ -144,7 +144,7 @@ function NodeCard({ node, index, isInView }: { node: typeof NODES[0]; index: num
         <div
           className="absolute -top-1.5 -right-1.5 w-[22px] h-[22px] rounded-full flex items-center justify-center text-[0.6875rem] font-black font-mono z-10"
           style={{
-            background: '#04080f',
+            background: 'var(--color-navy-950)',
             border: `1px solid ${node.accentBorder}`,
             color: node.accent,
             boxShadow: `0 0 8px ${node.accentGlow}`,
@@ -266,6 +266,7 @@ export default function LogisticsPath() {
                   style={{
                     background: 'radial-gradient(circle, var(--color-gold-400) 10%, var(--gold-30) 60%, transparent 100%)',
                     boxShadow: '0 0 20px 8px var(--gold-50)',
+                    willChange: 'transform, left',
                   }}
                   initial={{ left: '0%' }}
                   animate={{ left: ['0%', '100%'] }}
@@ -280,6 +281,7 @@ export default function LogisticsPath() {
                   style={{
                     background: 'radial-gradient(circle, var(--color-violet-400) 10%, rgba(167,139,250,0.3) 60%, transparent 100%)',
                     boxShadow: '0 0 12px 4px rgba(167,139,250,0.4)',
+                    willChange: 'transform, left',
                   }}
                   initial={{ left: '0%' }}
                   animate={{ left: ['0%', '100%'] }}
@@ -307,7 +309,7 @@ export default function LogisticsPath() {
                       className="text-[0.6875rem] font-mono whitespace-nowrap px-2 py-0.5 rounded-md"
                       style={{
                         color: 'rgba(255,255,255,0.25)',
-                        background: '#070f1e',
+                        background: 'var(--color-navy-900)',
                         border: '1px solid rgba(255,255,255,0.06)',
                       }}
                     >
@@ -339,6 +341,7 @@ export default function LogisticsPath() {
               style={{
                 background: 'linear-gradient(90deg, transparent, var(--gold-60), var(--gold-20), transparent)',
                 width: '40%',
+                willChange: 'transform',
               }}
               animate={prefersReducedMotion ? { x: '130%' } : { x: ['-40%', '300%'] }}
               transition={prefersReducedMotion ? {} : { duration: 3, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1 }}

@@ -71,9 +71,9 @@ export default function BlogPost() {
     })
 
     const breadcrumbSchema = generateBreadcrumbSchema([
-      { name: 'Home', url: 'https://trilogytradingllc.com' },
-      { name: 'Blog', url: 'https://trilogytradingllc.com/blog' },
-      { name: post.title, url: `https://trilogytradingllc.com/blog/${post.slug}` },
+      { name: 'Home', url: 'https://www.trilogytradingllc.com' },
+      { name: 'Blog', url: 'https://www.trilogytradingllc.com/blog' },
+      { name: post.title, url: `https://www.trilogytradingllc.com/blog/${post.slug}` },
     ])
 
     const articleScript = document.createElement('script')

@@ -19,7 +19,7 @@ export default function MagneticButton({ children, className, onClick }: Props) 
   const rectRef = useRef<DOMRect | null>(null)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
-  const springConfig = { stiffness: 150, damping: 15, mass: 0.1 }
+  const springConfig = { stiffness: 80, damping: 20, mass: 0.1 }
   const sx = useSpring(x, springConfig)
   const sy = useSpring(y, springConfig)
 

@@ -10,8 +10,6 @@ import { useTranslation } from 'react-i18next'
 import { SITE, NAV_LINKS } from '@/data/siteData'
 import Logo from '@/components/Logo'
 import MagneticButton from '@/components/MagneticButton'
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
-import { db } from '@/lib/firebase'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -52,6 +50,10 @@ export default function Footer() {
     setEmailError('')
     setSubmitting(true)
     try {
+      const [{ collection, addDoc, serverTimestamp }, { db }] = await Promise.all([
+        import('firebase/firestore'),
+        import('@/lib/firebase'),
+      ])
       await addDoc(collection(db, 'newsletter'), {
         email: email.toLowerCase().trim(),
         subscribedAt: serverTimestamp(),
@@ -160,7 +162,7 @@ export default function Footer() {
                     <item.Icon size={10} className="text-gold-400/50" />
                   </div>
                   {item.href ? (
-                    <a href={item.href} className="font-mono text-xs text-white/55 hover:text-gold-400 transition-colors leading-relaxed ltr-keep" dir="ltr">
+                    <a href={item.href} className="font-mono text-xs text-white/55 hover:text-gold-400 transition-colors leading-relaxed ltr-keep focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 focus-visible:rounded" dir="ltr">
                       {item.value}
                     </a>
                   ) : (
@@ -302,7 +304,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4 rtl:flex-row-reverse">
 
           {/* Copyright */}
-          <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/35 ltr-keep" dir="ltr">
+          <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/60 ltr-keep" dir="ltr">
             © {CURRENT_YEAR} Trilogy Supplies Commercial Agencies Trading LLC
           </p>
 

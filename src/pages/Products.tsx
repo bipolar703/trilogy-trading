@@ -73,11 +73,11 @@ export default function Products() {
 
         {/* ── Market Data Ticker ─────────────────────────────── */}
         <div
-          className="h-10 bg-[#040b17] border-b border-white/[0.06] overflow-hidden flex items-center relative z-40"
+          className="h-10 bg-navy-950 border-b border-white/[0.06] overflow-hidden flex items-center relative z-40"
           aria-hidden="true"
         >
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#040b17] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#040b17] to-transparent z-10 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
           <div className="animate-ticker" style={{ animationDuration: '60s' }}>
             {[0, 1].map(copy => (
               <div key={copy} className="flex items-center gap-10 shrink-0 px-10" aria-hidden={copy === 1}>
@@ -396,7 +396,7 @@ export default function Products() {
         </section>
 
         {/* ── Trade Standards Strip ──────────────────────────── */}
-        <section aria-label="Trade certifications and standards" className="border-t border-white/[0.04] py-24 bg-[#070f1e]/60 mt-8">
+        <section aria-label="Trade certifications and standards" className="border-t border-white/[0.04] py-24 bg-navy-900/60 mt-8">
           <div className="max-w-7xl mx-auto px-6">
             <motion.div
               initial={{ opacity: 0, y: 16 }}

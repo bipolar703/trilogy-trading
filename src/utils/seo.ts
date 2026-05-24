@@ -13,7 +13,7 @@
  *   <SEO title={meta.title} description={meta.description} ... />
  */
 
-const BASE_URL = 'https://trilogytradingllc.com'
+const BASE_URL = 'https://www.trilogytradingllc.com'
 
 export interface PageSEO {
   title: string

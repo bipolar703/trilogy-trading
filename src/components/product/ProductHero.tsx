@@ -73,7 +73,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7, delay: 0.1 }}
-        className="grid grid-cols-3 grid-rows-2 gap-2 h-[480px]"
+        className="grid grid-cols-3 grid-rows-2 gap-2 h-[280px] sm:h-[380px] md:h-[480px]"
       >
         {/* Hero — spans 1 col × 2 rows (left third, full height) */}
         <button className="col-span-1 row-span-2 relative overflow-hidden rounded-2xl group" onClick={() => openLightbox(0)} aria-label={`View ${title} — image 1 of ${images.length}`}>
@@ -294,7 +294,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
           transition={{ duration: 2, repeat: Infinity }}
           className={`absolute bottom-12 hidden lg:flex flex-col items-center gap-4 opacity-30 group ${isAr ? 'left-12' : 'right-12'}`}
         >
-           <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white vertical-text uppercase">{t('product_detail.scroll_down', { defaultValue: 'Scroll to Explore' })}</span>
+           <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white vertical-text">{t('product_detail.scroll_down', { defaultValue: 'Scroll to Explore' })}</span>
            <MousePointer2 size={16} className="text-white" />
         </motion.div>
       </section>

@@ -17,7 +17,7 @@ interface SEOProps {
 
 const BASE_TITLE = 'Trilogy Supplies Commercial Agencies Trading LLC'
 const BASE_DESC = 'Trusted B2B commodity trading for MENA markets — fertilizers, metals, energy products, and construction materials.'
-const BASE_URL = 'https://trilogytradingllc.com'
+const BASE_URL = 'https://www.trilogytradingllc.com'
 const BASE_IMAGE = `${BASE_URL}/hero/ship-side.webp`
 const BASE_KEYWORDS = 'commodity trading, MENA, fertilizers, urea, DAP, metals, steel, construction materials, energy products, SRF, sulphur, Jordan, B2B trading, Incoterms 2020, letter of credit, trade finance'
 
@@ -65,9 +65,10 @@ export default function SEO({
       <meta property="og:locale" content="en_US" />
       <meta property="og:locale:alternate" content="ar_JO" />
 
-      {/* ── hreflang — EN and AR served at same URL via JS toggle ─ */}
+      {/* ── hreflang — EN / AR / ZH served at same URL via JS toggle ─ */}
       <link rel="alternate" hrefLang="en" href={url} />
       <link rel="alternate" hrefLang="ar" href={url} />
+      <link rel="alternate" hrefLang="zh" href={url} />
       <link rel="alternate" hrefLang="x-default" href={url} />
 
       {/* ── Freshness & authorship signals ───────────────────── */}

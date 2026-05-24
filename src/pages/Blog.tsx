@@ -55,8 +55,8 @@ export default function Blog() {
 
   useEffect(() => {
     const items = [
-      { name: 'Home', url: 'https://trilogytradingllc.com' },
-      { name: 'Blog', url: 'https://trilogytradingllc.com/blog' },
+      { name: 'Home', url: 'https://www.trilogytradingllc.com' },
+      { name: 'Blog', url: 'https://www.trilogytradingllc.com/blog' },
     ]
     const schema = generateBreadcrumbSchema(items)
     const script = document.createElement('script')

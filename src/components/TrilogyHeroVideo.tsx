@@ -28,7 +28,10 @@ export default function TrilogyHeroVideo() {
   const isTouch = useTouchDevice();
   const SLIDES = isTouch ? SLIDES_MOBILE : SLIDES_ALL;
   const [current, setCurrent] = useState(0);
-  const [loaded, setLoaded]   = useState<Set<number>>(new Set([0]));
+  // Pre-render the first two slides so the browser can fetch port.webp immediately
+  // on mount rather than waiting for the 5 s timer. This prevents slide 1 from
+  // becoming a late LCP candidate 15 s into the page load.
+  const [loaded, setLoaded]   = useState<Set<number>>(new Set([0, 1]));
 
   useEffect(() => {
     if (prefersReduced) return
@@ -90,8 +93,8 @@ export default function TrilogyHeroVideo() {
               aria-hidden="true"
               width={1920}
               height={1080}
-              fetchPriority={i === 0 ? 'high' : 'low'}
-              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i <= 1 ? 'high' : 'low'}
+              loading={i <= 1 ? 'eager' : 'lazy'}
               decoding={i === 0 ? 'sync' : 'async'}
             />
           </div>

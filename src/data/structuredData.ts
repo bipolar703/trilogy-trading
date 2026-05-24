@@ -15,7 +15,7 @@
  *   // <script type="application/ld+json"> tag.
  */
 
-const BASE_URL = 'https://trilogytradingllc.com'
+const BASE_URL = 'https://www.trilogytradingllc.com'
 const LOGO_URL = `${BASE_URL}/logo-en.png`
 
 // ---------------------------------------------------------------------------
@@ -687,7 +687,7 @@ export const faqSchema = {
       name: 'How do I request a commodity quote from Trilogy Trading?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Submit an RFQ through trilogytradingllc.com/contact. Trilogy Trading responds within 24 hours with pricing, availability, and shipping terms for phosphates, fertilizers, metals, and agricultural commodities.',
+        text: 'Submit an RFQ through www.trilogytradingllc.com/contact. Trilogy Trading responds within 24 hours with pricing, availability, and shipping terms for phosphates, fertilizers, metals, and agricultural commodities.',
       },
     },
   ],
@@ -734,7 +734,7 @@ export const homeFaqSchema = {
       name: 'How do I request a commodity quote from Trilogy Trading?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Submit an RFQ through trilogytradingllc.com/contact. Trilogy Trading responds within 24 hours with pricing, availability, and shipping terms for phosphates, fertilizers, metals, and agricultural commodities.',
+        text: 'Submit an RFQ through www.trilogytradingllc.com/contact. Trilogy Trading responds within 24 hours with pricing, availability, and shipping terms for phosphates, fertilizers, metals, and agricultural commodities.',
       },
     },
     {

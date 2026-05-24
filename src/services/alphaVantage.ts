@@ -8,9 +8,6 @@
  *         otherwise returns static mock data.
  */
 
-import { getFunctions, httpsCallable } from 'firebase/functions';
-import { app } from '@/lib/firebase';
-
 export type CommodityType =
   | 'WTI'
   | 'BRENT'
@@ -60,13 +57,6 @@ function getMockPrice(commodity: CommodityType): CommodityPrice {
   return MOCK_PRICES[commodity] ?? { value: '—', unit: 'USD', date: '—', change: 0 };
 }
 
-// ─── Lazy Functions instance ──────────────────────────────────────────────────
-let _functions: ReturnType<typeof getFunctions> | null = null;
-function getFirebaseFunctions() {
-  if (!_functions) _functions = getFunctions(app);
-  return _functions;
-}
-
 /**
  * Fetch the latest price for a given commodity.
  *
@@ -79,10 +69,16 @@ export async function fetchCommodityPrice(commodity: CommodityType): Promise<Com
   if (hit && Date.now() < hit.expiresAt) return hit.value;
 
   // ── Production path: Cloud Function proxy ─────────────────────────────────
+  // Firebase is dynamically imported here so it never appears on the critical
+  // path. The 535 KB chunk only downloads when a live price is actually needed.
   if (import.meta.env.PROD) {
     try {
+      const [{ getFunctions, httpsCallable }, { app }] = await Promise.all([
+        import('firebase/functions'),
+        import('@/lib/firebase'),
+      ])
       const call = httpsCallable<{ commodity: string }, CommodityPrice>(
-        getFirebaseFunctions(),
+        getFunctions(app),
         'alphaVantageProxy'
       );
       const result = await call({ commodity });
