@@ -90,7 +90,7 @@ export default function TrilogyHeroVideo() {
               aria-hidden="true"
               width={1920}
               height={1080}
-              fetchpriority={i === 0 ? 'high' : 'low'}
+              fetchPriority={i === 0 ? 'high' : 'low'}
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding={i === 0 ? 'sync' : 'async'}
             />
