@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import type { BlogCategory } from '@/types/blog'
 import { CATEGORY_LABELS } from '@/types/blog'
 
@@ -7,22 +8,26 @@ interface BlogCategoryFilterProps {
   onChange: (cat: string) => void
 }
 
-const ALL_CATEGORIES: Array<{ value: string; label: string }> = [
-  { value: 'all', label: 'All' },
-  ...(Object.keys(CATEGORY_LABELS) as BlogCategory[]).map((value) => ({
-    value,
-    label: CATEGORY_LABELS[value],
-  })),
-]
+const CATEGORY_VALUES = Object.keys(CATEGORY_LABELS) as BlogCategory[]
 
 export default function BlogCategoryFilter({ active, onChange }: BlogCategoryFilterProps) {
+  const { t } = useTranslation()
+
+  const allCategories = [
+    { value: 'all', label: t('blog_page.all') },
+    ...CATEGORY_VALUES.map((value) => ({
+      value,
+      label: t(`blog_page.categories.${value}`),
+    })),
+  ]
+
   return (
     <div
       className="w-full overflow-x-auto -mx-6 px-6 [&::-webkit-scrollbar]:hidden"
       style={{ scrollbarWidth: 'none' }}
     >
       <div className="flex items-center gap-2 min-w-max pb-2">
-        {ALL_CATEGORIES.map((cat) => {
+        {allCategories.map((cat) => {
           const isActive = active === cat.value
           return (
             <button

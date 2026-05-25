@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import PageTransition from '@/components/PageTransition'
 import SEO from '@/components/SEO'
 import BlogCard from '@/components/blog/BlogCard'
@@ -9,6 +10,7 @@ import type { BlogPost } from '@/types/blog'
 import { generateBreadcrumbSchema } from '@/utils/schema'
 
 export default function Blog() {
+  const { t } = useTranslation()
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -43,7 +45,7 @@ export default function Blog() {
       .catch((err) => {
         if (cancelled) return
         console.error('Failed to load blog posts', err)
-        setError('Unable to load articles right now. Please try again shortly.')
+        setError(t('blog_page.error'))
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -107,7 +109,7 @@ export default function Blog() {
               transition={{ duration: 0.5 }}
               className="inline-block text-gold-400 text-xs font-bold uppercase tracking-[0.35em] mb-6"
             >
-              Insights
+              {t('blog_page.eyebrow')}
             </motion.span>
 
             <motion.h1
@@ -116,7 +118,7 @@ export default function Blog() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="font-display font-semibold text-white text-4xl md:text-6xl tracking-tight leading-[1.05] mb-6"
             >
-              Market Intelligence
+              {t('blog_page.hero_h1')}
             </motion.h1>
 
             <motion.p
@@ -125,7 +127,7 @@ export default function Blog() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-white/50 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-light"
             >
-              Strategic analysis on commodities, trade finance, and logistics for buyers operating across MENA.
+              {t('blog_page.hero_desc')}
             </motion.p>
           </div>
         </div>
@@ -150,7 +152,7 @@ export default function Blog() {
 
           {!loading && !error && posts.length === 0 && (
             <div className="text-center py-24">
-              <p className="text-white/50 text-base font-light">No articles yet. Check back soon.</p>
+              <p className="text-white/50 text-base font-light">{t('blog_page.empty')}</p>
             </div>
           )}
 
@@ -164,7 +166,7 @@ export default function Blog() {
 
               {visiblePosts.length === 0 ? (
                 <div className="text-center py-16">
-                  <p className="text-white/50 text-sm">No articles in this category yet.</p>
+                  <p className="text-white/50 text-sm">{t('blog_page.empty_category')}</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

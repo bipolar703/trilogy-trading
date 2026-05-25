@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react'
 import PageTransition from '@/components/PageTransition'
 import SEO from '@/components/SEO'
 import MagneticButton from '@/components/MagneticButton'
 import { fetchPostBySlug } from '@/lib/blog'
 import type { BlogPost as BlogPostType } from '@/types/blog'
-import { CATEGORY_COLORS, CATEGORY_LABELS } from '@/types/blog'
+import { CATEGORY_COLORS } from '@/types/blog'
 import { generateArticleSchema, generateBreadcrumbSchema } from '@/utils/schema'
 
 function formatDate(date: Date): string {
@@ -20,6 +21,8 @@ function formatDate(date: Date): string {
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>()
+  const { t, i18n } = useTranslation()
+  const isAr = i18n.language === 'ar'
   const [post, setPost] = useState<BlogPostType | null>(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
@@ -158,12 +161,12 @@ export default function BlogPost() {
                     className="text-[0.6875rem] font-bold uppercase tracking-[0.25em]"
                     style={{ color: CATEGORY_COLORS[post.category] }}
                   >
-                    {CATEGORY_LABELS[post.category]}
+                    {t(`blog_page.categories.${post.category}`)}
                   </span>
                 </div>
 
                 <h1 className="font-display font-semibold text-white text-3xl md:text-5xl tracking-tight leading-[1.1] mb-6">
-                  {post.title}
+                  {(isAr && post.titleAr) ? post.titleAr : post.title}
                 </h1>
 
                 <div className="flex flex-wrap items-center gap-4 text-white/40 text-sm">
@@ -173,7 +176,7 @@ export default function BlogPost() {
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Clock size={14} />
-                    {post.readTime} min read
+                    {post.readTime} {t('blog_page.min_read')}
                   </span>
                 </div>
 
@@ -231,7 +234,7 @@ export default function BlogPost() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="font-body text-base [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-white [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-xl [&_h3]:text-white [&_h3]:mt-8 [&_h3]:mb-3 [&_p]:text-white/70 [&_p]:leading-relaxed [&_p]:mb-6 [&_ul]:text-white/70 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-white/70 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_strong]:text-gold-400 [&_strong]:font-semibold [&_a]:text-gold-400 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-2 [&_blockquote]:border-gold-400/40 [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-white/60 [&_blockquote]:my-6 [&_code]:font-mono [&_code]:text-sm [&_code]:text-gold-300 [&_code]:bg-white/5 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded"
-                dangerouslySetInnerHTML={{ __html: post.body }}
+                dangerouslySetInnerHTML={{ __html: (isAr && post.bodyAr) ? post.bodyAr : post.body }}
               />
 
               {/* CTA */}

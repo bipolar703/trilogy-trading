@@ -909,5 +909,22 @@
     },
   "product_card": {
     "gallery_label": "Product Gallery"
+  },
+  "blog_page": {
+    "eyebrow": "Insights",
+    "hero_h1": "Market Intelligence",
+    "hero_desc": "Strategic analysis on commodities, trade finance, and logistics for buyers operating across MENA.",
+    "error": "Unable to load articles right now. Please try again shortly.",
+    "empty": "No articles yet. Check back soon.",
+    "empty_category": "No articles in this category yet.",
+    "min_read": "min read",
+    "all": "All",
+    "categories": {
+      "market-insights": "Market Insights",
+      "trade-finance": "Trade Finance",
+      "logistics": "Logistics",
+      "commodities": "Commodities",
+      "mena-markets": "MENA Markets"
+    }
   }
-  }
+}

@@ -4,6 +4,9 @@ export interface BlogPost {
   title: string
   excerpt: string
   body: string        // HTML string
+  titleAr?: string
+  excerptAr?: string
+  bodyAr?: string
   category: BlogCategory
   tags: string[]
   publishedAt: Date

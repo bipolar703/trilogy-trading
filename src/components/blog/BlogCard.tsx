@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import { Calendar, Clock } from 'lucide-react'
 import type { BlogPost } from '@/types/blog'
-import { CATEGORY_LABELS, CATEGORY_COLORS } from '@/types/blog'
+import { CATEGORY_COLORS } from '@/types/blog'
+import type { BlogCategory } from '@/types/blog'
 
 interface BlogCardProps {
   post: BlogPost
@@ -18,8 +20,12 @@ function formatDate(date: Date): string {
 }
 
 export default function BlogCard({ post, featured = false }: BlogCardProps) {
+  const { t, i18n } = useTranslation()
+  const isAr = i18n.language === 'ar'
   const categoryColor = CATEGORY_COLORS[post.category]
-  const categoryLabel = CATEGORY_LABELS[post.category]
+  const categoryLabel = t(`blog_page.categories.${post.category as BlogCategory}`)
+  const displayTitle = (isAr && post.titleAr) ? post.titleAr : post.title
+  const displayExcerpt = (isAr && post.excerptAr) ? post.excerptAr : post.excerpt
 
   return (
     <motion.div
@@ -72,7 +78,7 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
             }`}
           >
             <span className="relative inline-block">
-              {post.title}
+              {displayTitle}
               <span className="absolute left-0 -bottom-0.5 h-px w-0 bg-gold-400 transition duration-500 group-hover:w-full" />
             </span>
           </h3>
@@ -86,7 +92,7 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
               WebkitBoxOrient: 'vertical',
             }}
           >
-            {post.excerpt}
+            {displayExcerpt}
           </p>
 
           {/* Date + read time */}
@@ -97,7 +103,7 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock size={12} />
-              {post.readTime} min read
+              {post.readTime} {t('blog_page.min_read')}
             </span>
           </div>
 

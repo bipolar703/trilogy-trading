@@ -122,6 +122,48 @@ function htmlWordCount(html: string): number {
   return text.split(' ').length
 }
 
+// ─── Arabic translation ───────────────────────────────────────────────────────
+interface ArabicTranslation {
+  titleAr: string
+  excerptAr: string
+  bodyAr: string
+}
+
+async function translateToArabic(post: GeneratedPost): Promise<ArabicTranslation> {
+  const client = getClient()
+  const prompt = `Translate the following blog post fields into Modern Standard Arabic (فصحى).
+Preserve all HTML tags in the body exactly as-is — only translate the visible text between the tags.
+Return ONLY valid JSON with this exact shape:
+{
+  "titleAr": string,
+  "excerptAr": string,
+  "bodyAr": string
+}
+
+Title: ${post.title}
+Excerpt: ${post.excerpt}
+Body: ${post.body}`
+
+  const response = await client.models.generateContent({
+    model: MODEL,
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    config: {
+      temperature: 0.2,
+      maxOutputTokens: 8192,
+      responseMimeType: 'application/json',
+    },
+  })
+
+  const raw = response.text ?? ''
+  if (!raw.trim()) throw new Error('Arabic translation returned an empty response.')
+  const parsed = extractJson(raw) as { titleAr?: unknown; excerptAr?: unknown; bodyAr?: unknown }
+  return {
+    titleAr: asString(parsed.titleAr, 'titleAr'),
+    excerptAr: asString(parsed.excerptAr, 'excerptAr'),
+    bodyAr: asString(parsed.bodyAr, 'bodyAr'),
+  }
+}
+
 // ─── Public API ───────────────────────────────────────────────────────────────
 /**
  * Generate a complete blog post draft using Gemini. Returns the parsed JSON
@@ -221,11 +263,16 @@ export async function saveGeneratedPost(
     suffix += 1
   }
 
+  const arabic = await translateToArabic(draft)
+
   await addDoc(collection(db, COLLECTION), {
     slug: finalSlug,
     title: draft.title,
     excerpt: draft.excerpt,
     body: draft.body,
+    titleAr: arabic.titleAr,
+    excerptAr: arabic.excerptAr,
+    bodyAr: arabic.bodyAr,
     category,
     tags: draft.tags,
     publishedAt: Timestamp.fromDate(new Date()),

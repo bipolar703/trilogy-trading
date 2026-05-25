@@ -585,7 +585,7 @@ export default function BlogAdmin() {
                           {status === 'saving' ? (
                             <>
                               <span className="w-3 h-3 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                              Publishing…
+                              Translating & Publishing…
                             </>
                           ) : (
                             <>
