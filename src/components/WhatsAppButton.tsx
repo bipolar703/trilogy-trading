@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { SITE } from '@/data/siteData';
 import { useTranslation } from 'react-i18next';
@@ -21,13 +21,13 @@ const WhatsAppButton: React.FC = () => {
     >
       {/* Pulse ring */}
       <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-40" />
-      <motion.div
+      <m.div
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         className="relative w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-[0_4px_24px_rgba(37,211,102,0.4)]"
       >
         <MessageCircle size={26} className="text-white" fill="white" />
-      </motion.div>
+      </m.div>
     </a>
   );
 };

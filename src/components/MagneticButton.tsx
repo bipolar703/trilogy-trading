@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { motion, useSpring, useMotionValue } from 'framer-motion'
+import { m, useSpring, useMotionValue } from 'framer-motion'
 import { useTouchDevice } from '@/hooks/useTouchDevice'
 
 type Props = {
@@ -10,7 +10,7 @@ type Props = {
 
 // ─── Magnetic Button ────────────────────────────────────────
 // Wraps children in an inline-block div that tracks mouse position,
-// then applies a spring transform to the inner motion.div.
+// then applies a spring transform to the inner m.div.
 // getBoundingClientRect is cached on mouseenter to avoid forced layout
 // recalculation on every mousemove tick.
 export default function MagneticButton({ children, className, onClick }: Props) {
@@ -24,7 +24,7 @@ export default function MagneticButton({ children, className, onClick }: Props) 
   const sy = useSpring(y, springConfig)
 
   // Hooks above must always run — conditional rendering goes below them.
-  // On touch devices skip the motion.div wrapper: no mouse events fire and
+  // On touch devices skip the m.div wrapper: no mouse events fire and
   // the spring machinery wastes memory for zero visible benefit.
   if (isTouch) {
     return (
@@ -55,9 +55,9 @@ export default function MagneticButton({ children, className, onClick }: Props) 
       style={{ display: 'inline-block' }}
       className={className}
     >
-      <motion.div style={{ x: sx, y: sy, display: 'inline-block' }}>
+      <m.div style={{ x: sx, y: sy, display: 'inline-block' }}>
         {children}
-      </motion.div>
+      </m.div>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, startTransition, lazy, Suspense } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { NAV_LINKS } from '@/data/siteData'
 import MagneticButton from '@/components/MagneticButton'
@@ -136,7 +136,7 @@ export default function Navbar() {
                       >
                         {t(NAV_KEYS[link.href] ?? link.href, link.label)}
                         {isActive && (
-                          <motion.div
+                          <m.div
                             layoutId="navbar-indicator"
                             className="absolute bottom-0 left-0 right-0 h-px bg-gold-400"
                             transition={{ type: 'spring', stiffness: 350, damping: 30 }}
@@ -163,7 +163,7 @@ export default function Navbar() {
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                 <span>{t(NAV_KEYS['/track'] ?? '/track', 'Track')}</span>
                 {pathname === '/track' && (
-                  <motion.div
+                  <m.div
                     layoutId="track-indicator"
                     className="absolute bottom-0 left-0 right-0 h-px bg-gold-400"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
@@ -219,7 +219,7 @@ export default function Navbar() {
         {/* Mobile drawer */}
         <AnimatePresence>
           {open && (
-            <motion.div
+            <m.div
               id="mobile-menu"
               ref={drawerRef}
               initial={{ opacity: 0, y: -8 }}
@@ -300,7 +300,7 @@ export default function Navbar() {
                   </Link>
                 </li>
               </ul>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </nav>

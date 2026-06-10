@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import {
   Mail, Phone, MapPin, Linkedin, MessageCircle,
   ArrowUpRight, Globe2, ShieldCheck, CheckCircle2,
@@ -92,7 +92,7 @@ export default function Footer() {
       <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
 
       {/* ── CTA band ──────────────────────────────────────────── */}
-      <motion.div {...fadeUp(0)} className="relative border-b border-white/[0.04]">
+      <m.div {...fadeUp(0)} className="relative border-b border-white/[0.04]">
         {/* Ambient glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-gold-400/[0.03] blur-[80px] pointer-events-none rounded-full" />
 
@@ -139,14 +139,14 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* ── Main 4-column grid ────────────────────────────────── */}
       <div className="relative max-w-7xl mx-auto px-6 py-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 rtl:text-right">
 
           {/* Column 1 — Contact */}
-          <motion.div {...fadeUp(0.1)} className="space-y-6">
+          <m.div {...fadeUp(0.1)} className="space-y-6">
             <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.nav_title', 'Company')}
             </span>
@@ -181,10 +181,10 @@ export default function Footer() {
                 </span>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Column 2 — Commodities */}
-          <motion.div {...fadeUp(0.14)} className="space-y-4">
+          <m.div {...fadeUp(0.14)} className="space-y-4">
             <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.commodities_title')}
             </span>
@@ -203,10 +203,10 @@ export default function Footer() {
                 ))}
               </ul>
             </nav>
-          </motion.div>
+          </m.div>
 
           {/* Column 3 — Services */}
-          <motion.div {...fadeUp(0.18)} className="space-y-4">
+          <m.div {...fadeUp(0.18)} className="space-y-4">
             <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.services_title')}
             </span>
@@ -225,10 +225,10 @@ export default function Footer() {
                 ))}
               </ul>
             </nav>
-          </motion.div>
+          </m.div>
 
           {/* Column 4 — Quick links + mini newsletter */}
-          <motion.div {...fadeUp(0.22)} className="space-y-4">
+          <m.div {...fadeUp(0.22)} className="space-y-4">
             <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.nav_title')}
             </span>
@@ -295,7 +295,7 @@ export default function Footer() {
                 </form>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

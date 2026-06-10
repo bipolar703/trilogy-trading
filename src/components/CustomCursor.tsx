@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion'
+import { m, useMotionValue, useSpring, useReducedMotion } from 'framer-motion'
 
 // Interactive elements that should expand the cursor ring.
 // Checked via DOM properties — no getComputedStyle() forced-layout cost.
@@ -84,7 +84,7 @@ export default function CustomCursor() {
           body [disabled], body [aria-disabled="true"] { cursor: not-allowed !important; }
         }
       `}</style>
-      <motion.div
+      <m.div
         className="fixed top-0 left-0 w-5 h-5 rounded-full border border-gold-400/30 pointer-events-none z-[9999] hidden md:flex items-center justify-center mix-blend-screen"
         style={{
           x: cursorXSpring,
@@ -98,12 +98,12 @@ export default function CustomCursor() {
         }}
         transition={{ type: 'spring', stiffness: 400, damping: 25 }}
       >
-        <motion.div
+        <m.div
           className="w-1.5 h-1.5 bg-gold-400 rounded-full shadow-[0_0_8px_rgba(212,175,55,0.8)]"
           animate={{ scale: isHovering ? 0 : 1, opacity: isHovering ? 0 : 1 }}
           transition={{ duration: 0.2 }}
         />
-      </motion.div>
+      </m.div>
     </>
   )
 }

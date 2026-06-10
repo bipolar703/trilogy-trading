@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
 // Logo SVG natural dimensions — used for width/height attributes to prevent CLS.
 // en: viewBox="0 0 1776.9 489.5" → aspect ≈ 3.63
@@ -17,14 +17,14 @@ export default function Logo({ className = '', height = 52 }: LogoProps) {
   const intrinsicWidth = Math.round(height * LOGO_ASPECT)
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ scale: 1.05 }}
       style={{ display: 'inline-block' }}
     >
-      <motion.img
+      <m.img
         src={isArabic ? '/logo-ar.svg' : '/logo-en.svg'}
         alt={isArabic ? 'الثلاثية للتوريدات والوكالات التجارية' : 'Trilogy Supplies Commercial Agencies Trading LLC'}
         width={intrinsicWidth}
@@ -35,6 +35,6 @@ export default function Logo({ className = '', height = 52 }: LogoProps) {
         whileHover={{ rotateY: 10, rotateX: -5, z: 50 }}
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       />
-    </motion.div>
+    </m.div>
   )
 }

@@ -1,7 +1,9 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, useState, lazy, Suspense } from 'react'
 import { generateBreadcrumbSchema, getBreadcrumbsForPath } from '@/utils/schema'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m, LazyMotion } from 'framer-motion'
+
+const loadFeatures = () => import('@/lib/framer-features').then(r => r.default)
 import { useTranslation } from 'react-i18next'
 import { reportWebVitals } from '@/lib/analytics'
 import Navbar from '@/components/Navbar'
@@ -77,6 +79,7 @@ export default function App() {
   }, [location.pathname])
 
   return (
+    <LazyMotion features={loadFeatures}>
     <SmoothScroll>
       <div className="flex flex-col min-h-screen bg-navy-850">
         {/* Grain texture — hidden on mobile: fixed mix-blend-overlay forces an extra
@@ -138,7 +141,7 @@ export default function App() {
         // Lightweight shell button — visually identical to the real toggle.
         // Mounts TradeDeskWidget (and downloads the 282 KB Gemini chunk) only on first click.
         <div className="fixed bottom-24 right-5 z-50 flex items-center gap-1">
-          <motion.button
+          <m.button
             onClick={() => setTradeDeskMounted(true)}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.93 }}
@@ -152,7 +155,7 @@ export default function App() {
             <MessageSquare size={17} className="text-black" />
             <span className="text-sm font-bold tracking-wide text-black">{t('chat.open_button')}</span>
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          </motion.button>
+          </m.button>
           <button
             onClick={() => setTradeDeskDismissed(true)}
             className="w-6 h-6 flex items-center justify-center rounded-full bg-black/40 text-white/60 hover:bg-black/60 hover:text-white transition"
@@ -166,5 +169,6 @@ export default function App() {
       <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
     </div>
     </SmoothScroll>
+    </LazyMotion>
   )
 }

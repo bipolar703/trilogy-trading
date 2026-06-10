@@ -120,8 +120,6 @@ export default defineConfig({
           // ── Vendor groups ──────────────────────────────────────────────
           if (['react', 'react-dom', 'react-router-dom'].some(p => id.includes(`/node_modules/${p}/`)))
             return 'react-vendor'
-          if (id.includes('/node_modules/framer-motion/'))
-            return 'framer'
           // Firebase — now fully deferred (no static imports in critical path),
           // so this chunk won't be fetched until the first Firebase call.
           if (id.includes('/node_modules/firebase/') || id.includes('/node_modules/@firebase/'))
