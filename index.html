@@ -201,6 +201,22 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPZC7VLS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    <!-- Inline LCP hero: renders before React boots, eliminating element render delay.
+         TrilogyHeroVideo uses the same URL so the browser serves slide-0 from cache
+         and calls document.getElementById('lcp-bg').style.display='none' on mount. -->
+    <div id="lcp-bg" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100svh;background:#04080f;overflow:hidden;z-index:0;">
+      <img
+        src="/hero/ship-side-768.webp"
+        srcset="/hero/ship-side-768.webp 768w, /hero/ship-side-1200.webp 1200w, /hero/ship-side.webp 1920w"
+        sizes="(max-width: 768px) 768px, (max-width: 1200px) 1200px, 1920px"
+        alt=""
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+        decoding="sync"
+        style="width:100%;height:100%;object-fit:cover;object-position:center;"
+      />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <!-- Google Tag Manager — deferred until after load + idle so it never blocks LCP/INP -->
