@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, startTransition } from 'react'
+import { useState, useEffect, useRef, useCallback, startTransition, lazy, Suspense } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -6,11 +6,13 @@ import { useTranslation } from 'react-i18next'
 import { NAV_LINKS } from '@/data/siteData'
 import MagneticButton from '@/components/MagneticButton'
 import Logo from '@/components/Logo'
-import LiveTicker from '@/components/LiveTicker'
+
+const LiveTicker = lazy(() => import('@/components/LiveTicker'))
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [tickerMounted, setTickerMounted] = useState(false)
   const { pathname } = useLocation()
   const { i18n, t } = useTranslation()
   const isAr = i18n.language === 'ar'
@@ -51,6 +53,12 @@ export default function Navbar() {
 
   useEffect(() => { setOpen(false) }, [pathname])
 
+  // Mount LiveTicker 3.5s after page load — keeps Firebase off the LCP critical path.
+  useEffect(() => {
+    const t = setTimeout(() => setTickerMounted(true), 3500)
+    return () => clearTimeout(t)
+  }, [])
+
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -77,7 +85,11 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-[60] pointer-events-none">
       <div className="pointer-events-auto min-h-[40px]">
-        <LiveTicker />
+        {tickerMounted && (
+          <Suspense fallback={null}>
+            <LiveTicker />
+          </Suspense>
+        )}
       </div>
 
       {/* transition would animate backdrop-filter as it appears, forcing the

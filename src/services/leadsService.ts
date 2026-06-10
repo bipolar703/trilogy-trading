@@ -1,5 +1,3 @@
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
 import emailjs from '@emailjs/browser';
 
 // ─── Client-side save cooldown ────────────────────────────────────────────────
@@ -37,7 +35,7 @@ export interface LeadRecord {
   intent_summary: string | null;
   raw_transcript: string;
   transcript_length: number;
-  saved_at: ReturnType<typeof serverTimestamp>;
+  saved_at: unknown;
 }
 
 // ── EmailJS notification ──────────────────────────────────────────────────────
@@ -102,6 +100,11 @@ export async function saveLeadToFirestore(
   } catch (err) {
     if (import.meta.env.DEV) console.warn('[leadsService] RFQ extraction failed, saving raw transcript only:', err);
   }
+
+  const [{ collection, addDoc, serverTimestamp }, { db }] = await Promise.all([
+    import('firebase/firestore'),
+    import('@/lib/firebase'),
+  ]);
 
   const lead: LeadRecord = {
     source,
@@ -184,6 +187,11 @@ export async function saveContactLead(form: ContactFormData): Promise<string | n
     if (import.meta.env.DEV) console.warn('[leadsService] Save skipped — cooldown active for contact_form');
     return null;
   }
+
+  const [{ collection, addDoc, serverTimestamp }, { db }] = await Promise.all([
+    import('firebase/firestore'),
+    import('@/lib/firebase'),
+  ]);
 
   const lead: LeadRecord = {
     source: 'contact_form',
