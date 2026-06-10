@@ -11,6 +11,10 @@ export default defineConfig({
     jsonLdPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
+      // 'inline' injects SW registration as an inline <script> in the HTML
+      // rather than a separate /registerSW.js file — eliminates the render-blocking
+      // external script request that Lighthouse flagged at 160ms on mobile.
+      injectRegister: 'inline',
       includeAssets: ['favicon.svg', 'robots.txt'],
       manifest: {
         name: 'Trilogy Supplies Commercial Agencies Trading LLC',
