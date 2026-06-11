@@ -33,15 +33,17 @@ export default function TrilogyHeroVideo() {
   // becoming a late LCP candidate 15 s into the page load.
   const [loaded, setLoaded]   = useState<Set<number>>(new Set([0, 1]));
 
-  // Remove the inline LCP placeholder from index.html once the React slideshow
-  // has mounted. Same image URL means no re-fetch; the transition is seamless.
+  // Fade out the inline LCP placeholder from index.html once the React slideshow
+  // has mounted. display:none is intentionally avoided — removing the element from
+  // layout invalidates the LCP entry the browser already recorded for it, causing
+  // Chrome to re-evaluate and pick the React <img> as the new LCP candidate (~6s).
+  // Keeping the element visible-but-transparent preserves the early LCP timestamp.
   useEffect(() => {
     const el = document.getElementById('lcp-bg') as HTMLElement | null;
     if (!el) return;
     el.style.transition = 'opacity 0.4s ease';
     el.style.opacity = '0';
-    const timer = setTimeout(() => { el.style.display = 'none'; }, 400);
-    return () => clearTimeout(timer);
+    el.style.pointerEvents = 'none';
   }, []);
 
   useEffect(() => {

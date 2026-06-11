@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import SEO from '@/components/SEO';
 import SilentBoundary from '@/components/SilentBoundary';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
 import PageTransition from '@/components/PageTransition';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -64,7 +64,7 @@ const Home: React.FC = () => {
         dateModified="2025-01-15"
       />
       {/* Scroll Progress Bar */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-500 via-gold-200 to-gold-600 z-[100] origin-left"
         style={{ scaleX: scrollYProgress }}
@@ -82,7 +82,7 @@ const Home: React.FC = () => {
         }}
       />
 
-      <main className="relative z-10 pb-20">
+      <div className="relative z-10 pb-20">
         <h1 className="sr-only">Trilogy Trading — Global Commodity Trading</h1>
 
         {/* ─── Cinematic Hero + Remotion Video Background ────── */}
@@ -106,7 +106,7 @@ const Home: React.FC = () => {
         {/* ─── Editorial Callout ───────────────────────────────── */}
         <section aria-label="Client reach and market presence" className="relative z-20 bg-navy-900 border-t border-b border-white/[0.04] py-16">
           <div className="max-w-4xl mx-auto px-6 text-center">
-            <motion.blockquote
+            <m.blockquote
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -119,7 +119,7 @@ const Home: React.FC = () => {
                 {t('home.editorial.middle')}{' '}
                 <span className="text-white/70">{t('home.editorial.suffix')}</span>
               </p>
-            </motion.blockquote>
+            </m.blockquote>
           </div>
         </section>
 
@@ -175,7 +175,7 @@ const Home: React.FC = () => {
                 <span className="w-3 h-3 rounded-full bg-gold-400 inline-block" /> {t('home.sourcing_map.hub_label')}
               </div>
             </div>
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
@@ -187,7 +187,7 @@ const Home: React.FC = () => {
                   <SupplyMap />
                 </div>
               </React.Suspense>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -384,7 +384,7 @@ const Home: React.FC = () => {
 
               {/* ── Featured testimonial — 2 of 3 columns ── */}
               {TESTIMONIALS[0] && (
-                <motion.article
+                <m.article
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-50px' }}
@@ -418,13 +418,13 @@ const Home: React.FC = () => {
 
                   <div aria-hidden="true" className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
                     style={{ boxShadow: 'inset 0 0 80px var(--gold-04)' }} />
-                </motion.article>
+                </m.article>
               )}
 
               {/* ── Compact testimonials — stacked in column 3 ── */}
               <div className="flex flex-col gap-5">
                 {TESTIMONIALS.slice(1, 3).map((testimonial, i) => (
-                  <motion.article
+                  <m.article
                     key={i}
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -452,7 +452,7 @@ const Home: React.FC = () => {
                         <p className="text-gold-400/55 text-[0.6875rem] uppercase tracking-[0.2em] font-black mt-0.5">{testimonial.role} · {testimonial.company}</p>
                       </div>
                     </div>
-                  </motion.article>
+                  </m.article>
                 ))}
               </div>
 
@@ -464,7 +464,7 @@ const Home: React.FC = () => {
         <section aria-label="How we operate — three-stage trade cycle" className="relative py-32 bg-navy-950 group/process section-lazy">
           {/* Scroll Narrative Thread */}
           <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/5 hidden lg:block">
-            <motion.div
+            <m.div
               style={{ scaleY: lineDraw }}
               className="w-full h-full bg-gradient-to-b from-[#d4af37] via-[#e8c84a] to-[#d4af37] origin-top shadow-[0_0_15px_rgba(212,175,55,0.5)]"
             />
@@ -490,7 +490,7 @@ const Home: React.FC = () => {
                 { titleKey: 'home.trade_cycle.stage2_title', descKey: 'home.trade_cycle.stage2_desc', icon: ShieldCheck, accent: '212,175,55',  credentialKey: 'home.trade_cycle.credential2' },
                 { titleKey: 'home.trade_cycle.stage3_title', descKey: 'home.trade_cycle.stage3_desc', icon: Anchor,       accent: '96,165,250', credentialKey: 'home.trade_cycle.credential3' },
               ].map((step, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -546,7 +546,7 @@ const Home: React.FC = () => {
                     style={{ color: `rgba(${step.accent},0.3)` }}>
                     <span>{t(step.credentialKey)}</span>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>
@@ -566,7 +566,7 @@ const Home: React.FC = () => {
 
               {/* Left: editorial copy */}
               <div>
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                   className="mb-8"
@@ -583,15 +583,15 @@ const Home: React.FC = () => {
                     <span className="italic text-gold-400">{t('home.epcbot.heading_2')}</span>
                     <br />{t('home.epcbot.heading_3')}
                   </h2>
-                </motion.div>
-                <motion.p
+                </m.div>
+                <m.p
                   initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                   className="text-white/60 text-base font-light leading-[1.8] mb-10 max-w-lg"
                 >
                   {t('home.epcbot.desc')}
-                </motion.p>
-                <motion.div
+                </m.p>
+                <m.div
                   initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 >
@@ -602,7 +602,7 @@ const Home: React.FC = () => {
                     {t('home.epcbot.cta')}
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
                   </Link>
-                </motion.div>
+                </m.div>
               </div>
 
               {/* Right: sector tiles */}
@@ -611,7 +611,7 @@ const Home: React.FC = () => {
                   const ACCENTS = ['234,179,8', '96,165,250', '212,175,55', '52,211,153', '251,146,60', '212,175,55']
                   const accent = ACCENTS[i] ?? '212,175,55'
                   return (
-                    <motion.div
+                    <m.div
                       key={i}
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -622,7 +622,7 @@ const Home: React.FC = () => {
                       <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${accent},0.7)` }} />
                       <span className="text-sm font-black text-white/80 tracking-tight">{tile.label}</span>
                       <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/60">{tile.sub}</span>
-                    </motion.div>
+                    </m.div>
                   )
                 })}
               </div>
@@ -641,7 +641,7 @@ const Home: React.FC = () => {
           </div>
 
           <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -666,11 +666,11 @@ const Home: React.FC = () => {
                   </MagneticButton>
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
-      </main>
+      </div>
     </div>
     </PageTransition>
   );

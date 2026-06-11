@@ -3,13 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Preload LCP hero image so the browser starts downloading it during HTML parse,
-         before React boots. Eliminates the 440ms resource-load-delay subpart. -->
-    <link rel="preload" as="image"
-      href="/hero/ship-side-768.webp"
-      imagesrcset="/hero/ship-side-768.webp 768w, /hero/ship-side-1200.webp 1200w, /hero/ship-side.webp 1920w"
-      imagesizes="(max-width: 768px) 768px, (max-width: 1200px) 1200px, 1920px"
-      fetchpriority="high" />
     <!-- viewport-fit=cover extends the canvas under iPhone notch/Dynamic Island -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <!-- Declare dark scheme early so browser paints dark scrollbars/UI before CSS loads -->
@@ -58,7 +51,8 @@
     <!-- Google Tag Manager (deferred — does not block parsing) -->
     <script>window.dataLayer=window.dataLayer||[];</script>
     <!-- Google Fonts: Bodoni Moda + Source Sans 3 + Noto Sans Arabic + Cairo (Arabic/RTL) -->
-    <!-- Preload first two hero slides so both are ready before the carousel starts -->
+    <!-- Preload LCP hero + second slide. fetchpriority=high ensures browser starts fetching
+         during HTML parse before React boots — eliminates resource-load-delay subpart. -->
     <link rel="preload" as="image" href="/hero/ship-side.webp"
       imagesrcset="/hero/ship-side-768.webp 768w, /hero/ship-side-1200.webp 1200w, /hero/ship-side.webp 1920w"
       imagesizes="(max-width: 768px) 768px, (max-width: 1200px) 1200px, 1920px"

@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, memo } from 'react'
-import { motion, AnimatePresence, useMotionValue, animate, useReducedMotion, useInView } from 'framer-motion'
+import { m, AnimatePresence, useMotionValue, animate, useReducedMotion, useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Globe2, ShieldCheck, Building2, Activity } from 'lucide-react'
 import MagneticButton from '@/components/MagneticButton'
@@ -48,7 +48,7 @@ const ScanLine = memo(function ScanLine({ active }: { active: boolean }) {
     <div aria-hidden="true">
     <AnimatePresence>
       {active && (
-        <motion.div
+        <m.div
           className="absolute left-0 right-0 pointer-events-none z-30"
           style={{ height: 1 }}
           initial={{ top: '-1%', opacity: 0 }}
@@ -59,7 +59,7 @@ const ScanLine = memo(function ScanLine({ active }: { active: boolean }) {
           <div className="w-full h-px bg-gold-400/50" />
           <div className="w-full h-8 -mt-4"
             style={{ background: 'linear-gradient(to bottom, var(--gold-08), transparent)' }} />
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
     </div>
@@ -69,7 +69,7 @@ const ScanLine = memo(function ScanLine({ active }: { active: boolean }) {
 /* ─── Blueprint grid ────────────────────────────────────── */
 const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolean }) {
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       className="absolute inset-0 pointer-events-none"
       initial={{ opacity: 0 }}
@@ -98,7 +98,7 @@ const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolea
           <circle cx="300" cy="300" r="120" fill="none" stroke="currentColor" strokeWidth="0.5" />
           <line x1="300" y1="0" x2="300" y2="600" stroke="currentColor" strokeWidth="0.5" strokeDasharray="6 6" />
           <line x1="0" y1="300" x2="600" y2="300" stroke="currentColor" strokeWidth="0.5" strokeDasharray="6 6" />
-          <motion.path
+          <m.path
             d="M300,20 L300,580"
             fill="none" stroke="currentColor" strokeWidth="1"
             initial={{ pathLength: 0, opacity: 0 }}
@@ -107,7 +107,7 @@ const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolea
           />
         </svg>
       </div>
-    </motion.div>
+    </m.div>
   )
 })
 
@@ -120,7 +120,7 @@ const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: bool
     <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden select-none">
       <div className="flex">
         {BRAND.map((char, i) => (
-          <motion.span
+          <m.span
             key={i}
             className="font-black leading-none text-white"
             style={{
@@ -139,7 +139,7 @@ const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: bool
             }}
           >
             {char}
-          </motion.span>
+          </m.span>
         ))}
       </div>
     </div>
@@ -149,7 +149,7 @@ const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: bool
 /* ─── Live data ticker card ─────────────────────────────── */
 const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof LIVE_DATA[0]; delay: number; visible: boolean }) {
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       initial={{ opacity: 0, y: 12, scale: 0.97 }}
       animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
@@ -175,7 +175,7 @@ const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof
       >
         {item.change}
       </span>
-    </motion.div>
+    </m.div>
   )
 })
 
@@ -191,14 +191,14 @@ const AmbientOrbs = memo(function AmbientOrbs() {
   const shouldAnimate = !prefersReducedMotion && !isTouch && inView
   return (
     <div ref={containerRef} aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-      <motion.div
+      <m.div
         className="absolute top-[-15%] right-[-5%] w-[70vw] h-[70vw] rounded-full"
         style={{ background: 'radial-gradient(circle, var(--gold-06) 0%, var(--gold-03) 40%, transparent 65%)' }}
         initial={{ opacity: 0 }}
         animate={shouldAnimate ? { opacity: [0.7, 1, 0.7] } : { opacity: 0.7 }}
         transition={{ duration: 18, repeat: shouldAnimate ? Infinity : 0, ease: 'easeInOut', delay: 0.5 }}
       />
-      <motion.div
+      <m.div
         className="absolute bottom-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full"
         style={{ background: 'radial-gradient(circle, rgba(30,41,80,0.35) 0%, rgba(30,41,80,0.1) 45%, transparent 65%)' }}
         initial={{ opacity: 0 }}
@@ -244,7 +244,7 @@ export default function CinematicHero() {
       <ScanLine active={scanActive} />
 
       {/* Corner tags — decorative orientation markers */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         className="absolute top-8 left-8 flex flex-col gap-1 pointer-events-none z-20"
         initial={{ opacity: 0 }}
@@ -253,8 +253,8 @@ export default function CinematicHero() {
       >
         <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-white/40">AMMAN, JO — HQ</span>
         <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.3em] text-gold-400/25">TRILOGY TRADING LLC</span>
-      </motion.div>
-      <motion.div
+      </m.div>
+      <m.div
         aria-hidden="true"
         className="absolute top-8 right-8 flex flex-col items-end gap-1 pointer-events-none z-20"
         initial={{ opacity: 0 }}
@@ -266,13 +266,13 @@ export default function CinematicHero() {
           <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.3em] text-emerald-400/50">MARKETS OPEN</span>
         </div>
         <span className="text-[0.6875rem] font-mono text-white/40 uppercase tracking-widest">EST. 2009</span>
-      </motion.div>
+      </m.div>
 
       {/* ── Main content ── */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
 
         {/* Badge */}
-        <motion.div
+        <m.div
           className="flex justify-center mb-10"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 16 }}
@@ -290,11 +290,11 @@ export default function CinematicHero() {
               40+ COUNTRIES
             </span>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Headline */}
         <div className="text-center mb-8 overflow-hidden">
-          <motion.h1
+          <m.h1
             className="font-black text-white leading-[0.88] tracking-tight"
             style={{ fontSize: 'clamp(52px, 9vw, 128px)' }}
             initial={{ opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
@@ -305,8 +305,8 @@ export default function CinematicHero() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
             {t('home.hero.title1')}
-          </motion.h1>
-          <motion.div
+          </m.h1>
+          <m.div
             className="overflow-hidden"
             initial={{ opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
             animate={phase >= 2
@@ -321,21 +321,21 @@ export default function CinematicHero() {
             >
               {t('home.hero.title2')}
             </span>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Subtitle */}
-        <motion.p
+        <m.p
           className="text-center text-white/70 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-12"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           {t('home.hero.subtitle')}
-        </motion.p>
+        </m.p>
 
         {/* CTAs */}
-        <motion.div
+        <m.div
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 4 ? 1 : 0, y: phase >= 4 ? 0 : 16 }}
@@ -360,10 +360,10 @@ export default function CinematicHero() {
           >
             {t('home.hero.cta_quote')}
           </Link>
-        </motion.div>
+        </m.div>
 
         {/* Live data strip */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 12 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -376,10 +376,10 @@ export default function CinematicHero() {
           {LIVE_DATA.map((item, i) => (
             <DataCard key={item.code} item={item} delay={i * 0.07} visible={phase >= 3} />
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Trust badges */}
-        <motion.div
+        <m.div
           className="flex flex-wrap justify-center gap-6 text-[0.6875rem] font-black tracking-[0.25em] text-white/55 uppercase"
           initial={{ opacity: 0 }}
           animate={{ opacity: phase >= 4 ? 1 : 0 }}
@@ -399,10 +399,10 @@ export default function CinematicHero() {
             <Building2 size={12} className="text-gold-400/35" />
             {t('home.hero.trust3')}
           </span>
-        </motion.div>
+        </m.div>
 
         {/* Credential stats — mobile only (md+ uses the absolute-positioned strip below) */}
-        <motion.div
+        <m.div
           className="flex md:hidden flex-wrap justify-center gap-x-8 gap-y-4 pt-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: phase >= 4 ? 1 : 0 }}
@@ -423,7 +423,7 @@ export default function CinematicHero() {
               <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
             </div>
           ))}
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Bottom fade */}
@@ -431,14 +431,14 @@ export default function CinematicHero() {
         style={{ background: 'linear-gradient(to top, #04080f, transparent)' }} />
 
       {/* ── Unified bottom bar — credential stats + scroll cue ── */}
-      <motion.div
+      <m.div
         className="absolute bottom-0 left-0 right-0 hidden md:flex flex-col items-center gap-3 pb-7 z-20"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
         transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
       >
         {/* Scroll cue — sits above the stats */}
-        <motion.div
+        <m.div
           aria-hidden="true"
           className="flex flex-col items-center gap-1.5"
           initial={{ opacity: 0 }}
@@ -446,12 +446,12 @@ export default function CinematicHero() {
           transition={{ duration: 1, delay: 0.5 }}
         >
           <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/55">Scroll</span>
-          <motion.div
+          <m.div
             className="w-px h-6 bg-gradient-to-b from-gold-400/40 to-transparent"
             animate={prefersReducedMotion ? {} : { scaleY: [0.3, 1, 0.3], originY: 0 }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           />
-        </motion.div>
+        </m.div>
 
         {/* Credential stats row */}
         <div className="flex items-center gap-8">
@@ -461,7 +461,7 @@ export default function CinematicHero() {
             { num: 15, suffix: '+', label: 'Years active' },
             { num: null, text: 'SGS', label: 'Third-party certified' },
           ].map((item, i) => (
-            <motion.div
+            <m.div
               key={item.label}
               initial={{ opacity: 0 }}
               animate={{ opacity: phase >= 3 ? 1 : 0 }}
@@ -474,10 +474,10 @@ export default function CinematicHero() {
                   : (item.text ?? `${item.num}${item.suffix ?? ''}`)}
               </span>
               <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
-            </motion.div>
+            </m.div>
           ))}
         </div>
-      </motion.div>
+      </m.div>
 
     </section>
   )
