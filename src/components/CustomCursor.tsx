@@ -35,8 +35,8 @@ export default function CustomCursor() {
     }
 
     const moveCursor = (e: MouseEvent) => {
-      pendingX = e.clientX - 10
-      pendingY = e.clientY - 10
+      pendingX = e.clientX - 4
+      pendingY = e.clientY - 4
       if (!rafScheduled) {
         rafScheduled = true
         rafId = requestAnimationFrame(flush)
@@ -85,25 +85,15 @@ export default function CustomCursor() {
         }
       `}</style>
       <m.div
-        className="fixed top-0 left-0 w-5 h-5 rounded-full border border-gold-400/30 pointer-events-none z-[9999] hidden md:flex items-center justify-center mix-blend-screen"
+        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-gold-400 pointer-events-none z-[9999] hidden md:block"
         style={{
           x: cursorXSpring,
           y: cursorYSpring,
           opacity: isVisible ? 1 : 0,
         }}
-        animate={{
-          scale:           isHovering ? 1.8 : 1,
-          borderColor:     isHovering ? 'var(--gold-10)' : 'var(--gold-40)',
-          backgroundColor: isHovering ? 'var(--gold-15)' : 'rgba(212, 175, 55, 0)',
-        }}
+        animate={{ scale: isHovering ? 2 : 1 }}
         transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-      >
-        <m.div
-          className="w-1.5 h-1.5 bg-gold-400 rounded-full shadow-[0_0_8px_rgba(212,175,55,0.8)]"
-          animate={{ scale: isHovering ? 0 : 1, opacity: isHovering ? 0 : 1 }}
-          transition={{ duration: 0.2 }}
-        />
-      </m.div>
+      />
     </>
   )
 }
