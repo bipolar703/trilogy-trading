@@ -218,17 +218,12 @@ export default function CinematicHero() {
   const [scanActive, setScanActive] = useState(false)
 
   useEffect(() => {
-    // Scan line fires at phase 0
-    const t0 = setTimeout(() => setScanActive(true), 100)
-    const t0b = setTimeout(() => setScanActive(false), 1800)
-    // Phase 1: grid + watermark
-    const t1 = setTimeout(() => setPhase(1), 300)
-    // Phase 2: badge + headline
-    const t2 = setTimeout(() => setPhase(2), 900)
-    // Phase 3: subtitle + data
-    const t3 = setTimeout(() => setPhase(3), 1500)
-    // Phase 4: CTAs
-    const t4 = setTimeout(() => setPhase(4), 2000)
+    const t0  = setTimeout(() => setScanActive(true),  100)
+    const t0b = setTimeout(() => setScanActive(false), 900)
+    const t1  = setTimeout(() => setPhase(1), 150)   // grid + watermark
+    const t2  = setTimeout(() => setPhase(2), 400)   // badge + headline
+    const t3  = setTimeout(() => setPhase(3), 700)   // subtitle + data
+    const t4  = setTimeout(() => setPhase(4), 950)   // CTAs + trust badges
 
     return () => { clearTimeout(t0); clearTimeout(t0b); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
   }, [])

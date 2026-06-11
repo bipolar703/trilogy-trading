@@ -1,4 +1,4 @@
-import { motion, usePresence, useReducedMotion } from 'framer-motion'
+import { m, usePresence, useReducedMotion } from 'framer-motion'
 import { ReactNode } from 'react'
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const
@@ -27,7 +27,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
   const contentVariants       = prefersReducedMotion ? REDUCED_VARIANTS : FULL_VARIANTS
 
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       animate="show"
       exit="out"
@@ -41,7 +41,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
     >
       {/* Amber sweep line — suppressed for reduced-motion users */}
       {!prefersReducedMotion && (
-        <motion.div
+        <m.div
           aria-hidden
           className="fixed top-0 left-0 right-0 h-[2px] z-[200] pointer-events-none origin-left
                      bg-gradient-to-r from-amber-500/0 via-amber-400 to-amber-500/0"
@@ -54,9 +54,9 @@ export default function PageTransition({ children }: { children: ReactNode }) {
         />
       )}
 
-      <motion.div variants={contentVariants}>
+      <m.div variants={contentVariants}>
         {children}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   )
 }
