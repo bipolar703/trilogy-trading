@@ -147,8 +147,8 @@ export default function App() {
             whileTap={{ scale: 0.93 }}
             className="flex items-center gap-2.5 px-5 py-3.5 rounded-2xl shadow-xl transition-shadow"
             style={{
-              background: 'linear-gradient(135deg,#c9a84c,#a67c32)',
-              boxShadow: '0 8px 32px rgba(201,168,76,0.35)',
+              background: 'var(--gradient-gold-btn)',
+              boxShadow: 'var(--shadow-gold)',
             }}
             aria-label={t('chat.open_button')}
           >
@@ -158,9 +158,10 @@ export default function App() {
           </m.button>
           <button
             onClick={() => setTradeDeskDismissed(true)}
-            className="w-6 h-6 flex items-center justify-center rounded-full bg-black/40 text-white/60 hover:bg-black/60 hover:text-white transition"
+            className="relative w-6 h-6 flex items-center justify-center rounded-full bg-black/40 text-white/60 hover:bg-black/60 hover:text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70 focus-visible:ring-offset-1 focus-visible:ring-offset-black/50"
             aria-label="Dismiss Trade Desk button"
           >
+            <span className="absolute -inset-2.5" aria-hidden="true" />
             <X size={12} />
           </button>
         </div>

@@ -90,6 +90,7 @@ export default function LiveTicker() {
       role="region"
       aria-label="Live commodity price ticker"
       aria-live="off"
+      style={{ touchAction: 'pan-y' }}
     >
       <span className="sr-only">Live commodity price updates. Use the main navigation to browse product categories.</span>
       <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-navy-950 to-transparent z-10" />

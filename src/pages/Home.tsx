@@ -83,7 +83,6 @@ const Home: React.FC = () => {
       />
 
       <div className="relative z-10 pb-20">
-        <h1 className="sr-only">Trilogy Trading — Global Commodity Trading</h1>
 
         {/* ─── Cinematic Hero + Remotion Video Background ────── */}
         <div className="relative min-h-screen">
