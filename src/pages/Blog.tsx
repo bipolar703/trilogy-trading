@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import PageTransition from '@/components/PageTransition'
 import SEO from '@/components/SEO'
@@ -103,32 +103,32 @@ export default function Blog() {
           />
 
           <div className="relative max-w-5xl mx-auto px-6 pt-24 pb-20 text-center">
-            <motion.span
+            <m.span
               initial={{ opacity: 0, y: 8 }}
               animate={heroInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5 }}
               className="inline-block text-gold-400 text-xs font-bold uppercase tracking-[0.35em] mb-6"
             >
               {t('blog_page.eyebrow')}
-            </motion.span>
+            </m.span>
 
-            <motion.h1
+            <m.h1
               initial={{ opacity: 0, y: 16 }}
               animate={heroInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.1 }}
               className="font-display font-semibold text-white text-4xl md:text-6xl tracking-tight leading-[1.05] mb-6"
             >
               {t('blog_page.hero_h1')}
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 12 }}
               animate={heroInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-white/50 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-light"
             >
               {t('blog_page.hero_desc')}
-            </motion.p>
+            </m.p>
           </div>
         </div>
 

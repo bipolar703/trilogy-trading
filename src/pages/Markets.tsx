@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getSEO } from '@/utils/seo'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Globe2, TrendingUp, Users, DollarSign, X, MapPin, Zap } from 'lucide-react'
 import PageTransition from '@/components/PageTransition'
@@ -80,7 +80,7 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
   const flagEmoji = market.flag.split('').map(c => String.fromCodePoint(c.charCodeAt(0) + 127397)).join('')
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       layout
       initial={{ opacity: 0, y: 24 }}
@@ -161,7 +161,7 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
           <span className={`${vol.badge.split(' ')[0]} font-black`}>{t(VOLUME_LABEL_KEYS[market.tradeVolume] ?? 'markets_page.volume_medium')}</span>
         </div>
         <div className="h-0.5 bg-white/[0.04] rounded-full overflow-hidden">
-          <motion.div
+          <m.div
             className={`h-full w-full origin-left ${vol.bar} rounded-full`}
             initial={{ scaleX: 0 }}
             animate={{ scaleX: pct / 100 }}
@@ -181,7 +181,7 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
           <ArrowUpRight size={11} className="text-gold-500/60" />
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -197,7 +197,7 @@ function WhyMENASection() {
   return (
     <div className="my-24">
       <div className="text-center mb-14">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -206,8 +206,8 @@ function WhyMENASection() {
         >
           <Zap size={11} />
           {t('markets_page.why_mena_badge')}
-        </motion.div>
-        <motion.h2
+        </m.div>
+        <m.h2
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -215,8 +215,8 @@ function WhyMENASection() {
           className="font-display font-black text-3xl md:text-4xl text-white tracking-tight"
         >
           {t('markets_page.why_title')}
-        </motion.h2>
-        <motion.p
+        </m.h2>
+        <m.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -224,12 +224,12 @@ function WhyMENASection() {
           className="mt-4 text-white/60 max-w-xl mx-auto text-sm leading-relaxed font-light"
         >
           {t('markets_page.why_desc')}
-        </motion.p>
+        </m.p>
       </div>
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-10 sm:gap-20 pt-6 border-t border-white/[0.04]">
         {stats.map(({ value, label, desc }, i) => (
-          <motion.div
+          <m.div
             key={label}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -240,7 +240,7 @@ function WhyMENASection() {
             <p className="font-display font-black text-5xl text-white tracking-tight leading-none mb-2">{value}</p>
             <p className="text-xs font-black uppercase tracking-[0.3em] text-gold-400/70 mb-1">{label}</p>
             <p className="text-[0.6875rem] text-white/60 font-light">{desc}</p>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </div>
@@ -259,7 +259,7 @@ function TradeOpportunitiesSection() {
     <div className="my-24">
       <div className="flex items-center gap-4 mb-10">
         <div className="h-px flex-1 bg-white/[0.04]" />
-        <motion.span
+        <m.span
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-60px' }}
@@ -267,13 +267,13 @@ function TradeOpportunitiesSection() {
           className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50 whitespace-nowrap"
         >
           {t('markets_page.trade_opportunities')}
-        </motion.span>
+        </m.span>
         <div className="h-px flex-1 bg-white/[0.04]" />
       </div>
 
       <div className="space-y-3">
         {opportunities.map(({ country, demand, focus, pct }, i) => (
-          <motion.div
+          <m.div
             key={country}
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -301,7 +301,7 @@ function TradeOpportunitiesSection() {
                 {pct >= 80 ? t('markets_page.trade_label_high') : pct >= 60 ? t('markets_page.trade_label_active') : t('markets_page.trade_label_growth')}
               </span>
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </div>
@@ -375,7 +375,7 @@ export default function Markets() {
           />
 
           <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-24 flex flex-col items-start">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -383,9 +383,9 @@ export default function Markets() {
             >
               <Globe2 size={11} />
               {t('markets_page.badge')}
-            </motion.div>
+            </m.div>
 
-            <motion.h1
+            <m.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
@@ -393,18 +393,18 @@ export default function Markets() {
             >
               MENA{' '}
               <em className="not-italic text-gold-400 italic">{t('markets_page.hero_title_suffix')}</em>
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-white/60 max-w-lg text-base leading-relaxed font-light"
             >
               {t('markets_page.subtitle')}
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
@@ -424,7 +424,7 @@ export default function Markets() {
                 <p className="font-display font-black text-2xl text-white">400M+</p>
                 <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.consumers')}</p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
 
@@ -443,7 +443,7 @@ export default function Markets() {
                 }`}
               >
                 {activeRegion === region && (
-                  <motion.span
+                  <m.span
                     layoutId="region-pill"
                     className="absolute inset-0 rounded-full"
                     style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e)' }}
@@ -465,7 +465,7 @@ export default function Markets() {
           </div>
 
           {/* Market cards grid */}
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <m.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <AnimatePresence>
               {filtered.map((market, idx) => (
                 <MarketCard
@@ -476,7 +476,7 @@ export default function Markets() {
                 />
               ))}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
 
           {/* Why MENA section */}
           <WhyMENASection />
@@ -485,7 +485,7 @@ export default function Markets() {
           <TradeOpportunitiesSection />
 
           {/* CTA */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -512,21 +512,21 @@ export default function Markets() {
                 {t('markets_page.request_brief')} <ArrowRight size={16} />
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </main>
 
         {/* Market detail modal */}
         <AnimatePresence>
           {selectedMarket && (
             <>
-              <motion.div
+              <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setSelectedMarket(null)}
                 className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50"
               />
-              <motion.div
+              <m.div
                 ref={modalRef}
                 role="dialog"
                 aria-modal="true"
@@ -609,7 +609,7 @@ export default function Markets() {
                 >
                   {t('markets_page.modal_cta', { name: selectedMarket.name })} <ArrowRight size={14} />
                 </Link>
-              </motion.div>
+              </m.div>
             </>
           )}
         </AnimatePresence>

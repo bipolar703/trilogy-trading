@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+import { m, useScroll, useTransform, useSpring } from 'framer-motion'
 import { Flame, Leaf, ShieldCheck, Zap, ChevronLeft, BarChart2, Droplets, FlameKindling, Beaker, Wind } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
@@ -76,7 +76,7 @@ export default function SRFHero() {
   return (
     <>
       {/* ── Scroll progress bar ─────────────────────────────── */}
-      <motion.div
+      <m.div
         className="fixed top-0 left-0 right-0 h-[3px] bg-emerald-500 z-[200] origin-left pointer-events-none"
         style={{ scaleX: scaleXSpring, transformOrigin: 'left' }}
       />
@@ -133,7 +133,7 @@ export default function SRFHero() {
         />
 
         {/* Horizontal scan-line */}
-        <motion.div
+        <m.div
           className="absolute left-0 right-0 h-[1px] bg-emerald-400/20 pointer-events-none"
           style={{ top: 0 }}
           animate={{ y: [0, 300] }}
@@ -151,7 +151,7 @@ export default function SRFHero() {
         </div>
 
         {/* Floating CO2 reduction badge */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.8, duration: 0.8 }}
@@ -160,15 +160,15 @@ export default function SRFHero() {
           <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50">CO₂ Emissions Reduction</span>
           <span className="text-3xl font-black font-mono text-emerald-400 leading-none">−40%</span>
           <span className="text-[0.6875rem] font-mono text-white/50">vs. conventional coal</span>
-        </motion.div>
+        </m.div>
 
         {/* Hero content */}
-        <motion.div
+        <m.div
           style={{ y: heroY, opacity: heroOpacity }}
           className="relative z-10 max-w-5xl mx-auto px-6 text-center"
         >
           {/* Badge */}
-          <motion.div {...fadeUp(0)} className="flex justify-center mb-8">
+          <m.div {...fadeUp(0)} className="flex justify-center mb-8">
             <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-emerald-500/20 bg-emerald-500/[0.07]">
               <span className="relative flex items-center justify-center">
                 <span className="absolute w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping opacity-30" />
@@ -178,10 +178,10 @@ export default function SRFHero() {
               <Separator orientation="vertical" className="h-3 bg-white/10" />
               <span className="text-xs font-mono text-white/55">EN 15359 Certified</span>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Title */}
-          <motion.div {...fadeUp(0.1)} className="mb-6">
+          <m.div {...fadeUp(0.1)} className="mb-6">
             <h1
               className="font-black leading-[1.1] tracking-tight text-white"
               style={{
@@ -200,20 +200,20 @@ export default function SRFHero() {
               </span>
               <span className="h-px w-16 bg-emerald-500/30" />
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Sub headline */}
-          <motion.p
+          <m.p
             {...fadeUp(0.2)}
             className="text-xl md:text-2xl text-white/35 max-w-3xl mx-auto leading-relaxed font-light mb-14"
           >
             A sustainable alternative to fossil fuels in heavy industry — reducing carbon emissions by{' '}
             <span className="text-emerald-400 font-bold">40%</span> compared to coal,
             with high calorific value and full compliance with European standards.
-          </motion.p>
+          </m.p>
 
           {/* Animated impact strip */}
-          <motion.div
+          <m.div
             {...fadeUp(0.3)}
             className="grid grid-cols-3 gap-4 max-w-2xl mx-auto"
           >
@@ -230,8 +230,8 @@ export default function SRFHero() {
                 <span className="text-[0.6875rem] font-mono text-white/55 uppercase tracking-[0.15em] text-center">{label}</span>
               </div>
             ))}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
         {/* Bottom fade */}
         <div className="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-[#050d1a] to-transparent pointer-events-none" />
@@ -279,16 +279,16 @@ export default function SRFHero() {
           VALUE CARDS
       ════════════════════════════════════════════════ */}
       <section aria-label="Key advantages of SRF/RDF" className="relative max-w-7xl mx-auto px-6 pb-28">
-        <motion.div {...fadeUp(0)} className="text-center mb-14">
+        <m.div {...fadeUp(0)} className="text-center mb-14">
           <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">Key Advantages</span>
           <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight">
             Why SRF/RDF?
           </h2>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {VALUE_CARDS.map(({ icon: Icon, color, border, iconColor, glow, badge, title, desc, statSuffix, statLabel, animateTo, decimals }, i) => (
-            <motion.div
+            <m.div
               key={badge}
               {...fadeUp(i * 0.1)}
               className={`group relative flex flex-col gap-5 p-7 rounded-[1.75rem] bg-gradient-to-b ${color} border ${border} transition duration-500 cursor-default overflow-hidden`}
@@ -326,7 +326,7 @@ export default function SRFHero() {
                 </h3>
                 <p className="text-sm text-white/35 leading-relaxed font-light">{desc}</p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </section>

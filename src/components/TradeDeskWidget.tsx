@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SITE } from '@/data/siteData';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   MessageSquare, Send, RotateCcw, Loader2,
   Mic, MicOff, CheckCircle, Phone, PhoneOff,
@@ -510,7 +510,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
   return (
     <>
       {/* ── Floating toggle button ── */}
-      <motion.button
+      <m.button
         onClick={() => (open ? handleClose() : setOpen(true))}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.93 }}
@@ -526,13 +526,13 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
         }}
         aria-label={t('chat.open_button')}
       >
-        <motion.div
+        <m.div
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.25 }}
           className={open ? 'text-[#c9a84c]' : 'text-black'}
         >
           {open ? <ChevronDown size={17} /> : <MessageSquare size={17} />}
-        </motion.div>
+        </m.div>
         <span
           className={`text-sm font-bold tracking-wide ${open ? 'text-white/70' : 'text-black'}`}
         >
@@ -541,12 +541,12 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
         {!open && voiceConnected && (
           <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
         )}
-      </motion.button>
+      </m.button>
 
       {/* ── Panel ── */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             key="trade-desk-panel"
             initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -661,7 +661,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                 {/* Session-restore banner */}
                 <AnimatePresence>
                   {sessionRestored && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
@@ -676,13 +676,13 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                       >
                         {t('chat.start_fresh')}
                       </button>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
 
                 <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3" style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.08) transparent' }}>
                   {messages.map((msg) => (
-                    <motion.div
+                    <m.div
                       key={msg.id}
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -718,7 +718,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                       >
                         {msg.text}
                       </div>
-                    </motion.div>
+                    </m.div>
                   ))}
 
                   {chatLoading && (
@@ -738,7 +738,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                         }}
                       >
                         {[0, 1, 2].map((d) => (
-                          <motion.span
+                          <m.span
                             key={d}
                             className="w-1.5 h-1.5 rounded-full bg-[#c9a84c]"
                             animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.1, 0.8] }}
@@ -750,7 +750,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                   )}
 
                   {chatError && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl"
@@ -763,7 +763,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                       >
                         Retry
                       </button>
-                    </motion.div>
+                    </m.div>
                   )}
                   <div ref={bottomRef} />
                 </div>
@@ -785,7 +785,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                       }
                     >
                       {listening
-                        ? <motion.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 0.8, repeat: Infinity }}><MicOff size={15} /></motion.div>
+                        ? <m.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 0.8, repeat: Infinity }}><MicOff size={15} /></m.div>
                         : <Mic size={15} />}
                     </button>
                   )}
@@ -834,7 +834,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                     {voiceConnected && (
                       <>
                         {[1, 2, 3].map((ring) => (
-                          <motion.div
+                          <m.div
                             key={ring}
                             className="absolute rounded-full"
                             style={{
@@ -850,7 +850,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                     )}
 
                     {/* Core orb */}
-                    <motion.div
+                    <m.div
                       animate={
                         isAiSpeaking
                           ? { scale: [1, 1.08, 1] }
@@ -882,7 +882,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                           'T'
                         )}
                       </span>
-                    </motion.div>
+                    </m.div>
                   </div>
 
                   {/* Status label */}
@@ -957,7 +957,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                 <div className="flex-shrink-0 px-5 pb-5">
                   <AnimatePresence mode="wait">
                     {!voiceConnected ? (
-                      <motion.button
+                      <m.button
                         key="connect"
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -975,9 +975,9 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                         {voiceConnecting
                           ? <><Loader2 size={16} className="animate-spin" /> {t('chat.voice_connecting')}</>
                           : <><Phone size={16} /> {t('chat.voice_start')}</>}
-                      </motion.button>
+                      </m.button>
                     ) : (
-                      <motion.button
+                      <m.button
                         key="disconnect"
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -988,7 +988,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                         style={{ background: 'linear-gradient(135deg,#dc2626,#b91c1c)', boxShadow: '0 8px 24px rgba(220,38,38,0.3)' }}
                       >
                         <PhoneOff size={16} /> {t('chat.voice_end')}
-                      </motion.button>
+                      </m.button>
                     )}
                   </AnimatePresence>
                 </div>
@@ -1002,7 +1002,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
             >
               {t('chat.footer')}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

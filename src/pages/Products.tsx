@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import SEO from '@/components/SEO'
 import { getSEO } from '@/utils/seo'
 import { useStructuredData } from '@/hooks/useStructuredData'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import PageTransition from '@/components/PageTransition'
 import {
   Search, X, ArrowRight, Shield, TrendingUp, BarChart3, FileText, Globe,
@@ -122,7 +122,7 @@ export default function Products() {
               <div className="flex-1 min-w-0 space-y-8 text-center lg:text-left">
 
                 {/* Live badge */}
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -132,14 +132,14 @@ export default function Products() {
                   <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">{t('products_page.portfolio_badge')}</span>
                   <div className="w-px h-3 bg-white/10" />
                   <span className="text-[0.6875rem] font-mono text-white/35 tracking-widest">Q2 · 2026</span>
-                </motion.div>
+                </m.div>
 
                 {/* Headline */}
                 <div className="space-y-5">
                   <div className="border-b border-gold-400/[0.12] pb-5">
                     <h1 className="font-display font-black text-[clamp(44px,7vw,100px)] leading-[0.85] tracking-tighter text-white uppercase">
                       <TextReveal>{t('products_page.title1')}</TextReveal>
-                      <motion.span
+                      <m.span
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -147,10 +147,10 @@ export default function Products() {
                         className="block text-gold-400 italic font-serif mt-3 lowercase text-[0.8em]"
                       >
                         {t('products_page.title2')}
-                      </motion.span>
+                      </m.span>
                     </h1>
                   </div>
-                  <motion.p
+                  <m.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -158,11 +158,11 @@ export default function Products() {
                     className="text-base md:text-lg text-white/50 max-w-2xl leading-relaxed font-light italic font-serif lg:mx-0 mx-auto"
                   >
                     {t('products_page.subtitle')}
-                  </motion.p>
+                  </m.p>
                 </div>
 
                 {/* Filter Console */}
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -211,11 +211,11 @@ export default function Products() {
                       ))}
                     </TabsList>
                   </Tabs>
-                </motion.div>
+                </m.div>
               </div>
 
               {/* ── Right column: live market terminal ── */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
@@ -261,14 +261,14 @@ export default function Products() {
                   <span className="text-[0.55rem] font-mono text-white/20 uppercase tracking-wider">Node TR-09 // MENA</span>
                   <span className="text-[0.55rem] font-mono text-white/15 uppercase tracking-wider">Indicative only</span>
                 </div>
-              </motion.div>
+              </m.div>
 
             </div>
           </div>
         </section>
 
         {/* ── Supply Metrics Strip ───────────────────────────── */}
-        <motion.section
+        <m.section
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
@@ -277,7 +277,7 @@ export default function Products() {
         >
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             {SUPPLY_METRICS.map(({ icon: Icon, value, label, sub }, i) => (
-              <motion.div
+              <m.div
                 key={label}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -293,14 +293,14 @@ export default function Products() {
                   <span className="text-2xl font-black font-mono text-white/80 group-hover:text-gold-400 transition-colors duration-500 leading-none tracking-tight">{value}</span>
                   <p className="text-[0.6875rem] font-mono text-white/50 mt-1 leading-tight group-hover:text-white/35 transition-colors">{sub}</p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
-        </motion.section>
+        </m.section>
 
         {/* ── Premium Divider ────────────────────────────────── */}
         <div className="relative max-w-7xl mx-auto px-6 py-8 overflow-hidden">
-          <motion.div
+          <m.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
@@ -345,22 +345,22 @@ export default function Products() {
           />
           <AnimatePresence>
             {filtered.length > 0 ? (
-              <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <m.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <AnimatePresence>
                   {filtered.map((cat, i) => (
-                    <motion.div
+                    <m.div
                       key={cat.id}
                       layout
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.25 }}
                     >
                       <ProductCard cat={cat} index={i} />
-                    </motion.div>
+                    </m.div>
                   ))}
                 </AnimatePresence>
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.div
+              <m.div
                 key="empty"
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -390,7 +390,7 @@ export default function Products() {
                     </Link>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </section>
@@ -398,7 +398,7 @@ export default function Products() {
         {/* ── Trade Standards Strip ──────────────────────────── */}
         <section aria-label="Trade certifications and standards" className="border-t border-white/[0.04] py-24 bg-navy-900/60 mt-8">
           <div className="max-w-7xl mx-auto px-6">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
@@ -409,7 +409,7 @@ export default function Products() {
               <h3 className="text-3xl font-bold text-white/90 uppercase tracking-[0.08em] font-display">
                 {t('products_page.institutional_standards')}
               </h3>
-            </motion.div>
+            </m.div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {[
                 { icon: Shield,   title: t('products_page.trade_standards.iso_title'),       desc: t('products_page.trade_standards.iso_desc')       },
@@ -417,7 +417,7 @@ export default function Products() {
                 { icon: Globe,    title: t('products_page.trade_standards.incoterms_title'), desc: t('products_page.trade_standards.incoterms_desc') },
                 { icon: BarChart3,title: t('products_page.trade_standards.intel_title'),     desc: t('products_page.trade_standards.intel_desc')     },
               ].map(({ icon: Icon, title, desc }, i) => (
-                <motion.div
+                <m.div
                   key={title}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -444,7 +444,7 @@ export default function Products() {
 
                   <h4 className="text-[0.65rem] font-black uppercase tracking-[0.32em] text-white/75 group-hover:text-white/95 transition-colors duration-300 mb-3 leading-snug">{title}</h4>
                   <p className="text-[0.8125rem] text-white/40 group-hover:text-white/55 leading-relaxed font-light transition-colors duration-300">{desc}</p>
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>

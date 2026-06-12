@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import SEO from '@/components/SEO'
 import PageTransition from '@/components/PageTransition'
@@ -72,7 +72,7 @@ function SectorTicker() {
     <div className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
       <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
-      <motion.div
+      <m.div
         className="flex items-center gap-14 whitespace-nowrap px-8"
         animate={!prefersReducedMotion ? { x: ['0%', '-33.33%'] } : {}}
         transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
@@ -84,7 +84,7 @@ function SectorTicker() {
             <span className="text-[0.6875rem] font-mono text-white/30">{s.code}</span>
           </div>
         ))}
-      </motion.div>
+      </m.div>
     </div>
   )
 }
@@ -95,7 +95,7 @@ type BotItem = { icon: LucideIcon; accent: string; bg: string; glow: string; tit
 /* ─── Capability card ────────────────────────────────────── */
 function CapabilityCard({ cap, index }: { cap: CapItem; index: number }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -162,7 +162,7 @@ function CapabilityCard({ cap, index }: { cap: CapItem; index: number }) {
         className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
         style={{ boxShadow: `inset 0 0 80px rgba(${cap.accent},0.03)` }}
       />
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -171,7 +171,7 @@ function BotCard({ sector, index }: { sector: BotItem; index: number }) {
   const Icon = sector.icon
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -231,7 +231,7 @@ function BotCard({ sector, index }: { sector: BotItem; index: number }) {
           ))}
         </ul>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -328,29 +328,29 @@ export default function Projects() {
           />
 
           {/* Scrolling wordmark */}
-          <motion.div
+          <m.div
             style={{ x: wordmarkX }}
             className="absolute bottom-16 left-0 pointer-events-none select-none opacity-[0.012]"
           >
             <span className="text-[20vw] font-black leading-none tracking-tighter whitespace-nowrap text-white uppercase">
               EPC+F · BOT · INFRASTRUCTURE
             </span>
-          </motion.div>
+          </m.div>
 
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Badge */}
-            <motion.div {...fadeUp(0)} className="mb-10">
+            <m.div {...fadeUp(0)} className="mb-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">{t('projects_page.hero_eyebrow')}</span>
                 <span className="w-px h-3 bg-white/10" />
                 <span className="text-[0.6875rem] font-mono text-white/55 uppercase tracking-widest">EST. 2009</span>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* H1 */}
             <div className="mb-12">
-              <motion.h1
+              <m.h1
                 {...fadeUp(0.06)}
                 className="font-black text-white leading-[0.88] tracking-tight"
                 style={{ fontSize: 'clamp(56px, 9vw, 140px)' }}
@@ -358,15 +358,15 @@ export default function Projects() {
                 {t('projects_page.hero_h1')}
                 <br />
                 <span className="italic text-gold-400">{t('projects_page.hero_h1_gold')}</span>
-              </motion.h1>
+              </m.h1>
             </div>
 
             {/* Two-col descriptor */}
             <div className="grid lg:grid-cols-[1fr_360px] gap-12 items-end mb-24">
-              <motion.p {...fadeUp(0.12)} className="text-white/55 text-lg font-light leading-[1.8] max-w-2xl">
+              <m.p {...fadeUp(0.12)} className="text-white/55 text-lg font-light leading-[1.8] max-w-2xl">
                 {t('projects_page.hero_desc')}
-              </motion.p>
-              <motion.div {...fadeUp(0.18)} className="flex flex-col gap-4">
+              </m.p>
+              <m.div {...fadeUp(0.18)} className="flex flex-col gap-4">
                 <div className="h-px bg-gradient-to-r from-gold-400/25 to-transparent" />
                 <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/30">{t('projects_page.hero_sectors_label')}</p>
                 <div className="flex flex-wrap gap-2">
@@ -376,11 +376,11 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </m.div>
             </div>
 
             {/* KPI strip */}
-            <motion.div
+            <m.div
               {...fadeUp(0.22)}
               className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04]"
             >
@@ -395,7 +395,7 @@ export default function Projects() {
                   <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/50">{kpi.label}</span>
                 </div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -404,7 +404,7 @@ export default function Projects() {
         ══════════════════════════════════════════════════ */}
         <section aria-label="EPC+F explained" className="section-lazy bg-navy-900 border-y border-white/[0.04] py-24 px-6">
           <div className="max-w-5xl mx-auto">
-            <motion.div {...fadeUp(0)} className="grid md:grid-cols-[220px_1fr] gap-12 items-start">
+            <m.div {...fadeUp(0)} className="grid md:grid-cols-[220px_1fr] gap-12 items-start">
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="h-px w-8 bg-gold-400/30" />
@@ -435,7 +435,7 @@ export default function Projects() {
                   {t('projects_page.epcf_editorial2')}
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -445,7 +445,7 @@ export default function Projects() {
         <section aria-label="EPC+F capabilities" className="section-lazy py-28 px-6">
           <div className="max-w-7xl mx-auto">
 
-            <motion.div {...fadeUp(0)} className="flex items-end justify-between mb-14 pb-8 border-b border-white/[0.05]">
+            <m.div {...fadeUp(0)} className="flex items-end justify-between mb-14 pb-8 border-b border-white/[0.05]">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
@@ -459,7 +459,7 @@ export default function Projects() {
                 </h2>
               </div>
               <span className="hidden md:block text-[0.6875rem] font-black font-mono text-white/25 uppercase tracking-widest">{t('projects_page.epcf_caps_count')}</span>
-            </motion.div>
+            </m.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {EPCF_CAPABILITIES.map((cap, i) => (
@@ -475,7 +475,7 @@ export default function Projects() {
         <section aria-label="BOT project sectors" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
           <div className="max-w-7xl mx-auto">
 
-            <motion.div {...fadeUp(0)} className="mb-16">
+            <m.div {...fadeUp(0)} className="mb-16">
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-px w-8 bg-gold-400/30" />
                 <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">SECTORS — 02</span>
@@ -492,7 +492,7 @@ export default function Projects() {
                   {t('projects_page.bot_desc')}
                 </p>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* 3 + 2 grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
@@ -514,7 +514,7 @@ export default function Projects() {
           />
           <div className="max-w-7xl mx-auto relative z-10">
 
-            <motion.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.05]">
+            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.05]">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
@@ -531,12 +531,12 @@ export default function Projects() {
               <p className="text-white/50 text-sm font-light max-w-xs leading-relaxed">
                 {t('projects_page.partners_desc')}
               </p>
-            </motion.div>
+            </m.div>
 
             <div className="grid lg:grid-cols-2 gap-4">
 
               {/* Chinese ecosystem panel */}
-              <motion.div
+              <m.div
                 {...fadeUp(0.06)}
                 className="relative rounded-[1.5rem] border border-white/[0.06] overflow-hidden"
                 style={{ background: 'var(--color-navy-950)' }}
@@ -548,7 +548,7 @@ export default function Projects() {
                 </div>
                 <ul className="p-8 space-y-3">
                   {chinesePartners.map((partner, i) => (
-                    <motion.li
+                    <m.li
                       key={partner}
                       initial={{ opacity: 0, x: -12 }}
                       whileInView={{ opacity: 1, x: 0 }}
@@ -561,22 +561,22 @@ export default function Projects() {
                       </span>
                       <span className="w-1 h-1 rounded-full bg-gold-400/35 shrink-0 group-hover:bg-gold-400/70 transition-colors duration-300" />
                       <span className="text-sm font-light text-white/60 group-hover:text-white/80 transition-colors duration-300">{partner}</span>
-                    </motion.li>
+                    </m.li>
                   ))}
                 </ul>
-              </motion.div>
+              </m.div>
 
               {/* Global specialists panel */}
               <div className="flex flex-col gap-3">
-                <motion.div
+                <m.div
                   {...fadeUp(0.1)}
                   className="px-6 py-4 rounded-xl border border-white/[0.05] bg-navy-900/50 flex items-center justify-between"
                 >
                   <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/35">{t('projects_page.global_network')}</span>
                   <span className="text-[0.6875rem] font-black font-mono text-white/20">GL · {GLOBAL_SPECIALISTS.length} Sectors</span>
-                </motion.div>
+                </m.div>
                 {GLOBAL_SPECIALISTS.map((s, i) => (
-                  <motion.div
+                  <m.div
                     key={s.sector}
                     initial={{ opacity: 0, x: 12 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -593,13 +593,13 @@ export default function Projects() {
                     />
                     <span className="text-sm font-black text-white/60 uppercase tracking-[0.1em] group-hover:text-white/85 transition-colors duration-300 flex-1">{s.sector}</span>
                     <ChevronRight size={11} className="text-white/12 group-hover:text-white/30 transition-colors duration-300 shrink-0" />
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
 
             {/* Strategic value strip */}
-            <motion.div
+            <m.div
               {...fadeUp(0.18)}
               className="mt-4 grid grid-cols-1 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04] bg-navy-950"
             >
@@ -609,7 +609,7 @@ export default function Projects() {
                   <span className="text-[0.5625rem] font-black uppercase tracking-[0.18em] text-white/38 group-hover:text-white/60 transition-colors duration-300 leading-snug">{label}</span>
                 </div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -625,7 +625,7 @@ export default function Projects() {
             <div className="grid lg:grid-cols-[1fr_1fr] gap-16 items-start">
 
               {/* Left — explanation */}
-              <motion.div {...fadeUp(0)}>
+              <m.div {...fadeUp(0)}>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="h-px w-8 bg-gold-400/30" />
                   <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">EBC MODEL — 04</span>
@@ -660,12 +660,12 @@ export default function Projects() {
                     <p className="text-xs text-white/55 font-light leading-relaxed">{t('projects_page.ebc_comp_sub')}</p>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
 
               {/* Right — three pillar cards */}
               <div className="space-y-4">
                 {EBC_PILLARS.map((pillar, i) => (
-                  <motion.div
+                  <m.div
                     key={pillar.code}
                     initial={{ opacity: 0, x: 24 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -717,7 +717,7 @@ export default function Projects() {
                       className="absolute inset-0 rounded-[1.25rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
                       style={{ boxShadow: `inset 0 0 60px rgba(${pillar.accent},0.025)` }}
                     />
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
@@ -729,7 +729,7 @@ export default function Projects() {
         ══════════════════════════════════════════════════ */}
         <section aria-label="Why choose Trilogy Trading for EPC+F and BOT projects" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
           <div className="max-w-7xl mx-auto">
-            <motion.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
+            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
@@ -747,13 +747,13 @@ export default function Projects() {
               <p className="text-white/45 text-sm font-light max-w-xs leading-relaxed">
                 {t('projects_page.why_subtitle')}
               </p>
-            </motion.div>
+            </m.div>
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
               {WHY_PILLARS.map((pillar, i) => {
                 const Icon = pillar.icon
                 return (
-                  <motion.div
+                  <m.div
                     key={pillar.title}
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -777,7 +777,7 @@ export default function Projects() {
                       className="absolute inset-0 rounded-[1.25rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
                       style={{ boxShadow: 'inset 0 0 50px var(--gold-04)' }}
                     />
-                  </motion.div>
+                  </m.div>
                 )
               })}
             </div>
@@ -793,7 +793,7 @@ export default function Projects() {
             style={{ background: 'radial-gradient(ellipse at 50% 100%, var(--gold-06) 0%, transparent 60%)' }}
           />
 
-          <motion.div {...fadeUp(0)} className="max-w-4xl mx-auto">
+          <m.div {...fadeUp(0)} className="max-w-4xl mx-auto">
             <div
               className="relative rounded-[2.5rem] overflow-hidden p-14 md:p-20 text-center"
               style={{
@@ -857,7 +857,7 @@ export default function Projects() {
                 <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-black/80 text-center leading-tight">{t('projects_page.cta_badge_line1')}<br />{t('projects_page.cta_badge_line2')}</p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </section>
 
       </div>

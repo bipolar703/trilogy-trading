@@ -231,7 +231,7 @@ export default function CinematicHero() {
   return (
     <section className="relative min-h-[100vh] flex flex-col justify-center overflow-hidden bg-transparent pt-24 pb-16">
       <AmbientOrbs />
-      {/* BlueprintGrid (SVG path animation) and BrandWatermark (7 motion letters)
+      {/* BlueprintGrid (SVG path animation) and BrandWatermark (7 m letters)
           are purely decorative — skip them on touch devices to reduce the animation
           budget on mobile CPUs that are already rendering the hero slideshow. */}
       {!isTouch && <BlueprintGrid visible={phase >= 1} />}

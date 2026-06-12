@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
   Sprout, Cog, HardHat, Zap, Flame, FlaskConical,
   Check, ChevronRight, ChevronLeft,
@@ -73,7 +73,7 @@ function StepIndicator({ step }: { step: number }) {
       <div className="absolute top-[22px] left-[8%] right-[8%] h-[1px] bg-white/[0.05] z-0" />
       {/* Gold progress track */}
       <div className="absolute top-[22px] left-[8%] right-[8%] h-[1px] z-0">
-        <motion.div
+        <m.div
           className={`h-full ${isRTL ? 'origin-right' : 'origin-left'}`}
           style={{
             background: isRTL
@@ -93,7 +93,7 @@ function StepIndicator({ step }: { step: number }) {
         const StepIcon = STEP_ICONS[i]
         return (
           <div key={label} className="flex flex-col items-center flex-1 relative z-10">
-            <motion.div
+            <m.div
               initial={false}
               animate={{
                 scale: active ? 1.1 : 1,
@@ -108,7 +108,7 @@ function StepIndicator({ step }: { step: number }) {
               ) : (
                 <StepIcon size={15} className={`transition-colors duration-500 ${active ? 'text-gold-400' : 'text-white/40'}`} />
               )}
-            </motion.div>
+            </m.div>
             <span className={`mt-2 text-[0.6875rem] font-black uppercase tracking-[0.22em] transition duration-500 text-center leading-tight max-w-[64px] ${done || active ? 'text-gold-400/70' : 'text-white/40'}`}>
               {label}
             </span>
@@ -191,13 +191,13 @@ export default function ContactForm({
       <AnimatePresence mode="wait">
         {submitted ? (
           /* ── Success state ── */
-          <motion.div
+          <m.div
             key="success"
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             className="flex flex-col items-center justify-center text-center bg-navy-900 rounded-2xl border border-white/[0.06] p-16 gap-8 min-h-[400px] md:min-h-[500px]"
           >
-            <motion.div
+            <m.div
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.1 }}
@@ -206,11 +206,11 @@ export default function ContactForm({
               <div className="w-24 h-24 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center shadow-[0_0_60px_var(--gold-20)]">
                 <Check size={40} className="text-gold-400" strokeWidth={2.5} />
               </div>
-              <div className="absolute inset-0 rounded-full bg-gold-400/5 motion-safe:animate-ping" style={{ animationDuration: '2s' }} />
+              <div className="absolute inset-0 rounded-full bg-gold-400/5 m-safe:animate-ping" style={{ animationDuration: '2s' }} />
 
               {/* Gold particle burst */}
               {!prefersReducedMotion && PARTICLES.map((p, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   className="absolute top-1/2 left-1/2 rounded-full bg-gold-400"
                   style={{ width: p.size, height: p.size, marginLeft: -p.size / 2, marginTop: -p.size / 2 }}
@@ -219,7 +219,7 @@ export default function ContactForm({
                   transition={{ duration: 0.9, delay: 0.25 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
                 />
               ))}
-            </motion.div>
+            </m.div>
 
             <div>
               <p className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 mb-3">
@@ -239,10 +239,10 @@ export default function ContactForm({
                 {t('contact.new_rfq')}
               </button>
             </MagneticButton>
-          </motion.div>
+          </m.div>
         ) : (
           /* ── Wizard shell ── */
-          <motion.div
+          <m.div
             key="wizard"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -269,7 +269,7 @@ export default function ContactForm({
               <div className="overflow-hidden">
                 <AnimatePresence mode="wait" custom={direction}>
                   {step === 1 && (
-                    <motion.div
+                    <m.div
                       key="step1"
                       custom={direction}
                       variants={variants}
@@ -288,7 +288,7 @@ export default function ContactForm({
                           const iconColorCls = PRODUCT_COLOR_MAP[cat.id] ?? 'bg-white/10 text-white/40 border border-white/10'
                           const isEpcf = cat.id === 'epcf'
                           return (
-                            <motion.button
+                            <m.button
                               key={cat.id}
                               type="button"
                               onClick={() => set('product', cat.id)}
@@ -320,18 +320,18 @@ export default function ContactForm({
                                 </p>
                                 <p className="text-[0.6875rem] text-white/50 mt-1 leading-tight">{cat.subtitle}</p>
                               </div>
-                            </motion.button>
+                            </m.button>
                           )
                         })}
                       </div>
                       {errors.product && (
                         <p role="alert" className="text-xs text-red-400 font-black uppercase mt-3 tracking-widest">{errors.product}</p>
                       )}
-                    </motion.div>
+                    </m.div>
                   )}
 
                   {step === 2 && (
-                    <motion.div
+                    <m.div
                       key="step2"
                       custom={direction}
                       variants={variants}
@@ -388,11 +388,11 @@ export default function ContactForm({
                           ))}
                         </select>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
 
                   {step === 3 && (
-                    <motion.div
+                    <m.div
                       key="step3"
                       custom={direction}
                       variants={variants}
@@ -465,11 +465,11 @@ export default function ContactForm({
                         </div>
                         {errors.payment && <p role="alert" className="text-xs text-red-400 font-bold uppercase">{errors.payment}</p>}
                       </fieldset>
-                    </motion.div>
+                    </m.div>
                   )}
 
                   {step === 4 && (
-                    <motion.div
+                    <m.div
                       key="step4"
                       custom={direction}
                       variants={variants}
@@ -560,7 +560,7 @@ export default function ContactForm({
                             : 'Grade, specs, certifications needed…'}
                         />
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -608,13 +608,13 @@ export default function ContactForm({
                 )}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       <AnimatePresence>
         {error && !submitted && (
-          <motion.div
+          <m.div
             key="error-banner"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -636,7 +636,7 @@ export default function ContactForm({
             >
               <X size={14} />
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

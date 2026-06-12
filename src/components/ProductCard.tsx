@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react'
 import { useLatest } from '@/hooks/useLatest'
 import { useTranslation } from 'react-i18next'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { Globe2, MapPin, Anchor, ShieldCheck, ArrowUpRight, TrendingUp, X, ChevronLeft, ChevronRight, Images } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Sprout, Beaker, Cog, HardHat, Zap, Droplets, Factory } from 'lucide-react'
@@ -99,7 +99,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
   }, [])
 
   return (
-    <motion.div
+    <m.div
       ref={mergeRef}
       role="dialog"
       aria-modal="true"
@@ -151,7 +151,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
 
         <div className="flex-1 flex items-center justify-center min-h-0 min-w-0">
           <AnimatePresence mode="wait">
-            <motion.img
+            <m.img
               key={idx}
               src={images[idx]}
               alt={`${title} ${idx + 1}`}
@@ -190,7 +190,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
           </button>
         ))}
       </div>
-    </motion.div>
+    </m.div>
   )
 })
 
@@ -241,7 +241,7 @@ function PhotoCarousel({
     >
       {/* Crossfading photos */}
       <AnimatePresence mode="sync">
-        <motion.img
+        <m.img
           key={current}
           src={images[current]}
           alt={title}
@@ -265,13 +265,13 @@ function PhotoCarousel({
       </div>
 
       {/* Top-right: "click to expand" hint — only on hover */}
-      <motion.div
+      <m.div
         className="absolute top-3 right-3 bg-black/50 backdrop-blur-md border border-white/10 rounded-lg px-2.5 py-1.5"
         initial={{ opacity: 0 }}
         whileHover={{ opacity: 1 }}
       >
         <span className="text-[0.6875rem] font-mono text-white/50 uppercase tracking-widest">View all</span>
-      </motion.div>
+      </m.div>
 
       {/* Manual prev/next for reduced-motion users (auto-rotation disabled) */}
       {PREFERS_REDUCED_MOTION && images.length > 1 && (
@@ -324,15 +324,15 @@ interface ProductCardProps {
 
 export default React.memo(function ProductCard({ cat, index }: ProductCardProps) {
   const { t } = useTranslation()
-  const m = PRODUCT_META[cat.id]
+  const meta = PRODUCT_META[cat.id]
   const title = t(`products.${cat.id}.title`, cat.title)
   const subtitle = t(`products.${cat.id}.subtitle`, cat.subtitle)
   const items = t(`products.${cat.id}.items`, { returnObjects: true, defaultValue: cat.items }) as string[]
 
   const ref = useRef<HTMLDivElement>(null)
   const Icon = iconMap[cat.icon] || Globe2
-  const demandVal = m?.demand ?? 70
-  const sectorCls = sectorColor[m?.sector] ?? 'text-gold-400 bg-gold-400/10 border-gold-400/20'
+  const demandVal = meta?.demand ?? 70
+  const sectorCls = sectorColor[meta?.sector] ?? 'text-gold-400 bg-gold-400/10 border-gold-400/20'
 
   const [galleryOpen, setGalleryOpen] = useState(false)
   const [galleryStart, setGalleryStart] = useState(0)
@@ -355,7 +355,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
   }, [])
 
   // photos: use images[] gallery if defined, otherwise single image fallback
-  const photos: string[] = m?.images?.length ? m.images : m?.image ? [m.image] : []
+  const photos: string[] = meta?.images?.length ? meta.images : meta?.image ? [meta.image] : []
 
   const rafRef = useRef(0)
 
@@ -379,7 +379,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
 
   return (
     <>
-      <motion.div
+      <m.div
         ref={ref}
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -399,7 +399,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
         {/* Sector accent strip */}
         <div
           className="absolute left-0 top-8 bottom-8 w-[3px] rounded-full z-20 pointer-events-none"
-          style={{ background: `rgba(${m?.accentRgb || GOLD_RGB}, 0.55)`, boxShadow: `0 0 18px rgba(${m?.accentRgb || GOLD_RGB}, 0.35)` }}
+          style={{ background: `rgba(${meta?.accentRgb || GOLD_RGB}, 0.55)`, boxShadow: `0 0 18px rgba(${meta?.accentRgb || GOLD_RGB}, 0.35)` }}
         />
 
         {/* ── Photo area ── */}
@@ -424,7 +424,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-navy-800" />
             <div className={`absolute top-3 left-3 text-[0.6875rem] font-black uppercase tracking-[0.22em] border px-2 py-1 rounded-lg backdrop-blur-md ${sectorCls}`}>
-              {m?.sector}
+              {meta?.sector}
             </div>
           </div>
         ) : null}
@@ -433,15 +433,15 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
         <div className="flex items-stretch divide-x divide-white/[0.06] bg-[#030a15]/80 shrink-0 border-b border-white/[0.05]">
           <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
             <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/60">Min Order</span>
-            <span className="text-[0.6875rem] font-mono font-bold text-white/65">{m?.minOrder}</span>
+            <span className="text-[0.6875rem] font-mono font-bold text-white/65">{meta?.minOrder}</span>
           </div>
           <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
             <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/60">Lead Time</span>
-            <span className="text-[0.6875rem] font-mono font-bold text-white/65">{m?.leadTime}</span>
+            <span className="text-[0.6875rem] font-mono font-bold text-white/65">{meta?.leadTime}</span>
           </div>
           <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
             <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/60">Inspection</span>
-            <span className="text-[0.6875rem] font-mono font-bold text-emerald-400/70 truncate">{m?.inspection?.split(' / ')[0]}</span>
+            <span className="text-[0.6875rem] font-mono font-bold text-emerald-400/70 truncate">{meta?.inspection?.split(' / ')[0]}</span>
           </div>
         </div>
 
@@ -523,14 +523,14 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
                 <MapPin size={9} className="text-white/50 shrink-0" />
                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50">Sourcing</span>
               </div>
-              <p className="text-xs font-mono text-white/45 truncate">{m?.origin?.slice(0, 2).join(' · ')}</p>
+              <p className="text-xs font-mono text-white/45 truncate">{meta?.origin?.slice(0, 2).join(' · ')}</p>
             </div>
             <div>
               <div className="flex items-center gap-1.5 mb-1">
                 <Anchor size={9} className="text-white/50 shrink-0" />
                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50">Incoterms</span>
               </div>
-              <p className="text-xs font-mono text-white/45">{m?.incoterms?.slice(0, 3).join(' · ')}</p>
+              <p className="text-xs font-mono text-white/45">{meta?.incoterms?.slice(0, 3).join(' · ')}</p>
             </div>
           </div>
 
@@ -549,20 +549,20 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
               to={`/contact?product=${cat.id}`}
               className="group/rfq flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl transition duration-300 hover:brightness-110"
               style={{
-                background: `rgba(${m?.accentRgb || GOLD_RGB}, 0.1)`,
-                border: `1px solid rgba(${m?.accentRgb || GOLD_RGB}, 0.22)`,
+                background: `rgba(${meta?.accentRgb || GOLD_RGB}, 0.1)`,
+                border: `1px solid rgba(${meta?.accentRgb || GOLD_RGB}, 0.22)`,
               }}
             >
               <span
                 className="text-[0.6875rem] font-black uppercase tracking-[0.2em] opacity-70 group-hover/rfq:opacity-100 transition-opacity duration-300"
-                style={{ color: `rgb(${m?.accentRgb || GOLD_RGB})` }}
+                style={{ color: `rgb(${meta?.accentRgb || GOLD_RGB})` }}
               >
                 Request RFQ
               </span>
             </Link>
           </div>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* ── Gallery modal (portal-like via AnimatePresence) ── */}
       <AnimatePresence>

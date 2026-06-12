@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { Calendar, Clock } from 'lucide-react'
 import type { BlogPost } from '@/types/blog'
@@ -28,7 +28,7 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
   const displayExcerpt = (isAr && post.excerptAr) ? post.excerptAr : post.excerpt
 
   return (
-    <motion.div
+    <m.div
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
       className={featured ? 'col-span-full' : ''}
@@ -122,6 +122,6 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
           )}
         </div>
       </Link>
-    </motion.div>
+    </m.div>
   )
 }

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import {
   ArrowLeft,
@@ -53,7 +53,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-20">
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -65,10 +65,10 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
           <Images size={28} className="text-gold-400/60" />
           {title}
         </h2>
-      </motion.div>
+      </m.div>
 
       {/* Grid: large hero + smaller tiles */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -101,12 +101,12 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
             )}
           </button>
         ))}
-      </motion.div>
+      </m.div>
 
       {/* Lightbox */}
       <AnimatePresence>
         {lightbox != null && (
-          <motion.div
+          <m.div
             className="fixed inset-0 z-[9999] flex flex-col bg-black/95 backdrop-blur-xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -118,14 +118,14 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
               <div className="flex items-center gap-4">
                 <AnimatePresence>
                   {showHint && (
-                    <motion.span
+                    <m.span
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       className="text-[0.6875rem] font-mono text-white/50 tracking-widest pointer-events-none"
                     >
                       ← → navigate · Esc close
-                    </motion.span>
+                    </m.span>
                   )}
                 </AnimatePresence>
                 <button onClick={close} aria-label="Close image gallery" className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition">
@@ -135,7 +135,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
             </div>
             <div className="relative flex-1 flex items-center justify-center px-14 min-h-0">
               <AnimatePresence mode="wait">
-                <motion.img
+                <m.img
                   key={lightbox}
                   src={images[lightbox]}
                   alt={`${title} — photo ${lightbox + 1} of ${images.length}`}
@@ -161,7 +161,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>
@@ -199,7 +199,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
       <section ref={containerRef} className="relative h-screen flex items-center justify-center overflow-visible">
         {/* Parallax Background */}
         <div className="absolute inset-0 z-0 overflow-hidden">
-        <motion.div
+        <m.div
           style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
           className="absolute inset-0"
         >
@@ -215,7 +215,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
           ) : (
               <div className="w-full h-full bg-navy-850" />
           )}
-        </motion.div>
+        </m.div>
         </div>
 
         {/* Institutional Grid Glow */}
@@ -224,7 +224,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
         />
 
         <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 pt-24">
-          <motion.div
+          <m.div
              initial={{ opacity: 0, scale: 0.98 }}
              animate={{ opacity: 1, scale: 1 }}
              transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
@@ -244,7 +244,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                 </h1>
               </div>
               <div className="lg:col-span-4 pb-12">
-                 <motion.div
+                 <m.div
                    initial={{ opacity: 0, x: 30 }}
                    animate={{ opacity: 1, x: 0 }}
                    transition={{ duration: 1.2, delay: 0.6 }}
@@ -282,21 +282,21 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                         </div>
                       ))}
                     </div>
-                 </motion.div>
+                 </m.div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Interactive Mouse Hint */}
-        <motion.div
+        <m.div
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
           className={`absolute bottom-12 hidden lg:flex flex-col items-center gap-4 opacity-30 group ${isAr ? 'left-12' : 'right-12'}`}
         >
            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white vertical-text">{t('product_detail.scroll_down', { defaultValue: 'Scroll to Explore' })}</span>
            <MousePointer2 size={16} className="text-white" />
-        </motion.div>
+        </m.div>
       </section>
 
       {/* ─── Product Definition — AI-extractable prose & specs ─── */}

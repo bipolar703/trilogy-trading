@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { 
   Sprout, 
   Beaker, 
@@ -47,7 +47,7 @@ export const ProductIcon = ({
   if (!animate) return <IconComponent size={size} className={className} />;
 
   return (
-    <motion.div
+    <m.div
       initial={{ scale: 0.8, opacity: 0, rotate: -10 }}
       whileInView={{ scale: 1, opacity: 1, rotate: 0 }}
       whileHover={{ scale: 1.1, rotate: 5, filter: 'drop-shadow(0 0 8px var(--gold-40))' }}
@@ -55,6 +55,6 @@ export const ProductIcon = ({
       className={`inline-flex items-center justify-center ${className}`}
     >
       <IconComponent size={size} />
-    </motion.div>
+    </m.div>
   );
 };

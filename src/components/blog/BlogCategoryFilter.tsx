@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import type { BlogCategory } from '@/types/blog'
 import { CATEGORY_LABELS } from '@/types/blog'
@@ -41,7 +41,7 @@ export default function BlogCategoryFilter({ active, onChange }: BlogCategoryFil
               }`}
             >
               {isActive && (
-                <motion.span
+                <m.span
                   layoutId="blog-category-pill"
                   className="absolute inset-0 rounded-full bg-gold-400"
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}

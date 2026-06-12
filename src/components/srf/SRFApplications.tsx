@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Factory, Zap } from 'lucide-react'
 import { fadeUp } from './srfUtils'
 
@@ -22,16 +22,16 @@ const USAGES = [
 export default function SRFApplications() {
   return (
     <section aria-label="Industrial applications of SRF/RDF" className="py-24 max-w-7xl mx-auto px-6">
-      <motion.div {...fadeUp(0)} className="text-center mb-14">
+      <m.div {...fadeUp(0)} className="text-center mb-14">
         <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">Industrial Applications</span>
         <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight">
           Usage Sectors
         </h2>
-      </motion.div>
+      </m.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {USAGES.map(({ icon: Icon, title, desc, accentClass }, i) => (
-          <motion.div
+          <m.div
             key={title}
             {...fadeUp(i * 0.12)}
             className="group relative flex gap-6 p-8 rounded-[1.75rem] bg-navy-800/60 border border-white/[0.06] hover:border-white/[0.12] transition duration-500 overflow-hidden"
@@ -48,7 +48,7 @@ export default function SRFApplications() {
               </h3>
               <p className="text-white/35 leading-relaxed text-sm font-light">{desc}</p>
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react'
-import { motion, useReducedMotion, useInView } from 'framer-motion'
+import { m, useReducedMotion, useInView } from 'framer-motion'
 import TextReveal from './TextReveal'
 
 interface AnimatedHeaderProps {
@@ -47,14 +47,14 @@ export default function AnimatedHeader({
       <div className="absolute bottom-4 left-4 w-8 h-8 border-b border-l border-gold-500/[0.08] pointer-events-none" />
       <div className="absolute bottom-4 right-4 w-8 h-8 border-b border-r border-gold-500/[0.08] pointer-events-none" />
 
-      {/* Pulsing ambient orbs — paused when off-screen or reduced-motion */}
-      <motion.div
+      {/* Pulsing ambient orbs — paused when off-screen or reduced-m */}
+      <m.div
         initial={{ scale: 1, opacity: 0.06 }}
         animate={shouldAnimate ? { scale: [1, 1.2, 1], opacity: [0.06, 0.1, 0.06] } : false}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute top-[30%] left-[30%] w-64 h-64 bg-gold-500/10 rounded-full blur-[100px] pointer-events-none"
       />
-      <motion.div
+      <m.div
         initial={{ scale: 1, opacity: 0.04 }}
         animate={shouldAnimate ? { scale: [1, 1.3, 1], opacity: [0.04, 0.08, 0.04] } : false}
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut', delay: -3 }}
@@ -69,7 +69,7 @@ export default function AnimatedHeader({
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto space-y-6">
         {badge && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -77,38 +77,38 @@ export default function AnimatedHeader({
           >
             <span className="w-1.5 h-1.5 rounded-full bg-gold-500" />
             {badge}
-          </motion.div>
+          </m.div>
         )}
 
-        <motion.h1
+        <m.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: badge ? 0.2 : 0, ease: [0.16, 1, 0.3, 1] }}
           className="font-display text-4xl md:text-5xl lg:text-7xl font-bold leading-[0.9] tracking-tighter text-white"
         >
           {typeof title === 'string' ? <TextReveal>{title}</TextReveal> : title}
-        </motion.h1>
+        </m.h1>
 
         {subtitle && (
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed font-light"
           >
             {subtitle}
-          </motion.p>
+          </m.p>
         )}
 
         {children && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.6 }}
             className="pt-2"
           >
             {children}
-          </motion.div>
+          </m.div>
         )}
       </div>
     </header>

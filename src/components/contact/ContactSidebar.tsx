@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Mail, Phone, MapPin, CheckCircle2 } from 'lucide-react'
 import { SITE } from '@/data/siteData'
 
@@ -7,7 +7,7 @@ export default function ContactSidebar() {
   const { t } = useTranslation()
 
   return (
-    <motion.aside
+    <m.aside
       initial={{ opacity: 0, x: -24 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
@@ -100,6 +100,6 @@ export default function ContactSidebar() {
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         {SITE.phones.map(p => <a key={p} href={`tel:${p}`}>{p}</a>)}
       </address>
-    </motion.aside>
+    </m.aside>
   )
 }

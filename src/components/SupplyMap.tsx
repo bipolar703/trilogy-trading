@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { MapPin } from 'lucide-react'
 import { useTouchDevice } from '@/hooks/useTouchDevice'
@@ -94,7 +94,7 @@ export default function SupplyMap() {
       </div>
 
       {/* ── SVG Map — desktop only ── */}
-      <motion.div
+      <m.div
         className="relative w-full aspect-[2/1] rounded-2xl overflow-hidden border border-white/[0.07] shadow-[0_0_80px_rgba(212,175,55,0.06),inset_0_0_0_1px_rgba(255,255,255,0.04)] hidden md:block"
         onViewportEnter={() => setInView(true)}
         viewport={{ once: true, margin: '-80px' }}
@@ -171,7 +171,7 @@ export default function SupplyMap() {
             const mx = (r.cx + HUB.cx) / 2
             const my = (r.cy + HUB.cy) / 2 - 45
             return (
-              <motion.path
+              <m.path
                 key={`halo-${r.id}`}
                 d={`M ${r.cx} ${r.cy} Q ${mx} ${my} ${HUB.cx} ${HUB.cy}`}
                 fill="none" stroke="#d4af37" strokeWidth="10" strokeLinecap="round"
@@ -187,7 +187,7 @@ export default function SupplyMap() {
             const mx = (r.cx + HUB.cx) / 2
             const my = (r.cy + HUB.cy) / 2 - 45
             return (
-              <motion.path
+              <m.path
                 key={`route-${r.id}`}
                 d={`M ${r.cx} ${r.cy} Q ${mx} ${my} ${HUB.cx} ${HUB.cy}`}
                 fill="none" stroke="url(#grad-route)"
@@ -231,7 +231,7 @@ export default function SupplyMap() {
           {/* Hub — Amman */}
           <g>
             {[24, 38, 56].map((r, i) => (
-              <motion.circle key={r} cx={HUB.cx} cy={HUB.cy} r={r}
+              <m.circle key={r} cx={HUB.cx} cy={HUB.cy} r={r}
                 fill="none" stroke="var(--gold-22)" strokeWidth="0.8"
                 initial={{ opacity: 0 }}
                 animate={prefersReducedMotion || isTouch ? { opacity: 0.2 } : inView ? { scale: [1, 1.6, 1], opacity: [0.5, 0, 0.5] } : { opacity: 0 }}
@@ -239,7 +239,7 @@ export default function SupplyMap() {
                 style={{ transformOrigin: `${HUB.cx}px ${HUB.cy}px` }}
               />
             ))}
-            <motion.line
+            <m.line
               x1={HUB.cx} y1={HUB.cy} x2={HUB.cx + 54} y2={HUB.cy}
               stroke="rgba(212,175,55,0.5)" strokeWidth="1.2"
               filter="url(#glow-gold)"
@@ -269,7 +269,7 @@ export default function SupplyMap() {
                 style={{ cursor: 'pointer' }}
               >
                 <circle cx={r.cx} cy={r.cy} r="24" fill="transparent" />
-                <motion.circle cx={r.cx} cy={r.cy} r="18"
+                <m.circle cx={r.cx} cy={r.cy} r="18"
                   fill="none"
                   stroke="var(--gold-25)"
                   strokeWidth="0.9"
@@ -281,14 +281,14 @@ export default function SupplyMap() {
                   transition={prefersReducedMotion ? {} : { duration: 3, repeat: Infinity, ease: 'easeOut' }}
                   style={{ transformOrigin: `${r.cx}px ${r.cy}px` }}
                 />
-                <motion.circle cx={r.cx} cy={r.cy} r="10"
+                <m.circle cx={r.cx} cy={r.cy} r="10"
                   fill="transparent"
                   stroke={active ? 'rgba(212,175,55,0.95)' : 'var(--gold-30)'}
                   strokeWidth="1.2"
                   animate={{ scale: active ? 1.3 : 1 }}
                   transition={{ duration: 0.28 }}
                 />
-                <motion.circle cx={r.cx} cy={r.cy} r="5.5"
+                <m.circle cx={r.cx} cy={r.cy} r="5.5"
                   fill={active ? '#f2c94c' : 'rgba(212,175,55,0.5)'}
                   filter={active ? 'url(#glow-gold)' : undefined}
                   animate={{ scale: active ? 1.3 : 1 }}
@@ -323,7 +323,7 @@ export default function SupplyMap() {
               const tp = tooltipPos(activeRegion)
               const boxH = 36 + activeRegion.products.length * 13
               return (
-                <motion.g
+                <m.g
                   key={`tip-${activeRegion.id}`}
                   initial={{ opacity: 0, scale: 0.88 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -366,7 +366,7 @@ export default function SupplyMap() {
                       ▸ {p}
                     </text>
                   ))}
-                </motion.g>
+                </m.g>
               )
             })()}
           </AnimatePresence>
@@ -385,7 +385,7 @@ export default function SupplyMap() {
             NASA BLACK MARBLE — EARTH AT NIGHT
           </text>
         </svg>
-      </motion.div>
+      </m.div>
 
       {/* ── Mobile region list — shown on mobile only ── */}
       <div className="md:hidden grid grid-cols-2 gap-2 mt-2">
@@ -423,7 +423,7 @@ export default function SupplyMap() {
                 <span className="text-[0.6875rem] font-mono text-gold-500/70">{r.routes} {t('supply_map.routes_label')}</span>
               </div>
               <div className="mt-2 h-[2px] rounded-full bg-white/[0.04] overflow-hidden">
-                <motion.div
+                <m.div
                   className="h-full w-full origin-left rounded-full bg-gold-400"
                   animate={{ scaleX: active ? 1 : r.routes / 18 }}
                   transition={{ duration: 0.4 }}

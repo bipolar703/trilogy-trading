@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import MagneticButton from '@/components/MagneticButton';
 
@@ -16,7 +16,7 @@ export default function ProductCTASection({ productId, title }: ProductCTASectio
   return (
     <section className="relative py-40 overflow-hidden border-t border-white/[0.04]">
        <div className="max-w-[1200px] mx-auto px-6 text-center space-y-14 relative z-10">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -50,7 +50,7 @@ export default function ProductCTASection({ productId, title }: ProductCTASectio
                     <ArrowLeft size={14} className={`transition-transform ${isAr ? 'group-hover:translate-x-1 rotate-180' : 'group-hover:-translate-x-1'}`} /> {t('product_detail.cta.other_verticals')}
                  </Link>
               </div>
-          </motion.div>
+          </m.div>
        </div>
     </section>
   );

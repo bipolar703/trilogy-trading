@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react'
 import PageTransition from '@/components/PageTransition'
@@ -144,7 +144,7 @@ export default function BlogPost() {
           {!loading && post && (
             <>
               {/* Header */}
-              <motion.header
+              <m.header
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
@@ -211,7 +211,7 @@ export default function BlogPost() {
                     ))}
                   </div>
                 )}
-              </motion.header>
+              </m.header>
 
               {/* Gold separator */}
               <div className="h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent mb-10" />
@@ -229,7 +229,7 @@ export default function BlogPost() {
               )}
 
               {/* Body */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
@@ -238,7 +238,7 @@ export default function BlogPost() {
               />
 
               {/* CTA */}
-              <motion.section
+              <m.section
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -268,7 +268,7 @@ export default function BlogPost() {
                     </MagneticButton>
                   </div>
                 </div>
-              </motion.section>
+              </m.section>
             </>
           )}
         </article>

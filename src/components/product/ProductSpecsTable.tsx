@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -106,7 +106,7 @@ export default function ProductSpecsTable({
                          { label: t('product_detail.labels.lead_time'), value: meta.leadTime, icon: <Clock size={22} /> },
                          { label: t('product_detail.labels.financing'), value: 'LC / SBLC / CAD', icon: <ArrowRight size={22} /> },
                        ].map((item, idx) => (
-                          <motion.div
+                          <m.div
                             key={item.label}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -118,7 +118,7 @@ export default function ProductSpecsTable({
                                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60 block">{item.label}</span>
                                 <p className="text-[0.8125rem] font-bold text-white/80 leading-tight uppercase tracking-tight">{item.value}</p>
                              </div>
-                          </motion.div>
+                          </m.div>
                        ))}
                     </div>
                  </div>
@@ -140,7 +140,7 @@ export default function ProductSpecsTable({
 
                  <div className="border border-white/[0.05] divide-y divide-white/[0.04]">
                     {meta.specs.map((spec, i) => (
-                      <motion.div
+                      <m.div
                         key={i}
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
@@ -153,7 +153,7 @@ export default function ProductSpecsTable({
                           {t(`products.${productId}.specs.${i}`, { defaultValue: spec })}
                         </p>
                         <span className="text-[0.5625rem] font-black uppercase tracking-widest text-gold-500/60 group-hover:text-gold-500/80 transition-colors shrink-0">SGS</span>
-                      </motion.div>
+                      </m.div>
                     ))}
                  </div>
               </div>
@@ -161,7 +161,7 @@ export default function ProductSpecsTable({
               {/* Market Intelligence / Live Ticker Terminal */}
               <div className="p-12 bg-navy-800/30 border border-white/[0.07] relative overflow-hidden group">
                 {/* Digital data flow animation */}
-                <motion.div
+                <m.div
                   initial={{ x: '-100%' }}
                   animate={shouldReduceMotion ? {} : { x: '100%' }}
                   transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
@@ -192,7 +192,7 @@ export default function ProductSpecsTable({
                          <>
                            {/* Live Commodities Pricing */}
                            {marketPulse && Object.entries(marketPulse).map(([key, data]) => (
-                             <motion.div
+                             <m.div
                                initial={{ opacity: 0, x: isAr ? 20 : -20 }}
                                animate={{ opacity: 1, x: 0 }}
                                key={key}
@@ -213,11 +213,11 @@ export default function ProductSpecsTable({
                                    {(data.change || 0) >= 0 ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
                                    {Math.abs(data.change || 0)}%
                                 </div>
-                             </motion.div>
+                             </m.div>
                            ))}
                            {/* Macro Economic Indicators */}
                            {economicPulse && economicPulse.map((data, idx) => (
-                             <motion.div
+                             <m.div
                                initial={{ opacity: 0, x: isAr ? 20 : -20 }}
                                animate={{ opacity: 1, x: 0 }}
                                key={idx}
@@ -251,7 +251,7 @@ export default function ProductSpecsTable({
                                      <span className="opacity-60 uppercase">{data.change >= 0 ? '+' : ''}{data.change}%</span>
                                   </div>
                                </div>
-                             </motion.div>
+                             </m.div>
                            ))}
 
                            {!marketPulse && !economicPulse && !loadingPulse && (
@@ -277,7 +277,7 @@ export default function ProductSpecsTable({
                       </div>
                       <div className="space-y-2">
                         <div className="h-[2px] w-full bg-white/[0.06] overflow-hidden">
-                          <motion.div
+                          <m.div
                             className="h-full bg-gold-400"
                             initial={{ width: '0%' }}
                             whileInView={{ width: `${meta.demand || 50}%` }}
@@ -326,12 +326,12 @@ export default function ProductSpecsTable({
              {/* Interactive Step Nodes */}
              <div className="absolute inset-0 z-10">
                 {LOGISTICS_STEPS.map((step) => (
-                  <motion.div
+                  <m.div
                     key={step.id}
                     style={{ top: step.pos.top, left: step.pos.left }}
                     className="absolute -translate-x-1/2 -translate-y-1/2"
                   >
-                    <motion.button
+                    <m.button
                       onHoverStart={() => setActiveStep(step.id)}
                       onHoverEnd={() => setActiveStep(null)}
                       onFocus={() => setActiveStep(step.id)}
@@ -361,7 +361,7 @@ export default function ProductSpecsTable({
                        {/* Hover Portal */}
                        <AnimatePresence>
                          {activeStep === step.id && (
-                           <motion.div
+                           <m.div
                              initial={{ opacity: 0, scale: 0.9, y: 10 }}
                              animate={{ opacity: 1, scale: 1, y: 0 }}
                              exit={{ opacity: 0, scale: 0.9, y: 10 }}
@@ -370,17 +370,17 @@ export default function ProductSpecsTable({
                               <span className="text-xs font-black uppercase tracking-widest text-gold-500 block mb-2">Phase 0{step.id + 1}</span>
                               <h5 className="text-white font-bold text-lg mb-3">{t(`product_detail.logistics.steps.${step.key}.title`)}</h5>
                               <p className="text-xs text-white/40 font-light leading-relaxed">{t(`product_detail.logistics.steps.${step.key}.desc`)}</p>
-                           </motion.div>
+                           </m.div>
                          )}
                        </AnimatePresence>
-                    </motion.button>
-                  </motion.div>
+                    </m.button>
+                  </m.div>
                 ))}
              </div>
 
              {/* Animated Path Overlay */}
              <svg className="absolute inset-0 w-full h-full pointer-events-none z-5 opacity-40" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <motion.path
+                <m.path
                   d="M 15 20 Q 45 40, 45 50 T 85 80"
                   fill="transparent"
                   stroke="rgba(212,175,55,1)"

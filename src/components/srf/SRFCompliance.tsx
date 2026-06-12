@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Leaf, FlameKindling, ChevronLeft, Award } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
@@ -18,16 +18,16 @@ export default function SRFCompliance() {
       ════════════════════════════════════════════════ */}
       <section aria-label="Certifications and compliance standards" className="border-t border-white/[0.04] py-24 bg-[#070f1e]/40">
         <div className="max-w-5xl mx-auto px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-14">
+          <m.div {...fadeUp(0)} className="text-center mb-14">
             <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Certification & Compliance</span>
             <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight">
               International Standards
             </h2>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {STANDARDS.map(({ code, desc }, i) => (
-              <motion.div
+              <m.div
                 key={code}
                 {...fadeUp(i * 0.1)}
                 className="group relative flex flex-col gap-4 p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-emerald-500/25 hover:bg-emerald-500/[0.03] transition duration-500 overflow-hidden"
@@ -59,12 +59,12 @@ export default function SRFCompliance() {
                   <span className="text-base font-black font-mono text-white/80 group-hover:text-emerald-400 transition-colors block mb-2">{code}</span>
                   <p className="text-xs text-white/55 leading-relaxed font-light">{desc}</p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
 
           {/* Carbon reduction callout */}
-          <motion.div
+          <m.div
             {...fadeUp(0.2)}
             className="mt-10 p-8 rounded-2xl bg-gradient-to-l from-emerald-500/[0.08] to-transparent border border-emerald-500/15 flex flex-col md:flex-row items-center gap-6"
           >
@@ -84,7 +84,7 @@ export default function SRFCompliance() {
               <span className="text-5xl font-black font-mono text-emerald-400 leading-none block">−40%</span>
               <span className="text-[0.6875rem] font-mono text-white/50 uppercase tracking-[0.15em] mt-1 block">CO₂ emissions</span>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -103,7 +103,7 @@ export default function SRFCompliance() {
           />
         </div>
 
-        <motion.div {...fadeUp(0)} className="relative max-w-3xl mx-auto text-center space-y-8">
+        <m.div {...fadeUp(0)} className="relative max-w-3xl mx-auto text-center space-y-8">
           <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-gold-400/20 bg-gold-400/[0.05]">
             <FlameKindling size={12} className="text-gold-400" />
             <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400">Request a Quote</span>
@@ -136,7 +136,7 @@ export default function SRFCompliance() {
               View Products
             </Link>
           </div>
-        </motion.div>
+        </m.div>
       </section>
     </>
   )

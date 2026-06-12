@@ -139,7 +139,7 @@ const Home: React.FC = () => {
             </p>
             <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8">
               {CERTIFICATIONS.map((cert) => (
-                // Pure CSS hover — motion.div whileHover fires on tap in some
+                // Pure CSS hover — m.div whileHover fires on tap in some
                 // Framer Motion versions (pointerenter ≈ touchstart), causing a
                 // flash-of-scale on mobile. CSS :hover only fires on pointer devices.
                 <div

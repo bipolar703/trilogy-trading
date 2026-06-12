@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import SEO from '@/components/SEO'
 import { useStructuredData } from '@/hooks/useStructuredData'
-import { motion, useScroll, useTransform, useInView, useReducedMotion } from 'framer-motion'
+import { m, useScroll, useTransform, useInView, useReducedMotion } from 'framer-motion'
 import PageTransition from '@/components/PageTransition'
 import {
   ArrowRight, ShieldCheck, Target, Globe, Zap, Users,
@@ -93,7 +93,7 @@ function ShowcaseFrame({
   src, label, tag, delay = 0, className = '',
 }: { src: string; label: string; tag: string; delay?: number; className?: string }) {
   return (
-    <motion.div
+    <m.div
       {...fadeUp(delay)}
       className={`relative overflow-hidden rounded-2xl border border-white/[0.06] group cursor-default ${className}`}
     >
@@ -126,7 +126,7 @@ function ShowcaseFrame({
           <p className="text-sm font-black text-white/85 tracking-tight leading-tight">{label}</p>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -149,7 +149,7 @@ function OfficeTicker() {
     <div ref={tickerRef} className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
       <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
-      <motion.div
+      <m.div
         className="flex items-center gap-16 whitespace-nowrap px-8"
         animate={(!prefersReducedMotion && inView) ? { x: ['0%', '-33.33%'] } : {}}
         transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
@@ -162,7 +162,7 @@ function OfficeTicker() {
             <span className="text-[0.6875rem] font-mono text-white/60">{o.code}</span>
           </div>
         ))}
-      </motion.div>
+      </m.div>
     </div>
   )
 }
@@ -215,29 +215,29 @@ export default function About() {
             style={{ background: 'radial-gradient(ellipse, var(--gold-05) 0%, transparent 70%)' }} />
 
           {/* Scrolling wordmark */}
-          <motion.div
+          <m.div
             style={{ x: wordmarkX }}
             className="absolute bottom-12 left-0 pointer-events-none select-none opacity-[0.012]"
           >
             <span className="text-[22vw] font-black leading-none tracking-tighter whitespace-nowrap text-white uppercase">
               TRILOGY TRADING LLC
             </span>
-          </motion.div>
+          </m.div>
 
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Badge */}
-            <motion.div {...fadeUp(0)} className="mb-10">
+            <m.div {...fadeUp(0)} className="mb-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">{t('about.badge')}</span>
                 <span className="w-px h-3 bg-white/10" />
                 <span className="text-[0.6875rem] font-mono text-white/65 uppercase tracking-widest">EST. 2009</span>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Two-column hero */}
             <div className="grid lg:grid-cols-[1fr_380px] gap-16 items-end">
-              <motion.h1
+              <m.h1
                 {...fadeUp(0.06)}
                 className="font-black text-white leading-[0.88] tracking-tight"
                 style={{ fontSize: 'clamp(54px, 9vw, 130px)' }}
@@ -247,9 +247,9 @@ export default function About() {
                 <span className="italic text-gold-400">
                   {t('about.title2')}
                 </span>
-              </motion.h1>
+              </m.h1>
 
-              <motion.div {...fadeUp(0.14)} className="lg:pb-3 space-y-6">
+              <m.div {...fadeUp(0.14)} className="lg:pb-3 space-y-6">
                 <p className="text-white/65 leading-relaxed text-base font-light">
                   {t('about.subtitle')}
                 </p>
@@ -263,18 +263,18 @@ export default function About() {
                     <ArrowRight size={14} className="rtl-flip" />
                   </Link>
                 </MagneticButton>
-              </motion.div>
+              </m.div>
             </div>
 
             {/* Stats row */}
-            <motion.div {...fadeUp(0.2)} className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04]">
+            <m.div {...fadeUp(0.2)} className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04]">
               {STATS.map((s, idx) => (
                 <div key={s.label} className="flex flex-col items-center justify-center py-7 px-6 bg-navy-950 hover:bg-[#070d1a] transition-colors duration-300">
                   <span className="text-3xl font-black font-mono text-white tracking-tight mb-1">{s.value}</span>
                   <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/65">{t(`stats.${['years','countries','projects','satisfaction'][idx]}`, s.label)}</span>
                 </div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -303,7 +303,7 @@ export default function About() {
 
               <div className="space-y-5">
                 {[t('about.mandate_p1'), t('about.mandate_p2')].map((p, i) => (
-                  <motion.div
+                  <m.div
                     key={i}
                     {...fadeUp(i * 0.1)}
                     className="relative p-7 rounded-2xl border border-white/[0.05] bg-navy-950 hover:border-gold-400/15 transition duration-500 group overflow-hidden"
@@ -312,13 +312,13 @@ export default function About() {
                       {String(i + 1).padStart(2, '0')}
                     </div>
                     <p className="text-white/60 leading-relaxed text-base font-light relative z-10 group-hover:text-white/65 transition-colors duration-500">{p}</p>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
 
             {/* Right — quote panel */}
-            <motion.div {...fadeUp(0.15)} className="relative">
+            <m.div {...fadeUp(0.15)} className="relative">
               <div
                 className="relative rounded-[2rem] p-10 overflow-hidden"
                 style={{
@@ -368,7 +368,7 @@ export default function About() {
                 <Building2 size={22} className="text-black mb-2" />
                 <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-black/80 text-center leading-tight">{t('about.iso_badge_line1')}<br />{t('about.iso_badge_line2')}</p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -384,7 +384,7 @@ export default function About() {
             <div className="grid lg:grid-cols-[1fr_1fr] gap-16 items-center">
               {/* Left */}
               <div>
-                <motion.div {...fadeUp(0)}>
+                <m.div {...fadeUp(0)}>
                   <div className="flex items-center gap-3 mb-8 rtl:flex-row-reverse">
                     <div className="h-px w-8 bg-gold-400/30" />
                     <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('about.epcf_eyebrow')} — 03</span>
@@ -410,12 +410,12 @@ export default function About() {
                       <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-300" />
                     </Link>
                   </MagneticButton>
-                </motion.div>
+                </m.div>
               </div>
               {/* Right — sector grid */}
               <div className="grid grid-cols-2 gap-3">
                 {epcfSectors.map((s, i) => (
-                  <motion.div
+                  <m.div
                     key={s.label}
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -426,7 +426,7 @@ export default function About() {
                     <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${EPCF_ACCENTS[i] ?? '212,175,55'},0.7)` }} />
                     <span className="text-sm font-black text-white/80 tracking-tight leading-snug">{s.label}</span>
                     <span className="text-[0.6875rem] font-black uppercase tracking-[0.18em] text-white/35">{s.sub}</span>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
@@ -447,7 +447,7 @@ export default function About() {
 
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Header */}
-            <motion.div
+            <m.div
               {...fadeUp(0)}
               className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10"
             >
@@ -469,7 +469,7 @@ export default function About() {
               <p className="hidden lg:block text-white/65 text-sm font-light max-w-xs text-right rtl:text-left leading-relaxed">
                 {t('about.operations_desc')}
               </p>
-            </motion.div>
+            </m.div>
 
             {/* Mobile: 2-col image pair */}
             <div className="md:hidden grid grid-cols-2 gap-3" style={{ height: 280 }}>
@@ -506,7 +506,7 @@ export default function About() {
         <section aria-label="Institutional values — integrity, precision, reach, speed" className="section-lazy py-28 px-6">
           <div className="max-w-7xl mx-auto">
 
-            <motion.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
+            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
               <div>
                 <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70 block mb-3">ETHOS — 02</span>
                 <h2
@@ -522,14 +522,14 @@ export default function About() {
               <p className="text-white/65 max-w-sm font-light text-base leading-relaxed lg:text-right rtl:lg:text-left">
                 {t('about.values_subtitle')}
               </p>
-            </motion.div>
+            </m.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
               {VALUE_KEYS.map((key, idx) => {
                 const Icon = VALUE_ICONS[idx]
                 const col = VALUE_COLORS[idx]
                 return (
-                  <motion.div
+                  <m.div
                     key={key}
                     {...fadeUp(idx * 0.08)}
                     className="group relative flex flex-col gap-6 p-8 rounded-[1.5rem] border transition duration-500 cursor-default overflow-hidden"
@@ -560,7 +560,7 @@ export default function About() {
                         {valueCredentials[idx]}
                       </span>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )
               })}
             </div>
@@ -573,7 +573,7 @@ export default function About() {
         <section aria-label="Leadership team — CEO, Head of Commercial, Head of Logistics" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
           <div className="max-w-7xl mx-auto">
 
-            <motion.div {...fadeUp(0)} className="text-center mb-16">
+            <m.div {...fadeUp(0)} className="text-center mb-16">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04] mb-6">
                 <Users size={12} className="text-gold-400/70" />
                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70">{t('about.team_badge')}</span>
@@ -590,11 +590,11 @@ export default function About() {
               <p className="text-white/65 text-sm max-w-md mx-auto font-light leading-relaxed">
                 {t('about.team_subtitle')}
               </p>
-            </motion.div>
+            </m.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {TEAM.map((member, idx) => (
-                <motion.article
+                <m.article
                   key={member.name}
                   id={member.id.toLowerCase()}
                   {...fadeUp(idx * 0.1)}
@@ -671,7 +671,7 @@ export default function About() {
                       {t(`about.team_members.${member.id}.tenure`, member.tenure)}
                     </span>
                   </div>
-                </motion.article>
+                </m.article>
               ))}
             </div>
           </div>
@@ -690,7 +690,7 @@ export default function About() {
 
           <div className="max-w-4xl mx-auto relative z-10">
 
-            <motion.div {...fadeUp(0)} className="text-center mb-20">
+            <m.div {...fadeUp(0)} className="text-center mb-20">
               <div className="flex items-center justify-center gap-3 mb-5">
                 <Landmark size={16} className="text-gold-400/40" />
                 <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/40">RECORD LOG — 03</span>
@@ -704,7 +704,7 @@ export default function About() {
                   {t('about.history_title2')}
                 </span>
               </h2>
-            </motion.div>
+            </m.div>
 
             {/* Timeline */}
             <div className="relative">
@@ -716,7 +716,7 @@ export default function About() {
                 {MILESTONE_YEARS.map((year, idx) => {
                   const isLeft = idx % 2 === 0
                   return (
-                    <motion.div
+                    <m.div
                       key={year}
                       {...fadeUp(idx * 0.07)}
                       className={`relative grid md:grid-cols-[1fr_64px_1fr] gap-0 items-center group ${isLeft ? '' : 'md:[&>:first-child]:order-3 md:[&>:last-child]:order-1'}`}
@@ -755,7 +755,7 @@ export default function About() {
                           </span>
                         </div>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )
                 })}
               </div>
@@ -769,7 +769,7 @@ export default function About() {
         <section aria-label="Geographic footprint — active trade markets across MENA" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
           <div className="max-w-7xl mx-auto">
 
-            <motion.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
               <div>
                 <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
                   <Globe size={14} className="text-gold-400/40" />
@@ -790,11 +790,11 @@ export default function About() {
               <p className="text-white/65 text-sm max-w-xs font-light leading-relaxed">
                 {t('about.footprint_desc')}
               </p>
-            </motion.div>
+            </m.div>
 
-            <motion.div {...fadeUp(0.1)} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-20">
+            <m.div {...fadeUp(0.1)} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-20">
               {markets.map((m, i) => (
-                <motion.div
+                <m.div
                   key={m}
                   initial={{ opacity: 0, scale: 0.96 }}
                   whileInView={{ opacity: 1, scale: 1 }}
@@ -804,12 +804,12 @@ export default function About() {
                 >
                   <MapPin size={10} className="text-gold-400/30 group-hover:text-gold-400/60 transition-colors shrink-0" />
                   <span className="text-xs font-black uppercase tracking-[0.2em] text-white/65 group-hover:text-white/60 transition-colors duration-300">{m}</span>
-                </motion.div>
+                </m.div>
               ))}
-            </motion.div>
+            </m.div>
 
             {/* CTA panel */}
-            <motion.div
+            <m.div
               {...fadeUp(0.15)}
               className="relative rounded-[2rem] overflow-hidden p-14 md:p-20 text-center"
               style={{
@@ -851,7 +851,7 @@ export default function About() {
                   </Link>
                 </MagneticButton>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 

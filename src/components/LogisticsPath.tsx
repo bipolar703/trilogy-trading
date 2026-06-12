@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { m, useInView, useReducedMotion } from 'framer-motion'
 import { Factory, ShieldCheck, Anchor, Ship, MapPin, Building2 } from 'lucide-react'
 
 const NODES = [
@@ -79,7 +79,7 @@ function NodeCard({ node, index, isInView }: { node: typeof NODES[0]; index: num
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <motion.div
+    <m.div
       className="group flex flex-col items-center relative"
       initial={{ opacity: 0, y: above ? 28 : -28 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -114,14 +114,14 @@ function NodeCard({ node, index, isInView }: { node: typeof NODES[0]; index: num
         />
 
         {/* Ping ring 1 */}
-        <motion.div
+        <m.div
           className="absolute rounded-full border"
           style={{ inset: -8, borderColor: node.accent, opacity: 0, borderRadius: '50%' }}
           animate={prefersReducedMotion ? {} : isInView ? { opacity: [0, 0.25, 0], scale: [0.85, 1.4, 0.85] } : {}}
           transition={{ duration: 2.8, repeat: Infinity, delay: 1.2 + index * 0.45, ease: 'easeInOut' }}
         />
         {/* Ping ring 2 — staggered */}
-        <motion.div
+        <m.div
           className="absolute rounded-full border"
           style={{ inset: -8, borderColor: node.accent, opacity: 0, borderRadius: '50%' }}
           animate={prefersReducedMotion ? {} : isInView ? { opacity: [0, 0.15, 0], scale: [0.85, 1.6, 0.85] } : {}}
@@ -168,7 +168,7 @@ function NodeCard({ node, index, isInView }: { node: typeof NODES[0]; index: num
           </p>
         </div>
       )}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -248,7 +248,7 @@ export default function LogisticsPath() {
               <div className="h-[2px] w-full bg-white/[0.03] rounded-full" />
 
               {/* Animated fill */}
-              <motion.div
+              <m.div
                 className="absolute left-0 top-0 h-[2px] origin-left rounded-full"
                 style={{
                   background: 'linear-gradient(90deg, var(--gold-10) 0%, var(--gold-60) 50%, rgba(167,139,250,0.6) 100%)',
@@ -261,7 +261,7 @@ export default function LogisticsPath() {
 
               {/* Primary traveling gold dot */}
               {isInView && !prefersReducedMotion && (
-                <motion.div
+                <m.div
                   className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full"
                   style={{
                     background: 'radial-gradient(circle, var(--color-gold-400) 10%, var(--gold-30) 60%, transparent 100%)',
@@ -276,7 +276,7 @@ export default function LogisticsPath() {
 
               {/* Secondary slower blue/purple data-packet dot */}
               {isInView && !prefersReducedMotion && (
-                <motion.div
+                <m.div
                   className="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full"
                   style={{
                     background: 'radial-gradient(circle, var(--color-violet-400) 10%, rgba(167,139,250,0.3) 60%, transparent 100%)',
@@ -293,7 +293,7 @@ export default function LogisticsPath() {
               {SEGMENT_TAGS.map((tag, i) => {
                 const pct = ((i + 1) / NODES.length) * 100
                 return (
-                  <motion.div
+                  <m.div
                     key={i}
                     className="absolute"
                     style={{
@@ -315,7 +315,7 @@ export default function LogisticsPath() {
                     >
                       {tag.label}
                     </span>
-                  </motion.div>
+                  </m.div>
                 )
               })}
             </div>
@@ -336,7 +336,7 @@ export default function LogisticsPath() {
             <span className="text-[0.6875rem] font-mono text-white/40 uppercase tracking-[0.2em]">Avg. Lead Time 14–45 Days</span>
           </div>
           <div className="h-px w-full bg-white/[0.04] rounded-full overflow-hidden relative">
-            <motion.div
+            <m.div
               className="absolute inset-y-0 left-0 rounded-full"
               style={{
                 background: 'linear-gradient(90deg, transparent, var(--gold-60), var(--gold-20), transparent)',

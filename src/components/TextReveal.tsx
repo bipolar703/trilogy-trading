@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 
 interface TextRevealProps {
   children: string
@@ -42,7 +42,7 @@ const TextReveal = React.forwardRef<HTMLSpanElement, TextRevealProps>(
     }
 
     return (
-      <motion.span
+      <m.span
         ref={ref}
         className={className}
         style={{
@@ -64,7 +64,7 @@ const TextReveal = React.forwardRef<HTMLSpanElement, TextRevealProps>(
         viewport={{ once: true, margin: '0px' }}
       >
         {words.map((w, i) => (
-          <motion.span
+          <m.span
             key={i}
             variants={word}
             style={{
@@ -79,9 +79,9 @@ const TextReveal = React.forwardRef<HTMLSpanElement, TextRevealProps>(
             }}
           >
             {w}
-          </motion.span>
+          </m.span>
         ))}
-      </motion.span>
+      </m.span>
     )
   }
 )

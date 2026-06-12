@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, Images } from 'lucide-react'
 import { fadeUp } from './srfUtils'
 
@@ -39,16 +39,16 @@ export default function SRFGallery() {
 
   return (
     <section aria-label="SRF/RDF product photo gallery" className="max-w-7xl mx-auto px-6 py-20">
-      <motion.div {...fadeUp(0)} className="text-center mb-10">
+      <m.div {...fadeUp(0)} className="text-center mb-10">
         <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Real Product Photos</span>
         <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight flex items-center justify-center gap-3">
           <Images size={28} className="text-emerald-400/60" />
           Photo Gallery
         </h2>
-      </motion.div>
+      </m.div>
 
       {/* Grid: 1 large + 8 small */}
-      <motion.div {...fadeUp(0.1)} className="grid grid-cols-4 grid-rows-3 gap-2 h-[520px]">
+      <m.div {...fadeUp(0.1)} className="grid grid-cols-4 grid-rows-3 gap-2 h-[520px]">
         {/* Hero photo — spans 2 cols × 2 rows */}
         <button
           className="col-span-2 row-span-2 relative overflow-hidden rounded-2xl group"
@@ -84,12 +84,12 @@ export default function SRFGallery() {
             )}
           </button>
         ))}
-      </motion.div>
+      </m.div>
 
       {/* Lightbox */}
       <AnimatePresence>
         {lightbox != null && (
-          <motion.div
+          <m.div
             className="fixed inset-0 z-[9999] flex flex-col bg-black/95 backdrop-blur-xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -107,7 +107,7 @@ export default function SRFGallery() {
             {/* Main image */}
             <div className="relative flex-1 flex items-center justify-center px-14 min-h-0">
               <AnimatePresence mode="wait">
-                <motion.img
+                <m.img
                   key={lightbox}
                   src={SRF_PHOTOS[lightbox]}
                   alt={`SRF photo ${lightbox + 1}`}
@@ -134,7 +134,7 @@ export default function SRFGallery() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

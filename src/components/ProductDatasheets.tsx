@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { 
   Printer, 
@@ -60,7 +60,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
       <div className="max-w-[1400px] mx-auto relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className={`space-y-4 ${isAr ? 'text-right' : 'text-left'}`}>
-            <motion.div 
+            <m.div 
               initial={{ opacity: 0, x: isAr ? 20 : -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               className={`flex items-center gap-3 ${isAr ? 'flex-row-reverse' : ''}`}
@@ -69,7 +69,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
               <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-500">
                 {t('common.datasheets.title')}
               </span>
-            </motion.div>
+            </m.div>
             <h2 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase font-display leading-[0.9]">
               {isAr ? (
                 <>أوراق البيانات <span className="text-gold-400 italic font-serif lowercase">التجارية</span></>
@@ -115,7 +115,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
               }`}
             >
               {activeTab === idx && (
-                <motion.div 
+                <m.div 
                   layoutId="activeTabGlow"
                   className="absolute inset-0 bg-gradient-to-b from-gold-500/[0.05] to-transparent pointer-events-none"
                 />
@@ -124,7 +124,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                 <span className="block text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-500/70 mb-2">{ds.grade}</span>
                 <span className="text-lg font-bold tracking-tight uppercase">{ds.title}</span>
                 {activeTab === idx && (
-                  <motion.div 
+                  <m.div 
                     layoutId="activeTabIndicator"
                     className="absolute -bottom-6 left-0 right-0 h-1 bg-gold-500" 
                   />
@@ -136,7 +136,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
 
         {/* Datasheet Content */}
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={currentDatasheet.id}
             initial="hidden"
             animate="visible"
@@ -163,31 +163,31 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                 {/* Multi-lang Description Grid */}
                 <div className={`grid gap-8 ${lang === 'all' ? 'lg:grid-cols-3' : 'grid-cols-1'}`}>
                   {(lang === 'en' || lang === 'all') && (
-                    <motion.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
+                    <m.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
                       <div className="flex items-center gap-2 text-gold-500/70">
                         <Globe2 size={12} />
                         <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em]">ENGLISH_PROTOCOL</span>
                       </div>
                       <p className="text-white/50 text-sm font-light leading-relaxed font-serif italic">{currentDatasheet.description.en}</p>
-                    </motion.div>
+                    </m.div>
                   )}
                   {(lang === 'ar' || lang === 'all') && (
-                    <motion.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 dir-rtl">
+                    <m.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 dir-rtl">
                       <div className="flex items-center justify-end gap-2 text-gold-500/70">
                         <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] font-sans">البروتوكول العربي</span>
                         <Globe2 size={12} />
                       </div>
                       <p className="text-white/50 text-base font-medium leading-relaxed text-right font-arabic">{currentDatasheet.description.ar}</p>
-                    </motion.div>
+                    </m.div>
                   )}
                   {(lang === 'zh' || lang === 'all') && (
-                    <motion.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
+                    <m.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
                       <div className="flex items-center gap-2 text-gold-500/70">
                         <Globe2 size={12} />
                         <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em]">中文协议</span>
                       </div>
                       <p className="text-white/50 text-sm font-light leading-relaxed font-chinese">{currentDatasheet.description.zh}</p>
-                    </motion.div>
+                    </m.div>
                   )}
                 </div>
               </div>
@@ -227,7 +227,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                 {currentDatasheet.physical.map((prop, i) => (
-                  <motion.div 
+                  <m.div 
                     key={i}
                     variants={itemVariants}
                     className={`p-6 rounded-2xl bg-white/[0.01] border border-white/[0.05] hover:border-gold-500/30 transition group ${isAr ? 'text-right' : 'text-left'}`}
@@ -236,7 +236,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                       {prop.label}
                     </span>
                     <span className="text-[0.8125rem] font-bold text-white/80 group-hover:text-white">{prop.value}</span>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
@@ -399,7 +399,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                 )}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
 
         <div className={`mt-24 p-12 rounded-[4rem] bg-navy-800/40 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8 ${isAr ? 'flex-row-reverse' : ''}`}>

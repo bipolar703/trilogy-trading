@@ -4,7 +4,7 @@ import { ReactNode } from 'react'
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const
 const EXPO_IN  = [0.7, 0, 0.84, 0] as const
 
-// Variants when the user prefers reduced motion — opacity only, instant.
+// Variants when the user prefers reduced m — opacity only, instant.
 const REDUCED_VARIANTS = {
   hidden: { opacity: 0 },
   show:   { opacity: 1, transition: { duration: 0.15 } },
@@ -39,7 +39,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
         ...(isPresent ? {} : { position: 'absolute', inset: 0, zIndex: 0 }),
       }}
     >
-      {/* Amber sweep line — suppressed for reduced-motion users */}
+      {/* Amber sweep line — suppressed for reduced-m users */}
       {!prefersReducedMotion && (
         <m.div
           aria-hidden

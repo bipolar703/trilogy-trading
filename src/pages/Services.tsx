@@ -3,7 +3,7 @@ import SEO from '@/components/SEO'
 import { getSEO } from '@/utils/seo'
 import { useStructuredData } from '@/hooks/useStructuredData'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, useMotionValue, animate } from 'framer-motion'
+import { m, useReducedMotion, useMotionValue, animate } from 'framer-motion'
 import PageTransition from '@/components/PageTransition'
 import {
   ArrowRight, Search, ShieldCheck, Truck, BarChart3, Scale, Zap,
@@ -65,7 +65,7 @@ function Ticker() {
     <div aria-hidden="true" className="relative overflow-hidden h-8 flex items-center border-y border-white/[0.04]">
       <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-[#04080f] to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-[#04080f] to-transparent z-10 pointer-events-none" />
-      <motion.div
+      <m.div
         className="flex gap-10 whitespace-nowrap"
         animate={prefersReducedMotion ? {} : { x: ['0%', '-50%'] }}
         transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
@@ -76,7 +76,7 @@ function Ticker() {
             {item}
           </span>
         ))}
-      </motion.div>
+      </m.div>
     </div>
   )
 }
@@ -89,7 +89,7 @@ function ServiceCard({ svc, index, variant = 'default' }: { svc: typeof SERVICES
   const Icon = (SERVICE_ICONS[svc.title] || Zap) as React.ComponentType<{ size?: number; className?: string }>
   if (variant === 'wide') {
     return (
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
@@ -114,13 +114,13 @@ function ServiceCard({ svc, index, variant = 'default' }: { svc: typeof SERVICES
         </div>
         <div className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
           style={{ boxShadow: 'inset 0 0 60px var(--gold-04)' }} />
-      </motion.div>
+      </m.div>
     )
   }
 
   if (variant === 'featured') {
     return (
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
@@ -157,12 +157,12 @@ function ServiceCard({ svc, index, variant = 'default' }: { svc: typeof SERVICES
 
         <div className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
           style={{ boxShadow: 'inset 0 0 80px var(--gold-05)' }} />
-      </motion.div>
+      </m.div>
     )
   }
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -190,7 +190,7 @@ function ServiceCard({ svc, index, variant = 'default' }: { svc: typeof SERVICES
       </div>
       <div className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
         style={{ boxShadow: 'inset 0 0 60px var(--gold-04)' }} />
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -200,7 +200,7 @@ function ProcessStep({ step, index }: { step: typeof PROCESS_STEPS[0]; index: nu
   const isRight = index % 2 !== 0
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, x: isRight ? 30 : -30 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-80px' }}
@@ -227,7 +227,7 @@ function ProcessStep({ step, index }: { step: typeof PROCESS_STEPS[0]; index: nu
           <span className="text-[0.6875rem] font-black font-mono text-gold-400">{step.step}</span>
         </div>
         {index < PROCESS_STEPS.length - 1 && (
-          <motion.div
+          <m.div
             className="w-px flex-1 min-h-[60px] origin-top"
             style={{ background: 'linear-gradient(to bottom, var(--gold-20), var(--gold-04))' }}
             initial={{ scaleY: 0 }}
@@ -245,7 +245,7 @@ function ProcessStep({ step, index }: { step: typeof PROCESS_STEPS[0]; index: nu
           <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50 mt-1">{t(`services_page.steps.${step.step}.kpiLabel`)}</span>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -318,17 +318,17 @@ export default function Services() {
 
           <div className="max-w-7xl mx-auto">
             {/* Eyebrow */}
-            <motion.div {...fadeUp(0)} className="mb-10">
+            <m.div {...fadeUp(0)} className="mb-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">{t('services_page.hero_eyebrow')}</span>
                 <span className="text-[0.6875rem] font-mono text-white/50">EST. 2009</span>
               </div>
-            </motion.div>
+            </m.div>
 
             <div className="grid lg:grid-cols-[1fr_auto] gap-12 items-end mb-20">
               <div>
-                <motion.h1
+                <m.h1
                   {...fadeUp(0.05)}
                   className="font-black text-white leading-[0.92] tracking-tight"
                   style={{ fontSize: 'clamp(52px, 8vw, 120px)' }}
@@ -338,25 +338,25 @@ export default function Services() {
                   <span className="italic font-black text-gold-400">
                     {t('services_page.hero_h2')}
                   </span>
-                </motion.h1>
+                </m.h1>
               </div>
 
-              <motion.div {...fadeUp(0.15)} className="lg:pb-4 max-w-xs">
+              <m.div {...fadeUp(0.15)} className="lg:pb-4 max-w-xs">
                 <p className="text-white/35 leading-relaxed text-base font-light">
                   {t('services_page.hero_desc')}
                 </p>
-              </motion.div>
+              </m.div>
             </div>
 
             {/* Stats row */}
-            <motion.div {...fadeUp(0.2)} className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.05] rounded-2xl overflow-hidden border border-white/[0.05]">
+            <m.div {...fadeUp(0.2)} className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.05] rounded-2xl overflow-hidden border border-white/[0.05]">
               {STATS.map((s, idx) => (
                 <div key={s.label} className="flex flex-col items-center justify-center py-8 px-6 bg-navy-950 hover:bg-navy-900 transition-colors duration-300">
                   <AnimatedStat value={s.value} className="text-3xl font-black font-mono text-white tracking-tight mb-1 tabular-nums" />
                   <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/50">{t(STAT_KEYS[idx])}</span>
                 </div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -369,7 +369,7 @@ export default function Services() {
         <section aria-label="Our trade services" className="section-lazy py-28 px-6">
           <div className="max-w-7xl mx-auto">
 
-            <motion.div {...fadeUp(0)} className="flex items-end justify-between mb-14 border-b border-white/[0.05] pb-8">
+            <m.div {...fadeUp(0)} className="flex items-end justify-between mb-14 border-b border-white/[0.05] pb-8">
               <div>
                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('services_page.grid_eyebrow')}</span>
                 <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
@@ -379,7 +379,7 @@ export default function Services() {
               <span className="hidden md:block text-xs font-black font-mono text-white/40 uppercase tracking-widest">
                 {SERVICES.length} {t('services_page.grid_count_suffix')}
               </span>
-            </motion.div>
+            </m.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Row 1: featured (2/3) + default (1/3) */}
@@ -407,7 +407,7 @@ export default function Services() {
         <section aria-label="End-to-end trade flow process" className="section-lazy py-24 px-6 bg-navy-900 border-y border-white/[0.04]">
           <div className="max-w-7xl mx-auto">
 
-            <motion.div {...fadeUp(0)} className="text-center mb-16">
+            <m.div {...fadeUp(0)} className="text-center mb-16">
               <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-4">{t('services_page.flow_eyebrow')}</span>
               <h2 className="text-3xl md:text-4xl font-black text-white/85 tracking-tight mb-3">
                 {t('services_page.flow_heading')}
@@ -415,14 +415,14 @@ export default function Services() {
               <p className="text-white/50 text-sm max-w-lg mx-auto font-light leading-relaxed">
                 {t('services_page.flow_desc')}
               </p>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               {...fadeUp(0.1)}
               className="rounded-2xl border border-white/[0.05] bg-navy-950/60 p-6 md:p-10"
             >
               <LogisticsPath />
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -436,7 +436,7 @@ export default function Services() {
 
           <div className="max-w-5xl mx-auto relative z-10">
 
-            <motion.div {...fadeUp(0)} className="text-center mb-16">
+            <m.div {...fadeUp(0)} className="text-center mb-16">
               <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-4">{t('services_page.calc_eyebrow')}</span>
               <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">
                 {t('services_page.calc_h1')}
@@ -445,9 +445,9 @@ export default function Services() {
               <p className="text-white/65 max-w-md mx-auto text-base font-light">
                 {t('services_page.calc_desc')}
               </p>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               {...fadeUp(0.1)}
               className="rounded-[2rem] border border-white/[0.07] bg-navy-900 overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.5)]"
             >
@@ -468,7 +468,7 @@ export default function Services() {
                     <label className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 block mb-4">{t('services_page.calc_commodity_label')}</label>
                     <div className="grid grid-cols-2 gap-2">
                       {Object.entries(PRODUCT_SAVINGS).map(([key]) => (
-                        <motion.button
+                        <m.button
                           key={key}
                           onClick={() => setProduct(key)}
                           whileTap={prefersReducedMotion ? {} : { scale: 0.96 }}
@@ -479,7 +479,7 @@ export default function Services() {
                           }`}
                         >
                           {t(`services_page.calc_products.${key}`)}
-                        </motion.button>
+                        </m.button>
                       ))}
                     </div>
                   </div>
@@ -522,7 +522,7 @@ export default function Services() {
                     </span>
                   </div>
 
-                  <motion.div
+                  <m.div
                     key={`${volume}-${product}`}
                     initial={{ opacity: 0, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -540,14 +540,14 @@ export default function Services() {
                     <span className="text-xs text-gold-400/40 font-black uppercase tracking-widest">
                       {t('services_page.calc_below_spot', { pct: savingsPct })}
                     </span>
-                  </motion.div>
+                  </m.div>
 
                   <p className="text-[0.6875rem] text-white/40 font-mono text-center leading-relaxed pt-2">
                     {t('services_page.calc_disclaimer')}
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -557,7 +557,7 @@ export default function Services() {
         <section aria-label="How Trilogy Trading works" className="section-lazy py-32 px-6 bg-navy-900 border-t border-white/[0.04]">
           <div className="max-w-4xl mx-auto">
 
-            <motion.div {...fadeUp(0)} className="text-center mb-24">
+            <m.div {...fadeUp(0)} className="text-center mb-24">
               <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-4">{t('services_page.process_eyebrow')}</span>
               <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">
                 {t('services_page.process_heading')}
@@ -565,7 +565,7 @@ export default function Services() {
               <p className="text-white/50 text-sm max-w-md mx-auto font-light leading-relaxed">
                 {t('services_page.process_desc')}
               </p>
-            </motion.div>
+            </m.div>
 
             <div className="space-y-0">
               {PROCESS_STEPS.map((step, i) => (
@@ -583,7 +583,7 @@ export default function Services() {
             style={{ background: 'radial-gradient(ellipse at 50% 100%, var(--gold-05) 0%, transparent 60%)' }}
           />
 
-          <motion.div {...fadeUp(0)} className="max-w-4xl mx-auto">
+          <m.div {...fadeUp(0)} className="max-w-4xl mx-auto">
             <div
               className="relative rounded-[2.5rem] overflow-hidden p-14 md:p-20 text-center"
               style={{
@@ -636,7 +636,7 @@ export default function Services() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </section>
 
       </div>

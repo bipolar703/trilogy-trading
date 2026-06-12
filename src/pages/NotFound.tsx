@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Home, Package } from 'lucide-react';
 import SEO from '@/components/SEO';
@@ -12,23 +12,23 @@ const NotFound: React.FC = () => {
     <PageTransition>
     <div className="min-h-screen bg-navy-950 flex items-center justify-center px-6">
       <SEO title="Page Not Found" path="/404" />
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="text-center max-w-2xl mx-auto"
       >
         {/* Large 404 */}
-        <motion.h1
+        <m.h1
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="text-[10rem] md:text-[14rem] font-bold leading-none text-gold-400 select-none"
         >
           404
-        </motion.h1>
+        </m.h1>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
@@ -40,9 +40,9 @@ const NotFound: React.FC = () => {
           <p className="text-white/50 text-lg font-light leading-relaxed max-w-md mx-auto">
             {t('not_found.subtitle')}
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5 }}
@@ -62,8 +62,8 @@ const NotFound: React.FC = () => {
             <Package size={16} />
             {t('nav.products')}
           </Link>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </div>
     </PageTransition>
   );

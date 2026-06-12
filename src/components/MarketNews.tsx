@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { TrendingUp, Minus, Clock, ChevronRight, Newspaper } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -133,10 +133,10 @@ export default function MarketNews() {
         </div>
 
         {/* News grid */}
-        <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <m.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((item, idx) => (
-              <motion.article
+              <m.article
                 key={item.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -181,10 +181,10 @@ export default function MarketNews() {
                   </div>
                   <ChevronRight size={14} className="text-white/25 group-hover:text-gold-500 group-hover:translate-x-1 transition-[color,transform]" />
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </m.div>
 
         {/* Bottom CTA */}
         <div className="text-center mt-16">

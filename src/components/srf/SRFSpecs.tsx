@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Flame, BarChart2, Droplets, FlameKindling, Beaker, Wind } from 'lucide-react'
 import { fadeUp } from './srfUtils'
 
@@ -27,16 +27,16 @@ export default function SRFSpecs() {
       ════════════════════════════════════════════════ */}
       <section aria-label="SRF technical specifications" className="border-t border-white/[0.04] py-24 bg-[#070f1e]/60">
         <div className="max-w-5xl mx-auto px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-14">
+          <m.div {...fadeUp(0)} className="text-center mb-14">
             <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Certified Data</span>
             <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight">
               Technical Specifications
             </h2>
             <p className="text-white/55 text-sm mt-3 font-light">Certified laboratory results per UKAS / ISO 17025</p>
-          </motion.div>
+          </m.div>
 
           {/* Table */}
-          <motion.div
+          <m.div
             {...fadeUp(0.1)}
             className="rounded-[1.75rem] overflow-hidden border border-white/[0.07] bg-navy-800/80 shadow-[0_24px_80px_rgba(0,0,0,0.5)]"
           >
@@ -51,7 +51,7 @@ export default function SRFSpecs() {
             {SPECS.map(({ ar, en, value, unit, icon: Icon, highlight, barMax, coalCompare }, i) => {
               const barPct = Math.min((parseFloat(value) / barMax) * 100, 100)
               return (
-                <motion.div
+                <m.div
                   key={en}
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -89,7 +89,7 @@ export default function SRFSpecs() {
                   {/* Visual bar column */}
                   <div className="flex flex-col gap-1">
                     <div className="relative h-2 rounded-full bg-emerald-500/20 overflow-hidden w-full max-w-[120px]">
-                      <motion.div
+                      <m.div
                         className="absolute inset-y-0 left-0 bg-emerald-500 rounded-full"
                         initial={{ width: '0%' }}
                         whileInView={{ width: `${barPct}%` }}
@@ -101,10 +101,10 @@ export default function SRFSpecs() {
                       <span className="text-[0.6875rem] font-mono text-white/50 whitespace-nowrap">{coalCompare}</span>
                     )}
                   </div>
-                </motion.div>
+                </m.div>
               )
             })}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -112,14 +112,14 @@ export default function SRFSpecs() {
           SRF vs COAL COMPARISON PANEL
       ════════════════════════════════════════════════ */}
       <section aria-label="SRF versus coal comparison" className="py-20 max-w-5xl mx-auto px-6">
-        <motion.div {...fadeUp(0)} className="text-center mb-10">
+        <m.div {...fadeUp(0)} className="text-center mb-10">
           <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Comparative Analysis</span>
           <h2 className="text-3xl md:text-4xl font-black text-white/80 tracking-tight">
             SRF/RDF vs Coal
           </h2>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           {...fadeUp(0.1)}
           className="rounded-[1.75rem] overflow-hidden border border-white/[0.07] bg-[#080f1d]/90 shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
         >
@@ -144,7 +144,7 @@ export default function SRFSpecs() {
 
           {/* Comparison rows */}
           {COMPARISON_ROWS.map(({ label, srf, coal, srfGood }, i) => (
-            <motion.div
+            <m.div
               key={label}
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -162,9 +162,9 @@ export default function SRFSpecs() {
               <div className="px-6 py-4 flex items-center">
                 <span className="text-base font-black font-mono text-amber-600/60">{coal}</span>
               </div>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
       </section>
     </>
   )

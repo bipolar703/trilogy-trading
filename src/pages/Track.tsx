@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Search, Package, Ship, Truck, CheckCircle2, Clock, MapPin, ArrowRight, FileText, Loader2, X, MessageCircle, Mail } from 'lucide-react'
 import { doc, getDoc } from 'firebase/firestore'
@@ -113,16 +113,16 @@ export default function Track() {
 
             {/* Loading */}
             {loading && (
-              <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              <m.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                 className="text-center py-20 space-y-4">
                 <Loader2 size={40} className="mx-auto text-gold-500 animate-spin" />
                 <p className="text-white/55 text-sm font-light uppercase tracking-widest">{t('track.loading')}</p>
-              </motion.div>
+              </m.div>
             )}
 
             {/* Firebase error */}
             {error && !loading && (
-              <motion.div key="error" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              <m.div key="error" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="text-center py-20">
                 <Package size={48} className="mx-auto text-red-500/40 mb-6" />
                 <h3 className="text-xl font-bold text-white mb-2">{t('track.error_title')}</h3>
@@ -130,12 +130,12 @@ export default function Track() {
                 <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gold-500 text-black font-black text-[0.6875rem] uppercase tracking-widest hover:bg-gold-400 transition-colors">
                   {t('track.contact_cta')} <ArrowRight size={14} />
                 </Link>
-              </motion.div>
+              </m.div>
             )}
 
             {/* Not found */}
             {notFound && !result && !loading && (
-              <motion.div key="notfound" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              <m.div key="notfound" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="text-center py-20">
                 <Package size={48} className="mx-auto text-white/25 mb-6" />
                 <h3 className="text-xl font-bold text-white mb-2">{t('track.not_found_title')}</h3>
@@ -144,12 +144,12 @@ export default function Track() {
                 <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gold-500 text-black font-black text-[0.6875rem] uppercase tracking-widest hover:bg-gold-400 transition-colors">
                   {t('track.contact_cta')} <ArrowRight size={14} />
                 </Link>
-              </motion.div>
+              </m.div>
             )}
 
             {/* Result */}
             {result && !loading && (
-              <motion.div key={result.ref} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-8">
+              <m.div key={result.ref} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-8">
 
                 {/* Live Visualization */}
                 <div className="relative p-8 rounded-[2.5rem] bg-navy-850/80 border border-gold-500/10 overflow-hidden group/viz shadow-2xl">
@@ -168,13 +168,13 @@ export default function Track() {
                     {/* Animated path */}
                     <div className="flex-1 w-full relative py-8">
                       <div className="h-px w-full bg-gradient-to-r from-white/5 via-white/20 to-white/5 relative">
-                        <motion.div
+                        <m.div
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
                           transition={{ duration: 2, ease: 'easeInOut' }}
                           className="absolute inset-0 origin-left bg-gold-500 shadow-[0_0_15px_var(--gold-40)]"
                         />
-                        <motion.div
+                        <m.div
                           animate={{ left: ['0%', '70%'], y: [0, -2, 0, 2, 0] }}
                           transition={{ left: { duration: 15, repeat: Infinity, ease: 'linear' }, y: { duration: 2, repeat: Infinity, ease: 'easeInOut' } }}
                           className="absolute top-0 -translate-y-1/2 -translate-x-1/2 z-20"
@@ -185,7 +185,7 @@ export default function Track() {
                               {result.transportMode === 'sea' ? <Ship size={24} /> : <Truck size={24} />}
                             </div>
                           </div>
-                        </motion.div>
+                        </m.div>
                         {/* GPS coordinates — dynamic or subdued unavailable label */}
                         <div className="absolute -top-6 left-0 text-[0.6875rem] font-mono text-white/40 uppercase tracking-widest">
                           {result.lat != null ? `Lat: ${result.lat.toFixed(4)}° N` : ''}
@@ -259,7 +259,7 @@ export default function Track() {
                     <div className="absolute left-5 top-0 bottom-0 w-px bg-white/[0.05]" />
                     <div className="space-y-8">
                       {result.stages.map((stage, i) => (
-                        <motion.div key={i} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.07 }} className="flex gap-6 relative">
+                        <m.div key={i} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.07 }} className="flex gap-6 relative">
                           <div className={`relative z-10 w-10 h-10 shrink-0 rounded-full border-2 flex items-center justify-center ${stage.done ? 'border-gold-500 bg-gold-500/10' : 'border-white/10 bg-navy-850'}`}>
                             {stage.done ? <CheckCircle2 size={16} className="text-gold-500" /> : <Clock size={16} className="text-white/50" />}
                           </div>
@@ -270,7 +270,7 @@ export default function Track() {
                             </div>
                             <p className={`text-sm font-light leading-relaxed ${stage.done ? 'text-white/50' : 'text-white/50'}`}>{stage.detail}</p>
                           </div>
-                        </motion.div>
+                        </m.div>
                       ))}
                     </div>
                   </div>
@@ -289,16 +289,16 @@ export default function Track() {
                   </button>
                 </div>
 
-              </motion.div>
+              </m.div>
             )}
 
             {/* Empty state */}
             {!result && !notFound && !loading && !error && (
-              <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              <m.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                 className="text-center py-20 space-y-4">
                 <Ship size={56} className="mx-auto text-white/[0.04]" />
                 <p className="text-white/50 text-sm font-light">{t('track.empty_hint')}</p>
-              </motion.div>
+              </m.div>
             )}
 
           </AnimatePresence>
@@ -307,7 +307,7 @@ export default function Track() {
         {/* Document Request Modal */}
         <AnimatePresence>
           {docModalOpen && result && (
-            <motion.div
+            <m.div
               key="doc-modal-overlay"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -316,7 +316,7 @@ export default function Track() {
               style={{ background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(8px)' }}
               onClick={() => setDocModalOpen(false)}
             >
-              <motion.div
+              <m.div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="track-modal-title"
@@ -377,8 +377,8 @@ export default function Track() {
                     <ArrowRight size={14} className="ml-auto text-gold-400/40 group-hover:text-gold-400 transition-colors" />
                   </a>
                 </div>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

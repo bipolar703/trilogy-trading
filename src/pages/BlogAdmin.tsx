@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { auth } from '@/lib/firebase'
 import { Helmet } from 'react-helmet-async'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import {
   ArrowRight, CheckCircle2, Sparkles, Trash2,
   LogOut, Eye, EyeOff, Star, RotateCcw, ExternalLink,
@@ -300,7 +300,7 @@ export default function BlogAdmin() {
                 </button>
                 <AnimatePresence>
                   {showAudience && (
-                    <motion.div
+                    <m.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -314,7 +314,7 @@ export default function BlogAdmin() {
                         disabled={isBusy}
                         className="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-white/10 text-white/80 text-sm focus:outline-none focus:border-gold-400/50 transition-colors disabled:opacity-50"
                       />
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -405,7 +405,7 @@ export default function BlogAdmin() {
 
                   {/* Empty */}
                   {!preview && status !== 'generating' && (
-                    <motion.div
+                    <m.div
                       key="empty"
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                       className="flex flex-col items-center justify-center text-center py-20 px-8"
@@ -414,12 +414,12 @@ export default function BlogAdmin() {
                         <FileText size={18} className="text-white/20" />
                       </div>
                       <p className="text-white/30 text-sm font-light">Configure your article above, then click Generate.</p>
-                    </motion.div>
+                    </m.div>
                   )}
 
                   {/* Generating */}
                   {status === 'generating' && (
-                    <motion.div
+                    <m.div
                       key="generating"
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                       className="flex flex-col items-center justify-center text-center py-20 px-8"
@@ -427,12 +427,12 @@ export default function BlogAdmin() {
                       <div className="w-10 h-10 border-2 border-gold-500/20 border-t-gold-500 rounded-full animate-spin mb-5" />
                       <p className="text-white/60 text-sm mb-1">Drafting your article…</p>
                       <p className="text-white/30 text-xs">Usually 8–20 seconds.</p>
-                    </motion.div>
+                    </m.div>
                   )}
 
                   {/* Saved */}
                   {status === 'saved' && savedSlug && (
-                    <motion.div
+                    <m.div
                       key="saved"
                       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="text-center py-14 px-8"
@@ -462,12 +462,12 @@ export default function BlogAdmin() {
                           New article
                         </button>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
 
                   {/* Preview */}
                   {preview && (status === 'previewing' || status === 'saving' || status === 'error') && (
-                    <motion.div
+                    <m.div
                       key="preview"
                       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="p-7"
@@ -552,7 +552,7 @@ export default function BlogAdmin() {
 
                       <AnimatePresence>
                         {showFullBody && (
-                          <motion.div
+                          <m.div
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
@@ -563,7 +563,7 @@ export default function BlogAdmin() {
                               className="rounded-xl border border-white/[0.06] bg-black/30 px-6 py-5 prose prose-sm prose-invert prose-headings:text-white/90 prose-p:text-white/60 prose-strong:text-white/80 prose-li:text-white/60 max-w-none max-h-96 overflow-y-auto"
                               dangerouslySetInnerHTML={{ __html: preview.body }}
                             />
-                          </motion.div>
+                          </m.div>
                         )}
                       </AnimatePresence>
 
@@ -612,7 +612,7 @@ export default function BlogAdmin() {
                           Discard
                         </button>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
 
                 </AnimatePresence>
