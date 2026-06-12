@@ -16,10 +16,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import { TouchDeviceProvider } from '@/contexts/TouchDeviceContext'
 import App from './App'
 import './styles/globals.css'
-// Defer i18n initialization: load the 58 kB i18n chunk after React boots so it
-// never blocks the first paint. react-i18next re-renders automatically when
-// translations become available; fallbackLng:'en' prevents blank text meanwhile.
-import('./i18n')
+import './i18n' // i18n initialization
 
 // Developer easter egg
 console.log(
