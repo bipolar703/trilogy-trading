@@ -52,6 +52,10 @@ export default function App() {
   // widget mounts with the panel already open, saving Gemini from the critical path.
   const [tradeDeskMounted, setTradeDeskMounted] = useState(false)
   const [tradeDeskDismissed, setTradeDeskDismissed] = useState(false)
+  // AI Trade Desk (chat + voice) needs a server-side /api/gemini* backend.
+  // On static-only hosts it is disabled to avoid dead same-origin calls.
+  // Enabled in dev (local key) and in prod only when VITE_AI_CHAT_ENABLED=true.
+  const aiChatEnabled = import.meta.env.DEV || import.meta.env.VITE_AI_CHAT_ENABLED === 'true'
 
   useEffect(() => {
     document.documentElement.lang = i18n.language
@@ -133,7 +137,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
-      {tradeDeskMounted ? (
+      {aiChatEnabled && (tradeDeskMounted ? (
         <Suspense fallback={null}>
           <TradeDeskWidget defaultOpen />
         </Suspense>
@@ -165,7 +169,7 @@ export default function App() {
             <X size={12} />
           </button>
         </div>
-      )}
+      ))}
       <Suspense fallback={null}><CookieBanner /></Suspense>
       <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
     </div>

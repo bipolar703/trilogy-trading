@@ -139,9 +139,13 @@ async function main(): Promise<void> {
     console.warn('[prerender] Firebase env vars missing — /blog will prerender without posts')
   }
 
-  const isWindows = process.platform === 'win32'
-  const previewCmd = isWindows ? 'npx.cmd' : 'npx'
-  const server = spawn(previewCmd, ['vite', 'preview', '--port', String(PORT)], {
+  // Spawn vite's JS entry with the current Node binary (process.execPath) rather
+  // than `npx`. On Windows, Node 18.20.2+/20.12.2+ refuses to spawn `.cmd` shims
+  // (like npx.cmd) without `shell: true` (EINVAL), and using a shell wrapper
+  // orphans the child vite process on kill(). Invoking node → vite.js directly
+  // avoids both: no .cmd, no shell, and kill() terminates the process cleanly.
+  const viteBin = path.resolve(process.cwd(), 'node_modules', 'vite', 'bin', 'vite.js')
+  const server = spawn(process.execPath, [viteBin, 'preview', '--port', String(PORT)], {
     stdio: 'pipe',
     shell: false,
   })
