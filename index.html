@@ -51,14 +51,13 @@
     <!-- Google Tag Manager (deferred — does not block parsing) -->
     <script>window.dataLayer=window.dataLayer||[];</script>
     <!-- Google Fonts: Bodoni Moda + Source Sans 3 + Noto Sans Arabic + Cairo (Arabic/RTL) -->
-    <!-- Preload LCP hero + second slide. fetchpriority=high ensures browser starts fetching
-         during HTML parse before React boots — eliminates resource-load-delay subpart. -->
+    <!-- Preload ONLY the LCP hero (slide 0 = ship-side). fetchpriority=high makes the
+         browser fetch it during HTML parse before React boots — eliminates the
+         resource-load-delay subpart. The second slide (port.webp) is intentionally NOT
+         preloaded: on throttled mobile it stole ~210 KB of bandwidth from the LCP image,
+         delaying LCP. It loads on demand when the carousel advances, seconds later. -->
     <link rel="preload" as="image" href="/hero/ship-side.webp"
       imagesrcset="/hero/ship-side-768.webp 768w, /hero/ship-side-1200.webp 1200w, /hero/ship-side.webp 1920w"
-      imagesizes="(max-width: 768px) 768px, (max-width: 1200px) 1200px, 1920px"
-      fetchpriority="high" type="image/webp" />
-    <link rel="preload" as="image" href="/hero/port.webp"
-      imagesrcset="/hero/port-768.webp 768w, /hero/port-1200.webp 1200w, /hero/port.webp 1920w"
       imagesizes="(max-width: 768px) 768px, (max-width: 1200px) 1200px, 1920px"
       fetchpriority="high" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

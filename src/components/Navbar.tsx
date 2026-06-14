@@ -53,10 +53,34 @@ export default function Navbar() {
 
   useEffect(() => { setOpen(false) }, [pathname])
 
-  // Mount LiveTicker 3.5s after page load — keeps Firebase off the LCP critical path.
+  // Mount LiveTicker only after the page has fully loaded AND the main thread is idle.
+  // The ticker's market-data fetch pulls in Firebase + reCAPTCHA (~515 KB). A fixed 3.5s
+  // timer landed that download in the middle of the LCP window on throttled mobile
+  // (LCP ~14 s on Slow 4G). Gating on `load` means the download starts only after the
+  // hero image has painted, so it never competes for bandwidth with LCP. On fast
+  // connections `load` fires in ~1 s, so desktop/wifi users still see prices promptly.
   useEffect(() => {
-    const t = setTimeout(() => setTickerMounted(true), 3500)
-    return () => clearTimeout(t)
+    let cancelled = false
+    let idleId: number | undefined
+    const ric = (window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    })
+    const mount = () => { if (!cancelled) setTickerMounted(true) }
+    const schedule = () => {
+      if (ric.requestIdleCallback) idleId = ric.requestIdleCallback(mount, { timeout: 4000 })
+      else idleId = window.setTimeout(mount, 2000)
+    }
+    if (document.readyState === 'complete') schedule()
+    else window.addEventListener('load', schedule, { once: true })
+    return () => {
+      cancelled = true
+      window.removeEventListener('load', schedule)
+      if (idleId !== undefined) {
+        if (ric.cancelIdleCallback) ric.cancelIdleCallback(idleId)
+        else window.clearTimeout(idleId)
+      }
+    }
   }, [])
 
   useEffect(() => {
@@ -131,7 +155,7 @@ export default function Navbar() {
                         } ${
                           isActive
                             ? 'text-gold-400'
-                            : 'text-white/40 hover:text-white/80'
+                            : 'text-white/60 hover:text-white/90'
                         }`}
                       >
                         {t(NAV_KEYS[link.href] ?? link.href, link.label)}
@@ -244,7 +268,7 @@ export default function Navbar() {
                         } ${
                           isActive
                             ? 'text-gold-400'
-                            : 'text-white/40 hover:text-white/80'
+                            : 'text-white/60 hover:text-white/90'
                         }`}
                       >
                         {t(NAV_KEYS[link.href] ?? link.href, link.label)}
