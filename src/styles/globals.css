@@ -6,11 +6,18 @@
 
 /* ─── Design Tokens ─────────────────────────────────────── */
 :root {
+  /* Mirror of the Tailwind `navy` scale (tailwind.config.js) so that
+     var(--color-navy-N) and the `bg-navy-N` utility resolve to the SAME color.
+     Keep these two sources in sync when either changes. */
   --color-navy-950: #050d1a;
-  --color-navy-900: #0f172a;
-  --color-navy-800: #111827;
+  --color-navy-900: #060b14;
+  --color-navy-850: #05070a;
+  --color-navy-800: #0a1222;
+  --color-navy-750: #111827;
   --color-navy-700: #1f2937;
   --color-navy-600: #374151;
+  /* Deepest navy — edge fades / hero vignettes. No Tailwind scale equivalent. */
+  --color-navy-deep: #04080f;
 
   --color-gold-200: #f2ea79;
   --color-gold-400: #d4af37;
@@ -71,6 +78,9 @@
   --color-violet-400:  #a78bfa;
   --color-pink-400:    #f472b6;
   --color-orange-400:  #fb923c;
+
+  /* Live-status emerald glow — used by the pulsing "online" dots */
+  --emerald-glow: rgba(52, 211, 153, 0.8);
 }
 
 

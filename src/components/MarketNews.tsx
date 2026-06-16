@@ -123,7 +123,7 @@ export default function MarketNews() {
                 className={`px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest transition ${
                   activeCategory === cat
                     ? 'bg-gold-500 text-black'
-                    : 'bg-white/[0.03] border border-white/10 text-white/40 hover:text-white/70 hover:border-white/20'
+                    : 'bg-white/[0.03] border border-white/10 text-white/55 hover:text-white/70 hover:border-white/20'
                 }`}
               >
                 {cat}
@@ -146,16 +146,16 @@ export default function MarketNews() {
               >
                 {/* Top row */}
                 <div className="flex items-center justify-between mb-5">
-                  <span className={`px-2.5 py-1 rounded-full text-[0.6875rem] font-black uppercase tracking-widest border ${CATEGORY_COLORS[item.category] || 'text-white/40 bg-white/5 border-white/10'}`}>
+                  <span className={`px-2.5 py-1 rounded-full text-[0.6875rem] font-black uppercase tracking-widest border ${CATEGORY_COLORS[item.category] || 'text-white/55 bg-white/5 border-white/10'}`}>
                     {item.category}
                   </span>
                   <div className="flex items-center gap-1.5">
                     {item.trend === 'up' ? (
                       <TrendingUp size={12} className="text-emerald-400" />
                     ) : (
-                      <Minus size={12} className="text-white/40" />
+                      <Minus size={12} className="text-white/55" />
                     )}
-                    <span className={`text-[0.6875rem] font-black uppercase tracking-widest ${item.trend === 'up' ? 'text-emerald-400' : 'text-white/40'}`}>
+                    <span className={`text-[0.6875rem] font-black uppercase tracking-widest ${item.trend === 'up' ? 'text-emerald-400' : 'text-white/55'}`}>
                       {item.tag}
                     </span>
                   </div>
@@ -167,7 +167,7 @@ export default function MarketNews() {
                 </h3>
 
                 {/* Summary */}
-                <p className="text-white/45 text-sm font-light leading-relaxed mb-6 line-clamp-3">
+                <p className="text-white/60 text-sm font-light leading-relaxed mb-6 line-clamp-3">
                   {item.summary}
                 </p>
 

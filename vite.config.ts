@@ -121,7 +121,15 @@ export default defineConfig({
           if (['react', 'react-dom', 'react-router-dom'].some(p => id.includes(`/node_modules/${p}/`)))
             return 'react-vendor'
           // Firebase — now fully deferred (no static imports in critical path),
-          // so this chunk won't be fetched until the first Firebase call.
+          // so these chunks won't be fetched until the first Firebase call.
+          // Auth and App Check are split out of the firestore-heavy core chunk:
+          //   • auth is lazily imported (getAuthInstance) and only used by
+          //     /login + /blog/admin, so /track et al. no longer ship it.
+          //   • app-check is its own chunk so it can be cached independently.
+          if (id.includes('@firebase/auth') || id.includes('firebase/auth'))
+            return 'firebase-auth'
+          if (id.includes('@firebase/app-check') || id.includes('firebase/app-check'))
+            return 'firebase-appcheck'
           if (id.includes('/node_modules/firebase/') || id.includes('/node_modules/@firebase/'))
             return 'firebase'
           if (id.includes('/node_modules/@google/genai'))

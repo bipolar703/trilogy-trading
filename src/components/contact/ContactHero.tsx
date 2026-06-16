@@ -10,7 +10,7 @@ export default function ContactHero() {
       style={{
         background: `
           radial-gradient(ellipse 80% 50% at 50% -10%, var(--gold-06) 0%, transparent 60%),
-          #04080f
+          var(--color-navy-deep)
         `,
       }}
     >
@@ -49,7 +49,7 @@ export default function ContactHero() {
               className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.07]"
             >
               <span className="text-gold-400/70">{chip.icon}</span>
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/40">{chip.label}</span>
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55">{chip.label}</span>
             </div>
           ))}
         </div>

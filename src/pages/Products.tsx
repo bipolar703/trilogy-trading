@@ -83,7 +83,7 @@ export default function Products() {
               <div key={copy} className="flex items-center gap-10 shrink-0 px-10" aria-hidden={copy === 1}>
                 {TICKER_ITEMS.map(({ label, price, chg, up }) => (
                   <div key={label} className="flex items-center gap-2">
-                    <span className="text-[0.6rem] font-mono text-white/40 uppercase tracking-[0.15em]">{label}</span>
+                    <span className="text-[0.6rem] font-mono text-white/55 uppercase tracking-[0.15em]">{label}</span>
                     <span className="text-[0.6875rem] font-mono font-bold text-gold-400/90">{price}</span>
                     <span className={`text-[0.6rem] font-mono font-bold ${up ? 'text-emerald-500/80' : 'text-red-500/80'}`}>{chg}</span>
                   </div>
@@ -131,7 +131,7 @@ export default function Products() {
                   <span className="w-1.5 h-1.5 rounded-full bg-gold-400/80" />
                   <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">{t('products_page.portfolio_badge')}</span>
                   <div className="w-px h-3 bg-white/10" />
-                  <span className="text-[0.6875rem] font-mono text-white/35 tracking-widest">Q2 · 2026</span>
+                  <span className="text-[0.6875rem] font-mono text-white/55 tracking-widest">Q2 · 2026</span>
                 </m.div>
 
                 {/* Headline */}
@@ -201,7 +201,7 @@ export default function Products() {
                         <TabsTrigger
                           key={String(id)}
                           value={id ?? 'all'}
-                          className="relative rounded-xl px-5 py-3 text-xs font-black uppercase tracking-[0.25em] text-white/35 transition duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-400/90 data-[state=active]:to-gold-500 data-[state=active]:text-black data-[state=active]:shadow-[0_4px_20px_var(--gold-25)] hover:text-white/70 border-0"
+                          className="relative rounded-xl px-5 py-3 text-xs font-black uppercase tracking-[0.25em] text-white/55 transition duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-400/90 data-[state=active]:to-gold-500 data-[state=active]:text-black data-[state=active]:shadow-[0_4px_20px_var(--gold-25)] hover:text-white/70 border-0"
                         >
                           {t(labelKey)}
                           <span className={`ml-2 px-1.5 py-0.5 rounded-md text-[0.6875rem] font-mono font-black ${(id ?? 'all') === (activeSector ?? 'all') ? 'bg-black/15 text-black/60' : 'bg-white/5 text-white/50'}`}>
@@ -287,7 +287,7 @@ export default function Products() {
               >
                 <div className="flex items-center justify-between">
                   <Icon size={14} className="text-gold-400/50 group-hover:text-gold-400/80 transition-colors" />
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/40 group-hover:text-white/55 transition-colors">{label}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55 group-hover:text-white/55 transition-colors">{label}</span>
                 </div>
                 <div>
                   <span className="text-2xl font-black font-mono text-white/80 group-hover:text-gold-400 transition-colors duration-500 leading-none tracking-tight">{value}</span>
@@ -368,9 +368,9 @@ export default function Products() {
               >
                 <div className="relative z-10">
                   <div className="w-20 h-20 rounded-[1.5rem] border border-white/[0.06] bg-white/[0.02] flex items-center justify-center mx-auto mb-8 shadow-inner">
-                    <Search size={28} className="text-white/40" />
+                    <Search size={28} className="text-white/55" />
                   </div>
-                  <h3 className="text-2xl font-black text-white/40 mb-3 tracking-tighter uppercase font-display">{t('products_page.empty_title')}</h3>
+                  <h3 className="text-2xl font-black text-white/55 mb-3 tracking-tighter uppercase font-display">{t('products_page.empty_title')}</h3>
                   <p className="text-base text-white/50 max-w-sm mx-auto font-light leading-relaxed mb-12 italic font-serif">
                     {t('products_page.empty_desc')}
                   </p>
@@ -405,7 +405,7 @@ export default function Products() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <span className="block text-[0.65rem] font-mono font-bold uppercase tracking-[0.55em] text-gold-400/60 mb-3">{t('products_page.trade_infrastructure')}</span>
+              <span className="block text-[0.65rem] font-mono font-bold uppercase tracking-[0.55em] text-gold-400/70 mb-3">{t('products_page.trade_infrastructure')}</span>
               <h3 className="text-3xl font-bold text-white/90 uppercase tracking-[0.08em] font-display">
                 {t('products_page.institutional_standards')}
               </h3>
@@ -433,7 +433,7 @@ export default function Products() {
 
                   {/* Ordinal + icon row */}
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-[0.65rem] font-mono font-bold tracking-[0.2em] text-gold-400/50 group-hover:text-gold-400 transition-colors duration-300 tabular-nums">
+                    <span className="text-[0.65rem] font-mono font-bold tracking-[0.2em] text-gold-400/70 group-hover:text-gold-400 transition-colors duration-300 tabular-nums">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <Icon size={15} className="text-white/[0.18] group-hover:text-gold-400/60 transition-colors duration-300" />
@@ -443,7 +443,7 @@ export default function Products() {
                   <div className="h-px bg-white/[0.07] mb-6" />
 
                   <h4 className="text-[0.65rem] font-black uppercase tracking-[0.32em] text-white/75 group-hover:text-white/95 transition-colors duration-300 mb-3 leading-snug">{title}</h4>
-                  <p className="text-[0.8125rem] text-white/40 group-hover:text-white/55 leading-relaxed font-light transition-colors duration-300">{desc}</p>
+                  <p className="text-[0.8125rem] text-white/55 group-hover:text-white/55 leading-relaxed font-light transition-colors duration-300">{desc}</p>
                 </m.div>
               ))}
             </div>
@@ -494,7 +494,7 @@ export default function Products() {
               </MagneticButton>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/35 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.3em] transition"
+                className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.3em] transition"
               >
                 {t('products_page.cta.our_services')}
               </Link>

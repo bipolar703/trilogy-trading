@@ -46,18 +46,21 @@ const LiveNumber = memo(function LiveNumber({ to, prefix = '', suffix = '' }: { 
 const ScanLine = memo(function ScanLine({ active }: { active: boolean }) {
   return (
     <div aria-hidden="true">
+    {/* Sweep via a y-transform on a full-height wrapper: a percentage translate
+        resolves against the wrapper's own (full-parent) height, so y:-1%→101%
+        walks the top-anchored line across the parent — compositor-only, unlike
+        animating `top` which forces layout every frame of the sweep. */}
     <AnimatePresence>
       {active && (
         <m.div
-          className="absolute left-0 right-0 pointer-events-none z-30"
-          style={{ height: 1 }}
-          initial={{ top: '-1%', opacity: 0 }}
-          animate={{ top: '101%', opacity: [0, 0.6, 0.6, 0] }}
+          className="absolute inset-0 pointer-events-none z-30"
+          initial={{ y: '-1%', opacity: 0 }}
+          animate={{ y: '101%', opacity: [0, 0.6, 0.6, 0] }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1.4, ease: 'linear', times: [0, 0.05, 0.95, 1], delay: 0.4 }}
         >
-          <div className="w-full h-px bg-gold-400/50" />
-          <div className="w-full h-8 -mt-4"
+          <div className="absolute left-0 right-0 top-0 w-full h-px bg-gold-400/50" />
+          <div className="absolute left-0 right-0 top-0 w-full h-8 -mt-4"
             style={{ background: 'linear-gradient(to bottom, var(--gold-08), transparent)' }} />
         </m.div>
       )}
@@ -275,7 +278,7 @@ export default function CinematicHero() {
         >
           <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
             <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
               <span className="w-1 h-1 rounded-full bg-gold-400/40" />
             </div>
             <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">
@@ -423,7 +426,7 @@ export default function CinematicHero() {
 
       {/* Bottom fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-        style={{ background: 'linear-gradient(to top, #04080f, transparent)' }} />
+        style={{ background: 'linear-gradient(to top, var(--color-navy-deep), transparent)' }} />
 
       {/* ── Unified bottom bar — credential stats + scroll cue ── */}
       <m.div

@@ -371,7 +371,7 @@ export default function Projects() {
                 <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/30">{t('projects_page.hero_sectors_label')}</p>
                 <div className="flex flex-wrap gap-2">
                   {heroSectors.map((s) => (
-                    <span key={s} className="px-3 py-1.5 rounded-lg bg-gold-400/[0.05] border border-gold-400/[0.12] text-[0.6875rem] font-black uppercase tracking-[0.2em] text-gold-400/55">
+                    <span key={s} className="px-3 py-1.5 rounded-lg bg-gold-400/[0.05] border border-gold-400/[0.12] text-[0.6875rem] font-black uppercase tracking-[0.2em] text-gold-400/70">
                       {s}
                     </span>
                   ))}
@@ -422,7 +422,7 @@ export default function Projects() {
                       <div className="w-7 h-7 rounded-lg bg-gold-400/[0.07] border border-gold-400/[0.16] flex items-center justify-center shrink-0">
                         <span className="text-[0.5625rem] font-black font-mono text-gold-400/75">{step.code}</span>
                       </div>
-                      <span className="text-xs font-light text-white/35">{step.label}</span>
+                      <span className="text-xs font-light text-white/55">{step.label}</span>
                     </div>
                   ))}
                 </div>
@@ -543,7 +543,7 @@ export default function Projects() {
               >
                 <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 100% 0%, var(--gold-04) 0%, transparent 60%)' }} />
                 <div className="p-8 border-b border-white/[0.05] flex items-center justify-between">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/60">{t('projects_page.chinese_ecosystem')}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70">{t('projects_page.chinese_ecosystem')}</span>
                   <span className="text-[0.6875rem] font-black font-mono text-white/20">CN · {chinesePartners.length} Types</span>
                 </div>
                 <ul className="p-8 space-y-3">
@@ -572,7 +572,7 @@ export default function Projects() {
                   {...fadeUp(0.1)}
                   className="px-6 py-4 rounded-xl border border-white/[0.05] bg-navy-900/50 flex items-center justify-between"
                 >
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/35">{t('projects_page.global_network')}</span>
+                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/55">{t('projects_page.global_network')}</span>
                   <span className="text-[0.6875rem] font-black font-mono text-white/20">GL · {GLOBAL_SPECIALISTS.length} Sectors</span>
                 </m.div>
                 {GLOBAL_SPECIALISTS.map((s, i) => (
@@ -649,7 +649,7 @@ export default function Projects() {
                     style={{ background: 'var(--color-navy-950)' }}
                   >
                     <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/70 mb-2">EPC+F</p>
-                    <p className="text-xs text-white/40 font-light leading-relaxed">{t('projects_page.epcf_comp_sub')}</p>
+                    <p className="text-xs text-white/55 font-light leading-relaxed">{t('projects_page.epcf_comp_sub')}</p>
                   </div>
                   <div
                     className="relative p-5 rounded-xl border border-gold-400/[0.14] overflow-hidden"
@@ -744,7 +744,7 @@ export default function Projects() {
                   {' '}{t('projects_page.why_heading_suffix', 'Advantage')}
                 </h2>
               </div>
-              <p className="text-white/45 text-sm font-light max-w-xs leading-relaxed">
+              <p className="text-white/60 text-sm font-light max-w-xs leading-relaxed">
                 {t('projects_page.why_subtitle')}
               </p>
             </m.div>
@@ -811,7 +811,7 @@ export default function Projects() {
                 style={{ background: 'linear-gradient(90deg, transparent, var(--gold-40), transparent)' }}
               />
 
-              <span className="relative z-10 text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/40 block mb-6">{t('projects_page.cta_eyebrow')}</span>
+              <span className="relative z-10 text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">{t('projects_page.cta_eyebrow')}</span>
 
               <h2
                 className="relative z-10 font-black text-white mb-6 tracking-tight"

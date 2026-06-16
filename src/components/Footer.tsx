@@ -107,7 +107,7 @@ export default function Footer() {
             </p>
             {/* Live status dot */}
             <div className="flex items-center gap-2 mt-4 rtl:flex-row-reverse">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_var(--emerald-glow)]" />
               <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-emerald-400/70 rtl:tracking-normal">{t('footer.trade_desk_online')}</span>
             </div>
           </div>
@@ -196,7 +196,7 @@ export default function Footer() {
                       to={`/products/${key}`}
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300 rtl:flex-row-reverse"
                     >
-                      <ChevronRight size={10} className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors rtl-flip flex-shrink-0" />
+                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors rtl-flip flex-shrink-0" />
                       {t(`products.${key}.title`, key)}
                     </Link>
                   </li>
@@ -218,7 +218,7 @@ export default function Footer() {
                       to="/services"
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300 rtl:flex-row-reverse"
                     >
-                      <ChevronRight size={10} className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors rtl-flip flex-shrink-0" />
+                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors rtl-flip flex-shrink-0" />
                       {t(`services.${key}.title`)}
                     </Link>
                   </li>
@@ -240,7 +240,7 @@ export default function Footer() {
                       to={link.href}
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300 rtl:flex-row-reverse"
                     >
-                      <ChevronRight size={10} className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors rtl-flip flex-shrink-0" />
+                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors rtl-flip flex-shrink-0" />
                       {t(NAV_KEYS[link.href] ?? link.href, link.label)}
                     </Link>
                   </li>
@@ -309,8 +309,8 @@ export default function Footer() {
           </p>
 
           {/* Center */}
-          <div className="flex items-center gap-3 text-[0.6875rem] font-black uppercase text-white/40 ltr-keep" dir="ltr">
-            <Globe2 size={10} className="text-white/40" />
+          <div className="flex items-center gap-3 text-[0.6875rem] font-black uppercase text-white/55 ltr-keep" dir="ltr">
+            <Globe2 size={10} className="text-white/45" />
             <span>{t('footer.indicative')}</span>
           </div>
 

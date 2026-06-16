@@ -221,7 +221,7 @@ export default function Navbar() {
                 >
                   <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                   {t('nav.cta')}
-                  <ArrowRight size={12} className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
+                  <ArrowRight size={12} aria-hidden="true" className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
               </MagneticButton>
             </div>
@@ -235,7 +235,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
             >
-              {open ? <X size={20} /> : <Menu size={20} />}
+              {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -320,7 +320,7 @@ export default function Navbar() {
                   >
                     <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                     {t('nav.cta')}
-                    <ArrowRight size={12} className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
+                    <ArrowRight size={12} aria-hidden="true" className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                 </li>
               </ul>

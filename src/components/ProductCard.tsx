@@ -8,6 +8,7 @@ import { Sprout, Beaker, Cog, HardHat, Zap, Droplets, Factory } from 'lucide-rea
 import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 import { PRODUCT_META } from '@/data/productData'
+import { responsiveImg, IMG_SIZES } from '@/utils/responsiveImage'
 
 const PREFERS_REDUCED_MOTION =
   typeof window !== 'undefined'
@@ -127,7 +128,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
         </div>
         <div className="flex items-center gap-4">
           <span className="text-[0.6875rem] font-mono text-white/55">
-            {idx + 1} <span className="text-white/40">/</span> {images.length}
+            {idx + 1} <span className="text-white/55">/</span> {images.length}
           </span>
           <button
             onClick={onClose}
@@ -154,6 +155,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
             <m.img
               key={idx}
               src={images[idx]}
+              {...responsiveImg(images[idx], IMG_SIZES.full)}
               alt={`${title} ${idx + 1}`}
               decoding="async"
               className="max-w-full max-h-full rounded-2xl object-contain shadow-[0_30px_80px_rgba(0,0,0,0.8)]"
@@ -186,7 +188,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
               i === idx ? 'border-gold-400 opacity-100 scale-105' : 'border-transparent opacity-40 hover:opacity-70'
             }`}
           >
-            <img src={src} alt={`${title} photo ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+            <img src={src} {...responsiveImg(src, IMG_SIZES.thumb)} alt={`${title} photo ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </button>
         ))}
       </div>
@@ -244,6 +246,7 @@ function PhotoCarousel({
         <m.img
           key={current}
           src={images[current]}
+          {...responsiveImg(images[current], IMG_SIZES.card)}
           alt={title}
           loading="lazy"
           decoding="async"
@@ -416,6 +419,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
           >
             <img
               src={photos[0]}
+              {...responsiveImg(photos[0], IMG_SIZES.card)}
               alt={title}
               loading="lazy"
               decoding="async"
@@ -503,7 +507,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
                   aria-label={`View ${title} photo ${i + 1}`}
                   className="relative flex-1 h-14 rounded-xl overflow-hidden border border-white/[0.06] hover:border-gold-400/40 transition duration-300 group/thumb"
                 >
-                  <img src={src} alt={`${title} photo ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-60 group-hover/thumb:brightness-90 transition duration-300" />
+                  <img src={src} {...responsiveImg(src, IMG_SIZES.thumb)} alt={`${title} photo ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-60 group-hover/thumb:brightness-90 transition duration-300" />
                   {i === 3 && photos.length > 4 && (
                     <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                       <span className="text-xs font-black text-white/80">+{photos.length - 4}</span>
@@ -523,14 +527,14 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
                 <MapPin size={9} className="text-white/50 shrink-0" />
                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50">Sourcing</span>
               </div>
-              <p className="text-xs font-mono text-white/45 truncate">{meta?.origin?.slice(0, 2).join(' · ')}</p>
+              <p className="text-xs font-mono text-white/60 truncate">{meta?.origin?.slice(0, 2).join(' · ')}</p>
             </div>
             <div>
               <div className="flex items-center gap-1.5 mb-1">
                 <Anchor size={9} className="text-white/50 shrink-0" />
                 <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50">Incoterms</span>
               </div>
-              <p className="text-xs font-mono text-white/45">{meta?.incoterms?.slice(0, 3).join(' · ')}</p>
+              <p className="text-xs font-mono text-white/60">{meta?.incoterms?.slice(0, 3).join(' · ')}</p>
             </div>
           </div>
 

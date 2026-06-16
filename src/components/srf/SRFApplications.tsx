@@ -46,7 +46,7 @@ export default function SRFApplications() {
               <h3 className="text-xl font-black text-white mb-3 group-hover:text-gold-400 transition-colors duration-300">
                 {title}
               </h3>
-              <p className="text-white/35 leading-relaxed text-sm font-light">{desc}</p>
+              <p className="text-white/55 leading-relaxed text-sm font-light">{desc}</p>
             </div>
           </m.div>
         ))}

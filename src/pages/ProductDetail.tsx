@@ -90,7 +90,7 @@ export default function ProductDetail() {
           <h1 className="text-4xl font-black uppercase tracking-tighter">
             {t('product_detail.offline.title', { defaultValue: 'Security Protocol: Offline' })}
           </h1>
-          <p className="text-white/40 text-sm leading-relaxed font-light">
+          <p className="text-white/55 text-sm leading-relaxed font-light">
             {t('product_detail.offline.desc', { defaultValue: 'The requested commodity channel is restricted or unavailable.' })}
           </p>
           <Link to="/products" className="inline-flex items-center gap-2 text-gold-500 font-black uppercase tracking-[0.3em] text-xs pt-4">

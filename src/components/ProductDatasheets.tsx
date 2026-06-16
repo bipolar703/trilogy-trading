@@ -77,7 +77,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                 <>Commercial <span className="text-gold-400 italic font-serif lowercase">Datasheets</span></>
               )}
             </h2>
-            <p className={`text-white/40 text-sm max-w-xl font-light leading-relaxed ${isAr ? 'mr-auto' : 'ml-0'}`}>
+            <p className={`text-white/55 text-sm max-w-xl font-light leading-relaxed ${isAr ? 'mr-auto' : 'ml-0'}`}>
               {t('common.datasheets.subtitle')}
             </p>
           </div>
@@ -91,7 +91,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                 className={`px-6 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition ${
                   lang === l 
                     ? 'bg-gold-500 text-black' 
-                    : 'text-white/40 hover:text-white hover:bg-white/5'
+                    : 'text-white/55 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {l.toUpperCase()}
@@ -279,8 +279,8 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                           <td className="p-6 text-sm font-bold text-white/70 group-hover:text-white">{row.parameter.en}</td>
                           {lang === 'all' && (
                             <>
-                              <td className="p-6 text-sm font-medium text-white/40 text-right font-arabic">{row.parameter.ar}</td>
-                              <td className="p-6 text-xs text-white/40 font-chinese">{row.parameter.zh}</td>
+                              <td className="p-6 text-sm font-medium text-white/55 text-right font-arabic">{row.parameter.ar}</td>
+                              <td className="p-6 text-xs text-white/55 font-chinese">{row.parameter.zh}</td>
                             </>
                           )}
                           <td className="p-6 text-sm font-mono font-bold text-gold-500 text-right">{row.value}</td>

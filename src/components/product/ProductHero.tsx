@@ -14,6 +14,7 @@ import {
 import TextReveal from '@/components/TextReveal';
 import { type ProductMeta } from '@/data/productData';
 import { PRODUCT_CATEGORIES } from '@/data/siteData';
+import { responsiveImg, IMG_SIZES } from '@/utils/responsiveImage';
 
 type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
@@ -77,7 +78,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
       >
         {/* Hero — spans 1 col × 2 rows (left third, full height) */}
         <button className="col-span-1 row-span-2 relative overflow-hidden rounded-2xl group" onClick={() => openLightbox(0)} aria-label={`View ${title} — image 1 of ${images.length}`}>
-          <img src={images[0]} alt={`${title} — image 1`} loading="lazy" className="w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
+          <img src={images[0]} {...responsiveImg(images[0], IMG_SIZES.gridTile)} alt={`${title} — image 1`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/50 backdrop-blur-md border border-white/10 rounded-lg px-2.5 py-1.5">
             <Images size={11} className="text-gold-400" />
@@ -93,7 +94,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
             onClick={() => openLightbox(i + 1)}
             aria-label={`View ${title} — image ${i + 2} of ${images.length}`}
           >
-            <img src={src} alt={`${title} — image ${i + 2}`} loading="lazy" className="w-full h-full object-cover brightness-65 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
+            <img src={src} {...responsiveImg(src, IMG_SIZES.gridTile)} alt={`${title} — image ${i + 2}`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-65 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
             {i === 3 && images.length > 5 && (
               <div className="absolute inset-0 bg-black/60 flex items-center justify-center rounded-2xl">
                 <span className="text-white font-black text-2xl">+{images.length - 5}</span>
@@ -138,6 +139,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
                 <m.img
                   key={lightbox}
                   src={images[lightbox]}
+                  {...responsiveImg(images[lightbox], IMG_SIZES.full)}
                   alt={`${title} — photo ${lightbox + 1} of ${images.length}`}
                   loading="lazy"
                   className="max-w-full max-h-full rounded-2xl object-contain shadow-[0_30px_80px_rgba(0,0,0,0.8)]"
@@ -147,17 +149,17 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
                   transition={{ duration: 0.2 }}
                 />
               </AnimatePresence>
-              <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition">
+              <button onClick={prev} aria-label="Previous photo" className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition">
                 <ChevronLeft size={20} />
               </button>
-              <button onClick={next} className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition">
+              <button onClick={next} aria-label="Next photo" className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition">
                 <ChevronRight size={20} />
               </button>
             </div>
             <div className="flex gap-2 justify-center px-6 py-4 shrink-0 overflow-x-auto">
               {images.map((src, i) => (
                 <button key={i} onClick={() => setLightbox(i)} className={`shrink-0 w-14 h-10 rounded-lg overflow-hidden border-2 transition ${i === lightbox ? 'border-gold-400 opacity-100' : 'border-transparent opacity-40 hover:opacity-70'}`}>
-                  <img src={src} alt={`${title} — thumbnail ${i + 1}`} loading="lazy" className="w-full h-full object-cover" />
+                  <img src={src} {...responsiveImg(src, IMG_SIZES.thumb)} alt={`${title} — thumbnail ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
@@ -207,7 +209,10 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
             <div className="relative w-full h-full">
               <img
                 src={meta.image}
+                {...responsiveImg(meta.image, IMG_SIZES.full)}
                 alt={title}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover saturate-[0.7] brightness-[0.35] contrast-[1.1]"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-[#05070a] via-transparent to-[#05070a]" />
@@ -260,7 +265,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                     </div>
 
                     <div className={`px-8 pt-8 pb-6 ${isAr ? 'text-right' : ''}`}>
-                       <p className={`text-[0.9375rem] text-white/45 font-light leading-relaxed font-body text-pretty ${isAr ? 'leading-loose' : ''}`}>
+                       <p className={`text-[0.9375rem] text-white/60 font-light leading-relaxed font-body text-pretty ${isAr ? 'leading-loose' : ''}`}>
                           {description}
                        </p>
                     </div>
@@ -308,14 +313,14 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
           <div className="max-w-[1400px] mx-auto">
             {/* Section identifier */}
             <div className={`flex items-baseline justify-between px-6 py-4 border-b border-white/[0.04] ${isAr ? 'flex-row-reverse' : ''}`}>
-              <span className="text-[0.6125rem] font-black uppercase tracking-[0.5em] text-gold-400/40">Product Overview</span>
+              <span className="text-[0.6125rem] font-black uppercase tracking-[0.5em] text-gold-400/70">Product Overview</span>
               <span className="text-[0.5875rem] font-mono text-white/15 uppercase tracking-widest hidden md:block">{productId?.toUpperCase()} / SPEC-SHEET</span>
             </div>
 
             {/* Two-column: description + spec rows */}
             <div className="grid lg:grid-cols-5 divide-y lg:divide-y-0 divide-white/[0.04]">
               <div className={`lg:col-span-2 px-6 py-10 ${isAr ? 'lg:border-l border-white/[0.04] lg:order-2' : 'lg:border-r border-white/[0.04]'}`}>
-                <p className={`text-white/45 text-[0.9375rem] leading-[1.75] max-w-[55ch] font-body ${isAr ? 'text-right' : ''}`} itemProp="description">
+                <p className={`text-white/60 text-[0.9375rem] leading-[1.75] max-w-[55ch] font-body ${isAr ? 'text-right' : ''}`} itemProp="description">
                   {description}
                 </p>
               </div>

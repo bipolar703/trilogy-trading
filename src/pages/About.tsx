@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import SEO from '@/components/SEO'
 import { useStructuredData } from '@/hooks/useStructuredData'
-import { m, useScroll, useTransform, useInView, useReducedMotion } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import PageTransition from '@/components/PageTransition'
 import {
   ArrowRight, ShieldCheck, Target, Globe, Zap, Users,
@@ -11,6 +11,8 @@ import { STATS } from '@/data/siteData'
 import MagneticButton from '@/components/MagneticButton'
 import { useTranslation } from 'react-i18next'
 import { useRef } from 'react'
+import ShowcaseFrame from '@/components/ShowcaseFrame'
+import OfficeTicker from '@/components/OfficeTicker'
 
 /* ─── Data ─────────────────────────────────────────────── */
 const MILESTONE_YEARS = ['2009', '2013', '2016', '2019', '2022', '2026']
@@ -87,85 +89,6 @@ const fadeUp = (delay = 0) => ({
   viewport: { once: true, margin: '-60px' },
   transition: { duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] as const },
 })
-
-/* ─── Showcase frame ────────────────────────────────────── */
-function ShowcaseFrame({
-  src, label, tag, delay = 0, className = '',
-}: { src: string; label: string; tag: string; delay?: number; className?: string }) {
-  return (
-    <m.div
-      {...fadeUp(delay)}
-      className={`relative overflow-hidden rounded-2xl border border-white/[0.06] group cursor-default ${className}`}
-    >
-      <img
-        src={src}
-        alt={label}
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-      />
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-navy-950/55 group-hover:bg-navy-950/35 transition-colors duration-500" />
-      {/* Scan lines */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.04]"
-        style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.5) 2px, rgba(0,0,0,0.5) 3px)' }} />
-      {/* Gold corner brackets */}
-      {[
-        'top-3 left-3 border-t border-l',
-        'top-3 right-3 border-t border-r',
-        'bottom-3 left-3 border-b border-l',
-        'bottom-3 right-3 border-b border-r',
-      ].map((cls, i) => (
-        <div key={i} aria-hidden="true" className={`absolute w-4 h-4 ${cls}`} style={{ borderColor: 'var(--gold-30)' }} />
-      ))}
-      {/* Label bar */}
-      <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-1 group-hover:translate-y-0 transition-transform duration-300 ease-out">
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 to-transparent pointer-events-none" />
-        <div className="relative z-10">
-          <p className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/60 mb-1">{tag}</p>
-          <p className="text-sm font-black text-white/85 tracking-tight leading-tight">{label}</p>
-        </div>
-      </div>
-    </m.div>
-  )
-}
-
-/* ─── Ticker ────────────────────────────────────────────── */
-const OFFICES = [
-  { city: 'AMMAN',   code: 'AMM', statusKey: 'online',   color: '#34d399' },
-  { city: 'DUBAI',   code: 'DXB', statusKey: 'online',   color: '#34d399' },
-  { city: 'CAIRO',   code: 'CAI', statusKey: 'active',   color: '#34d399' },
-  { city: 'RIYADH',  code: 'RUH', statusKey: 'syncing',  color: '#d4af37' },
-  { city: 'BAGHDAD', code: 'BGW', statusKey: 'online',   color: '#34d399' },
-]
-
-function OfficeTicker() {
-  const { t } = useTranslation()
-  const items = [...OFFICES, ...OFFICES, ...OFFICES]
-  const tickerRef = useRef<HTMLDivElement>(null)
-  const inView = useInView(tickerRef, { once: false })
-  const prefersReducedMotion = useReducedMotion()
-  return (
-    <div ref={tickerRef} className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
-      <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
-      <m.div
-        className="flex items-center gap-16 whitespace-nowrap px-8"
-        animate={(!prefersReducedMotion && inView) ? { x: ['0%', '-33.33%'] } : {}}
-        transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-      >
-        {items.map((o, i) => (
-          <div key={i} className="flex items-center gap-3">
-            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: o.color, boxShadow: `0 0 6px ${o.color}` }} />
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.35em] text-white/65">{o.city}</span>
-            <span className="text-[0.6875rem] font-mono" style={{ color: o.color, opacity: 0.6 }}>{t(`about.ticker_status_${o.statusKey}`)}</span>
-            <span className="text-[0.6875rem] font-mono text-white/60">{o.code}</span>
-          </div>
-        ))}
-      </m.div>
-    </div>
-  )
-}
 
 /* ─── Main ──────────────────────────────────────────────── */
 export default function About() {
@@ -425,7 +348,7 @@ export default function About() {
                   >
                     <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${EPCF_ACCENTS[i] ?? '212,175,55'},0.7)` }} />
                     <span className="text-sm font-black text-white/80 tracking-tight leading-snug">{s.label}</span>
-                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.18em] text-white/35">{s.sub}</span>
+                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.18em] text-white/55">{s.sub}</span>
                   </m.div>
                 ))}
               </div>
@@ -693,7 +616,7 @@ export default function About() {
             <m.div {...fadeUp(0)} className="text-center mb-20">
               <div className="flex items-center justify-center gap-3 mb-5">
                 <Landmark size={16} className="text-gold-400/40" />
-                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/40">RECORD LOG — 03</span>
+                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">RECORD LOG — 03</span>
               </div>
               <h2
                 className="font-black text-white tracking-tight leading-none"
@@ -773,7 +696,7 @@ export default function About() {
               <div>
                 <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
                   <Globe size={14} className="text-gold-400/40" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/40">FOOTPRINT MAP — 04</span>
+                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">FOOTPRINT MAP — 04</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-none"
@@ -824,7 +747,7 @@ export default function About() {
                 style={{ background: 'linear-gradient(90deg, transparent, var(--gold-35), transparent)' }} />
 
               <div className="relative z-10">
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/40 block mb-6">{t('about.open_a_trade')}</span>
+                <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">{t('about.open_a_trade')}</span>
                 <h3
                   className="font-black text-white tracking-tight leading-none mb-6"
                   style={{ fontSize: 'clamp(32px, 5vw, 72px)' }}

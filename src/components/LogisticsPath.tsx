@@ -73,7 +73,7 @@ const SEGMENT_TAGS = [
   { label: 'Port Cleared',above: true  },
 ]
 
-function NodeCard({ node, index, isInView }: { node: typeof NODES[0]; index: number; isInView: boolean }) {
+function NodeCard({ node, index, isInView, isActive }: { node: typeof NODES[0]; index: number; isInView: boolean; isActive: boolean }) {
   const Icon = node.icon
   const above = index % 2 === 0
   const prefersReducedMotion = useReducedMotion()
@@ -117,14 +117,14 @@ function NodeCard({ node, index, isInView }: { node: typeof NODES[0]; index: num
         <m.div
           className="absolute rounded-full border"
           style={{ inset: -8, borderColor: node.accent, opacity: 0, borderRadius: '50%' }}
-          animate={prefersReducedMotion ? {} : isInView ? { opacity: [0, 0.25, 0], scale: [0.85, 1.4, 0.85] } : {}}
+          animate={prefersReducedMotion ? {} : isActive ? { opacity: [0, 0.25, 0], scale: [0.85, 1.4, 0.85] } : {}}
           transition={{ duration: 2.8, repeat: Infinity, delay: 1.2 + index * 0.45, ease: 'easeInOut' }}
         />
         {/* Ping ring 2 — staggered */}
         <m.div
           className="absolute rounded-full border"
           style={{ inset: -8, borderColor: node.accent, opacity: 0, borderRadius: '50%' }}
-          animate={prefersReducedMotion ? {} : isInView ? { opacity: [0, 0.15, 0], scale: [0.85, 1.6, 0.85] } : {}}
+          animate={prefersReducedMotion ? {} : isActive ? { opacity: [0, 0.15, 0], scale: [0.85, 1.6, 0.85] } : {}}
           transition={{ duration: 2.8, repeat: Infinity, delay: 1.8 + index * 0.45, ease: 'easeInOut' }}
         />
 
@@ -175,6 +175,9 @@ function NodeCard({ node, index, isInView }: { node: typeof NODES[0]; index: num
 export default function LogisticsPath() {
   const containerRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(containerRef, { once: true, margin: '-80px' })
+  // Live (non-once) check so the infinite traveling-dot / ping / progress loops
+  // pause when the panel scrolls off-screen. Entrance reveals stay on isInView.
+  const isActive = useInView(containerRef, { margin: '-80px' })
   const prefersReducedMotion = useReducedMotion()
 
   return (
@@ -213,7 +216,7 @@ export default function LogisticsPath() {
         {/* ── Header ────────────────────────────────────────────── */}
         <div className="relative flex items-center justify-between px-8 pt-7 pb-5 border-b border-white/[0.04]">
           <div>
-            <span className="block text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/40 mb-1.5">
+            <span className="block text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 mb-1.5">
               Supply Chain Intelligence
             </span>
             <h3 className="text-sm font-black uppercase tracking-[0.2em] text-white/70">
@@ -232,14 +235,17 @@ export default function LogisticsPath() {
               </div>
             ))}
             <div className="flex items-center gap-2 pl-4 border-l border-white/[0.06]">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_var(--emerald-glow)] animate-pulse" />
               <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-emerald-400/60">All Channels Active</span>
             </div>
           </div>
         </div>
 
         {/* ── Rail + Nodes ───────────────────────────────────────── */}
-        <div className="relative overflow-x-auto">
+        <div className="relative">
+          {/* Right-edge fade cues that the rail scrolls horizontally on narrow screens */}
+          <div aria-hidden="true" className="md:hidden pointer-events-none absolute right-0 top-0 bottom-0 w-12 z-20 bg-gradient-to-l from-navy-950 to-transparent" />
+          <div className="relative overflow-x-auto">
           <div className="relative min-w-[900px] px-14 py-8">
 
             {/* Horizontal rail */}
@@ -259,34 +265,44 @@ export default function LogisticsPath() {
                 transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
               />
 
-              {/* Primary traveling gold dot */}
-              {isInView && !prefersReducedMotion && (
+              {/* Primary traveling gold dot — travel via transform (x%) on a full-width
+                  wrapper so it stays compositor-only; the dot itself is centered on the
+                  travel point with negative margins (half of w-4 / h-4 = 8px). */}
+              {isActive && !prefersReducedMotion && (
                 <m.div
-                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full"
-                  style={{
-                    background: 'radial-gradient(circle, var(--color-gold-400) 10%, var(--gold-30) 60%, transparent 100%)',
-                    boxShadow: '0 0 20px 8px var(--gold-50)',
-                    willChange: 'transform, left',
-                  }}
-                  initial={{ left: '0%' }}
-                  animate={{ left: ['0%', '100%'] }}
+                  className="absolute inset-0"
+                  style={{ willChange: 'transform' }}
+                  initial={{ x: '0%' }}
+                  animate={{ x: ['0%', '100%'] }}
                   transition={{ duration: 5.5, repeat: Infinity, ease: 'linear', delay: 2 }}
-                />
+                >
+                  <div
+                    className="absolute top-1/2 -mt-2 -ml-2 w-4 h-4 rounded-full"
+                    style={{
+                      background: 'radial-gradient(circle, var(--color-gold-400) 10%, var(--gold-30) 60%, transparent 100%)',
+                      boxShadow: '0 0 20px 8px var(--gold-50)',
+                    }}
+                  />
+                </m.div>
               )}
 
-              {/* Secondary slower blue/purple data-packet dot */}
-              {isInView && !prefersReducedMotion && (
+              {/* Secondary slower blue/purple data-packet dot (half of w-2.5 / h-2.5 = 5px) */}
+              {isActive && !prefersReducedMotion && (
                 <m.div
-                  className="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full"
-                  style={{
-                    background: 'radial-gradient(circle, var(--color-violet-400) 10%, rgba(167,139,250,0.3) 60%, transparent 100%)',
-                    boxShadow: '0 0 12px 4px rgba(167,139,250,0.4)',
-                    willChange: 'transform, left',
-                  }}
-                  initial={{ left: '0%' }}
-                  animate={{ left: ['0%', '100%'] }}
+                  className="absolute inset-0"
+                  style={{ willChange: 'transform' }}
+                  initial={{ x: '0%' }}
+                  animate={{ x: ['0%', '100%'] }}
                   transition={{ duration: 8, repeat: Infinity, ease: 'linear', delay: 4 }}
-                />
+                >
+                  <div
+                    className="absolute top-1/2 -mt-[5px] -ml-[5px] w-2.5 h-2.5 rounded-full"
+                    style={{
+                      background: 'radial-gradient(circle, var(--color-violet-400) 10%, rgba(167,139,250,0.3) 60%, transparent 100%)',
+                      boxShadow: '0 0 12px 4px rgba(167,139,250,0.4)',
+                    }}
+                  />
+                </m.div>
               )}
 
               {/* Segment tags */}
@@ -308,7 +324,7 @@ export default function LogisticsPath() {
                     <span
                       className="text-[0.6875rem] font-mono whitespace-nowrap px-2 py-0.5 rounded-md"
                       style={{
-                        color: 'rgba(255,255,255,0.25)',
+                        color: 'rgba(255,255,255,0.55)',
                         background: 'var(--color-navy-900)',
                         border: '1px solid rgba(255,255,255,0.06)',
                       }}
@@ -323,17 +339,21 @@ export default function LogisticsPath() {
             {/* Nodes */}
             <div className="relative flex items-center justify-between">
               {NODES.map((node, i) => (
-                <NodeCard key={i} node={node} index={i} isInView={isInView} />
+                <NodeCard key={i} node={node} index={i} isInView={isInView} isActive={isActive} />
               ))}
             </div>
           </div>
+          </div>
+          <p aria-hidden="true" className="md:hidden text-center text-[0.6875rem] font-mono uppercase tracking-[0.25em] text-white/45 pb-3">
+            Swipe to follow the route →
+          </p>
         </div>
 
         {/* ── Bottom progress bar ────────────────────────────────── */}
         <div className="relative px-8 pb-5 pt-2 border-t border-white/[0.03]">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[0.6875rem] font-mono text-white/50 uppercase tracking-[0.25em]">Transaction Processing</span>
-            <span className="text-[0.6875rem] font-mono text-white/40 uppercase tracking-[0.2em]">Avg. Lead Time 14–45 Days</span>
+            <span className="text-[0.6875rem] font-mono text-white/55 uppercase tracking-[0.2em]">Avg. Lead Time 14–45 Days</span>
           </div>
           <div className="h-px w-full bg-white/[0.04] rounded-full overflow-hidden relative">
             <m.div
@@ -343,7 +363,7 @@ export default function LogisticsPath() {
                 width: '40%',
                 willChange: 'transform',
               }}
-              animate={prefersReducedMotion ? { x: '130%' } : { x: ['-40%', '300%'] }}
+              animate={prefersReducedMotion ? { x: '130%' } : isActive ? { x: ['-40%', '300%'] } : { x: '-40%' }}
               transition={prefersReducedMotion ? {} : { duration: 3, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1 }}
             />
           </div>

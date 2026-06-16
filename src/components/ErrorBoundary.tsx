@@ -24,7 +24,7 @@ export default class ErrorBoundary extends Component<Props, State> {
             <span className="text-gold-400 text-2xl font-black">!</span>
           </div>
           <h1 className="text-white font-display font-bold text-2xl mb-3">Something went wrong</h1>
-          <p className="text-white/40 text-sm mb-4 max-w-sm">
+          <p className="text-white/55 text-sm mb-4 max-w-sm">
             An unexpected error occurred. Please refresh the page or contact us if the problem persists.
           </p>
           {import.meta.env.DEV && this.state.error && (

@@ -577,7 +577,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                   </div>
                   <div>
                     <p className="text-white font-bold text-sm leading-none">{t('chat.open_button')}</p>
-                    <p className="text-white/35 text-xs mt-0.5 font-medium">
+                    <p className="text-white/55 text-xs mt-0.5 font-medium">
                       {voiceConnected
                         ? `🟢 ${t('chat.voice_start')}`
                         : voiceConnecting

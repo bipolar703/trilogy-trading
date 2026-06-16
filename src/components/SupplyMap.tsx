@@ -395,7 +395,7 @@ export default function SupplyMap() {
             <div>
               <p className="text-[0.6875rem] font-mono font-bold uppercase tracking-[0.2em] text-white/70 mb-1">{r.label}</p>
               <p className="text-xs font-mono font-black text-gold-400">{r.volume}</p>
-              <p className="text-[0.6875rem] font-mono text-white/40">{r.routes} {t('supply_map.routes_label')}</p>
+              <p className="text-[0.6875rem] font-mono text-white/55">{r.routes} {t('supply_map.routes_label')}</p>
             </div>
           </div>
         ))}

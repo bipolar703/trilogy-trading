@@ -205,7 +205,7 @@ export default function SRFHero() {
           {/* Sub headline */}
           <m.p
             {...fadeUp(0.2)}
-            className="text-xl md:text-2xl text-white/35 max-w-3xl mx-auto leading-relaxed font-light mb-14"
+            className="text-xl md:text-2xl text-white/55 max-w-3xl mx-auto leading-relaxed font-light mb-14"
           >
             A sustainable alternative to fossil fuels in heavy industry — reducing carbon emissions by{' '}
             <span className="text-emerald-400 font-bold">40%</span> compared to coal,
@@ -264,7 +264,7 @@ export default function SRFHero() {
                 { label: 'Certification',  value: 'EN 15359' },
               ].map(({ label, abbr: abbrTitle, value }) => (
                 <div key={label} className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                  <dt className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/40 mb-1">
+                  <dt className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/55 mb-1">
                     {abbrTitle ? <abbr title={abbrTitle}>{label}</abbr> : label}
                   </dt>
                   <dd className="text-white/70 text-sm font-medium leading-snug">{value}</dd>
@@ -324,7 +324,7 @@ export default function SRFHero() {
                 <h3 className="text-lg font-black text-white mb-2 leading-tight">
                   {title}
                 </h3>
-                <p className="text-sm text-white/35 leading-relaxed font-light">{desc}</p>
+                <p className="text-sm text-white/55 leading-relaxed font-light">{desc}</p>
               </div>
             </m.div>
           ))}

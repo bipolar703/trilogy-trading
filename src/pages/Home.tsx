@@ -159,7 +159,7 @@ const Home: React.FC = () => {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
               <div className="space-y-3">
-                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-3">
+                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
                   {t('home.sourcing_map.eyebrow')}
                 </span>
                 <h2 className="text-4xl md:text-6xl font-black tracking-tight flex items-center gap-4 flex-wrap">
@@ -198,7 +198,7 @@ const Home: React.FC = () => {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-12">
               <div className="space-y-3">
-                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-3">
+                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
                   {t('home.products_section.eyebrow')}
                 </span>
                 <h2 className="text-5xl md:text-7xl font-black tracking-tight flex items-center gap-4 flex-wrap">
@@ -336,7 +336,7 @@ const Home: React.FC = () => {
               >
                 <div className="absolute inset-0 pointer-events-none">
                   <div className="absolute right-0 top-0 w-[45%] h-full opacity-[0.07]"
-                    style={{ background: 'radial-gradient(ellipse at 85% 50%, #d4af37 0%, transparent 60%)' }} />
+                    style={{ background: 'radial-gradient(ellipse at 85% 50%, var(--color-gold-400) 0%, transparent 60%)' }} />
                 </div>
                 <div className="relative z-10 flex-1">
                   <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-4">{t('home.products_section.sector_sulphur')}</span>
@@ -348,11 +348,11 @@ const Home: React.FC = () => {
                 </div>
                 <div className="relative z-10 flex flex-wrap gap-x-8 gap-y-3">
                   {PRODUCT_CATEGORIES[5].items.map(item => (
-                    <span key={item} className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-gold-400/55">{item}</span>
+                    <span key={item} className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-gold-400/70">{item}</span>
                   ))}
                 </div>
                 <div className="relative z-10 shrink-0">
-                  <span className="flex items-center gap-3 text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/55 group-hover:text-gold-400 transition-colors duration-300">
+                  <span className="flex items-center gap-3 text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/70 group-hover:text-gold-400 transition-colors duration-300">
                     {t('home.products_section.action_quote')}
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
                   </span>
@@ -367,7 +367,7 @@ const Home: React.FC = () => {
         <section aria-label="Client testimonials and trade outcomes" className="py-32 bg-navy-900 section-lazy">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-20">
-              <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-3">
+              <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
                 {t('home.testimonials.eyebrow')}
               </span>
               <h2 className="text-4xl md:text-6xl font-black tracking-tight mb-6 flex items-center justify-center gap-4 flex-wrap">
@@ -411,7 +411,7 @@ const Home: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-white/80 font-black text-xs uppercase tracking-[0.08em]">{TESTIMONIALS[0].name}</p>
-                      <p className="text-gold-400/55 text-[0.6875rem] uppercase tracking-[0.25em] font-black mt-0.5">{TESTIMONIALS[0].role} · {TESTIMONIALS[0].company}</p>
+                      <p className="text-gold-400/70 text-[0.6875rem] uppercase tracking-[0.25em] font-black mt-0.5">{TESTIMONIALS[0].role} · {TESTIMONIALS[0].company}</p>
                     </div>
                   </div>
 
@@ -448,7 +448,7 @@ const Home: React.FC = () => {
                       </div>
                       <div>
                         <p className="text-white/80 font-black text-[0.6875rem] uppercase tracking-[0.08em]">{testimonial.name}</p>
-                        <p className="text-gold-400/55 text-[0.6875rem] uppercase tracking-[0.2em] font-black mt-0.5">{testimonial.role} · {testimonial.company}</p>
+                        <p className="text-gold-400/70 text-[0.6875rem] uppercase tracking-[0.2em] font-black mt-0.5">{testimonial.role} · {testimonial.company}</p>
                       </div>
                     </div>
                   </m.article>
@@ -465,13 +465,13 @@ const Home: React.FC = () => {
           <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/5 hidden lg:block">
             <m.div
               style={{ scaleY: lineDraw }}
-              className="w-full h-full bg-gradient-to-b from-[#d4af37] via-[#e8c84a] to-[#d4af37] origin-top shadow-[0_0_15px_rgba(212,175,55,0.5)]"
+              className="w-full h-full bg-gradient-to-b from-[var(--color-gold-400)] via-[#e8c84a] to-[var(--color-gold-400)] origin-top shadow-[0_0_15px_var(--gold-50)]"
             />
           </div>
 
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center mb-24">
-              <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-3">
+              <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
                 {t('home.trade_cycle.eyebrow')}
               </span>
               <h2 className="text-5xl md:text-7xl font-black tracking-tight mb-6 flex items-center justify-center gap-4 flex-wrap">
@@ -571,7 +571,7 @@ const Home: React.FC = () => {
                   className="mb-8"
                 >
                   <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04] mb-8">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
                     <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">EPC+F · BOT</span>
                   </div>
                   <h2
@@ -648,7 +648,7 @@ const Home: React.FC = () => {
               className="space-y-10"
             >
               <div>
-                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/45 block mb-6">
+                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">
                   {t('home.cta.eyebrow')}
                 </span>
                 <h2 className="text-5xl md:text-8xl font-black tracking-tight leading-none flex items-center justify-center gap-4 flex-wrap pb-4">

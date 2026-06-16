@@ -169,7 +169,7 @@ export default function BlogPost() {
                   {(isAr && post.titleAr) ? post.titleAr : post.title}
                 </h1>
 
-                <div className="flex flex-wrap items-center gap-4 text-white/40 text-sm">
+                <div className="flex flex-wrap items-center gap-4 text-white/55 text-sm">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar size={14} />
                     <time dateTime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt)}</time>
@@ -193,7 +193,7 @@ export default function BlogPost() {
                     <p className="text-white/80 text-sm font-semibold leading-none mb-0.5">
                       Trilogy Trading Editorial Team
                     </p>
-                    <p className="text-white/35 text-xs leading-none">
+                    <p className="text-white/55 text-xs leading-none">
                       Market Intelligence · Trilogy Supplies Commercial Agencies Trading LLC
                     </p>
                   </div>

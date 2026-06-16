@@ -84,7 +84,9 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ isActive, isSpeaking,
       }
 
       ctx.shadowBlur = 0;
-      rafRef.current = requestAnimationFrame(render);
+      // Only keep the loop alive while speaking. When active-but-idle the bars are
+      // static, so re-requesting a frame just redraws an identical image ~60×/s.
+      if (isSpeaking) rafRef.current = requestAnimationFrame(render);
     };
 
     rafRef.current = requestAnimationFrame(render);

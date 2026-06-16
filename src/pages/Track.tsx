@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Search, Package, Ship, Truck, CheckCircle2, Clock, MapPin, ArrowRight, FileText, Loader2, X, MessageCircle, Mail } from 'lucide-react'
@@ -46,6 +46,35 @@ export default function Track() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
   const [docModalOpen, setDocModalOpen] = useState(false)
+  const modalRef = useRef<HTMLDivElement>(null)
+  const lastFocusedRef = useRef<HTMLElement | null>(null)
+
+  // Accessible dialog: move focus in, trap Tab, Escape to close, restore focus out.
+  useEffect(() => {
+    if (!docModalOpen) return
+    lastFocusedRef.current = document.activeElement as HTMLElement
+    const modal = modalRef.current
+    const focusable = modal
+      ? Array.from(modal.querySelectorAll<HTMLElement>('a[href], button, [tabindex]:not([tabindex="-1"])'))
+      : []
+    focusable[0]?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setDocModalOpen(false); return }
+      if (e.key !== 'Tab' || !focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus() }
+      } else if (document.activeElement === last) {
+        e.preventDefault(); first.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      lastFocusedRef.current?.focus()
+    }
+  }, [docModalOpen])
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -91,7 +120,7 @@ export default function Track() {
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="e.g. TRL-2026-001"
-                className="w-full bg-navy-850/60 border border-white/10 rounded-2xl pl-12 pr-32 py-5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-gold-500/50 transition tracking-wider uppercase"
+                className="w-full bg-navy-850/60 border border-white/10 rounded-2xl pl-12 pr-32 py-5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-gold-500/50 focus-visible:ring-2 focus-visible:ring-gold-500/50 transition tracking-wider uppercase"
               />
               <button
                 type="submit"
@@ -126,7 +155,7 @@ export default function Track() {
                 className="text-center py-20">
                 <Package size={48} className="mx-auto text-red-500/40 mb-6" />
                 <h3 className="text-xl font-bold text-white mb-2">{t('track.error_title')}</h3>
-                <p className="text-white/40 mb-8">{t('track.error_desc')}</p>
+                <p className="text-white/55 mb-8">{t('track.error_desc')}</p>
                 <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gold-500 text-black font-black text-[0.6875rem] uppercase tracking-widest hover:bg-gold-400 transition-colors">
                   {t('track.contact_cta')} <ArrowRight size={14} />
                 </Link>
@@ -139,7 +168,7 @@ export default function Track() {
                 className="text-center py-20">
                 <Package size={48} className="mx-auto text-white/25 mb-6" />
                 <h3 className="text-xl font-bold text-white mb-2">{t('track.not_found_title')}</h3>
-                <p className="text-white/40 mb-2">{t('track.not_found_desc', { ref: query.toUpperCase() })}</p>
+                <p className="text-white/55 mb-2">{t('track.not_found_desc', { ref: query.toUpperCase() })}</p>
                 <p className="text-white/50 text-sm mb-8">{t('track.not_found_hint')}</p>
                 <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gold-500 text-black font-black text-[0.6875rem] uppercase tracking-widest hover:bg-gold-400 transition-colors">
                   {t('track.contact_cta')} <ArrowRight size={14} />
@@ -159,7 +188,7 @@ export default function Track() {
                   <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-16 lg:gap-24">
                     {/* Origin */}
                     <div className="flex flex-col items-center">
-                      <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/40 mb-3 shadow-inner">
+                      <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/55 mb-3 shadow-inner">
                         <MapPin size={24} />
                       </div>
                       <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55 text-center">{result.origin}</span>
@@ -174,27 +203,40 @@ export default function Track() {
                           transition={{ duration: 2, ease: 'easeInOut' }}
                           className="absolute inset-0 origin-left bg-gold-500 shadow-[0_0_15px_var(--gold-40)]"
                         />
+                        {/* Travel is driven by a transform (x%) on a full-width wrapper:
+                            a percentage translate resolves against the wrapper's own
+                            (full-line) width, so x:70% lands at 70% of the track — the same
+                            spot the old `left:70%` reached, but compositor-only with zero
+                            per-frame layout. The marker is centered on the travel point with
+                            negative margins (-mt-6/-ml-6 = half of w-12) so its own y-bob
+                            transform never fights a centering translate. */}
                         <m.div
-                          animate={{ left: ['0%', '70%'], y: [0, -2, 0, 2, 0] }}
-                          transition={{ left: { duration: 15, repeat: Infinity, ease: 'linear' }, y: { duration: 2, repeat: Infinity, ease: 'easeInOut' } }}
-                          className="absolute top-0 -translate-y-1/2 -translate-x-1/2 z-20"
+                          animate={shouldReduceMotion ? { x: '70%' } : { x: ['0%', '70%'] }}
+                          transition={shouldReduceMotion ? { duration: 0 } : { duration: 15, repeat: Infinity, ease: 'linear' }}
+                          className="absolute inset-0 z-20 pointer-events-none"
                         >
-                          <div className="relative group/vehicle">
-                            <div className={`absolute inset-0 bg-gold-500/40 blur-xl scale-150 ${shouldReduceMotion ? '' : 'animate-pulse'}`} />
-                            <div className="relative w-12 h-12 rounded-xl bg-gold-500 text-black flex items-center justify-center shadow-2xl transition-transform group-hover/vehicle:scale-110">
-                              {result.transportMode === 'sea' ? <Ship size={24} /> : <Truck size={24} />}
+                          <m.div
+                            animate={shouldReduceMotion ? undefined : { y: [0, -2, 0, 2, 0] }}
+                            transition={shouldReduceMotion ? undefined : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                            className="absolute top-0 -mt-6 -ml-6 pointer-events-auto"
+                          >
+                            <div className="relative group/vehicle">
+                              <div className={`absolute inset-0 bg-gold-500/40 blur-xl scale-150 ${shouldReduceMotion ? '' : 'animate-pulse'}`} />
+                              <div className="relative w-12 h-12 rounded-xl bg-gold-500 text-black flex items-center justify-center shadow-2xl transition-transform group-hover/vehicle:scale-110">
+                                {result.transportMode === 'sea' ? <Ship size={24} /> : <Truck size={24} />}
+                              </div>
                             </div>
-                          </div>
+                          </m.div>
                         </m.div>
                         {/* GPS coordinates — dynamic or subdued unavailable label */}
-                        <div className="absolute -top-6 left-0 text-[0.6875rem] font-mono text-white/40 uppercase tracking-widest">
+                        <div className="absolute -top-6 left-0 text-[0.6875rem] font-mono text-white/55 uppercase tracking-widest">
                           {result.lat != null ? `Lat: ${result.lat.toFixed(4)}° N` : ''}
                         </div>
-                        <div className="absolute -top-6 right-0 text-[0.6875rem] font-mono text-white/40 uppercase tracking-widest">
+                        <div className="absolute -top-6 right-0 text-[0.6875rem] font-mono text-white/55 uppercase tracking-widest">
                           {result.lng != null ? `Long: ${result.lng.toFixed(4)}° E` : ''}
                         </div>
                         {(result.lat == null || result.lng == null) && (
-                          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.6875rem] font-mono text-white/40 tracking-widest">
+                          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.6875rem] font-mono text-white/55 tracking-widest">
                             {t('track.no_gps')}
                           </div>
                         )}
@@ -317,6 +359,7 @@ export default function Track() {
               onClick={() => setDocModalOpen(false)}
             >
               <m.div
+                ref={modalRef}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="track-modal-title"
@@ -343,7 +386,7 @@ export default function Track() {
                 <div className="mb-6">
                   <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-500/60 block mb-1">{t('track.reference')}: {result.ref}</span>
                   <h3 id="track-modal-title" className="text-xl font-black text-white">{t('track.doc_modal_title')}</h3>
-                  <p className="text-white/40 text-sm mt-1 font-light">{t('track.doc_modal_desc')}</p>
+                  <p className="text-white/55 text-sm mt-1 font-light">{t('track.doc_modal_desc')}</p>
                 </div>
 
                 <div className="space-y-3">

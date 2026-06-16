@@ -1,0 +1,338 @@
+{
+  "/fertilizers/fertilizers-1.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/fertilizers/fertilizers-2.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/fertilizers/fertilizers-3.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/fertilizers/fertilizers-4.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/fertilizers/fertilizers-5.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/fertilizers/fertilizers-6.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/fertilizers/fertilizers-7.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/fertilizers/fertilizers-8.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/fertilizers/fertilizers-9.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/hero/construction.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 1408
+  },
+  "/hero/deal.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2048
+  },
+  "/hero/farm.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/hero/globe.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/hero/mining.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 1408
+  },
+  "/hero/port.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/hero/ship-front.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2048
+  },
+  "/hero/ship-side.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/hero/sulphur.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/hero/warehouse.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/metals/aluminum-a7-premium.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/metals/aluminum-a7.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/metals/copper-cathode-high-quality.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/pozzolana/pozzolana-1.webp": {
+    "widths": [
+      768
+    ],
+    "full": 960
+  },
+  "/pozzolana/pozzolana-2.webp": {
+    "widths": [
+      768
+    ],
+    "full": 960
+  },
+  "/pozzolana/pozzolana-3.webp": {
+    "widths": [
+      768
+    ],
+    "full": 960
+  },
+  "/pozzolana/pozzolana-4.webp": {
+    "widths": [
+      768
+    ],
+    "full": 960
+  },
+  "/pozzolana/pozzolana-5.webp": {
+    "widths": [
+      768
+    ],
+    "full": 960
+  },
+  "/pozzolana/pozzolana-6.webp": {
+    "widths": [
+      768
+    ],
+    "full": 960
+  },
+  "/pozzolana/pozzolana-7.webp": {
+    "widths": [
+      768
+    ],
+    "full": 960
+  },
+  "/product-construction.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1200
+  },
+  "/product-energy.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1200
+  },
+  "/product-fertilizers.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1200
+  },
+  "/product-metals.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1200
+  },
+  "/product-petrochemicals.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1200
+  },
+  "/product-srf.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1200
+  },
+  "/srf/srf-1.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/srf/srf-2.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/srf/srf-3.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 1408
+  },
+  "/srf/srf-4.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/srf/srf-5.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/srf/srf-6.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2048
+  },
+  "/srf/srf-7.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/srf/srf-8.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 1536
+  },
+  "/srf/srf-9.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 1536
+  },
+  "/sulphur.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/sulphur/sulphur-1.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/sulphur/sulphur-3.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/sulphur/sulphur-4.webp": {
+    "widths": [
+      768
+    ],
+    "full": 1024
+  },
+  "/sulphur/sulphur-5.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/sulphur/sulphur-6.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 1920
+  },
+  "/sulphur/sulphur-7.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 2400
+  },
+  "/world-map.webp": {
+    "widths": [
+      768,
+      1200
+    ],
+    "full": 1920
+  }
+}
