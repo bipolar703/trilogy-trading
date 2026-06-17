@@ -17,6 +17,7 @@ import {
 } from '@/lib/blogGenerator'
 import { fetchPosts } from '@/lib/blog'
 import { CATEGORY_COLORS, CATEGORY_LABELS, type BlogCategory, type BlogPost } from '@/types/blog'
+import { sanitizeBlogHtml } from '@/utils/sanitizeHtml'
 
 type Status = 'idle' | 'generating' | 'previewing' | 'saving' | 'saved' | 'error'
 
@@ -570,7 +571,7 @@ export default function BlogAdmin() {
                             <div className="min-h-0 overflow-hidden">
                               <div
                                 className="rounded-xl border border-white/[0.06] bg-black/30 px-6 py-5 prose prose-sm prose-invert prose-headings:text-white/90 prose-p:text-white/60 prose-strong:text-white/80 prose-li:text-white/60 max-w-none max-h-96 overflow-y-auto"
-                                dangerouslySetInnerHTML={{ __html: preview.body }}
+                                dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(preview.body) }}
                               />
                             </div>
                           </m.div>
