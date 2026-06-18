@@ -35,7 +35,7 @@ const SEO_DATA: Record<string, PageSEO> = {
   '/': {
     title: 'Trilogy Trading LLC — B2B Commodity Trading | Phosphates, Fertilizers, Metals',
     description:
-      'Jordan-based B2B commodity trading company supplying phosphates, DAP 18-46-0 fertilizers, rock phosphate, metals, and agricultural goods to MENA and global markets. 500+ clients, 30+ countries since 2009.',
+      'Jordan-based B2B commodity broker connecting verified suppliers with institutional buyers of phosphates, DAP 18-46-0 fertilizers, metals, and agricultural goods across 20 active MENA markets. Established 2014.',
     keywords: [
       'DAP 18-46-0 supplier',
       'rock phosphate exporter Jordan',
@@ -209,6 +209,27 @@ const SEO_DATA: Record<string, PageSEO> = {
     canonical: `${BASE_URL}/products/sulphur`,
   },
 
+  // ── Silica Sand ──────────────────────────────────────────────────────────────
+  '/products/silica': {
+    title: 'Silica Sand — SiO₂ 99.5%+, Glass, Foundry & Frac Sand | Trilogy Trading',
+    description:
+      'High-purity silica sand (silicon dioxide) from Trilogy Trading. Special Grade to Grade-3 (SiO₂ 99.5%+, Fe₂O₃ ≤0.05%), particle sizes 30–12,000 µm for glass, water filtration, foundry casting, frac sand, ceramics, and construction. FOB Aqaba.',
+    keywords: [
+      'silica sand supplier',
+      'silica sand SiO2 99.5',
+      'frac sand proppant supplier',
+      'glass grade silica sand',
+      'foundry sand supplier MENA',
+      'water filtration silica sand',
+      'silicon dioxide sand Jordan',
+      'industrial silica sand Aqaba',
+      'silica sand grades specification',
+      'silica sand particle size',
+    ],
+    ogImage: `${BASE_URL}/hero/mining.webp`,
+    canonical: `${BASE_URL}/products/silica`,
+  },
+
   // ── Services ─────────────────────────────────────────────────────────────────
   '/services': {
     title: 'Services — Trade Finance, Logistics, Quality Assurance | Trilogy Trading',
@@ -245,18 +266,36 @@ const SEO_DATA: Record<string, PageSEO> = {
     canonical: `${BASE_URL}/markets`,
   },
 
+  // ── Prices ───────────────────────────────────────────────────────────────────
+  '/prices': {
+    title: 'Commodity Prices — Brent, Urea, Steel, Gas Oil | Trilogy Trading',
+    description:
+      'Daily indicative commodity prices for Brent Crude, WTI, Natural Gas, Aluminium, Copper, Wheat, and fertilizer indices. Updated each trading day. Reference data for MENA commodity buyers.',
+    keywords: [
+      'commodity prices MENA',
+      'brent crude price today',
+      'urea price index',
+      'fertilizer price daily',
+      'aluminium price today',
+      'commodity market MENA',
+      'commodity price tracker Jordan',
+    ],
+    ogImage: `${BASE_URL}/hero/ship-side.webp`,
+    canonical: `${BASE_URL}/prices`,
+  },
+
   // ── About ────────────────────────────────────────────────────────────────────
   '/about': {
-    title: 'About Trilogy Trading LLC — Founded 2009, Amman Jordan | B2B Commodity Trader',
+    title: 'About Trilogy Trading LLC — Established 2014, Amman Jordan | B2B Commodity Broker',
     description:
-      'Trilogy Trading LLC was founded in 2009 in Amman, Jordan. ISO 9001:2015 certified B2B commodity trader serving 30+ countries with fertilizers, metals, energy, and construction materials. SGS and Intertek inspected.',
+      'Trilogy Supplies Commercial Agencies Trading LLC is a B2B commodity broker established in Amman, Jordan in 2014. ISO 9001:2015 certified, connecting verified suppliers with institutional buyers across 20 active MENA markets. SGS and Intertek inspected.',
     keywords: [
       'Trilogy Trading LLC Amman Jordan',
-      'commodity trading company founded 2009',
-      'ISO 9001 commodity trader',
-      'B2B trading company Jordan',
-      'MENA commodity company history',
-      'Jordan commodity exporter',
+      'B2B commodity broker MENA',
+      'commodity broker Jordan',
+      'ISO 9001 commodity broker',
+      'B2B brokerage company Jordan',
+      'MENA commodity brokerage',
     ],
     ogImage: `${BASE_URL}/hero/ship-side.webp`,
     canonical: `${BASE_URL}/about`,

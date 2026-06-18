@@ -9,6 +9,7 @@
     "about": "About",
     "contact": "Contact",
     "track": "Track",
+    "prices": "Prices",
     "cta": "Get in Touch"
   },
   "projects_page": {
@@ -68,8 +69,8 @@
     ],
     "why_subtitle": "Five pillars that make Trilogy Trading the ideal partner for complex infrastructure initiatives.",
     "why_pillars": [
-      { "title": "International Network",    "desc": "Deep regional connections across the Middle East, Africa, Asia, and global markets.",                                   "stat": "40+ Countries" },
-      { "title": "Project Coordination",     "desc": "Ability to orchestrate complex initiatives involving multiple international stakeholders.",                            "stat": "500+ Projects" },
+      { "title": "International Network",    "desc": "Deep regional connections across the Middle East, Africa, Asia, and global markets.",                                   "stat": "20 Countries" },
+      { "title": "Project Coordination",     "desc": "Ability to orchestrate complex initiatives involving multiple international stakeholders.",                            "stat": "50+ Transactions" },
       { "title": "Commercial & Financial",   "desc": "Trade, investment, logistics, procurement, and financing within one strategic framework.",                            "stat": "EPC+F Model"   },
       { "title": "Sustainable Vision",       "desc": "Projects aligned with economic growth, sustainability, innovation, and long-term development.",                       "stat": "BOT Structure" },
       { "title": "Multi-Sector Experience",  "desc": "Infrastructure, industrial, energy, trade, logistics, reconstruction, and development sectors.",                     "stat": "10+ Sectors"   }
@@ -117,7 +118,7 @@
     ]
   },
   "home": {
-    "about_paragraph": "Trilogy Trading LLC is a Jordan-based B2B commodity trading company supplying phosphates, fertilizers, metals, energy commodities, and agricultural goods to buyers across the MENA region and globally. Founded in Amman, Jordan in 2009, we source directly from producers including JPMC and GNFC and have completed 500+ contracts across 30+ countries since 2009. All shipments carry full COA documentation and third-party inspection by SGS or Intertek.",
+    "about_paragraph": "Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity brokerage firm established in Amman in 2014. We operate as a structured intermediary — connecting pre-qualified commodity suppliers with institutional buyers across MENA and beyond. Our role is not to hold inventory, but to ensure every transaction is properly sourced, documented, and executed between verified counterparties. All transactions carry full COA documentation and third-party inspection by SGS or Intertek.",
     "epcbot": {
       "heading_1": "Build.",
       "heading_2": "Operate.",
@@ -147,12 +148,12 @@
     "certifications_strip": "Compliance & Certification Standards",
     "editorial": {
       "serving": "Serving",
-      "clients": "500+ clients",
-      "middle": "across 40 markets for over 15 years —",
+      "clients": "50+ clients",
+      "middle": "across 20 active markets for over 10 years —",
       "suffix": "from Jordan to the world."
     },
     "sourcing_map": {
-      "eyebrow": "40+ Countries · MENA & Global",
+      "eyebrow": "20 Countries · MENA & Global",
       "title1": "Sourcing",
       "title2": "Origins",
       "subtitle": "A global procurement network routed through Amman, Jordan — your gateway to MENA distribution.",
@@ -186,35 +187,16 @@
       "stage2_desc": "Sovereign-grade instruments including SBLC and transferable LC, governed by UCP 600 standards.",
       "stage3_title": "Port-to-Port Delivery",
       "stage3_desc": "Integrated freight oversight with containerized and bulk cargo tracking to all MENA entry points.",
-      "credential1": "40+ Origin Countries",
+      "credential1": "20 Origin Countries",
       "credential2": "SGS · Intertek Certified",
       "credential3": "98% On-Time Rate"
     },
     "testimonials": {
-      "eyebrow": "Client Outcomes",
-      "title1": "Trusted by",
-      "title2": "Industry Leaders",
-      "subtitle": "Long-term relationships built on consistent delivery and transparent sourcing.",
-      "items": [
-        {
-          "quote": "Trilogy's sourcing network gave us access to urea pricing 12% below our previous supplier, with identical SGS certification. Delivery to Aqaba was on schedule — quarter after quarter.",
-          "name": "Khalid Al-Mansoori",
-          "role": "Head of Procurement",
-          "company": "Al Mansoori Group"
-        },
-        {
-          "quote": "Their structured LC handling removed the financing friction we'd experienced with other traders. The team understood UCP 600 better than our own bank's trade desk.",
-          "name": "Rania Haddad",
-          "role": "CFO",
-          "company": "Haddad Industrial Co."
-        },
-        {
-          "quote": "We needed 800 MT of steel rebar for a government project on a tight deadline. Trilogy sourced, certified, and delivered to site within three weeks. Exceptional execution.",
-          "name": "Omar Basim",
-          "role": "Project Director",
-          "company": "Basim Infrastructure"
-        }
-      ]
+      "eyebrow": "Our Commitment",
+      "title1": "Relationships Built on",
+      "title2": "Verified Trust",
+      "subtitle": "We operate on verified relationships — not volume claims. Every transaction we facilitate is backed by documentation, third-party inspection, and contractual compliance.",
+      "items": []
     },
     "cta": {
       "eyebrow": "Start Your Trade",
@@ -224,7 +206,7 @@
     }
   },
   "footer": {
-    "description": "Institutional commodity brokerage connecting global producers with MENA buyers. Trusted since 2009.",
+    "description": "Institutional commodity brokerage connecting global producers with MENA buyers. Established 2014.",
     "newsletter_title": "MENA Market Intelligence",
     "newsletter_subtitle": "Weekly commodity pricing, trade flow data, and procurement alerts.",
     "subscribe": "Subscribe",
@@ -300,6 +282,49 @@
     "sulphur": {
       "title": "Sulphur",
       "subtitle": "Elemental — Iraqi origin"
+    },
+    "silica": {
+      "title": "Silica Sand",
+      "subtitle": "High-purity SiO₂ — glass, foundry & frac",
+      "items": ["SiO₂ 99.5%+", "Special–Grade 3", "30–12,000 µm", "FOB Aqaba"],
+      "long_description": "High-purity silica sand (silicon dioxide, SiO₂) for glass, foundry casting, water filtration, ceramics, frac sand, and construction. Available from Special Grade (SiO₂ 99.5%+) to Grade-3, with particle sizes from 30 µm to 12,000 µm. Certificate of Analysis issued per shipment.",
+      "specs": ["SiO₂ 99.5%+ (Special Grade)", "Fe₂O₃ ≤ 0.05%", "Special / Grade-1 / Grade-2 / Grade-3", "Particle size 30–12,000 µm", "Glass · Foundry · Frac · Filtration"]
+    },
+    "cement_425n": {
+      "title": "Portland Cement CEM I 42.5N",
+      "subtitle": "OPC — EN 197-1:2011 certified",
+      "items": ["28-day: 46.80 N/mm²", "Blaine: 3,241 cm²/g", "ES 4756-1:2022", "Egyptian origin"],
+      "long_description": "Portland Cement Class CEM I 42.5N conforming to ES 4756-1:2022 and EN 197-1:2011. Monthly QC-certified by the producer's Quality Control Department. Suitable for all ordinary concrete and civil engineering applications requiring reliable 42.5 MPa performance.",
+      "specs": [
+        "Class CEM I 42.5N — ES 4756-1:2022 / EN 197-1:2011",
+        "28-day compressive strength: 46.80 N/mm² (min 42.5)",
+        "2-day compressive strength: 20.60 N/mm² (min 10)",
+        "Initial setting time: 150 min (min 60 min)",
+        "Final setting time: 3h 40min",
+        "Fineness (Blaine): 3,241 cm²/g",
+        "Expansion: 0 mm (max 10 mm)",
+        "Chlorine Cl: 0.06% (max 0.1%)",
+        "Alkalis Equivalent: 0.44%",
+        "LOI: 2.98% / Free Lime: 0.95%"
+      ]
+    },
+    "cement_525n": {
+      "title": "Portland Cement CEM I 52.5N",
+      "subtitle": "High-strength OPC — EN 197-1:2011",
+      "items": ["28-day: 55.5 N/mm²", "Blaine: 3,480 cm²/g", "ES 4756-1:2022", "Egyptian origin"],
+      "long_description": "Portland Cement Class CEM I 52.5N conforming to ES 4756-1:2022 and EN 197-1:2011. Monthly QC-certified by the producer's Quality Control Department. High-strength formulation for pre-stressed concrete, high-rise construction, and demanding structural applications.",
+      "specs": [
+        "Class CEM I 52.5N — ES 4756-1:2022 / EN 197-1:2011",
+        "28-day compressive strength: 55.5 N/mm² (min 52.5)",
+        "2-day compressive strength: 21.50 N/mm² (min 10)",
+        "Initial setting time: 120 min (min 60 min)",
+        "Final setting time: 3h 20min",
+        "Fineness (Blaine): 3,480 cm²/g",
+        "Expansion: 0 mm (max 10 mm)",
+        "Chlorine Cl: 0.062% (max 0.1%)",
+        "Alkalis Equivalent: 0.43%",
+        "LOI: 2.25% / Free Lime: 1.55%"
+      ]
     }
   },
   "origins": {
@@ -354,8 +379,8 @@
     "mandate_title1": "Bridging Global",
     "mandate_title2": "Supply Chains",
     "mandate_title3": "with Local Precision",
-    "mandate_p1": "Trilogy Trading LLC was founded on a single conviction: MENA buyers deserve reliable, transparent access to the world's best commodity suppliers — without the complexity, risk, or opacity that traditionally comes with cross-border trade.",
-    "mandate_p2": "We combine deep product knowledge, trade finance expertise, and a network of verified global suppliers to deliver consistent value on every shipment — from single containers to bulk cargo campaigns.",
+    "mandate_p1": "Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity brokerage firm established in Amman in 2014. We operate as a structured intermediary — connecting pre-qualified commodity suppliers with institutional buyers across MENA and beyond. Our role is not to hold inventory, but to ensure every transaction is properly sourced, documented, and executed between verified counterparties.",
+    "mandate_p2": "We combine deep product knowledge, trade finance expertise, and a network of verified global suppliers to deliver consistent value on every brokered shipment — from single containers to bulk cargo campaigns.",
     "partnership_cta": "Institutional Partnership",
     "quote": "We exist to make global commodity markets accessible, transparent, and reliable for every buyer in the MENA region — regardless of scale.",
     "values_badge": "Ethos & Governance",
@@ -365,7 +390,7 @@
     "values": {
       "integrity": { "title": "Integrity", "desc": "We do what we say. Every contract, every shipment, every time." },
       "precision": { "title": "Precision", "desc": "Spec compliance is non-negotiable. We inspect at origin and destination." },
-      "reach": { "title": "Reach", "desc": "Supplier relationships spanning 40+ countries and 6 commodity verticals." },
+      "reach": { "title": "Reach", "desc": "Supplier relationships spanning 20 countries and 6 commodity verticals." },
       "speed": { "title": "Speed", "desc": "Competitive offers back to you within 24 hours of your RFQ." }
     },
     "team_badge": "People",
@@ -375,7 +400,7 @@
     "history_badge": "History",
     "history_title1": "Our",
     "history_title2": "Journey",
-    "history_subtitle": "Fifteen years of measured, deliberate growth — expanding verticals and geographies without compromising on service quality.",
+    "history_subtitle": "A decade of measured, deliberate growth — expanding verticals and geographies without compromising on service quality.",
     "footprint_title1": "Strategic",
     "footprint_title2": "Footprint",
     "footprint_subtitle": "We leverage active logistical corridors between the Levant, the Gulf, and North Africa.",
@@ -385,8 +410,7 @@
     "cta_button": "Talk to Our Trade Desk",
     "conversation_cta": "Start a Conversation",
     "milestones": {
-      "2009": { "event": "Founded in Amman, Jordan", "detail": "Started as a regional fertilizer broker with a focus on Levant markets." },
-      "2013": { "event": "Expanded to metals & construction", "detail": "Added steel and cement verticals to serve Jordan's infrastructure boom." },
+      "2014": { "event": "Founded in Amman, Jordan", "detail": "Established as a B2B commodity brokerage with a focus on Levant markets." },
       "2016": { "event": "Trade finance desk launched", "detail": "In-house LC/SBLC structuring capability, reducing reliance on third-party banks." },
       "2019": { "event": "Gulf & North Africa coverage", "detail": "Opened commercial relationships across UAE, Saudi Arabia, Egypt, and Libya." },
       "2022": { "event": "Energy & petrochemicals added", "detail": "Diversified into gas oil, fuel oil, HDPE, and bitumen to serve industrial clients." },
@@ -395,13 +419,13 @@
     "markets_list": ["Jordan", "Iraq", "Syria", "Lebanon", "Saudi Arabia", "UAE", "Egypt", "Libya", "Tunisia", "Algeria"],
     "operations_heading": "Operations",
     "operations_subheading": "Across Borders",
-    "operations_desc": "From origin to destination — our operations span ports, warehouses, farmlands, and mineral sites across 40+ countries.",
+    "operations_desc": "From origin to destination — our brokerage operations span ports, warehouses, farmlands, and mineral sites across 20 active markets.",
     "history_prefix": "Legacy in",
     "open_a_trade": "Open a Trade",
     "footprint_desc": "Active trade presence across key MENA import markets, serviced from our Amman hub.",
-    "quote_attribution": "CEO, Trilogy Trading LLC · Est. 2009",
-    "quote_author": "Ziad Shneikat · Co-Founder · Est. 2009",
-    "cert_tags": ["ISO 9001:2015", "SGS Inspected", "UCP 600", "40+ Countries"],
+    "quote_attribution": "CEO, Trilogy Trading LLC · Est. 2014",
+    "quote_author": "Ziad Shneikat · Co-Founder · Est. 2014",
+    "cert_tags": ["ISO 9001:2015", "SGS Inspected", "UCP 600", "20 Active Markets"],
     "iso_badge_line1": "ISO 9001",
     "iso_badge_line2": "Certified",
     "epcf_eyebrow": "Beyond Commodity Trading",
@@ -429,13 +453,13 @@
     "value_credentials": [
       "ISO 9001:2015 · UCP 600",
       "SGS · Intertek Certified",
-      "Incoterms 2020 · 40+ Countries",
+      "Incoterms 2020 · 20 Countries",
       "14–45 Day Lead Time"
     ],
     "team_members": {
-      "TR_CEO_01": { "role": "Managing Director & Co-Founder", "bio": "15+ years in commodity trading across the MENA region. Leads strategic direction and institutional trade relationships for fertilizers, metals, and energy verticals.", "tenure": "Co-Founder · Est. 2009" },
-      "TR_CMO_04": { "role": "Co-Founder & Head of Commercial", "bio": "Oversees procurement, supplier partnerships, and trade execution across all commodity verticals. Deep network across GCC buyers and MENA distributors.", "tenure": "Co-Founder · Est. 2009" },
-      "TR_FND_02": { "role": "Founder", "bio": "Visionary behind Trilogy Trading LLC. Established the company in 2009 with a mission to connect MENA buyers with verified global commodity suppliers.", "tenure": "Founder · Est. 2009" },
+      "TR_CEO_01": { "role": "Managing Director & Co-Founder", "bio": "10+ years in commodity brokerage across the MENA region. Leads strategic direction and institutional trade relationships for fertilizers, metals, and energy verticals.", "tenure": "Co-Founder · Est. 2014" },
+      "TR_CMO_04": { "role": "Co-Founder & Head of Commercial", "bio": "Oversees procurement, supplier partnerships, and trade execution across all commodity verticals. Deep network across GCC buyers and MENA distributors.", "tenure": "Co-Founder · Est. 2014" },
+      "TR_FND_02": { "role": "Founder", "bio": "Visionary behind Trilogy Trading LLC. Established the company in 2014 with a mission to connect MENA buyers with verified global commodity suppliers.", "tenure": "Founder · Est. 2014" },
       "TR_MKT_05": { "role": "Marketing Manager", "bio": "Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.", "tenure": "Marketing" },
       "TR_OPS_08": { "role": "Logistics Manager", "bio": "Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.", "tenure": "Logistics" },
       "TR_PRM_09": { "role": "PR Manager", "bio": "Leads public relations strategy, media outreach, and stakeholder communications across MENA. Builds and maintains Trilogy's institutional reputation with partners, press, and industry bodies.", "tenure": "Public Relations" }
@@ -617,7 +641,7 @@
     "grid_eyebrow": "Trade Disciplines",
     "grid_heading": "Six Capabilities",
     "grid_count_suffix": "Services",
-    "featured_metrics": ["40+ Origins", "500+ Contracts", "ISO 9001"],
+    "featured_metrics": ["20 Origins", "50+ Transactions", "ISO 9001"],
     "flow_eyebrow": "Supply Chain Architecture",
     "flow_heading": "End-to-End Trade Flow",
     "flow_desc": "Every shipment follows a structured, documented pipeline from verified origin to buyer delivery — with independent inspection at each critical node.",
@@ -634,7 +658,7 @@
     "calc_via_trilogy": "Via Trilogy",
     "calc_savings": "Estimated Savings",
     "calc_below_spot": "~{{pct}}% below spot market",
-    "calc_disclaimer": "Based on historical sourcing differentials. Actual savings vary with market conditions.",
+    "calc_disclaimer": "Savings estimates are indicative only, based on general market benchmarks. Actual outcomes depend on commodity, volume, timing, and counterparty terms. Contact our trade desk for a real offer.",
     "calc_products": {
       "urea": "Urea 46%N",
       "dap": "DAP",
@@ -648,7 +672,7 @@
     "process_desc": "Our five-stage trade execution protocol delivers structured efficiency from mandate to settlement — every time.",
     "steps": {
       "01": { "title": "Mandate & Strategy", "sub": "Alignment Phase", "desc": "We define the commodity specification, volume requirements, destination terminals, and financial instrument structure with precision — before a single call is made to market.", "kpiLabel": "Onboarding" },
-      "02": { "title": "Sourcing Intelligence", "sub": "Origin Identification", "desc": "Our verified supplier network spans 40+ producer countries. We extract real-time capacity data, screen counterparties, and negotiate directly — cutting out intermediary layers.", "kpiLabel": "Origins" },
+      "02": { "title": "Sourcing Intelligence", "sub": "Origin Identification", "desc": "Our verified supplier network spans 20 producer countries. We extract real-time capacity data, screen counterparties, and negotiate directly — cutting out intermediary layers.", "kpiLabel": "Origins" },
       "03": { "title": "Institutional Contracting", "sub": "Legal & Finance", "desc": "Contracts governed by English law with full LC/SBLC verification, anti-bribery compliance, and force majeure protocols. Your capital protected at every stage.", "kpiLabel": "LC Secured" },
       "04": { "title": "Quality & Dispatch", "sub": "SGS / Intertek", "desc": "Independent third-party inspection at load port: sampling, grading, moisture testing, and CoA issuance before BL endorsement. No shipment departs without sign-off.", "kpiLabel": "Certified" },
       "05": { "title": "Delivery & Settlement", "sub": "Final Mile", "desc": "Terminal arrival confirmed, discharge supervised, documents surrendered. Post-delivery settlement executed within banking cycle. Clean close on every trade.", "kpiLabel": "On-Time" }
@@ -926,5 +950,16 @@
       "commodities": "Commodities",
       "mena-markets": "MENA Markets"
     }
+  },
+  "prices_page": {
+    "eyebrow": "Market Intelligence",
+    "title1": "Commodity",
+    "title2": "Prices",
+    "subtitle": "Daily indicative prices for the commodities Trilogy sources — updated each trading session. All figures are reference indices, not transaction prices.",
+    "refresh": "Refresh",
+    "updated": "Updated",
+    "section_global": "Global Market Indices",
+    "section_fertilizer": "Fertilizer Price Indices (FRED)",
+    "disclaimer": "All prices are indicative reference indices sourced from Alpha Vantage and the Federal Reserve Economic Database (FRED). They reflect global benchmarks, not Trilogy's transaction prices. Actual trade prices depend on origin, volume, Incoterms, and timing. Contact our trade desk for a firm offer."
   }
 }
