@@ -28,15 +28,21 @@ export default function AdminRFQ() {
     let mounted = true
     let unsub: (() => void) | undefined
     async function init() {
-      const [{ getAuth, onAuthStateChanged }] = await Promise.all([import('firebase/auth')])
+      const [{ getAuth, onAuthStateChanged, signOut }] = await Promise.all([import('firebase/auth')])
       const auth = getAuth()
-      unsub = onAuthStateChanged(auth, (user) => {
+      unsub = onAuthStateChanged(auth, async (user) => {
         if (!mounted) return
         if (!user) {
           navigate('/login', { replace: true })
-        } else {
-          setAuthChecked(true)
+          return
         }
+        const tokenResult = await user.getIdTokenResult()
+        if (!tokenResult.claims['admin']) {
+          await signOut(auth)
+          navigate('/login', { replace: true })
+          return
+        }
+        setAuthChecked(true)
       })
     }
     void init()
