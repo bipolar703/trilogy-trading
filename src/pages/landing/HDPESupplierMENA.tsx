@@ -40,7 +40,7 @@ export default function HDPESupplierMENA() {
         { question: 'Can you deliver to Jordan, Iraq, and Egypt?', answer: 'Yes. Jordan, Iraq, and Egypt are regular delivery markets. We can arrange FCL delivery CIF to Aqaba, Umm Qasr, Port Said, or Damietta.' },
         { question: 'What documentation comes with HDPE shipments?', answer: 'Standard documentation: Commercial Invoice, Packing List, Bill of Lading, Certificate of Analysis, SGS/Intertek Inspection Certificate, MSDS (Material Safety Data Sheet), and Certificate of Origin.' },
       ]}
-      ctaProduct="petrochemicals"
+      ctaProduct="energy"
       ctaLabel="Request HDPE Quote"
     />
   )

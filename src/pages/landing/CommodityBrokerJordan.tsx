@@ -41,7 +41,7 @@ export default function CommodityBrokerJordan() {
         { question: 'Is Trilogy Trading ISO certified?', answer: 'Yes. Trilogy Trading operates under ISO 9001:2015 quality management standards. All our supplier relationships require third-party inspection (SGS, Intertek, or Bureau Veritas) at the load port.' },
         { question: 'What payment terms do you accept?', answer: 'We accept payment via irrevocable Letter of Credit (LC) under UCP 600, Standby Letter of Credit (SBLC), and Telegraphic Transfer (TT) for established counterparties.' },
       ]}
-      ctaProduct="general"
+      ctaProduct=""
       ctaLabel="Start a Trade Conversation"
     />
   )

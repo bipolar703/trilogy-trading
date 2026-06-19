@@ -1,6 +1,7 @@
 // src/pages/AdminRFQ.tsx
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import { m } from 'framer-motion'
 import { LogOut, RefreshCw } from 'lucide-react'
 import { subscribeToLeads, type RFQRecord, type RFQStatus } from '@/services/rfqService'
@@ -87,6 +88,7 @@ export default function AdminRFQ() {
 
   return (
     <div className="min-h-screen bg-navy-950">
+      <Helmet><meta name="robots" content="noindex,nofollow" /></Helmet>
       {/* Top bar */}
       <div className="border-b border-white/[0.06] bg-navy-900 px-6 py-4 flex items-center justify-between">
         <div>
