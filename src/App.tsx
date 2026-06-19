@@ -39,6 +39,7 @@ const BlogPost = lazy(() => import('./pages/BlogPost'))
 const BlogAdmin = lazy(() => import('./pages/BlogAdmin'))
 const Login    = lazy(() => import('./pages/Login'))
 const Prices   = lazy(() => import('./pages/Prices'))
+const AdminRFQ = lazy(() => import('./pages/AdminRFQ'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const UreaJordan            = lazy(() => import('./pages/landing/UreaJordan'))
 const SteelRebarMENA        = lazy(() => import('./pages/landing/SteelRebarMENA'))
@@ -139,6 +140,7 @@ export default function App() {
               <Route path="/track"     element={<Suspense fallback={<PageSpinner />}><Track /></Suspense>} />
               <Route path="/blog"      element={<Suspense fallback={<PageSpinner />}><Blog /></Suspense>} />
               <Route path="/login"      element={<Suspense fallback={<PageSpinner />}><Login /></Suspense>} />
+              <Route path="/admin/rfqs" element={<Suspense fallback={<PageSpinner />}><AdminRFQ /></Suspense>} />
               <Route path="/blog/admin" element={<Suspense fallback={<PageSpinner />}><BlogAdmin /></Suspense>} />
               <Route path="/blog/:slug" element={<Suspense fallback={<PageSpinner />}><BlogPost /></Suspense>} />
               <Route path="/buy-urea-jordan"           element={<Suspense fallback={<PageSpinner />}><UreaJordan /></Suspense>} />
