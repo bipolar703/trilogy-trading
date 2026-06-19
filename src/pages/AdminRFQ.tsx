@@ -25,11 +25,13 @@ export default function AdminRFQ() {
 
   // Auth guard
   useEffect(() => {
+    let mounted = true
     let unsub: (() => void) | undefined
     async function init() {
       const [{ getAuth, onAuthStateChanged }] = await Promise.all([import('firebase/auth')])
       const auth = getAuth()
       unsub = onAuthStateChanged(auth, (user) => {
+        if (!mounted) return
         if (!user) {
           navigate('/login', { replace: true })
         } else {
@@ -38,18 +40,29 @@ export default function AdminRFQ() {
       })
     }
     void init()
-    return () => { unsub?.() }
+    return () => {
+      mounted = false
+      unsub?.()
+    }
   }, [navigate])
 
   // Real-time leads subscription
   useEffect(() => {
     if (!authChecked) return
+    let cancelled = false
     let unsubLeads: (() => void) | undefined
     subscribeToLeads((data) => {
+      if (cancelled) return
       setLeads(data)
       setLoading(false)
-    }).then(fn => { unsubLeads = fn })
-    return () => { unsubLeads?.() }
+    }).then(fn => {
+      if (cancelled) fn()
+      else unsubLeads = fn
+    })
+    return () => {
+      cancelled = true
+      unsubLeads?.()
+    }
   }, [authChecked])
 
   async function handleSignOut() {
