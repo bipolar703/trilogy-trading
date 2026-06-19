@@ -27,7 +27,7 @@ export default function ContactSidebar() {
           {/* Header */}
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_var(--emerald-glow)]" />
               <span className="text-[0.6875rem] font-black uppercase tracking-[0.45em] text-gold-400/70">{t('contact.console_badge')}</span>
             </div>
             <h2 className="font-black text-2xl text-white leading-[1.1] tracking-tight">
@@ -71,9 +71,9 @@ export default function ContactSidebar() {
           <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
             <div>
               <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50">{t('contact.office_hours')}</p>
-              <p className="text-white/40 text-xs mt-0.5">{t('contact.office_hours_schedule')}</p>
+              <p className="text-white/60 text-xs mt-0.5">{t('contact.office_hours_schedule')}</p>
             </div>
-            <div className="w-2 h-2 rounded-full bg-emerald-400/60 animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-emerald-400/60" />
           </div>
         </div>
       </div>
@@ -88,7 +88,7 @@ export default function ContactSidebar() {
         ].map(marker => (
           <div key={marker.id} className="flex items-center gap-2 p-2.5 rounded-lg bg-navy-900/60 border border-white/[0.05]">
             <CheckCircle2 size={10} className="text-gold-400/60 flex-shrink-0" />
-            <span className="text-[0.6875rem] font-bold text-white/45 uppercase tracking-widest">{marker.label}</span>
+            <span className="text-[0.6875rem] font-bold text-white/55 uppercase tracking-widest">{marker.label}</span>
           </div>
         ))}
       </div>

@@ -96,7 +96,7 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
           </p>
 
           {/* Date + read time */}
-          <div className="flex items-center gap-4 text-white/40 text-xs mb-4 mt-auto">
+          <div className="flex items-center gap-4 text-white/55 text-xs mb-4 mt-auto">
             <span className="inline-flex items-center gap-1.5">
               <Calendar size={12} />
               {formatDate(post.publishedAt)}

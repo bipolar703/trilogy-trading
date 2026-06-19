@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
-import { auth } from '@/lib/firebase'
+import { getAuthInstance } from '@/lib/firebase'
 import { Helmet } from 'react-helmet-async'
 import { m, AnimatePresence } from 'framer-motion'
 import {
@@ -17,6 +17,7 @@ import {
 } from '@/lib/blogGenerator'
 import { fetchPosts } from '@/lib/blog'
 import { CATEGORY_COLORS, CATEGORY_LABELS, type BlogCategory, type BlogPost } from '@/types/blog'
+import { sanitizeBlogHtml } from '@/utils/sanitizeHtml'
 
 type Status = 'idle' | 'generating' | 'previewing' | 'saving' | 'saved' | 'error'
 
@@ -58,13 +59,19 @@ export default function BlogAdmin() {
   const [authChecked, setAuthChecked] = useState(false)
 
   useEffect(() => {
-    return onAuthStateChanged(auth, (user) => {
-      if (!user) {
-        navigate('/login', { replace: true, state: { from: '/blog/admin' } })
-      } else {
-        setAuthChecked(true)
-      }
+    let unsubscribe = () => {}
+    let cancelled = false
+    getAuthInstance().then((auth) => {
+      if (cancelled) return
+      unsubscribe = onAuthStateChanged(auth, (user) => {
+        if (!user) {
+          navigate('/login', { replace: true, state: { from: '/blog/admin' } })
+        } else {
+          setAuthChecked(true)
+        }
+      })
     })
+    return () => { cancelled = true; unsubscribe() }
   }, [navigate])
 
   // ── Controls ──────────────────────────────────────────────────────────────
@@ -157,7 +164,7 @@ export default function BlogAdmin() {
   }
 
   async function handleSignOut() {
-    await signOut(auth)
+    await signOut(await getAuthInstance())
   }
 
   const previewRef = useRef<HTMLDivElement>(null)
@@ -192,13 +199,13 @@ export default function BlogAdmin() {
               <h1 className="font-display font-semibold text-white text-4xl md:text-5xl tracking-tight leading-[1.05]">
                 AI Content <span className="text-gold-400">Generator</span>
               </h1>
-              <p className="text-white/45 text-base mt-2 font-light">
+              <p className="text-white/60 text-base mt-2 font-light">
                 Create market intelligence articles for the Trilogy blog.
               </p>
             </div>
             <button
               onClick={handleSignOut}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 text-white/40 text-xs font-black uppercase tracking-widest hover:border-white/30 hover:text-white/70 transition shrink-0 mt-1"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 text-white/55 text-xs font-black uppercase tracking-widest hover:border-white/30 hover:text-white/70 transition shrink-0 mt-1"
             >
               <LogOut size={13} />
               Sign out
@@ -212,7 +219,7 @@ export default function BlogAdmin() {
 
               {/* Category */}
               <div>
-                <label className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mb-3">
+                <label className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3">
                   Category
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -236,7 +243,7 @@ export default function BlogAdmin() {
 
               {/* Tone */}
               <div>
-                <label className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mb-3">
+                <label className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3">
                   Tone
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -255,7 +262,7 @@ export default function BlogAdmin() {
                       <span className={`block text-[0.6875rem] font-black uppercase tracking-[0.15em] mb-0.5 ${tone === t.value ? 'text-gold-300' : 'text-white/70'}`}>
                         {t.label}
                       </span>
-                      <span className="block text-[0.625rem] text-white/35 leading-snug">{t.desc}</span>
+                      <span className="block text-[0.6875rem] text-white/55 leading-snug">{t.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -263,7 +270,7 @@ export default function BlogAdmin() {
 
               {/* Length */}
               <div>
-                <label className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mb-3">
+                <label className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3">
                   Length
                 </label>
                 <div className="flex gap-2">
@@ -293,7 +300,7 @@ export default function BlogAdmin() {
                 <button
                   type="button"
                   onClick={() => setShowAudience(!showAudience)}
-                  className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 hover:text-white/60 transition-colors mb-2"
+                  className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 hover:text-white/60 transition-colors mb-2"
                 >
                   <span>Target Audience</span>
                   <span className="text-white/25">{showAudience ? '▲' : '▼'}</span>
@@ -301,19 +308,21 @@ export default function BlogAdmin() {
                 <AnimatePresence>
                   {showAudience && (
                     <m.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
+                      initial={{ gridTemplateRows: '0fr', opacity: 0 }}
+                      animate={{ gridTemplateRows: '1fr', opacity: 1 }}
+                      exit={{ gridTemplateRows: '0fr', opacity: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
+                      className="grid overflow-hidden"
                     >
-                      <input
-                        type="text"
-                        value={audience}
-                        onChange={e => setAudience(e.target.value)}
-                        disabled={isBusy}
-                        className="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-white/10 text-white/80 text-sm focus:outline-none focus:border-gold-400/50 transition-colors disabled:opacity-50"
-                      />
+                      <div className="min-h-0 overflow-hidden">
+                        <input
+                          type="text"
+                          value={audience}
+                          onChange={e => setAudience(e.target.value)}
+                          disabled={isBusy}
+                          className="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-white/10 text-white/80 text-sm focus:outline-none focus:border-gold-400/50 transition-colors disabled:opacity-50"
+                        />
+                      </div>
                     </m.div>
                   )}
                 </AnimatePresence>
@@ -323,7 +332,7 @@ export default function BlogAdmin() {
               <div>
                 <label
                   htmlFor="topic-input"
-                  className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mb-3"
+                  className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3"
                 >
                   Topic
                 </label>
@@ -340,7 +349,7 @@ export default function BlogAdmin() {
 
               {/* Suggested topics */}
               <div>
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mb-3">
+                <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3">
                   Suggested Topics
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -389,7 +398,7 @@ export default function BlogAdmin() {
             {/* ── Right: Preview ────────────────────────────────── */}
             <div ref={previewRef} className="lg:sticky lg:top-32 lg:self-start">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40">Preview</p>
+                <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55">Preview</p>
                 {preview && status !== 'saved' && (
                   <div className="flex items-center gap-3">
                     <span className="text-[0.625rem] text-white/30 font-mono">{wordCount.toLocaleString()} words</span>
@@ -532,7 +541,7 @@ export default function BlogAdmin() {
                           {preview.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="px-2 py-0.5 rounded-md border border-white/[0.08] text-[0.625rem] text-white/40 font-mono"
+                              className="px-2 py-0.5 rounded-md border border-white/[0.08] text-[0.625rem] text-white/55 font-mono"
                             >
                               {tag}
                             </span>
@@ -544,7 +553,7 @@ export default function BlogAdmin() {
                       <button
                         type="button"
                         onClick={() => setShowFullBody(!showFullBody)}
-                        className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-widest text-white/35 hover:text-white/60 transition-colors mb-4"
+                        className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-widest text-white/55 hover:text-white/60 transition-colors mb-4"
                       >
                         {showFullBody ? <EyeOff size={12} /> : <Eye size={12} />}
                         {showFullBody ? 'Hide full body' : 'Preview full body'}
@@ -553,16 +562,18 @@ export default function BlogAdmin() {
                       <AnimatePresence>
                         {showFullBody && (
                           <m.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
+                            initial={{ gridTemplateRows: '0fr', opacity: 0 }}
+                            animate={{ gridTemplateRows: '1fr', opacity: 1 }}
+                            exit={{ gridTemplateRows: '0fr', opacity: 0 }}
                             transition={{ duration: 0.25 }}
-                            className="overflow-hidden mb-5"
+                            className="grid overflow-hidden mb-5"
                           >
-                            <div
-                              className="rounded-xl border border-white/[0.06] bg-black/30 px-6 py-5 prose prose-sm prose-invert prose-headings:text-white/90 prose-p:text-white/60 prose-strong:text-white/80 prose-li:text-white/60 max-w-none max-h-96 overflow-y-auto"
-                              dangerouslySetInnerHTML={{ __html: preview.body }}
-                            />
+                            <div className="min-h-0 overflow-hidden">
+                              <div
+                                className="rounded-xl border border-white/[0.06] bg-black/30 px-6 py-5 prose prose-sm prose-invert prose-headings:text-white/90 prose-p:text-white/60 prose-strong:text-white/80 prose-li:text-white/60 max-w-none max-h-96 overflow-y-auto"
+                                dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(preview.body) }}
+                              />
+                            </div>
                           </m.div>
                         )}
                       </AnimatePresence>
@@ -606,7 +617,7 @@ export default function BlogAdmin() {
                           type="button"
                           onClick={handleDiscard}
                           disabled={isBusy}
-                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-white/40 text-[0.6875rem] font-black uppercase tracking-[0.2em] hover:border-red-500/30 hover:text-red-400 transition-colors disabled:opacity-50"
+                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-white/55 text-[0.6875rem] font-black uppercase tracking-[0.2em] hover:border-red-500/30 hover:text-red-400 transition-colors disabled:opacity-50"
                         >
                           <Trash2 size={12} />
                           Discard
@@ -624,12 +635,12 @@ export default function BlogAdmin() {
           {recentPosts.length > 0 && (
             <div className="mt-16 pt-10 border-t border-white/[0.05]">
               <div className="flex items-center justify-between mb-6">
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40">
+                <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55">
                   Published Articles
                 </p>
                 <Link
                   to="/blog"
-                  className="text-[0.6875rem] font-black uppercase tracking-widest text-gold-400/60 hover:text-gold-400 transition-colors flex items-center gap-1"
+                  className="text-[0.6875rem] font-black uppercase tracking-widest text-gold-400/70 hover:text-gold-400 transition-colors flex items-center gap-1"
                 >
                   View all <ArrowRight size={11} />
                 </Link>

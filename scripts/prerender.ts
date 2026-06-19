@@ -98,6 +98,7 @@ const ROUTES = [
   '/products/energy',
   '/products/srf',
   '/products/sulphur',
+  '/products/silica',
   '/services',
   '/projects',
   '/markets',
@@ -105,6 +106,12 @@ const ROUTES = [
   '/contact',
   '/track',
   '/blog',
+  '/prices',
+  '/buy-urea-jordan',
+  '/steel-rebar-supplier-mena',
+  '/dap-fertilizer-supplier',
+  '/hdpe-supplier-mena',
+  '/commodity-broker-jordan',
 ]
 
 async function waitForServer(url: string, retries = 30): Promise<void> {

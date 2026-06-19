@@ -106,10 +106,10 @@ function StepIndicator({ step }: { step: number }) {
               {done ? (
                 <Check size={15} className="text-black" strokeWidth={3} />
               ) : (
-                <StepIcon size={15} className={`transition-colors duration-500 ${active ? 'text-gold-400' : 'text-white/40'}`} />
+                <StepIcon size={15} className={`transition-colors duration-500 ${active ? 'text-gold-400' : 'text-white/55'}`} />
               )}
             </m.div>
-            <span className={`mt-2 text-[0.6875rem] font-black uppercase tracking-[0.22em] transition duration-500 text-center leading-tight max-w-[64px] ${done || active ? 'text-gold-400/70' : 'text-white/40'}`}>
+            <span className={`mt-2 text-[0.6875rem] font-black uppercase tracking-[0.22em] transition duration-500 text-center leading-tight max-w-[64px] ${done || active ? 'text-gold-400/70' : 'text-white/55'}`}>
               {label}
             </span>
           </div>
@@ -206,7 +206,7 @@ export default function ContactForm({
               <div className="w-24 h-24 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center shadow-[0_0_60px_var(--gold-20)]">
                 <Check size={40} className="text-gold-400" strokeWidth={2.5} />
               </div>
-              <div className="absolute inset-0 rounded-full bg-gold-400/5 m-safe:animate-ping" style={{ animationDuration: '2s' }} />
+              <div className="absolute inset-0 rounded-full bg-gold-400/5 motion-safe:animate-ping" style={{ animationDuration: '2s' }} />
 
               {/* Gold particle burst */}
               {!prefersReducedMotion && PARTICLES.map((p, i) => (
@@ -279,13 +279,13 @@ export default function ContactForm({
                       transition={{ duration: 0.28, ease: 'easeInOut' }}
                     >
                       <div className="mb-6">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/40 block mb-1">{t('contact.step1')}</span>
+                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step1')}</span>
                         <h3 className="text-white font-black text-xl uppercase tracking-tight">{t('contact.sourcing_q')}</h3>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         {[...PRODUCT_CATEGORIES, EPCF_ENTRY].map(cat => {
                           const selected = formData.product === cat.id
-                          const iconColorCls = PRODUCT_COLOR_MAP[cat.id] ?? 'bg-white/10 text-white/40 border border-white/10'
+                          const iconColorCls = PRODUCT_COLOR_MAP[cat.id] ?? 'bg-white/10 text-white/55 border border-white/10'
                           const isEpcf = cat.id === 'epcf'
                           return (
                             <m.button
@@ -342,7 +342,7 @@ export default function ContactForm({
                       className="space-y-5"
                     >
                       <div className="mb-6">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/40 block mb-1">{t('contact.step2')}</span>
+                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step2')}</span>
                         <h3 className="text-white font-black text-xl uppercase tracking-tight flex items-center gap-3"><Globe2 size={18} className="text-gold-400/50" />{t('contact.step2')}</h3>
                       </div>
 
@@ -380,7 +380,7 @@ export default function ContactForm({
                           id="rfq-incoterm"
                           value={formData.incoterm}
                           onChange={e => set('incoterm', e.target.value)}
-                          className="w-full bg-navy-950 border border-white/[0.08] focus:border-gold-400/40 rounded-xl px-5 py-3.5 text-white/80 outline-none transition appearance-none cursor-pointer text-sm"
+                          className="w-full bg-navy-950 border border-white/[0.08] focus:border-gold-400/40 focus-visible:ring-1 focus-visible:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 outline-none transition appearance-none cursor-pointer text-sm"
                         >
                           <option value="" className="bg-navy-950">{t('contact.select_incoterm')}</option>
                           {INCOTERMS.map(inc => (
@@ -403,7 +403,7 @@ export default function ContactForm({
                       className="space-y-8"
                     >
                       <div className="mb-6">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/40 block mb-1">{t('contact.step3')}</span>
+                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step3')}</span>
                         <h3 className="text-white font-black text-xl uppercase tracking-tight flex items-center gap-3"><CalendarClock size={18} className="text-gold-400/50" />{t('contact.step3')}</h3>
                       </div>
 
@@ -480,7 +480,7 @@ export default function ContactForm({
                       className="space-y-5"
                     >
                       <div className="mb-6">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/40 block mb-1">{t('contact.step4')}</span>
+                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step4')}</span>
                         <h3 className="text-white font-black text-xl uppercase tracking-tight flex items-center gap-3"><User size={18} className="text-gold-400/50" />{t('contact.step4')}</h3>
                       </div>
 
@@ -554,7 +554,7 @@ export default function ContactForm({
                           value={formData.message}
                           onChange={e => set('message', e.target.value)}
                           rows={4}
-                          className="w-full bg-navy-950 border border-white/[0.08] focus:border-gold-400/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/15 outline-none transition resize-none text-sm"
+                          className="w-full bg-navy-950 border border-white/[0.08] focus:border-gold-400/40 focus-visible:ring-1 focus-visible:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/15 outline-none transition resize-none text-sm"
                           placeholder={formData.product === 'epcf'
                             ? 'Describe your project — sector, location, scale, EPC+F / EBC / BOT structure, and timeline…'
                             : 'Grade, specs, certifications needed…'}

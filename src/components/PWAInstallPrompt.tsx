@@ -62,7 +62,7 @@ export default function PWAInstallPrompt() {
           </div>
           <div>
             <p className="text-white font-bold text-sm mb-1">{t('pwa.heading')}</p>
-            <p className="text-white/40 text-xs font-light leading-relaxed mb-4">
+            <p className="text-white/55 text-xs font-light leading-relaxed mb-4">
               {t('pwa.description')}
             </p>
             <button

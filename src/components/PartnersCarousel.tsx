@@ -22,7 +22,7 @@ export default function PartnersCarousel() {
   return (
     <section className="py-20 bg-navy-950 border-y border-white/[0.04] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 mb-10">
-        <p className="text-center text-[0.6875rem] font-black uppercase tracking-[0.35em] text-white/40">
+        <p className="text-center text-[0.6875rem] font-black uppercase tracking-[0.35em] text-white/55">
           Global Network — Verified Supply Partners
         </p>
       </div>
@@ -38,7 +38,7 @@ export default function PartnersCarousel() {
               <span className="text-[0.8125rem] font-black text-white/55 tracking-tight whitespace-nowrap hover:text-white/50 transition-colors">
                 {partner.name}
               </span>
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mt-1">
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mt-1">
                 {partner.category}
               </span>
             </div>
@@ -60,7 +60,7 @@ export default function PartnersCarousel() {
               <span className="text-[0.8125rem] font-black text-white/55 tracking-tight whitespace-nowrap hover:text-white/50 transition-colors">
                 {partner.name}
               </span>
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mt-1">
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mt-1">
                 {partner.category}
               </span>
             </div>

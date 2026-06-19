@@ -7,8 +7,14 @@ service cloud.firestore {
     //        Functions + client). Read: denied from client (admin SDK only).
     match /leads/{leadId} {
       allow create: if isValidLead(request.resource.data);
-      allow update, delete: if false;
-      allow read: if false;
+      allow read: if request.auth != null && request.auth.token.admin == true;
+      allow update: if request.auth != null &&
+                       request.auth.token.admin == true &&
+                       request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['status', 'status_updated_at']) &&
+                       request.resource.data.status in ['new', 'quoted', 'in_progress', 'closed'] &&
+                       request.resource.data.status_updated_at == request.time;
+      allow delete: if false;
     }
 
     // ── Shipments ─────────────────────────────────────────────────────────────

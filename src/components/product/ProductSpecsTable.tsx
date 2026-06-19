@@ -369,7 +369,7 @@ export default function ProductSpecsTable({
                            >
                               <span className="text-xs font-black uppercase tracking-widest text-gold-500 block mb-2">Phase 0{step.id + 1}</span>
                               <h5 className="text-white font-bold text-lg mb-3">{t(`product_detail.logistics.steps.${step.key}.title`)}</h5>
-                              <p className="text-xs text-white/40 font-light leading-relaxed">{t(`product_detail.logistics.steps.${step.key}.desc`)}</p>
+                              <p className="text-xs text-white/55 font-light leading-relaxed">{t(`product_detail.logistics.steps.${step.key}.desc`)}</p>
                            </m.div>
                          )}
                        </AnimatePresence>

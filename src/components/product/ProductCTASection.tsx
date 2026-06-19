@@ -23,9 +23,9 @@ export default function ProductCTASection({ productId, title }: ProductCTASectio
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-10"
           >
-              <div className={`inline-flex items-center gap-3 px-5 py-2 border border-white/[0.07] ${isAr ? '' : ''}`}>
+              <div className="inline-flex items-center gap-3 px-5 py-2 border border-white/[0.07]">
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/70" />
-                <span className="text-[0.5875rem] font-black uppercase tracking-[0.45em] text-white/35">{t('product_detail.cta.badge')}</span>
+                <span className="text-[0.6875rem] font-black uppercase tracking-[0.45em] text-white/55">{t('product_detail.cta.badge')}</span>
               </div>
 
               <h2 className="text-6xl md:text-[clamp(80px,10vw,140px)] font-black text-white tracking-tighter uppercase leading-[0.8] font-cta-display">
@@ -33,7 +33,7 @@ export default function ProductCTASection({ productId, title }: ProductCTASectio
                 <span className="text-gold-400 italic font-cta-serif lowercase font-light">{t('product_detail.cta.title_part2')}</span>
               </h2>
 
-              <p className="text-[0.9375rem] text-white/35 font-light max-w-lg mx-auto leading-relaxed font-body">
+              <p className="text-[0.9375rem] text-white/55 font-light max-w-lg mx-auto leading-relaxed font-body">
                 {t('product_detail.cta.desc', { title })}
               </p>
 
@@ -46,7 +46,7 @@ export default function ProductCTASection({ productId, title }: ProductCTASectio
                       {t('product_detail.cta.button')}
                     </Link>
                  </MagneticButton>
-                 <Link to="/products" className={`group text-white/30 hover:text-white/65 transition-colors text-[0.6875rem] uppercase font-black tracking-[0.3em] flex items-center gap-3 ${isAr ? 'flex-row-reverse' : ''}`}>
+                 <Link to="/products" className={`group text-white/55 hover:text-white/90 transition-colors text-[0.6875rem] uppercase font-black tracking-[0.3em] flex items-center gap-3 ${isAr ? 'flex-row-reverse' : ''}`}>
                     <ArrowLeft size={14} className={`transition-transform ${isAr ? 'group-hover:translate-x-1 rotate-180' : 'group-hover:-translate-x-1'}`} /> {t('product_detail.cta.other_verticals')}
                  </Link>
               </div>

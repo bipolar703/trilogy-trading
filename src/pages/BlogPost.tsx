@@ -10,6 +10,7 @@ import { fetchPostBySlug } from '@/lib/blog'
 import type { BlogPost as BlogPostType } from '@/types/blog'
 import { CATEGORY_COLORS } from '@/types/blog'
 import { generateArticleSchema, generateBreadcrumbSchema } from '@/utils/schema'
+import { sanitizeBlogHtml } from '@/utils/sanitizeHtml'
 
 function formatDate(date: Date): string {
   return date.toLocaleDateString('en-US', {
@@ -169,7 +170,7 @@ export default function BlogPost() {
                   {(isAr && post.titleAr) ? post.titleAr : post.title}
                 </h1>
 
-                <div className="flex flex-wrap items-center gap-4 text-white/40 text-sm">
+                <div className="flex flex-wrap items-center gap-4 text-white/55 text-sm">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar size={14} />
                     <time dateTime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt)}</time>
@@ -193,7 +194,7 @@ export default function BlogPost() {
                     <p className="text-white/80 text-sm font-semibold leading-none mb-0.5">
                       Trilogy Trading Editorial Team
                     </p>
-                    <p className="text-white/35 text-xs leading-none">
+                    <p className="text-white/55 text-xs leading-none">
                       Market Intelligence · Trilogy Supplies Commercial Agencies Trading LLC
                     </p>
                   </div>
@@ -234,7 +235,7 @@ export default function BlogPost() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="font-body text-base [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-white [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-xl [&_h3]:text-white [&_h3]:mt-8 [&_h3]:mb-3 [&_p]:text-white/70 [&_p]:leading-relaxed [&_p]:mb-6 [&_ul]:text-white/70 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-white/70 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_strong]:text-gold-400 [&_strong]:font-semibold [&_a]:text-gold-400 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-2 [&_blockquote]:border-gold-400/40 [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-white/60 [&_blockquote]:my-6 [&_code]:font-mono [&_code]:text-sm [&_code]:text-gold-300 [&_code]:bg-white/5 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded"
-                dangerouslySetInnerHTML={{ __html: (isAr && post.bodyAr) ? post.bodyAr : post.body }}
+                dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml((isAr && post.bodyAr) ? post.bodyAr : post.body) }}
               />
 
               {/* CTA */}

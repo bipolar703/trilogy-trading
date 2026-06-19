@@ -1,8 +1,9 @@
-import { useState, useEffect, useRef, useCallback, startTransition, lazy, Suspense } from 'react'
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { m, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { setLanguage } from '@/i18n'
 import { NAV_LINKS } from '@/data/siteData'
 import MagneticButton from '@/components/MagneticButton'
 import Logo from '@/components/Logo'
@@ -16,7 +17,9 @@ export default function Navbar() {
   const { pathname } = useLocation()
   const { i18n, t } = useTranslation()
   const isAr = i18n.language === 'ar'
-  const toggleLang = () => startTransition(() => { void i18n.changeLanguage(isAr ? 'en' : 'ar') })
+  // setLanguage awaits the lazy Arabic bundle before switching, so text and the
+  // RTL flip happen together — no English-in-RTL flash, and no "stuck" language.
+  const toggleLang = () => { void setLanguage(isAr ? 'en' : 'ar') }
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
 
@@ -31,6 +34,7 @@ export default function Navbar() {
     '/services':  'nav.services',
     '/projects':  'nav.projects',
     '/markets':   'nav.markets',
+    '/prices':    'nav.prices',
     '/blog':      'nav.blog',
     '/about':     'nav.about',
     '/contact':   'nav.contact',
@@ -221,7 +225,7 @@ export default function Navbar() {
                 >
                   <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                   {t('nav.cta')}
-                  <ArrowRight size={12} className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
+                  <ArrowRight size={12} aria-hidden="true" className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
               </MagneticButton>
             </div>
@@ -235,7 +239,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
             >
-              {open ? <X size={20} /> : <Menu size={20} />}
+              {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -320,7 +324,7 @@ export default function Navbar() {
                   >
                     <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                     {t('nav.cta')}
-                    <ArrowRight size={12} className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
+                    <ArrowRight size={12} aria-hidden="true" className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                 </li>
               </ul>

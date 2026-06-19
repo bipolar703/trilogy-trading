@@ -1,9 +1,14 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, useState, lazy, Suspense } from 'react'
 import { generateBreadcrumbSchema, getBreadcrumbsForPath } from '@/utils/schema'
-import { AnimatePresence, m, LazyMotion } from 'framer-motion'
+import { AnimatePresence, m, LazyMotion, domMax } from 'framer-motion'
 
-const loadFeatures = () => import('@/lib/framer-features').then(r => r.default)
+// Load the animation features EAGERLY (bundled), not via a deferred dynamic
+// import. Deferring them created a load-timing race: on a slower connection the
+// feature chunk arrived after the user had already scrolled, so `whileInView`
+// reveals never fired and below-the-fold sections (footer, product pages, etc.)
+// stayed stuck at their `initial: opacity 0` state — i.e. invisible. Bundling
+// domMax guarantees whileInView + layout animations work from the first paint.
 import { useTranslation } from 'react-i18next'
 import { reportWebVitals } from '@/lib/analytics'
 import Navbar from '@/components/Navbar'
@@ -33,7 +38,14 @@ const Blog     = lazy(() => import('./pages/Blog'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
 const BlogAdmin = lazy(() => import('./pages/BlogAdmin'))
 const Login    = lazy(() => import('./pages/Login'))
+const Prices   = lazy(() => import('./pages/Prices'))
+const AdminRFQ = lazy(() => import('./pages/AdminRFQ'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const UreaJordan            = lazy(() => import('./pages/landing/UreaJordan'))
+const SteelRebarMENA        = lazy(() => import('./pages/landing/SteelRebarMENA'))
+const DAPFertilizerSupplier = lazy(() => import('./pages/landing/DAPFertilizerSupplier'))
+const HDPESupplierMENA      = lazy(() => import('./pages/landing/HDPESupplierMENA'))
+const CommodityBrokerJordan = lazy(() => import('./pages/landing/CommodityBrokerJordan'))
 
 function PageSpinner() {
   return (
@@ -44,7 +56,7 @@ function PageSpinner() {
 }
 
 export default function App() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const location = useLocation()
   const isTouch = useTouchDevice()
   // Tracks whether TradeDeskWidget (and its 282 KB Gemini chunk) has been mounted.
@@ -57,10 +69,9 @@ export default function App() {
   // Enabled in dev (local key) and in prod only when VITE_AI_CHAT_ENABLED=true.
   const aiChatEnabled = import.meta.env.DEV || import.meta.env.VITE_AI_CHAT_ENABLED === 'true'
 
-  useEffect(() => {
-    document.documentElement.lang = i18n.language
-    document.documentElement.dir = i18n.language === 'ar' ? 'rtl' : 'ltr'
-  }, [i18n.language])
+  // <html dir/lang> is kept in sync centrally in src/i18n.ts (at module load for
+  // the first paint, and on every languageChanged event) so it stays correct on
+  // a hard refresh before React mounts.
 
   // Report Core Web Vitals once on mount (CLS, INP, LCP, FCP, TTFB).
   useEffect(() => { reportWebVitals() }, [])
@@ -83,7 +94,7 @@ export default function App() {
   }, [location.pathname])
 
   return (
-    <LazyMotion features={loadFeatures}>
+    <LazyMotion features={domMax}>
     <SmoothScroll>
       <div className="flex flex-col min-h-screen bg-navy-850">
         {/* Grain texture — hidden on mobile: fixed mix-blend-overlay forces an extra
@@ -123,13 +134,20 @@ export default function App() {
               <Route path="/services"  element={<Suspense fallback={<PageSpinner />}><Services /></Suspense>} />
               <Route path="/projects"  element={<Suspense fallback={<PageSpinner />}><Projects /></Suspense>} />
               <Route path="/markets"   element={<Suspense fallback={<PageSpinner />}><Markets /></Suspense>} />
+              <Route path="/prices"   element={<Suspense fallback={<PageSpinner />}><Prices /></Suspense>} />
               <Route path="/about"     element={<Suspense fallback={<PageSpinner />}><About /></Suspense>} />
               <Route path="/contact"   element={<Suspense fallback={<PageSpinner />}><Contact /></Suspense>} />
               <Route path="/track"     element={<Suspense fallback={<PageSpinner />}><Track /></Suspense>} />
               <Route path="/blog"      element={<Suspense fallback={<PageSpinner />}><Blog /></Suspense>} />
               <Route path="/login"      element={<Suspense fallback={<PageSpinner />}><Login /></Suspense>} />
+              <Route path="/admin/rfqs" element={<Suspense fallback={<PageSpinner />}><AdminRFQ /></Suspense>} />
               <Route path="/blog/admin" element={<Suspense fallback={<PageSpinner />}><BlogAdmin /></Suspense>} />
               <Route path="/blog/:slug" element={<Suspense fallback={<PageSpinner />}><BlogPost /></Suspense>} />
+              <Route path="/buy-urea-jordan"           element={<Suspense fallback={<PageSpinner />}><UreaJordan /></Suspense>} />
+              <Route path="/steel-rebar-supplier-mena" element={<Suspense fallback={<PageSpinner />}><SteelRebarMENA /></Suspense>} />
+              <Route path="/dap-fertilizer-supplier"  element={<Suspense fallback={<PageSpinner />}><DAPFertilizerSupplier /></Suspense>} />
+              <Route path="/hdpe-supplier-mena"        element={<Suspense fallback={<PageSpinner />}><HDPESupplierMENA /></Suspense>} />
+              <Route path="/commodity-broker-jordan"  element={<Suspense fallback={<PageSpinner />}><CommodityBrokerJordan /></Suspense>} />
               <Route path="*"          element={<Suspense fallback={<PageSpinner />}><NotFound /></Suspense>} />
             </Routes>
           </AnimatePresence>

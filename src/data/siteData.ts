@@ -16,6 +16,7 @@ export const NAV_LINKS = [
   { label: 'Services', href: '/services' },
   { label: 'Projects', href: '/projects' },
   { label: 'Markets',  href: '/markets' },
+  { label: 'Prices',   href: '/prices' },
   { label: 'Blog',     href: '/blog' },
   { label: 'About',    href: '/about' },
   { label: 'Contact',  href: '/contact' },
@@ -71,6 +72,30 @@ export const PRODUCT_CATEGORIES = [
     items: ['Purity 99.5%+', 'Granular / Lump', 'Powder 200 mesh', 'FOB Basrah'],
     application: 'Chemicals' as const,
   },
+  {
+    id: 'silica',
+    icon: '⏳',
+    title: 'Silica Sand',
+    subtitle: 'High-purity SiO₂ — glass, foundry & frac',
+    items: ['SiO₂ 99.5%+', 'Special–Grade 3', '30–12,000 µm', 'FOB Aqaba'],
+    application: 'Construction' as const,
+  },
+  {
+    id: 'cement_425n',
+    icon: '🏗️',
+    title: 'Portland Cement CEM I 42.5N',
+    subtitle: 'OPC — EN 197-1:2011 certified',
+    items: ['28-day: 46.80 N/mm²', 'Blaine: 3,241 cm²/g', 'ES 4756-1:2022', 'Egyptian origin'],
+    application: 'Construction' as const,
+  },
+  {
+    id: 'cement_525n',
+    icon: '🏗️',
+    title: 'Portland Cement CEM I 52.5N',
+    subtitle: 'High-strength OPC — EN 197-1:2011',
+    items: ['28-day: 55.5 N/mm²', 'Blaine: 3,480 cm²/g', 'ES 4756-1:2022', 'Egyptian origin'],
+    application: 'Construction' as const,
+  },
 ]
 
 // ─── Services data ────────────────────────────────────────
@@ -121,9 +146,9 @@ export const SERVICES = [
 
 // ─── Stats ────────────────────────────────────────────────
 export const STATS = [
-  { value: '15+', label: 'Years Experience' },
-  { value: '40+', label: 'Countries Sourced' },
-  { value: '500+', label: 'Projects Delivered' },
+  { value: '10+', label: 'Years Experience' },
+  { value: '20', label: 'Countries Sourced' },
+  { value: '50+', label: 'Transactions Closed' },
   { value: '98%', label: 'Client Satisfaction' },
 ]
 

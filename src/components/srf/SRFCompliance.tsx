@@ -75,7 +75,7 @@ export default function SRFCompliance() {
               <h3 className="text-xl font-black text-white mb-2">
                 40% Carbon Emissions Reduction
               </h3>
-              <p className="text-white/40 text-sm leading-relaxed font-light">
+              <p className="text-white/55 text-sm leading-relaxed font-light">
                 Compared to conventional coal, this fuel delivers a measurable reduction in the carbon footprint of industrial facilities,
                 while maintaining production efficiency and meeting European environmental legislation requirements.
               </p>
@@ -131,7 +131,7 @@ export default function SRFCompliance() {
             </Link>
             <Link
               to="/products"
-              className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/35 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.3em] transition"
+              className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.3em] transition"
             >
               View Products
             </Link>

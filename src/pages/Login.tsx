@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { signInWithEmailAndPassword } from 'firebase/auth'
-import { auth } from '@/lib/firebase'
+import { getAuthInstance } from '@/lib/firebase'
 import PageTransition from '@/components/PageTransition'
 
 export default function Login() {
@@ -20,6 +20,7 @@ export default function Login() {
     setBusy(true)
     setError(null)
     try {
+      const auth = await getAuthInstance()
       await signInWithEmailAndPassword(auth, email, password)
       navigate(from, { replace: true })
     } catch {
@@ -36,7 +37,7 @@ export default function Login() {
           <h1 className="text-2xl font-bold text-white mb-8 text-center tracking-tight">Admin Login</h1>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-black uppercase tracking-widest text-white/40 mb-1.5">
+              <label className="block text-xs font-black uppercase tracking-widest text-white/55 mb-1.5">
                 Email
               </label>
               <input
@@ -48,7 +49,7 @@ export default function Login() {
               />
             </div>
             <div>
-              <label className="block text-xs font-black uppercase tracking-widest text-white/40 mb-1.5">
+              <label className="block text-xs font-black uppercase tracking-widest text-white/55 mb-1.5">
                 Password
               </label>
               <input

@@ -35,7 +35,7 @@ const SEO_DATA: Record<string, PageSEO> = {
   '/': {
     title: 'Trilogy Trading LLC — B2B Commodity Trading | Phosphates, Fertilizers, Metals',
     description:
-      'Jordan-based B2B commodity trading company supplying phosphates, DAP 18-46-0 fertilizers, rock phosphate, metals, and agricultural goods to MENA and global markets. 500+ clients, 30+ countries since 2009.',
+      'Jordan-based B2B commodity broker connecting verified suppliers with institutional buyers of phosphates, DAP 18-46-0 fertilizers, metals, and agricultural goods across 20 active MENA markets. Established 2014.',
     keywords: [
       'DAP 18-46-0 supplier',
       'rock phosphate exporter Jordan',
@@ -209,6 +209,27 @@ const SEO_DATA: Record<string, PageSEO> = {
     canonical: `${BASE_URL}/products/sulphur`,
   },
 
+  // ── Silica Sand ──────────────────────────────────────────────────────────────
+  '/products/silica': {
+    title: 'Silica Sand — SiO₂ 99.5%+, Glass, Foundry & Frac Sand | Trilogy Trading',
+    description:
+      'High-purity silica sand (silicon dioxide) from Trilogy Trading. Special Grade to Grade-3 (SiO₂ 99.5%+, Fe₂O₃ ≤0.05%), particle sizes 30–12,000 µm for glass, water filtration, foundry casting, frac sand, ceramics, and construction. FOB Aqaba.',
+    keywords: [
+      'silica sand supplier',
+      'silica sand SiO2 99.5',
+      'frac sand proppant supplier',
+      'glass grade silica sand',
+      'foundry sand supplier MENA',
+      'water filtration silica sand',
+      'silicon dioxide sand Jordan',
+      'industrial silica sand Aqaba',
+      'silica sand grades specification',
+      'silica sand particle size',
+    ],
+    ogImage: `${BASE_URL}/hero/mining.webp`,
+    canonical: `${BASE_URL}/products/silica`,
+  },
+
   // ── Services ─────────────────────────────────────────────────────────────────
   '/services': {
     title: 'Services — Trade Finance, Logistics, Quality Assurance | Trilogy Trading',
@@ -245,18 +266,36 @@ const SEO_DATA: Record<string, PageSEO> = {
     canonical: `${BASE_URL}/markets`,
   },
 
+  // ── Prices ───────────────────────────────────────────────────────────────────
+  '/prices': {
+    title: 'Commodity Prices — Brent, Urea, Steel, Gas Oil | Trilogy Trading',
+    description:
+      'Daily indicative commodity prices for Brent Crude, WTI, Natural Gas, Aluminium, Copper, Wheat, and fertilizer indices. Updated each trading day. Reference data for MENA commodity buyers.',
+    keywords: [
+      'commodity prices MENA',
+      'brent crude price today',
+      'urea price index',
+      'fertilizer price daily',
+      'aluminium price today',
+      'commodity market MENA',
+      'commodity price tracker Jordan',
+    ],
+    ogImage: `${BASE_URL}/hero/ship-side.webp`,
+    canonical: `${BASE_URL}/prices`,
+  },
+
   // ── About ────────────────────────────────────────────────────────────────────
   '/about': {
-    title: 'About Trilogy Trading LLC — Founded 2009, Amman Jordan | B2B Commodity Trader',
+    title: 'About Trilogy Trading LLC — Established 2014, Amman Jordan | B2B Commodity Broker',
     description:
-      'Trilogy Trading LLC was founded in 2009 in Amman, Jordan. ISO 9001:2015 certified B2B commodity trader serving 30+ countries with fertilizers, metals, energy, and construction materials. SGS and Intertek inspected.',
+      'Trilogy Supplies Commercial Agencies Trading LLC is a B2B commodity broker established in Amman, Jordan in 2014. ISO 9001:2015 certified, connecting verified suppliers with institutional buyers across 20 active MENA markets. SGS and Intertek inspected.',
     keywords: [
       'Trilogy Trading LLC Amman Jordan',
-      'commodity trading company founded 2009',
-      'ISO 9001 commodity trader',
-      'B2B trading company Jordan',
-      'MENA commodity company history',
-      'Jordan commodity exporter',
+      'B2B commodity broker MENA',
+      'commodity broker Jordan',
+      'ISO 9001 commodity broker',
+      'B2B brokerage company Jordan',
+      'MENA commodity brokerage',
     ],
     ogImage: `${BASE_URL}/hero/ship-side.webp`,
     canonical: `${BASE_URL}/about`,
@@ -277,6 +316,47 @@ const SEO_DATA: Record<string, PageSEO> = {
     ],
     ogImage: `${BASE_URL}/hero/ship-side.webp`,
     canonical: `${BASE_URL}/contact`,
+  },
+
+  // ── Landing Pages ────────────────────────────────────────────────────────────
+  '/buy-urea-jordan': {
+    title: 'Buy Urea 46%N in Jordan & MENA — Bulk Supplier | Trilogy Trading',
+    description: 'Trilogy Trading supplies Urea 46%N (prilled and granular) to buyers across Jordan, Iraq, Egypt, and the Gulf. SGS-inspected, FOB/CIF, min 500 MT. 24h quote.',
+    keywords: ['buy urea Jordan', 'urea 46N supplier MENA', 'urea prilled granular bulk', 'nitrogen fertilizer Jordan', 'urea importer Jordan', 'fertilizer supplier MENA'],
+    ogImage: `${BASE_URL}/hero/ship-side.webp`,
+    canonical: `${BASE_URL}/buy-urea-jordan`,
+  },
+
+  '/steel-rebar-supplier-mena': {
+    title: 'Steel Rebar Supplier MENA — Deformed Bar, Wire Rod | Trilogy Trading',
+    description: 'Buy deformed steel rebar (6–50mm), wire rod (5.5–25mm), and H-beam from certified Chinese mills. GB/JIS/ASTM. SGS inspected. FOB/CIF to any MENA port. Min 100 MT.',
+    keywords: ['steel rebar supplier MENA', 'deformed bar Iraq', 'rebar supplier Jordan', 'steel wire rod MENA', 'H-beam steel Jordan', 'construction steel MENA bulk'],
+    ogImage: `${BASE_URL}/product-metals.webp`,
+    canonical: `${BASE_URL}/steel-rebar-supplier-mena`,
+  },
+
+  '/dap-fertilizer-supplier': {
+    title: 'DAP 18-46-0 Fertilizer Supplier — Bulk MENA | Trilogy Trading',
+    description: 'Buy DAP 18-46-0 (diammonium phosphate) in bulk. Trilogy Trading sources from JPMC Jordan and GNFC India with SGS inspection. FOB/CIF, min 500 MT, 24h quote.',
+    keywords: ['DAP 18-46-0 supplier', 'diammonium phosphate bulk', 'DAP fertilizer MENA', 'buy DAP Jordan', 'JPMC DAP supplier', 'phosphate fertilizer bulk MENA'],
+    ogImage: `${BASE_URL}/product-fertilizers.webp`,
+    canonical: `${BASE_URL}/dap-fertilizer-supplier`,
+  },
+
+  '/hdpe-supplier-mena': {
+    title: 'HDPE Pellets Supplier MENA — Film & Pipe Grade | Trilogy Trading',
+    description: 'Buy HDPE (High-Density Polyethylene) pellets in bulk for pipe, film, and injection moulding. Trilogy Trading supplies HDPE to MENA manufacturers. Min 50 MT. 24h quote.',
+    keywords: ['HDPE supplier MENA', 'HDPE pellets Jordan', 'polyethylene supplier', 'HDPE pipe grade bulk', 'high density polyethylene MENA', 'plastic resin supplier Jordan'],
+    ogImage: `${BASE_URL}/hero/ship-side.webp`,
+    canonical: `${BASE_URL}/hdpe-supplier-mena`,
+  },
+
+  '/commodity-broker-jordan': {
+    title: 'Commodity Broker Jordan — B2B Trading Company Amman | Trilogy Trading',
+    description: 'Trilogy Trading LLC is a B2B commodity broker based in Amman, Jordan. We connect verified suppliers with institutional buyers across MENA for fertilizers, metals, energy products, and petrochemicals.',
+    keywords: ['commodity broker Jordan', 'B2B commodity trading Jordan', 'trading company Amman', 'commodity broker MENA', 'B2B commodity brokerage Jordan', 'commodity supplier Jordan'],
+    ogImage: `${BASE_URL}/hero/ship-side.webp`,
+    canonical: `${BASE_URL}/commodity-broker-jordan`,
   },
 }
 
