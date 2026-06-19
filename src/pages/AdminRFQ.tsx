@@ -37,6 +37,7 @@ export default function AdminRFQ() {
           return
         }
         const tokenResult = await user.getIdTokenResult()
+        if (!mounted) return
         if (!tokenResult.claims['admin']) {
           await signOut(auth)
           navigate('/login', { replace: true })
