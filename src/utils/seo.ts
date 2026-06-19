@@ -317,6 +317,47 @@ const SEO_DATA: Record<string, PageSEO> = {
     ogImage: `${BASE_URL}/hero/ship-side.webp`,
     canonical: `${BASE_URL}/contact`,
   },
+
+  // ── Landing Pages ────────────────────────────────────────────────────────────
+  '/buy-urea-jordan': {
+    title: 'Buy Urea 46%N in Jordan & MENA — Bulk Supplier | Trilogy Trading',
+    description: 'Trilogy Trading supplies Urea 46%N (prilled and granular) to buyers across Jordan, Iraq, Egypt, and the Gulf. SGS-inspected, FOB/CIF, min 500 MT. 24h quote.',
+    keywords: ['buy urea Jordan', 'urea 46N supplier MENA', 'urea prilled granular bulk', 'nitrogen fertilizer Jordan', 'urea importer Jordan', 'fertilizer supplier MENA'],
+    ogImage: `${BASE_URL}/hero/ship-side.webp`,
+    canonical: `${BASE_URL}/buy-urea-jordan`,
+  },
+
+  '/steel-rebar-supplier-mena': {
+    title: 'Steel Rebar Supplier MENA — Deformed Bar, Wire Rod | Trilogy Trading',
+    description: 'Buy deformed steel rebar (6–50mm), wire rod (5.5–25mm), and H-beam from certified Chinese mills. GB/JIS/ASTM. SGS inspected. FOB/CIF to any MENA port. Min 100 MT.',
+    keywords: ['steel rebar supplier MENA', 'deformed bar Iraq', 'rebar supplier Jordan', 'steel wire rod MENA', 'H-beam steel Jordan', 'construction steel MENA bulk'],
+    ogImage: `${BASE_URL}/product-metals.webp`,
+    canonical: `${BASE_URL}/steel-rebar-supplier-mena`,
+  },
+
+  '/dap-fertilizer-supplier': {
+    title: 'DAP 18-46-0 Fertilizer Supplier — Bulk MENA | Trilogy Trading',
+    description: 'Buy DAP 18-46-0 (diammonium phosphate) in bulk. Trilogy Trading sources from JPMC Jordan and GNFC India with SGS inspection. FOB/CIF, min 500 MT, 24h quote.',
+    keywords: ['DAP 18-46-0 supplier', 'diammonium phosphate bulk', 'DAP fertilizer MENA', 'buy DAP Jordan', 'JPMC DAP supplier', 'phosphate fertilizer bulk MENA'],
+    ogImage: `${BASE_URL}/product-fertilizers.webp`,
+    canonical: `${BASE_URL}/dap-fertilizer-supplier`,
+  },
+
+  '/hdpe-supplier-mena': {
+    title: 'HDPE Pellets Supplier MENA — Film & Pipe Grade | Trilogy Trading',
+    description: 'Buy HDPE (High-Density Polyethylene) pellets in bulk for pipe, film, and injection moulding. Trilogy Trading supplies HDPE to MENA manufacturers. Min 50 MT. 24h quote.',
+    keywords: ['HDPE supplier MENA', 'HDPE pellets Jordan', 'polyethylene supplier', 'HDPE pipe grade bulk', 'high density polyethylene MENA', 'plastic resin supplier Jordan'],
+    ogImage: `${BASE_URL}/hero/ship-side.webp`,
+    canonical: `${BASE_URL}/hdpe-supplier-mena`,
+  },
+
+  '/commodity-broker-jordan': {
+    title: 'Commodity Broker Jordan — B2B Trading Company Amman | Trilogy Trading',
+    description: 'Trilogy Trading LLC is a B2B commodity broker based in Amman, Jordan. We connect verified suppliers with institutional buyers across MENA for fertilizers, metals, energy products, and petrochemicals.',
+    keywords: ['commodity broker Jordan', 'B2B commodity trading Jordan', 'trading company Amman', 'commodity broker MENA', 'B2B commodity brokerage Jordan', 'commodity supplier Jordan'],
+    ogImage: `${BASE_URL}/hero/ship-side.webp`,
+    canonical: `${BASE_URL}/commodity-broker-jordan`,
+  },
 }
 
 // ─── Public API ────────────────────────────────────────────────────────────────

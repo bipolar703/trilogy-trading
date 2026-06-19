@@ -40,6 +40,11 @@ const BlogAdmin = lazy(() => import('./pages/BlogAdmin'))
 const Login    = lazy(() => import('./pages/Login'))
 const Prices   = lazy(() => import('./pages/Prices'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const UreaJordan            = lazy(() => import('./pages/landing/UreaJordan'))
+const SteelRebarMENA        = lazy(() => import('./pages/landing/SteelRebarMENA'))
+const DAPFertilizerSupplier = lazy(() => import('./pages/landing/DAPFertilizerSupplier'))
+const HDPESupplierMENA      = lazy(() => import('./pages/landing/HDPESupplierMENA'))
+const CommodityBrokerJordan = lazy(() => import('./pages/landing/CommodityBrokerJordan'))
 
 function PageSpinner() {
   return (
@@ -136,6 +141,11 @@ export default function App() {
               <Route path="/login"      element={<Suspense fallback={<PageSpinner />}><Login /></Suspense>} />
               <Route path="/blog/admin" element={<Suspense fallback={<PageSpinner />}><BlogAdmin /></Suspense>} />
               <Route path="/blog/:slug" element={<Suspense fallback={<PageSpinner />}><BlogPost /></Suspense>} />
+              <Route path="/buy-urea-jordan"           element={<Suspense fallback={<PageSpinner />}><UreaJordan /></Suspense>} />
+              <Route path="/steel-rebar-supplier-mena" element={<Suspense fallback={<PageSpinner />}><SteelRebarMENA /></Suspense>} />
+              <Route path="/dap-fertilizer-supplier"  element={<Suspense fallback={<PageSpinner />}><DAPFertilizerSupplier /></Suspense>} />
+              <Route path="/hdpe-supplier-mena"        element={<Suspense fallback={<PageSpinner />}><HDPESupplierMENA /></Suspense>} />
+              <Route path="/commodity-broker-jordan"  element={<Suspense fallback={<PageSpinner />}><CommodityBrokerJordan /></Suspense>} />
               <Route path="*"          element={<Suspense fallback={<PageSpinner />}><NotFound /></Suspense>} />
             </Routes>
           </AnimatePresence>
