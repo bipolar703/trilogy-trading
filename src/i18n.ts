@@ -28,4 +28,12 @@ function loadArabic() {
 if (i18n.language?.startsWith('ar')) loadArabic()
 i18n.on('languageChanged', (lng) => { if (lng?.startsWith('ar')) loadArabic() })
 
+export async function setLanguage(lang: string): Promise<void> {
+  if (lang.startsWith('ar') && !i18n.hasResourceBundle('ar', 'translation')) {
+    const mod = await import('./i18n/ar.json')
+    i18n.addResourceBundle('ar', 'translation', mod.default, true, true)
+  }
+  await i18n.changeLanguage(lang)
+}
+
 export default i18n
