@@ -114,7 +114,6 @@ export default defineConfig({
       'react-router-dom',
       // Framer Motion — full feature set pre-bundled so domMax is ready instantly
       'framer-motion',
-      'motion',
       // Firebase subpaths actually imported by the app
       'firebase/app',
       'firebase/auth',
