@@ -106,6 +106,58 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },
+  optimizeDeps: {
+    include: [
+      // React core
+      'react',
+      'react-dom',
+      'react-router-dom',
+      // Framer Motion — full feature set pre-bundled so domMax is ready instantly
+      'framer-motion',
+      'motion',
+      // Firebase subpaths actually imported by the app
+      'firebase/app',
+      'firebase/auth',
+      'firebase/firestore',
+      'firebase/storage',
+      'firebase/app-check',
+      // i18n
+      'i18next',
+      'react-i18next',
+      'i18next-browser-languagedetector',
+      // Smooth scroll
+      'lenis',
+      // Icons
+      'lucide-react',
+      // Forms + validation
+      'react-hook-form',
+      '@hookform/resolvers/zod',
+      'zod',
+      // Utilities
+      'clsx',
+      'tailwind-merge',
+      'class-variance-authority',
+      // Email
+      '@emailjs/browser',
+      // Head management
+      'react-helmet-async',
+      // Analytics
+      'web-vitals',
+    ],
+  },
+  server: {
+    warmup: {
+      clientFiles: [
+        './src/main.tsx',
+        './src/App.tsx',
+        './src/pages/Home.tsx',
+        './src/components/Navbar.tsx',
+        './src/components/Footer.tsx',
+        './src/components/CinematicHero.tsx',
+        './src/components/SmoothScroll.tsx',
+      ],
+    },
+  },
   build: {
     rollupOptions: {
       // remotion and @remotion/player are offline-only rendering tools used
@@ -144,6 +196,8 @@ export default defineConfig({
             return 'web-vitals'
           // lucide-react icons are tree-shaken per-icon by Rollup; grouping them
           // prevents micro-chunks and keeps the icon set in one cacheable file.
+          if (id.includes('/node_modules/framer-motion') || id.includes('/node_modules/motion'))
+            return 'framer-motion'
           if (id.includes('/node_modules/lucide-react'))
             return 'lucide'
           // Heavy static data — isolate from component code so component updates
