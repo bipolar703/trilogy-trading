@@ -17,22 +17,8 @@ if (import.meta.env.DEV) {
   }
 }
 
-// Self-hosted fonts — eliminates Google Fonts preconnect round-trips (~200ms cold)
-// Barlow Condensed (display headings): weights 700/800/900
-import '@fontsource/barlow-condensed/700.css'
-import '@fontsource/barlow-condensed/800.css'
-import '@fontsource/barlow-condensed/900.css'
-// Figtree (body): variable, covers 300–700
-import '@fontsource-variable/figtree/wght.css'
-// JetBrains Mono (data/prices): variable, covers 400–600
-import '@fontsource-variable/jetbrains-mono/wght.css'
-// Bodoni Moda (serif italic accents): upright 400 + italic 400/700
-import '@fontsource/bodoni-moda/400.css'
-import '@fontsource/bodoni-moda/400-italic.css'
-import '@fontsource/bodoni-moda/700-italic.css'
-// Noto Sans Arabic (RTL/Arabic text): weights 400/700
-import '@fontsource/noto-sans-arabic/400.css'
-import '@fontsource/noto-sans-arabic/700.css'
+// Self-hosted fonts — all weights consolidated in fonts.css
+import './styles/fonts.css'
 
 import React from 'react'
 import ReactDOM from 'react-dom/client'
