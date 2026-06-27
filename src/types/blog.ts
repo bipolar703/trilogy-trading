@@ -13,6 +13,8 @@ export interface BlogPost {
   readTime: number    // minutes
   featured: boolean
   imageUrl?: string
+  author?: string       // e.g. "Ziad Shneikat"
+  authorTitle?: string  // e.g. "Managing Director, Trilogy Trading LLC"
 }
 
 export type BlogCategory =

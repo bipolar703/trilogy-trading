@@ -3,12 +3,45 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import path from 'path'
 import { jsonLdPlugin } from './vite-plugin-jsonld'
+import type { Plugin } from 'vite'
+
+function criticalCssPlugin(): Plugin {
+  let outDir = 'dist'
+  return {
+    name: 'critical-css',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir
+    },
+    async closeBundle() {
+      const { default: Beasties } = await import('beasties')
+      const { readFile, writeFile } = await import('node:fs/promises')
+      const { resolve } = await import('node:path')
+
+      const beasties = new Beasties({
+        path: resolve(process.cwd(), outDir),
+        publicPath: '/',
+        preload: 'swap',
+        fonts: false,
+        pruneSource: false,
+        logger: { warn: () => {}, info: () => {}, error: console.error },
+      })
+
+      const htmlPath = resolve(process.cwd(), outDir, 'index.html')
+      const html = await readFile(htmlPath, 'utf8')
+      const result = await beasties.process(html)
+      await writeFile(htmlPath, result, 'utf8')
+      console.log('[critical-css] Inlined critical CSS into dist/index.html')
+    },
+  }
+}
 
 export default defineConfig({
   base: '/',
   plugins: [
     react(),
     jsonLdPlugin(),
+    criticalCssPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
       // 'inline' injects SW registration as an inline <script> in the HTML

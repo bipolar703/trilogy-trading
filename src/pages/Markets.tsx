@@ -111,11 +111,11 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
               {market.name}
             </h3>
           </div>
-          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[0.6875rem] font-black uppercase tracking-[0.2em] ${regionColor}`}>
+          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-xs font-black uppercase tracking-[0.2em] ${regionColor}`}>
             {t(REGION_LABEL_KEYS[market.region] ?? 'markets_page.region_gulf')}
           </span>
         </div>
-        <span className={`text-[0.6875rem] font-black uppercase tracking-widest ${STATUS_STYLE[market.status]}`}>
+        <span className={`text-xs font-black uppercase tracking-widest ${STATUS_STYLE[market.status]}`}>
           ● {t(`markets_page.status_${market.status}`)}
         </span>
       </div>
@@ -125,38 +125,38 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
           <DollarSign size={9} className="text-gold-500/50" />
           <span className="text-xs font-black text-white/50 tracking-wide">{market.gdp}</span>
-          <span className="text-[0.6875rem] font-black uppercase tracking-widest text-white/50">GDP</span>
+          <span className="text-xs font-black uppercase tracking-widest text-white/50">GDP</span>
         </div>
         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
           <Users size={9} className="text-gold-500/50" />
           <span className="text-xs font-black text-white/50 tracking-wide">{market.population}</span>
-          <span className="text-[0.6875rem] font-black uppercase tracking-widest text-white/50">{t('markets_page.pop_abbr')}</span>
+          <span className="text-xs font-black uppercase tracking-widest text-white/50">{t('markets_page.pop_abbr')}</span>
         </div>
       </div>
 
       {/* Key products */}
       <div className="flex flex-wrap gap-1.5 mb-5">
         {keyProducts.slice(0, 3).map(p => (
-          <span key={p} className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[0.6875rem] font-mono text-white/60 group-hover:border-gold-500/15 transition-colors">
+          <span key={p} className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-xs font-mono text-white/60 group-hover:border-gold-500/15 transition-colors">
             {p}
           </span>
         ))}
         {keyProducts.length > 3 && (
-          <span className="px-2 py-0.5 rounded-md bg-white/[0.02] border border-white/[0.04] text-[0.6875rem] font-mono text-white/50">
+          <span className="px-2 py-0.5 rounded-md bg-white/[0.02] border border-white/[0.04] text-xs font-mono text-white/50">
             +{keyProducts.length - 3}
           </span>
         )}
       </div>
 
       {/* Highlight */}
-      <p className="text-[0.6875rem] text-white/55 leading-relaxed font-light italic mb-5">
+      <p className="text-xs text-white/55 leading-relaxed font-light italic mb-5">
         <span aria-hidden="true" className="text-gold-400/30 font-serif not-italic mr-1.5">"</span>
         {t(`markets_page.market_highlights.${market.id}`, market.highlight)}
       </p>
 
       {/* Trade volume bar */}
       <div className="space-y-1.5 mb-5">
-        <div className="flex justify-between text-[0.6875rem] font-black uppercase tracking-widest text-white/60">
+        <div className="flex justify-between text-xs font-black uppercase tracking-widest text-white/60">
           <span>{t('markets_page.trade_activity')}</span>
           <span className={`${vol.badge.split(' ')[0]} font-black`}>{t(VOLUME_LABEL_KEYS[market.tradeVolume] ?? 'markets_page.volume_medium')}</span>
         </div>
@@ -172,12 +172,12 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
 
       {/* Footer */}
       <div className="flex items-center justify-between pt-4 border-t border-white/[0.04] group-hover:border-gold-500/10 transition-colors">
-        <div className="flex items-center gap-1.5 text-[0.6875rem] font-mono text-white/50">
+        <div className="flex items-center gap-1.5 text-xs font-mono text-white/50">
           <MapPin size={8} />
           <span>{market.currency}</span>
         </div>
         <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span className="text-[0.6875rem] font-black uppercase tracking-widest text-gold-500/60">{t('markets_page.explore')}</span>
+          <span className="text-xs font-black uppercase tracking-widest text-gold-500/60">{t('markets_page.explore')}</span>
           <ArrowUpRight size={11} className="text-gold-500/60" />
         </div>
       </div>
@@ -202,7 +202,7 @@ function WhyMENASection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-[0.6875rem] font-black uppercase tracking-[0.3em] mb-6"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-xs font-black uppercase tracking-[0.3em] mb-6"
         >
           <Zap size={11} />
           {t('markets_page.why_mena_badge')}
@@ -239,7 +239,7 @@ function WhyMENASection() {
           >
             <p className="font-display font-black text-5xl text-white tracking-tight leading-none mb-2">{value}</p>
             <p className="text-xs font-black uppercase tracking-[0.3em] text-gold-400/70 mb-1">{label}</p>
-            <p className="text-[0.6875rem] text-white/60 font-light">{desc}</p>
+            <p className="text-xs text-white/60 font-light">{desc}</p>
           </m.div>
         ))}
       </div>
@@ -264,7 +264,7 @@ function TradeOpportunitiesSection() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
-          className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50 whitespace-nowrap"
+          className="text-xs font-black uppercase tracking-[0.4em] text-white/50 whitespace-nowrap"
         >
           {t('markets_page.trade_opportunities')}
         </m.span>
@@ -283,17 +283,17 @@ function TradeOpportunitiesSection() {
           >
             <div className="w-28 shrink-0">
               <p className="font-black text-white text-sm group-hover:text-gold-400 transition-colors duration-300">{country}</p>
-              <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50 mt-0.5">{focus}</p>
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-white/50 mt-0.5">{focus}</p>
             </div>
             <div className="flex flex-wrap gap-1.5 flex-1">
               {demand.map(d => (
-                <span key={d} className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[0.6875rem] font-mono text-white/60 group-hover:border-gold-500/15 transition-colors">
+                <span key={d} className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-xs font-mono text-white/60 group-hover:border-gold-500/15 transition-colors">
                   {d}
                 </span>
               ))}
             </div>
             <div className="shrink-0 hidden md:block">
-              <span className={`px-2 py-1 rounded-md text-[0.6875rem] font-black uppercase tracking-[0.2em] border ${
+              <span className={`px-2 py-1 rounded-md text-xs font-black uppercase tracking-[0.2em] border ${
                 pct >= 80 ? 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20' :
                 pct >= 60 ? 'text-gold-400 bg-gold-400/10 border-gold-400/20' :
                             'text-sky-400 bg-sky-400/10 border-sky-400/20'
@@ -354,7 +354,7 @@ export default function Markets() {
           description="Explore Trilogy Trading LLC's active markets across the MENA region — Jordan, Iraq, Saudi Arabia, Egypt, UAE and more."
           path="/markets"
           keywords={getSEO('/markets').keywords.join(', ')}
-          dateModified="2026-04-22"
+          dateModified="2026-06-24"
         />
 
         {/* ── Custom hero ──────────────────────────────────────── */}
@@ -379,7 +379,7 @@ export default function Markets() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-[0.6875rem] font-black uppercase tracking-[0.3em] mb-8"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-xs font-black uppercase tracking-[0.3em] mb-8"
             >
               <Globe2 size={11} />
               {t('markets_page.badge')}
@@ -412,17 +412,17 @@ export default function Markets() {
             >
               <div className="text-center">
                 <p className="font-display font-black text-2xl text-white">{MENA_MARKETS.length}+</p>
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.active_markets')}</p>
+                <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.active_markets')}</p>
               </div>
               <div className="w-px h-8 bg-white/[0.1] hidden sm:block" />
               <div className="text-center">
                 <p className="font-display font-black text-2xl text-white">$3.2T</p>
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.combined_gdp')}</p>
+                <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.combined_gdp')}</p>
               </div>
               <div className="w-px h-8 bg-white/[0.1] hidden sm:block" />
               <div className="text-center">
                 <p className="font-display font-black text-2xl text-white">400M+</p>
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.consumers')}</p>
+                <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50 mt-0.5">{t('markets_page.consumers')}</p>
               </div>
             </m.div>
           </div>
@@ -458,7 +458,7 @@ export default function Markets() {
           {/* Count label */}
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px flex-1 bg-white/[0.04]" />
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50">
+            <span className="text-xs font-black uppercase tracking-[0.4em] text-white/50">
               {filtered.length !== 1 ? t('markets_page.markets_count_other', { count: filtered.length }) : t('markets_page.markets_count_one', { count: filtered.length })}
             </span>
             <div className="h-px flex-1 bg-white/[0.04]" />
@@ -494,7 +494,7 @@ export default function Markets() {
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,var(--gold-05),transparent_60%)] pointer-events-none" />
             <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
             <div className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-[0.6875rem] font-black uppercase tracking-[0.3em]">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/20 bg-gold-500/[0.04] text-gold-400/80 text-xs font-black uppercase tracking-[0.3em]">
                 <TrendingUp size={11} />
                 {t('markets_page.new_market_entry_badge')}
               </div>
@@ -506,7 +506,7 @@ export default function Markets() {
               </p>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black font-black text-[0.6875rem] uppercase tracking-[0.25em] hover:scale-105 active:scale-95 transition shadow-[0_16px_40px_var(--gold-20)]"
+                className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black font-black text-xs uppercase tracking-[0.25em] hover:scale-105 active:scale-95 transition shadow-[0_16px_40px_var(--gold-20)]"
                 style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e)' }}
               >
                 {t('markets_page.request_brief')} <ArrowRight size={16} />
@@ -556,7 +556,7 @@ export default function Markets() {
                   </span>
                   <div>
                     <h2 id="markets-modal-title" className="text-2xl font-black text-white tracking-tight">{selectedMarket.name}</h2>
-                    <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-gold-500/60 mt-0.5">
+                    <p className="text-xs font-black uppercase tracking-[0.25em] text-gold-500/60 mt-0.5">
                       {selectedMarket.region} · {selectedMarket.currency}
                     </p>
                   </div>
@@ -577,7 +577,7 @@ export default function Markets() {
                   ].map(s => (
                     <div key={s.label} className="text-center p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
                       <p className="text-white font-black text-base">{s.value}</p>
-                      <p className="text-[0.6875rem] font-black uppercase tracking-widest text-white/50 mt-1">{s.label}</p>
+                      <p className="text-xs font-black uppercase tracking-widest text-white/50 mt-1">{s.label}</p>
                     </div>
                   ))}
                 </div>
@@ -588,10 +588,10 @@ export default function Markets() {
                   const modalProducts = Array.isArray(lp) ? lp as string[] : selectedMarket.keyProducts
                   return (
                     <div className="mb-8">
-                      <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mb-3">{t('markets_page.modal_key_commodities')}</p>
+                      <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50 mb-3">{t('markets_page.modal_key_commodities')}</p>
                       <div className="flex flex-wrap gap-2">
                         {modalProducts.map(p => (
-                          <span key={p} className="px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-[0.6875rem] text-gold-300 font-bold">
+                          <span key={p} className="px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-xs text-gold-300 font-bold">
                             {p}
                           </span>
                         ))}
@@ -604,7 +604,7 @@ export default function Markets() {
                 <Link
                   to={`/contact?product=${selectedMarket.keyProducts[0].toLowerCase().replace(/\s+/g, '-')}`}
                   onClick={() => setSelectedMarket(null)}
-                  className="flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-black font-black text-[0.6875rem] uppercase tracking-widest hover:opacity-90 transition-opacity"
+                  className="flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-black font-black text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
                   style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e)' }}
                 >
                   {t('markets_page.modal_cta', { name: selectedMarket.name })} <ArrowRight size={14} />

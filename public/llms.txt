@@ -1,18 +1,22 @@
 # Trilogy Trading LLC — AI Content Discovery File
 # https://www.trilogytradingllc.com/llms.txt
 # Standard: https://llmstxt.org
+# Last updated: 2026-06-24
 
-> Trilogy Supplies Commercial Agencies Trading LLC (trading as Trilogy Trading LLC) is a Jordan-based B2B commodity trading and infrastructure project company founded in 2009. We connect global commodity markets with end-buyers across MENA, Africa, and Asia through integrated trading, logistics, and project delivery.
+> Trilogy Supplies Commercial Agencies Trading LLC (trading as Trilogy Trading LLC) is a Jordan-based B2B commodity trading and infrastructure project company established in 2014. We connect global commodity markets with institutional buyers across MENA, Africa, and Asia through integrated trading, logistics, and project delivery.
 
 ## Company
 
 - **Full legal name:** Trilogy Supplies Commercial Agencies Trading LLC
 - **Trading name:** Trilogy Trading LLC
-- **Founded:** 2009
-- **Headquarters:** Amman, Jordan
+- **Established:** 2014
+- **Headquarters:** Amman, Jordan (Wasfi Al Tal Street)
 - **Registration:** Jordan Commercial Registry
 - **Website:** https://www.trilogytradingllc.com
 - **Contact:** info@trilogytradingllc.com
+- **Phone:** +962-79-656-4791
+- **Certifications:** ISO 9001:2015, SGS Inspection, Intertek Approved
+- **LinkedIn:** https://www.linkedin.com/company/trilogy-trading-llc
 
 ## What We Do
 
@@ -81,18 +85,38 @@ MENA (Middle East and North Africa), Sub-Saharan Africa, Central Asia, South and
 
 ## Key Facts
 
-- **Years in operation:** 17+ (founded 2009)
+- **Years in operation:** 11+ (established 2014)
 - **Products traded:** 6 core commodity categories
-- **Geographic reach:** MENA, Africa, Asia
+- **Geographic reach:** 11 MENA countries + Africa + Asia
 - **Project models:** EPC+F, BOT, EBC
 - **Partner network:** Chinese SOEs + European specialists
-- **Languages:** English, Arabic
+- **Languages:** English, Arabic, Chinese
+- **Payment methods:** LC, SBLC, TT under UCP 600
 
-## Optional
+## Leadership
 
-- [Products](https://www.trilogytradingllc.com/products): Full product catalog with specifications
-- [Services](https://www.trilogytradingllc.com/services): Trade finance, logistics, compliance
-- [Projects](https://www.trilogytradingllc.com/projects): EPC+F, BOT, and EBC infrastructure delivery
-- [Markets](https://www.trilogytradingllc.com/markets): Regional market intelligence
-- [Blog](https://www.trilogytradingllc.com/blog): Industry insights and market commentary
-- [Contact](https://www.trilogytradingllc.com/contact): Inquiry and partnership
+- **Hani Shneikat** — Founder
+- **Ziad Shneikat** — Managing Director & Co-Founder
+- **Eyad Shneikat** — Co-Founder & Head of Commercial
+
+## Recent Activity
+
+- 2026-Q2: Active supply contracts for Urea 46%N and DAP 18-46-0 to MENA buyers
+- 2026-Q1: Expanded SRF/RDF supply program to cement kiln operators in MENA
+- 2025: Continued operations across all 6 commodity verticals
+
+## Pages
+
+- [Homepage](https://www.trilogytradingllc.com/): Company overview, product portfolio, and market coverage
+- [Fertilizers](https://www.trilogytradingllc.com/products/fertilizers): Urea 46%N, DAP 18-46-0, MAP 12-61-0, NPK blends, Ammonium Sulphate
+- [Metals & Steel](https://www.trilogytradingllc.com/products/metals): HR coil, cold rolled, galvanized, rebar, H-beam, wire rod
+- [Construction Materials](https://www.trilogytradingllc.com/products/construction): OPC/SRC cement, pozzolana, ceramics, float glass, HDPE pipe
+- [Energy Products](https://www.trilogytradingllc.com/products/energy): ULSD diesel, fuel oil, jet fuel, crude oil, LPG
+- [Solid Recovered Fuel](https://www.trilogytradingllc.com/products/srf): EN 15359 SRF/RDF, NCV 17.1 MJ/kg, chlorine 0.11%
+- [Elemental Sulphur](https://www.trilogytradingllc.com/products/sulphur): Granular sulphur 99.5%+ purity, Iraqi/Middle Eastern origin
+- [Services](https://www.trilogytradingllc.com/services): Trade finance, logistics, market intelligence, regulatory compliance
+- [Infrastructure Projects](https://www.trilogytradingllc.com/projects): EPC+F, BOT, and EBC project structuring and delivery
+- [Markets](https://www.trilogytradingllc.com/markets): Regional commodity market intelligence and pricing
+- [About](https://www.trilogytradingllc.com/about): Company history, team, certifications, and values
+- [Blog](https://www.trilogytradingllc.com/blog): Commodity market insights and trade analysis
+- [Contact / RFQ](https://www.trilogytradingllc.com/contact): Request a price quotation or partnership inquiry

@@ -1,5 +1,6 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, useState, lazy, Suspense } from 'react'
+import { initAppCheck } from '@/lib/firebase'
 import { generateBreadcrumbSchema, getBreadcrumbsForPath } from '@/utils/schema'
 import { AnimatePresence, m, LazyMotion, domMax } from 'framer-motion'
 
@@ -75,6 +76,16 @@ export default function App() {
 
   // Report Core Web Vitals once on mount (CLS, INP, LCP, FCP, TTFB).
   useEffect(() => { reportWebVitals() }, [])
+
+  // Defer App Check / reCAPTCHA until after first paint to avoid render-blocking
+  // the recaptcha api.js script (was adding ~200ms to FCP on cold loads).
+  useEffect(() => {
+    if (typeof requestIdleCallback !== 'undefined') {
+      requestIdleCallback(() => initAppCheck())
+    } else {
+      setTimeout(initAppCheck, 1000)
+    }
+  }, [])
 
   // Global BreadcrumbList — injected on every route change so all pages
   // (including /track, 404, etc.) carry navigation context for AI crawlers.

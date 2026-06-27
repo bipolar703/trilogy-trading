@@ -1,423 +1,319 @@
-# GEO Audit Report — trilogytradingllc.com
-**Generated:** 2026-05-24  
-**Auditor:** Claude GEO Skill (5 parallel specialist agents)  
-**Domain:** https://www.trilogytradingllc.com  
-**Business Type:** B2B Commodity Trading — MENA markets (Jordan HQ)
+# GEO Audit Report: Trilogy Supplies Commercial Agencies Trading LLC
 
----
-
-## Composite GEO Score: 13/100 — CRITICAL
-
-| Category | Weight | Raw Score | Weighted |
-|---|---|---|---|
-| AI Citability & Visibility | 25% | 14/100 | 3.5 |
-| Brand Authority Signals | 20% | 5/100 | 1.0 |
-| Content Quality & E-E-A-T | 20% | 9/100 | 1.8 |
-| Technical Foundations | 15% | 31/100 | 4.7 |
-| Structured Data | 10% | 5/100 | 0.5 |
-| Platform Optimization | 10% | 11/100 | 1.1 |
-| **TOTAL** | 100% | — | **13/100** |
-
-### AI Platform Readiness
-
-| Platform | Score | Status |
-|---|---|---|
-| Google AI Overviews | 12/100 | Critical |
-| ChatGPT Web Search | 9/100 | Critical |
-| Perplexity AI | 10/100 | Critical |
-| Google Gemini | 13/100 | Critical |
-| Bing Copilot | 11/100 | Critical |
+**Audit Date:** 2026-06-24
+**URL:** https://www.trilogytradingllc.com
+**Business Type:** B2B Agency / Services — commodity trading intermediary
+**Pages Analyzed:** 18 (homepage, 7 product pages, about, contact, markets, prices, track, blog index, 6 blog posts, landing pages)
 
 ---
 
 ## Executive Summary
 
-**Trilogy Trading LLC is invisible to every AI search engine.** The site is a pure client-side React SPA. Before JavaScript executes, every page delivers one line of text: the company name. GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, and Bingbot all receive an effectively blank page. Google's crawler can render JavaScript but AI systems cannot.
+**Overall GEO Score: 32/100 — Critical**
 
-This single architectural decision — CSR without SSR — nullifies every other optimization effort. Schema markup, meta tags, heading structure, content quality — none of it reaches AI systems because none of it exists in the initial HTTP response.
+Trilogy's website has a well-intentioned GEO infrastructure — robots.txt is exemplary, llms.txt exists, extensive schema is authored in code, and AI crawlers are explicitly welcomed. The fatal problem is delivery: the site is a pure client-side React SPA that serves every route as a JavaScript shell. AI crawlers (GPTBot, ClaudeBot, PerplexityBot) cannot execute JavaScript, so they receive a blank HTML document with no content, no metadata, and no schema for every page except the homepage. Combined with zero third-party brand presence (no Wikipedia, no Wikidata, no Crunchbase, no press mentions) and a critical founding date conflict that undermines factual trust, the site is largely invisible to AI systems despite having invested significantly in structured data authorship.
 
-**The result:** When a procurement manager asks ChatGPT, Perplexity, or Google's AI Overviews to recommend MENA phosphate suppliers or B2B commodity traders in Jordan, Trilogy Trading LLC does not appear. Not ranked low — not present at all.
+### Score Breakdown
 
-**The opportunity:** Fixing the CSR rendering issue alone makes the site crawlable by all AI systems. Combined with schema, content, and authority fixes below, a score of 70-80/100 is achievable within 60-90 days.
-
----
-
-## Critical Blocker: Client-Side Rendering
-
-**Impact:** Blocks all AI search visibility  
-**Difficulty:** High (architectural)  
-**Effort:** 3-7 days
-
-Every page at trilogytradingllc.com serves this HTML shell to AI crawlers:
-
-```html
-<title>Trilogy Supplies Commercial Agencies Trading LLC</title>
-<div id="root"></div>
-```
-
-That is the complete crawlable content of the homepage, /products, /services, /markets, /about, /contact, and /track. Seven pages, one line of text total.
-
-### Options (ordered by recommendation)
-
-**Option A — Vite SSG** (Recommended for this stack)
-Use `vite-plugin-ssg` or `@hono/vite-build`. Pre-renders all routes to static HTML at build time. Firebase Hosting serves static files natively — no infrastructure change. All content appears in raw HTML.
-Effort: 3-5 days
-
-**Option B — Prerendering service**
-Add Prerender.io or a self-hosted Rendertron middleware. Detects bot user agents, serves pre-rendered HTML cache. Keeps CSR for real users. Lower effort but adds monthly cost.
-Effort: 1-2 days
-
-**Option C — Next.js migration**
-Full SSR/SSG, maximum SEO power. Requires hosting migration from Firebase Hosting to Firebase App Hosting or Vercel.
-Effort: 1-2 weeks
+| Category | Score | Weight | Weighted Score |
+|---|---|---|---|
+| AI Citability | 34/100 | 25% | 8.5 |
+| Brand Authority | 15/100 | 20% | 3.0 |
+| Content E-E-A-T | 38/100 | 20% | 7.6 |
+| Technical GEO | 34/100 | 15% | 5.1 |
+| Schema & Structured Data | 41/100 | 10% | 4.1 |
+| Platform Optimization | 38/100 | 10% | 3.8 |
+| **Overall GEO Score** | | | **32/100 — Critical** |
 
 ---
 
-## Findings by Agent
+## Critical Issues (Fix Immediately)
 
-### Agent 1 — AI Visibility: 14/100
+### C1 — Pure CSR SPA: AI crawlers receive no content on any page
+**Affected pages:** All routes except `/` (homepage)
+**Impact:** GPTBot, ClaudeBot, and PerplexityBot crawl raw HTML before JavaScript executes. For every route other than the homepage, they receive the root `index.html` shell with no page content, no headings, no body text, and no page-specific schema. Product pages, the About page, blog posts, and all landing pages are effectively empty to AI systems.
 
-**Crawler Access:** All major AI bots allowed (`User-agent: * / Allow: /`) — but they receive a blank page. Robots.txt is correctly permissive; the problem is content, not access.
+The site already pre-renders per-route HTML files in `dist/` (e.g., `dist/products/fertilizers/index.html`) but these are identical copies of `index.html` — they contain the homepage schemas in `<head>` but no route-specific content.
 
-**AI Crawlers — all permitted:**
-- GPTBot (OpenAI)
-- OAI-SearchBot (OpenAI)
-- PerplexityBot
-- ClaudeBot (Anthropic)
-- anthropic-ai
-- Bingbot
-- Googlebot
-
-**llms.txt:** Absent. No machine-readable content index for AI crawlers.
-
-**Brand mentions on AI-cited platforms:** Near zero. "Trilogy Trading LLC" returns no results in any trade directory, news source, industry publication, Reddit, LinkedIn, Crunchbase, or Wikipedia. The company is unknown to AI training data and live search sources.
-
-**Entity disambiguation:** The legal name "Trilogy Supplies Commercial Agencies Trading LLC" differs from the brand "Trilogy Trading LLC." No schema, Wikipedia entry, or sameAs links resolve this for AI knowledge graphs.
+**Fix:** Use the existing Vite pre-render pipeline to inject route-specific content and schemas at build time. The schema infrastructure already exists in `src/data/structuredData.ts` — it simply needs to run at build time rather than at browser runtime.
 
 ---
 
-### Agent 2 — Platform Analysis: 11/100
+### C2 — 25+ schemas authored but JS-injected: invisible to all AI crawlers
+**Files:** `src/data/structuredData.ts`, `src/hooks/useStructuredData.ts`
+**Impact:** 7 Product schemas, 9 FAQPage schemas, 8 BreadcrumbList schemas, 8 WebPage/speakable schemas, and a Service OfferCatalog — all injected via `useEffect` after React hydration. The `structuredData.ts` file itself documents this problem in its header. None of these schemas is visible to GPTBot, ClaudeBot, or PerplexityBot. The FAQPage schemas contain 15+ high-intent Q&A pairs that are prime citation targets — they currently reach zero AI systems.
 
-**Google AI Overviews (12/100)**
-Only 2 URLs indexed (homepage + /feed/). 5 of 7 sitemap pages not confirmed indexed. No rich results triggered. No AIO inclusions. Sitemap canonical mismatch (non-www vs. www) splitting crawl signals.
-
-**ChatGPT Web Search (9/100)**
-Zero entity footprint on Wikipedia, Wikidata, or authoritative third-party sources. ChatGPT returned zero correct citations across all search scenarios. GPTBot permitted but receives blank page.
-
-**Perplexity AI (10/100)**
-Zero Reddit mentions. Zero forum discussions. Zero commodity trade directory listings. The /feed/ endpoint exists but contains no posts. Perplexity's community-source weighting makes this gap severe.
-
-**Google Gemini (13/100)**
-Highest score — Google has indexed the domain. Entity name partially resolvable. No Knowledge Panel. No Google Business Profile found. No YouTube channel.
-
-**Bing Copilot (11/100)**
-No LinkedIn company page found (critical for Microsoft's entity graph). No IndexNow support. No msvalidate.01 meta tag. Sitemap canonical mismatch. No Bing Webmaster Tools registration.
+**Fix:**
+1. **Zero-tooling fix (today):** Add the homepage FAQPage schema directly to `index.html` as a fourth static `<script type="application/ld+json">` block after the LocalBusiness schema at line 197.
+2. **Build-time fix (this week):** Write a post-build Node.js script that reads `pageSchemas[route]` from `structuredData.ts` and injects them as static `<script>` tags into each `dist/[route]/index.html` file. Makes all 25+ schemas visible to AI crawlers with no architectural change to the React app.
 
 ---
 
-### Agent 3 — Technical SEO: 31/100
+### C3 — About page returns error boundary to all crawlers
+**File:** `src/pages/About.tsx`
+**Impact:** The About page — containing company history, leadership credentials, milestones, and trust signals — throws an error boundary for crawlers that cannot execute JavaScript. This is the highest-value E-E-A-T page on the site and it is completely broken for AI indexing.
 
-| Category | Score | Issue |
+**Fix:** Debug the About page error boundary trigger. Add static fallback content in the pre-rendered HTML — at minimum, the company founding story, key milestones, and ISO certification as static HTML that renders before React boots.
+
+---
+
+### C4 — Founding date conflict across five sources
+**Impact:** The company founding date appears as both 2009 and 2014:
+
+| Source | Value |
+|---|---|
+| `index.html` static Organization schema | 2009 |
+| `public/llms.txt` | 2009 |
+| `index.html` meta description | 2009 |
+| `src/data/structuredData.ts` line 46 | 2014 |
+| `src/pages/About.tsx` milestone array + badge | 2014 |
+| `src/pages/Home.tsx` SEO component | 2014 |
+
+AI models encountering conflicting facts will hedge, omit the claim, or reduce entity confidence scores. This is specifically the type of inconsistency that causes ChatGPT and Perplexity to add "reportedly" qualifiers or skip the company in citation.
+
+**Fix:** Verify against the Jordan Commercial Registry. Update all six locations to the single verified year.
+
+---
+
+### C5 — Zero third-party brand presence: entity unrecognizable to AI knowledge graphs
+**Impact:** AI models resolve company identity through cross-platform entity anchors. Trilogy has:
+- No Wikipedia article
+- No Wikidata entity (QID)
+- No Crunchbase profile
+- No press coverage from any outlet
+- No trade association directory listings
+- One `sameAs` link (LinkedIn, with a potentially mismatched URL slug)
+
+Without at least 2-3 corroborating third-party sources, ChatGPT, Gemini, and Perplexity treat "Trilogy Supplies Commercial Agencies Trading LLC" as an unknown string. The company cannot appear in AI-generated answers to queries like "Who are the top B2B fertilizer suppliers in MENA?" because no AI model has a resolved entity record for Trilogy.
+
+The `sameAs` array in `structuredData.ts` has 6 commented-out placeholders (Wikidata, Wikipedia, Crunchbase, Facebook, Twitter/X, YouTube) — the profiles do not exist yet.
+
+---
+
+## High Priority Issues
+
+### H1 — sameAs LinkedIn URL is malformed
+**File:** `src/data/structuredData.ts` line 95; `index.html` line 136
+**Current value:** `https://www.linkedin.com/company/trilogy-trading-llc`
+**Issue:** The slug `trilogy-trading-llc` may not match the actual company page slug. A sameAs URL that resolves to a 404 or wrong company provides zero entity linking benefit.
+**Fix:** Verify the canonical LinkedIn URL, update both files.
+
+---
+
+### H2 — All blog content is anonymous, undated, and citation-free
+**Files:** `src/pages/BlogPost.tsx`, blog data files
+**Impact:** 6 blog posts attributed to "Editorial Team" with no credentials. All appear published on the same date. Zero external hyperlinks in any post — a signal of auto-generated content. A blog post on fertilizer markets that cites no price indexes, no FAO data, and no trade publications cannot be cited by AI systems as a credible source.
+**Fix:** Add named author attribution with credentials. Add distinct `datePublished` and `dateModified`. Add 3-5 outbound citations per article to authoritative sources (USGS, FAO, World Bank commodity indexes, Jordan Department of Statistics).
+
+---
+
+### H3 — No on-page FAQ prose — FAQs exist only as invisible schema
+**Impact:** 15+ high-value Q&A pairs exist in FAQPage schemas but are (a) JS-injected and (b) not rendered as visible text on any page. When schema is invisible and no FAQ prose exists, every FAQ signal is zero for AI systems.
+**Fix:** Add a visible "Frequently Asked Questions" section to each product page and the homepage with 4-6 Q&A blocks rendered as static HTML.
+
+---
+
+### H4 — No Google Business Profile (GBP)
+**Impact:** GBP is Google's strongest entity confirmation signal for regional businesses. Without a verified GBP, Gemini cannot surface a Knowledge Panel for Trilogy company name queries. The `localBusinessSchema` in `index.html` already has correct NAP data — GBP verification is the missing step.
+**Fix:** Register at business.google.com using `info@trilogytradingllc.com`. Verify by postcard to Wasfi Al Tal Street, Amman. ETA: 5-10 business days.
+
+---
+
+### H5 — Sitemap missing 8+ URLs
+**File:** `public/sitemap.xml`
+**Missing:** `/prices`, `/track`, all landing pages, `/blog` index
+**Fix:** Regenerate sitemap to include all public routes from `src/App.tsx`.
+
+---
+
+### H6 — Statistics unsourced and conflict with site data layer
+**Impact:** Claims like "93% client satisfaction" and "478+ projects" appear in schema and copy with no corroboration. These conflict with `siteData.ts` which shows "50+ Transactions Closed" and "20 Countries." AI models will not cite inconsistent, unsourced statistics.
+**Fix:** Source the statistics or align all copy and schema to verified figures in `siteData.ts`.
+
+---
+
+## Medium Priority Issues
+
+### M1 — dateModified is 2025-01-15 across all pages (17+ months old)
+Perplexity and AI freshness signals discount pages not updated within ~12 months. Update on each quarterly review.
+
+### M2 — llms.txt lacks page-level guidance and freshness signal
+Add `last-updated: 2026-06-24`. Add "Recent Transactions" section with a dated entry. Add `## Pages` section linking each product URL with a one-line description.
+
+### M3 — priceRange conflict between static and dynamic schemas
+`index.html` says `"$$"`, `structuredData.ts` says `"$$$$"`. Update `index.html` to `"$$$$"` to match the premium B2B positioning.
+
+### M4 — Content density below AI citation threshold on product pages
+Add one 200-word "Market Context" paragraph per product page — a self-contained, citable passage covering supply chain dynamics and Trilogy sourcing approach.
+
+### M5 — No trade association or chamber directory presence
+Jordan Chamber of Commerce, GTPA, and ICC publish crawlable member directories. A listing converts Trilogy from "unknown company" to "registered member of [institution]" in AI knowledge graphs.
+
+---
+
+## Low Priority Issues
+
+### L1 — No Bing Webmaster Tools verification
+Add `<meta name="msvalidate.01">` to `index.html`. Submit sitemap. Set up IndexNow key file in `public/`.
+
+### L2 — speakable selectors reference non-static DOM elements
+CSS selectors like `.hero-headline` reference React component classes that render post-hydration. Add `data-speakable` attributes to static elements in pre-rendered HTML.
+
+### L3 — No structured About page content visible to crawlers
+Company history, SOE partnerships, ISO 9001:2015 certification, and expertise are in llms.txt but absent from any crawlable page HTML (and the About page throws an error boundary — see C3).
+
+---
+
+## Category Deep Dives
+
+### AI Citability — 34/100
+
+The site's highest-citability content is in `public/llms.txt` — specific product grades (Urea 46%N, DAP 18-46-0, EN 15359 SRF with NCV 17.1 MJ/kg, chlorine 0.11%), Incoterms options, and inspection body names. This is the only page AI crawlers can reliably read with full context.
+
+Product pages would score well if crawlable — the FAQPage schemas are well-written with specific, verifiable answers. The delivery failure (JS injection) keeps them from contributing.
+
+Blog posts lack external citations, named authorship, and original data. The homepage hero copy ("Trusted B2B Commodity Trading") is marketing language AI systems will not quote. No page has question-format H2/H3 headings matching buyer search queries.
+
+**+20 points available:** Making FAQPage schemas static (immediately) + one data-driven blog post per quarter.
+
+---
+
+### Brand Authority — 15/100
+
+A B2B commodity trading company with clients including Chinese SOEs (CSCEC, PowerChina, SINOPEC Engineering — per llms.txt) should have some third-party trace. None was found. No Wikipedia, no Wikidata, no Crunchbase, no press coverage, no trade publication mentions, no association memberships. The LinkedIn profile is the sole third-party anchor (with a potentially mismatched URL).
+
+**+27 points available:** Wikidata entry (+8), Crunchbase profile (+5), Jordan Chamber of Commerce listing (+4), one press mention or partner announcement (+5), GBP (+3), corrected LinkedIn URL (+2).
+
+---
+
+### Content E-E-A-T — 38/100
+
+**Strongest signals:** ISO 9001:2015 certification (claimed), SGS and Intertek inspection references, specific product grades, trade finance terminology (LC, SBLC, UCP 600), multilingual support (EN/AR/ZH).
+
+**Weakest signals:** All blog content attributed to "Editorial Team" with no credentials. Zero external citations in any article. About page inaccessible to crawlers. Statistics conflict with site data layer and are unsourced. Technical knowledge is evident in product spec detail but exists in schema (invisible) rather than prose (visible).
+
+**+18 points available:** Named author attribution, one sourced market data post, accessible static About page.
+
+---
+
+### Technical GEO — 34/100
+
+**Strengths:** robots.txt is exemplary — 15+ AI crawlers explicitly allowed including GPTBot, ClaudeBot, PerplexityBot, BingPreview, cohere-ai, Omgilibot. llms.txt exists and is well-structured. No noindex directives on public pages.
+
+**Critical weakness:** Pure CSR React SPA. Every crawler without JavaScript execution receives a blank shell. The Vite pre-render step produces copies of `index.html` rather than route-specific static HTML. The solution is known and the data is ready — the build-time injection step is missing.
+
+**+28 points available:** Static content injection at build time. Highest-ROI technical fix available.
+
+---
+
+### Schema & Structured Data — 41/100
+
+**Crawler-visible (3 schemas):** Organization, WebSite + SearchAction, LocalBusiness — all valid and well-formed. Rich `knowsAbout` array (14 topics), correct NAICS/ISIC codes, NAP data.
+
+**JS-injected (25+ schemas, invisible):** Product (7), FAQPage (9), BreadcrumbList (8+), WebPage/speakable (8), Service OfferCatalog (1). Schema content quality is high. Delivery is the failure.
+
+**Key gaps:** No Article schema on blog posts (not defined in `pageSchemas`). No Person schema for any author or team member. sameAs: 1 platform, 6 placeholders commented out. foundingDate conflict. priceRange conflict.
+
+**+31 points available:** Static injection of existing schemas + homepage FAQPage in `index.html` + Article + Person schemas for blog content.
+
+---
+
+### Platform Optimization — 38/100
+
+| Platform | Score | Key Barrier |
 |---|---|---|
-| Server-Side Rendering | 0/100 | CSR — no content in initial HTML |
-| Meta Tags & Indexability | 15/100 | Same title on all pages; no description; all meta injected by JS |
-| Crawlability | 45/100 | sitemap www/non-www mismatch; no lastmod dates; 5 pages unconfirmed indexed |
-| Security Headers | 55/100 | HTTPS present; CSP, X-Frame-Options not confirmed |
-| Core Web Vitals Risk | 40/100 | LCP HIGH risk — hero images loaded by JS; no preload hints |
-| Mobile Optimization | 60/100 | No hreflang for EN/AR/ZH multilingual site |
-| URL Structure | 80/100 | Clean paths; www vs. non-www inconsistency |
+| Google AI Overviews | 44/100 | SPA rendering; FAQPage schemas invisible |
+| Bing Copilot | 43/100 | No Webmaster Tools; LinkedIn incomplete |
+| Google Gemini | 36/100 | No GBP; no YouTube; sameAs too sparse |
+| Perplexity AI | 35/100 | No community validation; stale dateModified |
+| ChatGPT Web Search | 32/100 | No entity anchors; founding date conflict |
 
-**Key issues:**
-- Sitemap references `trilogytradingllc.com` (non-www) while site serves from `www.trilogytradingllc.com`
-- robots.txt Sitemap directive uses non-www URL
-- No hreflang tags for EN/AR/ZH despite multilingual content
-- Open Graph tags absent from static HTML — social share previews broken (WhatsApp, LinkedIn)
-- No `<link rel="canonical">` in static HTML
-
-**Quick win (30 min):** Fix sitemap.xml and robots.txt to use `https://www.trilogytradingllc.com` throughout.
+Google AI Overviews scores highest because Googlebot has second-pass JavaScript rendering capability — schema will eventually be processed, even if delayed. ChatGPT scores lowest because entity recognition (not content quality) is the primary gate, and Trilogy has zero external entity anchors.
 
 ---
 
-### Agent 4 — Content & E-E-A-T: 9/100
+## Quick Wins (Implement This Week)
 
-**E-E-A-T Score: 14/100**
+1. **Add homepage FAQPage schema statically to `index.html`** — Paste the 6-question FAQPage JSON-LD block directly after the LocalBusiness schema (line 197). Zero build tooling required. Makes 6 high-intent Q&A pairs visible to GPTBot, ClaudeBot, and PerplexityBot on next crawl. Est. impact: +8 Citability, +5 Schema.
 
-| Dimension | Score | Evidence |
+2. **Create a Wikidata entity for Trilogy Supplies Commercial Agencies Trading LLC** — Go to wikidata.org/wiki/Special:NewItem. Required: label, instance of (Q4830453 business), country (Q810 Jordan), industry, website, inception date. Once QID assigned, uncomment line 97 of `structuredData.ts` and add QID URL to `index.html` Organization `sameAs`. Est. impact: +12 Brand Authority.
+
+3. **Fix the founding date conflict** — Verify against Jordan Commercial Registry. Update `index.html` (line 99), `public/llms.txt`, `src/data/structuredData.ts` (line 46), `src/pages/About.tsx`, `src/pages/Home.tsx`. Est. impact: +4 Brand Authority, +3 Schema.
+
+4. **Fix the sameAs LinkedIn URL** — Verify canonical URL, update `structuredData.ts` (line 95) and `index.html` (line 136). Est. impact: +3 Brand Authority.
+
+5. **Update llms.txt** — Add `last-updated: 2026-06-24`, a dated "Recent Transactions" entry, and a `## Pages` section. Est. impact: +4 Technical GEO, +3 Citability.
+
+---
+
+## 30-Day Action Plan
+
+### Week 1: Schema Delivery (Highest ROI)
+- [ ] Add homepage FAQPage schema as 4th static block in `index.html`
+- [ ] Write post-build script to inject `pageSchemas[route]` into each `dist/[route]/index.html` (all 7 product routes + contact + about)
+- [ ] Fix `sameAs` LinkedIn URL in `index.html` and `structuredData.ts`
+- [ ] Fix founding date conflict across all 6 sources
+- [ ] Fix `priceRange` conflict (update `index.html` LocalBusiness to `"$$$$"`)
+
+### Week 2: Brand Entity Creation
+- [ ] Create Wikidata entity; add QID to `sameAs` in `index.html` and `structuredData.ts`
+- [ ] Create Crunchbase profile (free tier); add URL to `sameAs`
+- [ ] Claim Google Business Profile; complete all fields; request postcard verification
+- [ ] Apply for Jordan Chamber of Commerce member directory listing
+- [ ] Add Bing Webmaster Tools `msvalidate.01` meta tag to `index.html`; submit sitemap
+
+### Week 3: Content & E-E-A-T
+- [ ] Update 6 existing blog posts: named author byline, correct `datePublished`, 3-5 outbound citations per post
+- [ ] Add visible FAQ section (4-6 Q&A blocks as static HTML) to homepage and fertilizers product page
+- [ ] Debug and fix About page error boundary; add static content for crawlers
+- [ ] Update `dateModified` on all pages to `2026-06-24`
+- [ ] Update `public/llms.txt`: add `last-updated`, "Recent Activity" entry, `## Pages` section
+
+### Week 4: Schema Expansion & Platform Signals
+- [ ] Add Article schema and Person schema for blog authors; inject statically into `dist/blog/[slug]/index.html` files
+- [ ] Update `sameAs` once Wikidata QID and GBP URL are confirmed
+- [ ] Add IndexNow key file to `public/`
+- [ ] Regenerate sitemap to include `/prices`, `/track`, all landing pages, blog index
+- [ ] QA: verify all pre-rendered `dist/` HTML files have route-specific schemas from Week 1 build script
+
+---
+
+## Score Projection After Fixes
+
+| Category | Current | 30-Day Target | Delta |
+|---|---|---|---|
+| AI Citability | 34 | 58 | +24 |
+| Brand Authority | 15 | 42 | +27 |
+| Content E-E-A-T | 38 | 56 | +18 |
+| Technical GEO | 34 | 62 | +28 |
+| Schema & Structured Data | 41 | 72 | +31 |
+| Platform Optimization | 38 | 60 | +22 |
+| **Overall** | **32** | **~58** | **+26** |
+
+A score of ~58 (Fair) is achievable within 30 days through configuration and content changes with no major architectural rewrite. Reaching 70+ (Good) requires sustained content production (sourced blog posts, original market data), external brand building (press mentions, association memberships), and long-term resolution of the SPA rendering limitation.
+
+---
+
+## Appendix: Pages Analyzed
+
+| URL | Crawlable Content | Key GEO Issues |
 |---|---|---|
-| Experience | 2/25 | No case studies, no transaction data, no first-hand accounts |
-| Expertise | 3/25 | No author bylines, no credentials, no technical commodity specs |
-| Authoritativeness | 4/25 | Zero external citations or press mentions found |
-| Trustworthiness | 5/25 | HTTPS present; no physical address, phone, privacy policy in crawlable content |
-
-**Crawlable content across entire site:** ~8 words (the company name).
-
-When SSR is implemented, the content itself also needs development:
-- No named team members, credentials, or founding story
-- No case studies or transaction references
-- No certifications page (SGS, ISO, Jordan Chamber of Commerce)
-- No product technical specifications with grades and purity data
-- No market analysis or original data
-- No publication dates on any content
-
-**Entity disambiguation:** "Trilogy Supplies Commercial Agencies Trading LLC" (legal) vs "Trilogy Trading LLC" (brand) unresolved in any external source. AI models cannot confidently identify or cite the company.
-
----
-
-### Agent 5 — Schema Markup: 5/100
-
-**Existing schema:** Zero. No JSON-LD, no Microdata, no RDFa anywhere on the site.
-
-**Schemas ready to implement:**
-1. Organization + Corporation (homepage `<head>`)
-2. WebSite + SearchAction (homepage)
-3. Product schemas × 5 (one per product category) via react-helmet-async
-4. BreadcrumbList × 7 routes
-5. speakable — marks key passages for voice AI
-
-Note: Schema injected by JavaScript is invisible to AI crawlers. All schemas should be rendered server-side (Option A) or placed in the static index.html (see below).
-
----
-
-## Prioritized Action Plan
-
-### Tier 1 — Foundational (Everything Else Depends on This)
-
-**[T1-1] Implement SSR or static pre-rendering**
-Without this, no other optimization has measurable impact on AI visibility.
-Options: Vite SSG (3-5 days), Prerender.io (1-2 days), Next.js (1-2 weeks)
-Score impact: +35-50 points composite
-
-**[T1-2] Fix sitemap + robots.txt www/non-www mismatch**
-Update all 7 URLs in sitemap.xml to `https://www.trilogytradingllc.com/[path]`
-Update robots.txt Sitemap directive to use www + HTTPS
-Add 301 redirect in `firebase.json` from non-www to www
-Effort: 30 min | Score impact: +3-5 points
-
----
-
-### Tier 2 — Quick Wins (Low Effort, High Impact, No SSR Required)
-
-**[T2-1] Create `/public/llms.txt`**
-Machine-readable content index for AI crawlers (ChatGPT, Claude, Perplexity support this).
-Ready-to-deploy content in Appendix A below.
-Effort: 30 min | Score impact: +5 points
-
-**[T2-2] Add Organization + WebSite JSON-LD to static `index.html`**
-Static schema in `<head>` is crawlable regardless of CSR.
-Ready-to-deploy JSON-LD in Appendix B below.
-Effort: 30 min | Score impact: +5-8 points
-
-**[T2-3] Create LinkedIn company page**
-Single highest-impact off-site action. Microsoft entity graph (Bing Copilot), ChatGPT entity signal, B2B credibility.
-Effort: 2-3 hours | Score impact: +8-10 points
-
-**[T2-4] Create Google Business Profile (Jordan HQ)**
-Google Knowledge Graph recognition for Gemini and AI Overviews.
-Effort: 1-2 hours | Score impact: +5-8 points
-
-**[T2-5] Update robots.txt with explicit AI bot directives**
-Ready-to-deploy content in Appendix C below.
-Effort: 15 min | Score impact: +2 points
-
-**[T2-6] Add security headers to firebase.json**
-X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
-Effort: 2-3 hours | Score impact: technical trust signal
-
----
-
-### Tier 3 — Medium-Term (Post-SSR, Within 30 Days)
-
-**[T3-1] Add canonical tags + Open Graph meta per route**
-`<link rel="canonical">` on every page, og:title, og:description, og:image, og:url, og:type
-Fixes broken social share previews (WhatsApp, LinkedIn — critical for B2B)
-Effort: 1-2 days
-
-**[T3-2] Route-specific Product schemas via react-helmet-async**
-Product JSON-LD per product page, BreadcrumbList on every route
-Effort: 1 day
-
-**[T3-3] Unique title + meta description per page**
-All 7 pages currently share the same title. Each needs 50-60 char title + 150-160 char description.
-Effort: 1 day
-
-**[T3-4] Implement hreflang for EN/AR/ZH**
-MENA Arabic-speaking markets are the primary audience. Without hreflang, Google cannot serve correct language variant.
-Effort: 2-3 days
-
-**[T3-5] Bing Webmaster Tools + IndexNow**
-msvalidate.01 meta tag, IndexNow key file at root, ping on each publish
-Effort: 2-4 hours
-
----
-
-### Tier 4 — Strategic (30-90 Days)
-
-**[T4-1] Publish substantive content pages (minimum 5)**
-- Phosphate grades, purity ranges, packaging specs (DAP, MAP, rock phosphate)
-- MENA market presence: countries, trade lanes, volume indicators
-- Sourcing and logistics methodology: supplier vetting, quality inspection, SGS integration
-- Certifications: ISO, Jordan Chamber of Commerce, phytosanitary compliance
-- Market commentary: quarterly phosphate/fertilizer pricing analysis
-
-Each page needs: visible ISO date, named author with title, H1/H2 structure, 600+ words, outbound citations to IFA/FAO/S&P Global.
-
-**[T4-2] Create Wikipedia article**
-Single strongest entity signal for ChatGPT's knowledge graph.
-Cover: founding, headquarters, products, MENA markets, legal entity name.
-Requires notability evidence (trade directory listings, press mentions) first.
-
-**[T4-3] Submit to trade directories**
-Kompass, Dun & Bradstreet, ICIS, Jordan Chamber of Commerce registry, Arab-British Chamber of Commerce
-Generates external citations AI models cross-reference for entity validation.
-
-**[T4-4] E-E-A-T content program**
-Named team pages with credentials, at least one case study (anonymized), certification badge display.
-
----
-
-## Score Projection by Phase
-
-| Phase | Actions | Projected Score |
-|---|---|---|
-| Current | Baseline | **13/100** |
-| T2 quick wins | llms.txt + static schema + LinkedIn + GBP + robots.txt | **28-33/100** |
-| T1 + T2 | SSR/SSG + canonical fix + T2 | **55-65/100** |
-| T1 + T2 + T3 | Add per-route meta, Product schemas, OG tags, hreflang | **65-72/100** |
-| Full program | All tiers + content + directories + Wikipedia | **75-85/100** |
-
----
-
-## Appendix A — /public/llms.txt (ready to deploy)
-
-```
-# Trilogy Trading LLC — AI Crawler Index
-# https://www.trilogytradingllc.com
-
-> Trilogy Trading LLC (legal: Trilogy Supplies Commercial Agencies Trading LLC) is a B2B commodity trading company headquartered in Amman, Jordan. We source, trade, and supply raw materials and commodities across MENA, South Asia, and global markets.
-
-## About
-- https://www.trilogytradingllc.com/about
-  Headquarters, markets served, trade capabilities, and company background.
-
-## Products & Commodities
-- https://www.trilogytradingllc.com/products
-  Full commodity portfolio: fertilizers, construction materials, metals, energy, petrochemicals.
-- https://www.trilogytradingllc.com/products/fertilizers
-  Fertilizer trading: DAP, MAP, urea, NPK, ammonium nitrate. MENA and Africa supply.
-- https://www.trilogytradingllc.com/products/construction
-  Construction materials: clinker, cement, aggregates, gypsum, steel rebar.
-- https://www.trilogytradingllc.com/products/metals
-  Metals trading: copper cathodes, aluminum ingots, iron ore, steel scrap.
-- https://www.trilogytradingllc.com/products/energy
-  Energy commodities: crude oil, fuel oil, LPG, petroleum products.
-- https://www.trilogytradingllc.com/products/petrochemicals
-  Petrochemicals: polymers, HDPE, LDPE, polypropylene, methanol.
-
-## Services
-- https://www.trilogytradingllc.com/services
-  Trade facilitation, sourcing, quality inspection (SGS), logistics coordination, financing support.
-
-## Markets
-- https://www.trilogytradingllc.com/markets
-  Active trade lanes: Jordan, Iraq, Saudi Arabia, UAE, Egypt, Turkey, Pakistan, India.
-
-## Contact
-- https://www.trilogytradingllc.com/contact
-  Commercial inquiries, RFQ submission, partnership discussions.
-
-## Tracking
-- https://www.trilogytradingllc.com/track
-  Shipment tracking portal for active orders.
-```
-
----
-
-## Appendix B — Organization JSON-LD (insert into index.html `<head>`)
-
-```html
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": ["Organization", "Corporation"],
-      "@id": "https://www.trilogytradingllc.com/#organization",
-      "name": "Trilogy Trading LLC",
-      "legalName": "Trilogy Supplies Commercial Agencies Trading LLC",
-      "url": "https://www.trilogytradingllc.com",
-      "description": "B2B commodity trading company specializing in fertilizers, construction materials, metals, energy, and petrochemicals across MENA and global markets.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Amman",
-        "addressCountry": "JO"
-      },
-      "areaServed": ["JO","IQ","SA","AE","EG","TR","PK","IN"],
-      "knowsAbout": [
-        "Commodity Trading","Fertilizers","Phosphates","DAP","MAP",
-        "Construction Materials","Metals","Energy","Petrochemicals","MENA Trade"
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/company/trilogy-trading-llc"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "sales",
-        "url": "https://www.trilogytradingllc.com/contact",
-        "availableLanguage": ["English","Arabic","Chinese"]
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://www.trilogytradingllc.com/#website",
-      "url": "https://www.trilogytradingllc.com",
-      "name": "Trilogy Trading LLC",
-      "publisher": { "@id": "https://www.trilogytradingllc.com/#organization" },
-      "inLanguage": ["en","ar","zh"]
-    }
-  ]
-}
-</script>
-```
-
----
-
-## Appendix C — robots.txt (replace current)
-
-```
-User-agent: *
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-Sitemap: https://www.trilogytradingllc.com/sitemap.xml
-```
-
----
-
-## Appendix D — Priority Note: GEO vs. SEO
-
-Traditional SEO (Googlebot) is partially insulated from the CSR problem because Google renders JavaScript. GEO (AI search citability) is not. AI crawlers do not execute JavaScript.
-
-- **For Google Search:** CSR is suboptimal but recoverable. Google will eventually index and rank pages.
-- **For AI Search:** CSR is a complete blocker. AI systems have zero content to cite, summarize, or recommend.
-
-All actions in this roadmap also improve traditional SEO. There is no conflict between the two goals — fixing GEO automatically improves SEO.
+| `/` (homepage) | Yes — 3 static schemas + hero HTML | FAQPage invisible; no on-page FAQ prose |
+| `/products/fertilizers` | Shell only (JS required) | Product schema invisible; no crawlable spec text |
+| `/products/metals` | Shell only (JS required) | Product schema invisible |
+| `/products/construction-materials` | Shell only (JS required) | Product schema invisible |
+| `/products/energy` | Shell only (JS required) | Product schema invisible |
+| `/products/srf` | Shell only (JS required) | Product schema invisible |
+| `/products/sulphur` | Shell only (JS required) | Product schema invisible |
+| `/products/phosphate` | Shell only (JS required) | Product schema invisible |
+| `/about` | Error boundary | Critical — all E-E-A-T signals blocked |
+| `/contact` | Shell only (JS required) | Contact FAQ schema invisible |
+| `/markets` | Shell only (JS required) | Market data invisible |
+| `/prices` | Shell only (JS required) | Not in sitemap |
+| `/track` | Shell only (JS required) | Not in sitemap |
+| `/blog` | Shell only (JS required) | Blog index invisible |
+| `/blog/*` (6 posts) | Shell only (JS required) | No Article schema; anonymous authorship; zero citations |
+| Landing pages (3+) | Returns homepage content | Not in sitemap; no page-specific schema |
+| `robots.txt` | Static | Excellent — 15+ AI crawlers explicitly allowed |
+| `llms.txt` | Static | Good content; no `last-updated`; no page-level entries |
+| `sitemap.xml` | Static | Missing 8+ URLs |

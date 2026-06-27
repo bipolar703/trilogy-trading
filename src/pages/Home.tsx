@@ -1,7 +1,7 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import SEO from '@/components/SEO';
 import SilentBoundary from '@/components/SilentBoundary';
-import { m, useScroll, useTransform } from 'framer-motion';
+import { m, useTransform } from 'framer-motion';
 import PageTransition from '@/components/PageTransition';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { PRODUCT_CATEGORIES } from '../data/siteData';
 import MagneticButton from '@/components/MagneticButton';
-import TextReveal from '@/components/TextReveal';
+import { scrollProgress } from '@/lib/scrollMotionValues';
 const SupplyMap = React.lazy(() => import('@/components/SupplyMap'));
 import CinematicHero from '@/components/CinematicHero';
 import TrilogyHeroVideo from '@/components/TrilogyHeroVideo';
@@ -45,29 +45,21 @@ const Home: React.FC = () => {
   const TESTIMONIALS: Testimonial[] = Array.isArray(testimonialsRaw) ? testimonialsRaw : []
   const fertItemsRaw = t('products.fertilizers.items', { returnObjects: true })
   const fertItems: string[] = Array.isArray(fertItemsRaw) ? fertItemsRaw : []
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  });
-
-  // useSpring on scrollYProgress runs a spring computation on every scroll frame —
-  // noticeable CPU cost on mobile with no perceptible benefit over the raw value.
-  const lineDraw = useTransform(scrollYProgress, [0.3, 0.8], [0, 1]);
+  const lineDraw = useTransform(scrollProgress, [0.3, 0.8], [0, 1]);
 
   return (
     <PageTransition>
-    <div ref={containerRef} className="relative overflow-hidden font-sans">
+    <div className="relative overflow-hidden font-sans">
       <SEO
-        description="Trilogy Trading LLC is a Jordan-based B2B commodity trading company founded in 2009, supplying phosphates, fertilizers, metals, energy products, and construction materials to buyers across MENA and globally. SGS and Intertek certified."
+        description="Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity broker established in 2014 — connecting verified suppliers with institutional buyers of phosphates, fertilizers, metals, and energy products across 20 active MENA markets. SGS and Intertek certified."
         path="/"
-        dateModified="2025-01-15"
+        dateModified="2026-06-24"
       />
       {/* Scroll Progress Bar */}
       <m.div
         aria-hidden="true"
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-500 via-gold-200 to-gold-600 z-[100] origin-left"
-        style={{ scaleX: scrollYProgress }}
+        style={{ scaleX: scrollProgress }}
       />
 
 
@@ -134,7 +126,7 @@ const Home: React.FC = () => {
         {/* ─── Certifications & Trust Strip ──────────────────── */}
         <section aria-label="Quality certifications and compliance standards" className="relative py-10 bg-navy-950 border-b border-white/[0.04]">
           <div className="max-w-6xl mx-auto px-6">
-            <p className="text-center text-[0.6875rem] font-black uppercase tracking-[0.45em] text-white/60 mb-8">
+            <p className="text-center text-xs font-black uppercase tracking-[0.45em] text-white/60 mb-8">
               {t('home.certifications_strip')}
             </p>
             <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8">
@@ -159,12 +151,12 @@ const Home: React.FC = () => {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
               <div className="space-y-3">
-                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
+                <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
                   {t('home.sourcing_map.eyebrow')}
                 </span>
                 <h2 className="text-4xl md:text-6xl font-black tracking-tight flex items-center gap-4 flex-wrap">
-                  <TextReveal>{t('home.sourcing_map.title1')}</TextReveal>
-                  <TextReveal delay={0.2} className="text-gold-400 font-serif italic">{t('home.sourcing_map.title2')}</TextReveal>
+                  <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.sourcing_map.title1')}</m.span>
+                  <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-gold-400 font-serif italic">{t('home.sourcing_map.title2')}</m.span>
                 </h2>
                 <p className="text-white/65 max-w-lg text-lg font-light mt-4">
                   {t('home.sourcing_map.subtitle')}
@@ -198,12 +190,12 @@ const Home: React.FC = () => {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-12">
               <div className="space-y-3">
-                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
+                <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
                   {t('home.products_section.eyebrow')}
                 </span>
                 <h2 className="text-5xl md:text-7xl font-black tracking-tight flex items-center gap-4 flex-wrap">
-                  <TextReveal>{t('home.products_section.title1')}</TextReveal>
-                  <TextReveal delay={0.2} className="text-gold-400 italic font-serif">{t('home.products_section.title2')}</TextReveal>
+                  <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.products_section.title1')}</m.span>
+                  <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-gold-400 italic font-serif">{t('home.products_section.title2')}</m.span>
                 </h2>
                 <p className="text-white/65 max-w-xl text-xl font-light mt-4">
                   {t('home.products_section.subtitle')}
@@ -215,13 +207,13 @@ const Home: React.FC = () => {
               {/* ── Row 1: Fertilizers (featured 2-col) + Metals ── */}
               <Link
                 to="/products/fertilizers"
-                className="group md:col-span-2 relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-10 border border-white/[0.05] hover:border-emerald-500/20 transition-[border-color] duration-500"
-                style={{ background: 'linear-gradient(145deg, #040e09 0%, #060f0b 100%)' }}
+                className="group md:col-span-2 relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-10 border border-white/[0.05] hover:border-emerald-500/20 transition-[border-color] duration-500 bg-navy-950"
+                style={{ background: `linear-gradient(145deg, rgba(var(--accent-emerald), 0.05) 0%, rgba(var(--accent-emerald), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.09]"
                   style={{ background: 'radial-gradient(ellipse at 15% 45%, rgba(52,211,153,1) 0%, transparent 55%)' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-emerald-400/70 block mb-6">{t('home.products_section.sector_agriculture')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.4em] text-emerald-400/70 block mb-6">{t('home.products_section.sector_agriculture')}</span>
                   <h3 className="font-black text-white tracking-tight leading-[0.9] mb-4"
                     style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>
                     {t('products.fertilizers.title')}
@@ -231,14 +223,14 @@ const Home: React.FC = () => {
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {fertItems.slice(0, 4).map(item => (
-                      <span key={item} className="text-[0.6875rem] font-black uppercase tracking-[0.2em] px-3 py-1.5 rounded-lg border border-emerald-500/15 text-emerald-400/60 bg-emerald-500/[0.04]">
+                      <span key={item} className="text-xs font-black uppercase tracking-[0.2em] px-3 py-1.5 rounded-lg border border-emerald-500/15 text-emerald-400/60 bg-emerald-500/[0.04]">
                         {item}
                       </span>
                     ))}
                   </div>
                 </div>
                 <div className="relative z-10 flex items-center justify-between pt-8 mt-6 border-t border-white/[0.05]">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_explore')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_explore')}</span>
                   <ArrowRight size={16} className="text-emerald-400/40 group-hover:text-emerald-400 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
               </Link>
@@ -246,14 +238,14 @@ const Home: React.FC = () => {
               <Link
                 to="/products/metals"
                 className="group relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-blue-500/20 transition-[border-color] duration-500"
-                style={{ background: 'linear-gradient(145deg, #040810 0%, #060c1a 100%)' }}
+                style={{ background: `linear-gradient(145deg, rgba(var(--accent-blue), 0.05) 0%, rgba(var(--accent-blue), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.06]"
                   style={{ background: 'radial-gradient(ellipse at 80% 20%, rgba(96,165,250,1) 0%, transparent 55%)' }} />
                 <div className="absolute inset-0 opacity-[0.025] pointer-events-none"
                   style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-blue-400/70 block mb-4">{t('home.products_section.sector_metals')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.4em] text-blue-400/70 block mb-4">{t('home.products_section.sector_metals')}</span>
                   <h3 className="text-3xl font-black text-white tracking-tight leading-[0.92] mb-3">
                     {t('products.metals.title')}
                   </h3>
@@ -262,7 +254,7 @@ const Home: React.FC = () => {
                   </p>
                 </div>
                 <div className="relative z-10 flex items-center justify-between pt-6 mt-4 border-t border-white/[0.05]">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_specs')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_specs')}</span>
                   <ArrowRight size={14} className="text-blue-400/30 group-hover:text-blue-400/70 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
               </Link>
@@ -271,19 +263,19 @@ const Home: React.FC = () => {
               <Link
                 to="/products/construction"
                 className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-amber-500/20 transition-[border-color] duration-500"
-                style={{ background: 'linear-gradient(145deg, #0d0906 0%, #130c07 100%)' }}
+                style={{ background: `linear-gradient(145deg, rgba(var(--accent-gold), 0.05) 0%, rgba(var(--accent-gold), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
                   style={{ background: 'radial-gradient(ellipse at 25% 75%, rgba(245,158,11,1) 0%, transparent 55%)' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-amber-400/70 block mb-4">{t('home.products_section.sector_construction')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.4em] text-amber-400/70 block mb-4">{t('home.products_section.sector_construction')}</span>
                   <h3 className="text-2xl font-black text-white tracking-tight leading-[0.95] mb-2">
                     {t('products.construction.title')}
                   </h3>
                   <p className="text-white/60 font-light text-sm">{t('products.construction.subtitle')}</p>
                 </div>
                 <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/[0.05]">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
                   <ArrowRight size={14} className="text-amber-400/30 group-hover:text-amber-400/70 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
               </Link>
@@ -291,19 +283,19 @@ const Home: React.FC = () => {
               <Link
                 to="/products/energy"
                 className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-yellow-500/20 transition-[border-color] duration-500"
-                style={{ background: 'linear-gradient(145deg, #0c0b03 0%, #120f04 100%)' }}
+                style={{ background: `linear-gradient(145deg, rgba(var(--accent-gold), 0.05) 0%, rgba(var(--accent-gold), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
                   style={{ background: 'radial-gradient(ellipse at 70% 25%, rgba(234,179,8,1) 0%, transparent 50%)' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-yellow-400/70 block mb-4">{t('home.products_section.sector_energy')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.4em] text-yellow-400/70 block mb-4">{t('home.products_section.sector_energy')}</span>
                   <h3 className="text-2xl font-black text-white tracking-tight leading-[0.95] mb-2">
                     {t('products.energy.title')}
                   </h3>
                   <p className="text-white/60 font-light text-sm">{t('products.energy.subtitle')}</p>
                 </div>
                 <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/[0.05]">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
                   <ArrowRight size={14} className="text-yellow-400/30 group-hover:text-yellow-400/70 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
               </Link>
@@ -311,19 +303,19 @@ const Home: React.FC = () => {
               <Link
                 to="/products/srf"
                 className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-teal-500/20 transition-[border-color] duration-500"
-                style={{ background: 'linear-gradient(145deg, #030c0d 0%, #060f10 100%)' }}
+                style={{ background: `linear-gradient(145deg, rgba(var(--accent-emerald), 0.05) 0%, rgba(var(--accent-emerald), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.06]"
                   style={{ background: 'radial-gradient(ellipse at 55% 80%, rgba(20,184,166,1) 0%, transparent 55%)' }} />
                 <div className="relative z-10">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-teal-400/70 block mb-4">{t('home.products_section.sector_srf')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.4em] text-teal-400/70 block mb-4">{t('home.products_section.sector_srf')}</span>
                   <h3 className="text-2xl font-black text-white tracking-tight leading-[0.95] mb-2">
                     {t('products.srf.title')}
                   </h3>
                   <p className="text-white/60 font-light text-sm">{t('products.srf.subtitle')}</p>
                 </div>
                 <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/[0.05]">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
                   <ArrowRight size={14} className="text-teal-400/30 group-hover:text-teal-400/70 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
               </Link>
@@ -339,7 +331,7 @@ const Home: React.FC = () => {
                     style={{ background: 'radial-gradient(ellipse at 85% 50%, var(--color-gold-400) 0%, transparent 60%)' }} />
                 </div>
                 <div className="relative z-10 flex-1">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-4">{t('home.products_section.sector_sulphur')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-4">{t('home.products_section.sector_sulphur')}</span>
                   <h3 className="font-black text-white tracking-tight leading-[0.9] mb-3"
                     style={{ fontSize: 'clamp(2rem, 4vw, 3.75rem)' }}>
                     {t('products.sulphur.title')}
@@ -348,11 +340,11 @@ const Home: React.FC = () => {
                 </div>
                 <div className="relative z-10 flex flex-wrap gap-x-8 gap-y-3">
                   {PRODUCT_CATEGORIES[5].items.map(item => (
-                    <span key={item} className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-gold-400/70">{item}</span>
+                    <span key={item} className="text-xs font-black uppercase tracking-[0.2em] text-gold-400/70">{item}</span>
                   ))}
                 </div>
                 <div className="relative z-10 shrink-0">
-                  <span className="flex items-center gap-3 text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/70 group-hover:text-gold-400 transition-colors duration-300">
+                  <span className="flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-gold-400/70 group-hover:text-gold-400 transition-colors duration-300">
                     {t('home.products_section.action_quote')}
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
                   </span>
@@ -367,12 +359,14 @@ const Home: React.FC = () => {
         <section aria-label="Client testimonials and trade outcomes" className="py-32 bg-navy-900 section-lazy">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-20">
-              <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
-                {t('home.testimonials.eyebrow')}
-              </span>
+              <div aria-hidden="true" className="flex items-center gap-3 mb-3">
+                <div className="h-px flex-1 bg-gold-400/20" />
+                <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70">{t('home.testimonials.eyebrow')}</span>
+                <div className="h-px flex-1 bg-gold-400/20" />
+              </div>
               <h2 className="text-4xl md:text-6xl font-black tracking-tight mb-6 flex items-center justify-center gap-4 flex-wrap">
-                <TextReveal>{t('home.testimonials.title1')}</TextReveal>
-                <TextReveal delay={0.2} className="text-gold-400 font-serif italic">{t('home.testimonials.title2')}</TextReveal>
+                <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.testimonials.title1')}</m.span>
+                <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-gold-400 font-serif italic">{t('home.testimonials.title2')}</m.span>
               </h2>
               <p className="text-white/65 max-w-xl mx-auto text-lg font-light">
                 {t('home.testimonials.subtitle')}
@@ -411,7 +405,7 @@ const Home: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-white/80 font-black text-xs uppercase tracking-[0.08em]">{TESTIMONIALS[0].name}</p>
-                      <p className="text-gold-400/70 text-[0.6875rem] uppercase tracking-[0.25em] font-black mt-0.5">{TESTIMONIALS[0].role} · {TESTIMONIALS[0].company}</p>
+                      <p className="text-gold-400/70 text-xs uppercase tracking-[0.25em] font-black mt-0.5">{TESTIMONIALS[0].role} · {TESTIMONIALS[0].company}</p>
                     </div>
                   </div>
 
@@ -447,8 +441,8 @@ const Home: React.FC = () => {
                         <span className="text-gold-400/80">{testimonial.name.charAt(0)}</span>
                       </div>
                       <div>
-                        <p className="text-white/80 font-black text-[0.6875rem] uppercase tracking-[0.08em]">{testimonial.name}</p>
-                        <p className="text-gold-400/70 text-[0.6875rem] uppercase tracking-[0.2em] font-black mt-0.5">{testimonial.role} · {testimonial.company}</p>
+                        <p className="text-white/80 font-black text-xs uppercase tracking-[0.08em]">{testimonial.name}</p>
+                        <p className="text-gold-400/70 text-xs uppercase tracking-[0.2em] font-black mt-0.5">{testimonial.role} · {testimonial.company}</p>
                       </div>
                     </div>
                   </m.article>
@@ -471,12 +465,12 @@ const Home: React.FC = () => {
 
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center mb-24">
-              <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
+              <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
                 {t('home.trade_cycle.eyebrow')}
               </span>
               <h2 className="text-5xl md:text-7xl font-black tracking-tight mb-6 flex items-center justify-center gap-4 flex-wrap">
-                <TextReveal>{t('home.trade_cycle.title1')}</TextReveal>
-                <TextReveal delay={0.2} className="text-gold-400 font-serif italic pb-2">{t('home.trade_cycle.title2')}</TextReveal>
+                <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.trade_cycle.title1')}</m.span>
+                <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-gold-400 font-serif italic pb-2">{t('home.trade_cycle.title2')}</m.span>
               </h2>
               <p className="text-white/65 max-w-2xl mx-auto text-xl font-light">
                 {t('home.trade_cycle.subtitle')}
@@ -485,9 +479,9 @@ const Home: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
-                { titleKey: 'home.trade_cycle.stage1_title', descKey: 'home.trade_cycle.stage1_desc', icon: Sprout,      accent: '16,185,129',  credentialKey: 'home.trade_cycle.credential1' },
-                { titleKey: 'home.trade_cycle.stage2_title', descKey: 'home.trade_cycle.stage2_desc', icon: ShieldCheck, accent: '212,175,55',  credentialKey: 'home.trade_cycle.credential2' },
-                { titleKey: 'home.trade_cycle.stage3_title', descKey: 'home.trade_cycle.stage3_desc', icon: Anchor,       accent: '96,165,250', credentialKey: 'home.trade_cycle.credential3' },
+                { titleKey: 'home.trade_cycle.stage1_title', descKey: 'home.trade_cycle.stage1_desc', icon: Sprout,      accent: 'emerald', credentialKey: 'home.trade_cycle.credential1' },
+                { titleKey: 'home.trade_cycle.stage2_title', descKey: 'home.trade_cycle.stage2_desc', icon: ShieldCheck, accent: 'gold',    credentialKey: 'home.trade_cycle.credential2' },
+                { titleKey: 'home.trade_cycle.stage3_title', descKey: 'home.trade_cycle.stage3_desc', icon: Anchor,      accent: 'blue',    credentialKey: 'home.trade_cycle.credential3' },
               ].map((step, i) => (
                 <m.div
                   key={i}
@@ -499,7 +493,7 @@ const Home: React.FC = () => {
                 >
                   {/* Number watermark */}
                   <div className="absolute -bottom-3 -right-1 text-[88px] font-black leading-none select-none pointer-events-none"
-                    style={{ color: `rgba(${step.accent},0.04)` }}>
+                    style={{ color: `rgba(var(--accent-${step.accent}),0.04)` }}>
                     0{i + 1}
                   </div>
 
@@ -507,27 +501,27 @@ const Home: React.FC = () => {
                   <div className="absolute top-0 left-8 right-8 h-px overflow-hidden">
                     <div
                       className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                      style={{ background: `linear-gradient(90deg, transparent, rgba(${step.accent},0.4), transparent)` }}
+                      style={{ background: `linear-gradient(90deg, transparent, rgba(var(--accent-${step.accent}),0.4), transparent)` }}
                     />
                   </div>
 
                   {/* Stage eyebrow */}
                   <div className="flex items-center gap-3">
-                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] font-mono" style={{ color: `rgba(${step.accent},0.5)` }}>
+                    <span className="text-xs font-black uppercase tracking-[0.4em] font-mono" style={{ color: `rgba(var(--accent-${step.accent}),0.5)` }}>
                       Stage 0{i + 1}
                     </span>
-                    <div className="h-px flex-1" style={{ background: `rgba(${step.accent},0.12)` }} />
+                    <div className="h-px flex-1" style={{ background: `rgba(var(--accent-${step.accent}),0.12)` }} />
                   </div>
 
                   {/* Icon */}
                   <div
                     className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-[background-color,border-color] duration-500"
                     style={{
-                      background: `rgba(${step.accent},0.07)`,
-                      border: `1px solid rgba(${step.accent},0.2)`,
+                      background: `rgba(var(--accent-${step.accent}),0.07)`,
+                      border: `1px solid rgba(var(--accent-${step.accent}),0.2)`,
                     }}
                   >
-                    <step.icon size={20} style={{ color: `rgba(${step.accent},0.8)` }} />
+                    <step.icon size={20} style={{ color: `rgba(var(--accent-${step.accent}),0.8)` }} />
                   </div>
 
                   {/* Content */}
@@ -541,8 +535,8 @@ const Home: React.FC = () => {
                   </div>
 
                   {/* Bottom label */}
-                  <div className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-[0.25em] transition-colors duration-500"
-                    style={{ color: `rgba(${step.accent},0.3)` }}>
+                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] transition-colors duration-500"
+                    style={{ color: `rgba(var(--accent-${step.accent}),0.3)` }}>
                     <span>{t(step.credentialKey)}</span>
                   </div>
                 </m.div>
@@ -572,7 +566,7 @@ const Home: React.FC = () => {
                 >
                   <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04] mb-8">
                     <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
-                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">EPC+F · BOT</span>
+                    <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">EPC+F · BOT</span>
                   </div>
                   <h2
                     className="font-black text-white leading-[0.9] tracking-tight"
@@ -596,7 +590,7 @@ const Home: React.FC = () => {
                 >
                   <Link
                     to="/projects"
-                    className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl border border-gold-400/25 bg-gold-400/[0.04] text-gold-400 text-[0.6875rem] font-black uppercase tracking-[0.3em] hover:bg-gold-400/[0.08] hover:border-gold-400/45 transition duration-300"
+                    className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl border border-gold-400/25 bg-gold-400/[0.04] text-gold-400 text-xs font-black uppercase tracking-[0.3em] hover:bg-gold-400/[0.08] hover:border-gold-400/45 transition duration-300"
                   >
                     {t('home.epcbot.cta')}
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
@@ -620,7 +614,7 @@ const Home: React.FC = () => {
                     >
                       <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${accent},0.7)` }} />
                       <span className="text-sm font-black text-white/80 tracking-tight">{tile.label}</span>
-                      <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/60">{tile.sub}</span>
+                      <span className="text-xs font-black uppercase tracking-[0.2em] text-white/60">{tile.sub}</span>
                     </m.div>
                   )
                 })}
@@ -648,11 +642,12 @@ const Home: React.FC = () => {
               className="space-y-10"
             >
               <div>
-                <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">
-                  {t('home.cta.eyebrow')}
-                </span>
+                <div aria-hidden="true" className="flex items-center justify-center gap-2 mb-6">
+                  <span className="w-1 h-1 rounded-full bg-gold-400/70 inline-block flex-shrink-0" />
+                  <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70">{t('home.cta.eyebrow')}</span>
+                </div>
                 <h2 className="text-5xl md:text-8xl font-black tracking-tight leading-none flex items-center justify-center gap-4 flex-wrap pb-4">
-                  <TextReveal>{t('home.cta.title')}</TextReveal>
+                  <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.cta.title')}</m.span>
                 </h2>
               </div>
               <p className="text-white/65 text-xl md:text-2xl font-light leading-relaxed max-w-2xl mx-auto">
@@ -666,6 +661,100 @@ const Home: React.FC = () => {
                 </Link>
               </div>
             </m.div>
+          </div>
+        </section>
+
+        {/* ─── FAQ Section ─────────────────────────────────────── */}
+        <section
+          id="faq"
+          aria-label="Frequently asked questions about Trilogy Trading LLC"
+          className="py-24 bg-navy-950 border-t border-white/[0.04]"
+        >
+          <div className="max-w-5xl mx-auto px-6">
+            <div className="mb-12">
+              <p className="font-display tracking-widest text-xs text-gold-400/70 uppercase mb-4">
+                Common questions
+              </p>
+              <h2 className="text-3xl font-display font-bold text-white">
+                Frequently Asked Questions
+              </h2>
+            </div>
+
+            <div className="divide-y divide-white/[0.06]">
+
+              <details open className="py-6 group">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <h3 className="text-lg font-display font-semibold text-white/90">
+                    What commodities does Trilogy Trading supply?
+                  </h3>
+                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+                </summary>
+                <p className="text-sm text-white/60 leading-relaxed mt-4">
+                  Trilogy Supplies Commercial Agencies Trading LLC supplies six commodity categories to B2B buyers across MENA: agricultural fertilizers (Urea 46%N, DAP 18-46-0, MAP 12-61-0, NPK blends), metals and steel (HR coil, cold rolled, rebar, H-beam), construction materials (OPC/SRC cement, pozzolana, ceramics), energy products (Gas Oil EN590, fuel oil, jet fuel), solid recovered fuel (SRF/RDF per EN 15359, NCV 17.1 MJ/kg), and elemental sulphur (99.5%+ purity, Iraqi origin).
+                </p>
+              </details>
+
+              <details className="py-6 group">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <h3 className="text-lg font-display font-semibold text-white/90">
+                    What trade finance terms does Trilogy Trading accept?
+                  </h3>
+                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+                </summary>
+                <p className="text-sm text-white/60 leading-relaxed mt-4">
+                  Trilogy Trading supports Letters of Credit (LC at sight, deferred LC), Standby Letters of Credit (SBLC), and documentary collection under UCP 600. All trade finance instruments are coordinated through MENA's leading correspondent banks. Incoterms 2020 terms available: FOB, CIF, CFR, DAP, and DDP.
+                </p>
+              </details>
+
+              <details className="py-6 group">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <h3 className="text-lg font-display font-semibold text-white/90">
+                    Which countries does Trilogy Trading serve?
+                  </h3>
+                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+                </summary>
+                <p className="text-sm text-white/60 leading-relaxed mt-4">
+                  Trilogy Trading serves institutional buyers across 11 active MENA markets: Jordan, Saudi Arabia, Egypt, United Arab Emirates, Iraq, Kuwait, Libya, Morocco, Algeria, Tunisia, and Lebanon. The company is headquartered in Amman, Jordan, established 2014.
+                </p>
+              </details>
+
+              <details className="py-6 group">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <h3 className="text-lg font-display font-semibold text-white/90">
+                    How does Trilogy Trading ensure commodity quality?
+                  </h3>
+                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+                </summary>
+                <p className="text-sm text-white/60 leading-relaxed mt-4">
+                  Every shipment undergoes third-party inspection by SGS or Intertek at point of loading. Trilogy Trading holds ISO 9001:2015 Quality Management System certification. All fertilizers include Certificate of Analysis (CoA), MSDS, and phytosanitary certificates where applicable. Steel products comply with GB, JIS, or ASTM standards as specified.
+                </p>
+              </details>
+
+              <details className="py-6 group">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <h3 className="text-lg font-display font-semibold text-white/90">
+                    What is the minimum order quantity for commodity purchases?
+                  </h3>
+                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+                </summary>
+                <p className="text-sm text-white/60 leading-relaxed mt-4">
+                  Minimum order quantities vary by commodity: fertilizers (Urea, DAP, MAP) start at 500 metric tonnes; metals and steel from 25 metric tonnes; construction materials (cement) from 500 metric tonnes; energy products from 500,000 litres; SRF from 1,000 metric tonnes; elemental sulphur from 500 metric tonnes. Smaller trial orders may be available subject to prior arrangement.
+                </p>
+              </details>
+
+              <details className="py-6 group">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
+                  <h3 className="text-lg font-display font-semibold text-white/90">
+                    How do I request a price quotation from Trilogy Trading?
+                  </h3>
+                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+                </summary>
+                <p className="text-sm text-white/60 leading-relaxed mt-4">
+                  Submit an RFQ through the contact form at trilogytradingllc.com/contact or email info@trilogytradingllc.com. Include commodity type, required grade/specification, quantity in metric tonnes, destination port, and preferred Incoterms. Trilogy Trading responds within 24 business hours with indicative pricing, availability, and shipping schedule.
+                </p>
+              </details>
+
+            </div>
           </div>
         </section>
 

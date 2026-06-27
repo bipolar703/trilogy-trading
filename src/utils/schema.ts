@@ -216,6 +216,8 @@ export interface ArticleSchemaInput {
   excerpt: string
   tags: string[]
   publishedAt: Date
+  /** Defaults to publishedAt when omitted */
+  dateModified?: Date
   category: string
   authorName?: string
   authorTitle?: string
@@ -235,7 +237,7 @@ export function generateArticleSchema(article: ArticleSchemaInput): Record<strin
     description: article.excerpt,
     url,
     datePublished: article.publishedAt.toISOString(),
-    dateModified: article.publishedAt.toISOString(),
+    dateModified: (article.dateModified ?? article.publishedAt).toISOString(),
     keywords: article.tags.join(', '),
     articleSection: article.category,
     inLanguage: 'en',

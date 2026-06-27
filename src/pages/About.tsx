@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
 import SEO from '@/components/SEO'
 import { useStructuredData } from '@/hooks/useStructuredData'
-import { m, useScroll, useTransform } from 'framer-motion'
+import { m, useTransform } from 'framer-motion'
+import { scrollProgress } from '@/lib/scrollMotionValues'
 import PageTransition from '@/components/PageTransition'
+import ErrorBoundary from '@/components/ErrorBoundary'
 import {
   ArrowRight, ShieldCheck, Target, Globe, Zap, Users,
   Building2, Landmark, Check, MapPin
@@ -10,12 +13,11 @@ import {
 import { STATS } from '@/data/siteData'
 import MagneticButton from '@/components/MagneticButton'
 import { useTranslation } from 'react-i18next'
-import { useRef } from 'react'
 import ShowcaseFrame from '@/components/ShowcaseFrame'
 import OfficeTicker from '@/components/OfficeTicker'
 
 /* ─── Data ─────────────────────────────────────────────── */
-const MILESTONE_YEARS = ['2009', '2013', '2016', '2019', '2022', '2026']
+const MILESTONE_YEARS = ['2014', '2016', '2019', '2022', '2026']
 
 const VALUE_ICONS = [ShieldCheck, Target, Globe, Zap]
 const VALUE_KEYS = ['integrity', 'precision', 'reach', 'speed']
@@ -30,11 +32,11 @@ const TEAM = [
   {
     name: 'Ziad Shneikat',
     role: 'Managing Director & Co-Founder',
-    bio: '15+ years in commodity trading across the MENA region. Leads strategic direction and institutional trade relationships for fertilizers, metals, and energy verticals.',
+    bio: '10+ years in commodity brokerage across the MENA region. Leads strategic direction and institutional trade relationships for fertilizers, metals, and energy verticals.',
     initials: 'ZS',
     id: 'TR_CEO_01',
-    accent: '#d4af37',
-    tenure: 'Co-Founder · Est. 2009',
+    accentRgb: '212,175,55',  // gold-400 — matches --accent-gold token
+    tenure: 'Co-Founder · Est. 2014',
   },
   {
     name: 'Eyad Shneikat',
@@ -42,17 +44,17 @@ const TEAM = [
     bio: 'Oversees procurement, supplier partnerships, and trade execution across all commodity verticals. Deep network across GCC buyers and MENA distributors.',
     initials: 'ES',
     id: 'TR_CMO_04',
-    accent: '#60a5fa',
-    tenure: 'Co-Founder · Est. 2009',
+    accentRgb: '96,165,250',  // blue-400 — matches --accent-blue token
+    tenure: 'Co-Founder · Est. 2014',
   },
   {
     name: 'Hani Shneikat',
     role: 'Founder',
-    bio: 'Visionary behind Trilogy Trading LLC. Established the company in 2009 with a mission to connect MENA buyers with verified global commodity suppliers.',
+    bio: 'Visionary behind Trilogy Trading LLC. Established the company in 2014 with a mission to connect MENA buyers with verified global commodity suppliers.',
     initials: 'HS',
     id: 'TR_FND_02',
-    accent: '#d4af37',
-    tenure: 'Founder · Est. 2009',
+    accentRgb: '212,175,55',  // gold-400 — matches --accent-gold token
+    tenure: 'Founder · Est. 2014',
   },
   {
     name: 'Enad',
@@ -60,7 +62,7 @@ const TEAM = [
     bio: "Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.",
     initials: 'EN',
     id: 'TR_MKT_05',
-    accent: '#a78bfa',
+    accentRgb: '167,139,250', // violet-400 — no design token, intentional per-person accent
     tenure: 'Marketing',
   },
   {
@@ -69,7 +71,7 @@ const TEAM = [
     bio: 'Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.',
     initials: 'AH',
     id: 'TR_OPS_08',
-    accent: '#34d399',
+    accentRgb: '52,211,153',  // emerald-400 — intentional per-person accent
     tenure: 'Logistics',
   },
   {
@@ -78,7 +80,7 @@ const TEAM = [
     bio: 'Leads public relations strategy, media outreach, and stakeholder communications across MENA. Builds and maintains Trilogy\'s institutional reputation with partners, press, and industry bodies.',
     initials: 'MH',
     id: 'TR_PRM_09',
-    accent: '#fb923c',
+    accentRgb: '251,146,60',  // orange-400 — no design token, intentional per-person accent
     tenure: 'Public Relations',
   },
 ]
@@ -90,10 +92,45 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.85, delay, ease: [0.16, 1, 0.3, 1] as const },
 })
 
+/* ─── Company at a Glance data ──────────────────────────── */
+const COMPANY_FACTS = [
+  { label: 'Founded',        value: '2014' },
+  { label: 'Headquarters',   value: 'Amman, Jordan' },
+  { label: 'Registration',   value: 'Jordan Commercial Registry' },
+  { label: 'Certifications', value: 'ISO 9001:2015 · SGS Inspection · Intertek Approved' },
+  { label: 'Products',       value: '6 commodity categories' },
+  { label: 'Markets',        value: '11 MENA countries' },
+]
+
 /* ─── Main ──────────────────────────────────────────────── */
 export default function About() {
   useStructuredData('/about')
   const { t } = useTranslation()
+
+  /* Inject Person JSON-LD schemas for all team members */
+  useEffect(() => {
+    const schemas = TEAM.map(member => ({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      '@id': `https://www.trilogytradingllc.com/about#${member.initials.toLowerCase()}`,
+      name: member.name,
+      jobTitle: member.role,
+      worksFor: { '@id': 'https://www.trilogytradingllc.com/#organization' },
+      url: 'https://www.trilogytradingllc.com/about',
+    }))
+
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.id = 'about-team-person-schemas'
+    script.textContent = JSON.stringify(schemas)
+    document.head.appendChild(script)
+
+    return () => {
+      const el = document.getElementById('about-team-person-schemas')
+      if (el) el.remove()
+    }
+  }, [])
+
   const marketsRaw = t('about.markets_list', { returnObjects: true })
   const markets = Array.isArray(marketsRaw) ? marketsRaw : []
   const certTags = t('about.cert_tags', { returnObjects: true }) as string[]
@@ -103,22 +140,22 @@ export default function About() {
   const EPCF_ACCENTS = ['234,179,8', '96,165,250', '212,175,55', '52,211,153', '251,146,60', '212,175,55']
   type FrameData = { label: string; tag: string }
   const frames = t('about.showcase_frames', { returnObjects: true }) as Record<string, FrameData>
-  const containerRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] })
-  const wordmarkX = useTransform(scrollYProgress, [0, 1], [0, -120])
+  const wordmarkX = useTransform(scrollProgress, [0, 1], [0, -120])
 
   return (
     <PageTransition>
-      <div ref={containerRef} className="bg-navy-950 overflow-hidden">
+      <div className="bg-navy-950 overflow-hidden">
         <SEO
           title="About | Trilogy Trading"
-          description="Trilogy Trading LLC — founded in Amman, Jordan in 2009 — connects MENA buyers with verified global commodity suppliers. 15+ years of B2B trade, ISO 9001:2015 certified, SGS and Intertek inspected, serving 40+ countries."
+          description="Trilogy Supplies Commercial Agencies Trading LLC is a B2B commodity broker established in 2014 in Amman, Jordan — connecting verified suppliers with institutional buyers across 20 active MENA markets. ISO 9001:2015 certified. SGS and Intertek inspected."
           path="/about"
-          dateModified="2025-01-15"
+          dateModified="2026-06-24"
           authorUrl="https://www.trilogytradingllc.com/about"
         />
 
-        <OfficeTicker />
+        <ErrorBoundary>
+          <OfficeTicker />
+        </ErrorBoundary>
 
         {/* ══════════════════════════════════════════════════
             HERO
@@ -128,7 +165,7 @@ export default function About() {
           {/* Dot grid */}
           <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
             style={{
-              backgroundImage: 'radial-gradient(circle, #d4af37 1px, transparent 1px)',
+              backgroundImage: 'radial-gradient(circle, var(--color-gold-400) 1px, transparent 1px)',
               backgroundSize: '56px 56px',
               maskImage: 'radial-gradient(ellipse at 60% 40%, black 20%, transparent 70%)',
             }}
@@ -152,9 +189,9 @@ export default function About() {
             <m.div {...fadeUp(0)} className="mb-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">{t('about.badge')}</span>
+                <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">{t('about.badge')}</span>
                 <span className="w-px h-3 bg-white/10" />
-                <span className="text-[0.6875rem] font-mono text-white/65 uppercase tracking-widest">EST. 2009</span>
+                <span className="text-xs font-mono text-white/65 uppercase tracking-widest">EST. 2014</span>
               </div>
             </m.div>
 
@@ -162,6 +199,7 @@ export default function About() {
             <div className="grid lg:grid-cols-[1fr_380px] gap-16 items-end">
               <m.h1
                 {...fadeUp(0.06)}
+                data-speakable="true"
                 className="font-black text-white leading-[0.88] tracking-tight"
                 style={{ fontSize: 'clamp(54px, 9vw, 130px)' }}
               >
@@ -189,15 +227,47 @@ export default function About() {
               </m.div>
             </div>
 
-            {/* Stats row */}
-            <m.div {...fadeUp(0.2)} className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04]">
+            {/* Stats strip */}
+            <m.div {...fadeUp(0.2)} className="mt-16 flex flex-wrap items-center border border-white/[0.06] rounded-2xl overflow-hidden divide-x divide-white/[0.06]">
               {STATS.map((s, idx) => (
-                <div key={s.label} className="flex flex-col items-center justify-center py-7 px-6 bg-navy-950 hover:bg-[#070d1a] transition-colors duration-300">
-                  <span className="text-3xl font-black font-mono text-white tracking-tight mb-1">{s.value}</span>
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/65">{t(`stats.${['years','countries','projects','satisfaction'][idx]}`, s.label)}</span>
+                <div key={s.label} className="flex flex-col gap-0.5 px-6 py-4 flex-1 min-w-[130px]">
+                  <span className="text-sm font-black font-mono text-white/80 leading-none tracking-tight tabular-nums">{s.value}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.18em] text-white/50 truncate">{t(`stats.${['years','countries','projects','satisfaction'][idx]}`, s.label)}</span>
                 </div>
               ))}
             </m.div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════
+            COMPANY AT A GLANCE — static, crawler-visible
+        ══════════════════════════════════════════════════ */}
+        <section
+          aria-label="Company at a glance — key facts about Trilogy Trading"
+          className="px-6 py-10 bg-navy-900 border-t border-white/[0.04]"
+        >
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-center gap-3 mb-6 rtl:flex-row-reverse">
+              <div className="h-px w-8 bg-gold-400/30" />
+              <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">
+                COMPANY AT A GLANCE
+              </span>
+            </div>
+            <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.06]">
+              {COMPANY_FACTS.map(({ label, value }) => (
+                <div
+                  key={label}
+                  className="flex flex-col gap-1 px-6 py-5 bg-navy-950"
+                >
+                  <dt className="text-xs font-black uppercase tracking-[0.2em] text-white/60">
+                    {label}
+                  </dt>
+                  <dd className="text-sm font-black text-white/90 leading-snug">
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
@@ -211,7 +281,7 @@ export default function About() {
             <div>
               <div className="flex items-center gap-3 mb-6 rtl:flex-row-reverse">
                 <div className="h-px w-8 bg-gold-400/30" />
-                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">MANDATE — 01</span>
+                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">MANDATE — 01</span>
               </div>
               <h2
                 className="font-black text-white tracking-tight leading-[0.9] mb-10"
@@ -265,7 +335,7 @@ export default function About() {
                 <div className="flex items-center gap-4 mb-10">
                   <div className="w-px h-10 bg-gold-400/25" />
                   <div>
-                    <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/65 mb-1">
+                    <p className="text-xs font-black uppercase tracking-[0.3em] text-white/65 mb-1">
                       {t('about.quote_attribution')}
                     </p>
                     <p className="text-sm font-black text-gold-400 uppercase tracking-widest">
@@ -276,7 +346,7 @@ export default function About() {
 
                 <div className="flex flex-wrap gap-2 pt-2">
                   {certTags.map(cert => (
-                    <span key={cert} className="px-3 py-1.5 rounded-lg border border-gold-400/[0.15] bg-gold-400/[0.04] text-[0.6875rem] font-black uppercase tracking-[0.15em] text-gold-400/70">
+                    <span key={cert} className="px-3 py-1.5 rounded-lg border border-gold-400/[0.15] bg-gold-400/[0.04] text-xs font-black uppercase tracking-[0.15em] text-gold-400/70">
                       {cert}
                     </span>
                   ))}
@@ -289,7 +359,7 @@ export default function About() {
                 style={{ background: 'var(--gradient-gold)', boxShadow: '0 16px 40px var(--gold-30)' }}
               >
                 <Building2 size={22} className="text-black mb-2" />
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-black/80 text-center leading-tight">{t('about.iso_badge_line1')}<br />{t('about.iso_badge_line2')}</p>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-black/80 text-center leading-tight">{t('about.iso_badge_line1')}<br />{t('about.iso_badge_line2')}</p>
               </div>
             </m.div>
           </div>
@@ -310,7 +380,7 @@ export default function About() {
                 <m.div {...fadeUp(0)}>
                   <div className="flex items-center gap-3 mb-8 rtl:flex-row-reverse">
                     <div className="h-px w-8 bg-gold-400/30" />
-                    <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('about.epcf_eyebrow')} — 03</span>
+                    <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('about.epcf_eyebrow')} — 03</span>
                   </div>
                   <h2
                     className="font-black text-white tracking-tight leading-[0.9] mb-8"
@@ -348,7 +418,7 @@ export default function About() {
                   >
                     <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${EPCF_ACCENTS[i] ?? '212,175,55'},0.7)` }} />
                     <span className="text-sm font-black text-white/80 tracking-tight leading-snug">{s.label}</span>
-                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.18em] text-white/55">{s.sub}</span>
+                    <span className="text-xs font-black uppercase tracking-[0.18em] text-white/55">{s.sub}</span>
                   </m.div>
                 ))}
               </div>
@@ -359,6 +429,7 @@ export default function About() {
         {/* ══════════════════════════════════════════════════
             IMAGE SHOWCASE
         ══════════════════════════════════════════════════ */}
+        <ErrorBoundary>
         <section aria-label="Operations in the field — port, logistics, and sourcing" className="section-lazy py-20 px-6 bg-navy-950 relative overflow-hidden">
           {/* Dot grid */}
           <div className="absolute inset-0 pointer-events-none opacity-[0.022]"
@@ -377,7 +448,7 @@ export default function About() {
               <div>
                 <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">IN THE FIELD — 02</span>
+                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">IN THE FIELD — 02</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-[0.92]"
@@ -422,6 +493,7 @@ export default function About() {
             </div>
           </div>
         </section>
+        </ErrorBoundary>
 
         {/* ══════════════════════════════════════════════════
             VALUES
@@ -431,7 +503,7 @@ export default function About() {
 
             <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
               <div>
-                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70 block mb-3">ETHOS — 02</span>
+                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70 block mb-3">ETHOS — 02</span>
                 <h2
                   className="font-black text-white uppercase tracking-tight leading-none"
                   style={{ fontSize: 'clamp(36px, 5vw, 68px)' }}
@@ -479,7 +551,7 @@ export default function About() {
                       </p>
                     </div>
                     <div className="mt-auto pt-5 border-t border-white/[0.04]">
-                      <span className="text-[0.6875rem] font-black uppercase tracking-[0.28em]" style={{ color: col.accent, opacity: 0.35 }}>
+                      <span className="text-xs font-black uppercase tracking-[0.28em]" style={{ color: col.accent, opacity: 0.35 }}>
                         {valueCredentials[idx]}
                       </span>
                     </div>
@@ -499,7 +571,7 @@ export default function About() {
             <m.div {...fadeUp(0)} className="text-center mb-16">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04] mb-6">
                 <Users size={12} className="text-gold-400/70" />
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70">{t('about.team_badge')}</span>
+                <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70">{t('about.team_badge')}</span>
               </div>
               <h2
                 className="font-black text-white tracking-tight leading-none mb-4"
@@ -529,7 +601,7 @@ export default function About() {
                   <div
                     aria-hidden="true"
                     className="absolute top-4 right-5 rtl:right-auto rtl:left-5 text-[80px] font-black leading-none select-none pointer-events-none italic"
-                    style={{ color: member.accent, opacity: 0.04 }}
+                    style={{ color: `rgba(${member.accentRgb}, 0.04)` }}
                   >
                     {member.initials}
                   </div>
@@ -539,17 +611,17 @@ export default function About() {
                     <div
                       className="relative w-[60px] h-[60px] rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:scale-105"
                       style={{
-                        background: `linear-gradient(135deg, ${member.accent}18, ${member.accent}08)`,
-                        border: `1px solid ${member.accent}30`,
+                        background: `linear-gradient(135deg, rgba(${member.accentRgb}, 0.09), rgba(${member.accentRgb}, 0.03))`,
+                        border: `1px solid rgba(${member.accentRgb}, 0.19)`,
                       }}
                       aria-hidden="true"
                     >
-                      <span className="text-lg font-black" style={{ color: member.accent, opacity: 0.8 }}>
+                      <span className="text-lg font-black" style={{ color: `rgba(${member.accentRgb}, 0.8)` }}>
                         {member.initials}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.3em] block mb-1" style={{ color: member.accent, opacity: 0.45 }}>
+                      <span className="text-xs font-black font-mono uppercase tracking-[0.3em] block mb-1" style={{ color: `rgba(${member.accentRgb}, 0.45)` }}>
                         {member.id}
                       </span>
                       <h3
@@ -572,8 +644,8 @@ export default function About() {
                   <div className="h-px bg-white/[0.05]" />
                   <div>
                     <p
-                      className="text-[0.6875rem] font-black uppercase tracking-[0.3em] mb-3"
-                      style={{ color: member.accent, opacity: 0.55 }}
+                      className="text-xs font-black uppercase tracking-[0.3em] mb-3"
+                      style={{ color: `rgba(${member.accentRgb}, 0.55)` }}
                       itemProp="jobTitle"
                     >
                       {t(`about.team_members.${member.id}.role`, member.role)}
@@ -590,7 +662,7 @@ export default function About() {
                   {/* Footer */}
                   <div className="mt-auto flex items-center gap-2">
                     <Check size={11} className="text-emerald-400/60" aria-hidden="true" />
-                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/60">
+                    <span className="text-xs font-black uppercase tracking-[0.2em] text-white/60">
                       {t(`about.team_members.${member.id}.tenure`, member.tenure)}
                     </span>
                   </div>
@@ -616,7 +688,7 @@ export default function About() {
             <m.div {...fadeUp(0)} className="text-center mb-20">
               <div className="flex items-center justify-center gap-3 mb-5">
                 <Landmark size={16} className="text-gold-400/40" />
-                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">RECORD LOG — 03</span>
+                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">RECORD LOG — 03</span>
               </div>
               <h2
                 className="font-black text-white tracking-tight leading-none"
@@ -696,7 +768,7 @@ export default function About() {
               <div>
                 <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
                   <Globe size={14} className="text-gold-400/40" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">FOOTPRINT MAP — 04</span>
+                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">FOOTPRINT MAP — 04</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-none"
@@ -716,9 +788,9 @@ export default function About() {
             </m.div>
 
             <m.div {...fadeUp(0.1)} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-20">
-              {markets.map((m, i) => (
+              {markets.map((market, i) => (
                 <m.div
-                  key={m}
+                  key={market}
                   initial={{ opacity: 0, scale: 0.96 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
@@ -726,7 +798,7 @@ export default function About() {
                   className="group flex items-center gap-2.5 px-4 py-3.5 rounded-xl border border-white/[0.05] bg-navy-950 hover:border-gold-400/20 hover:bg-gold-400/[0.03] transition duration-300 cursor-default"
                 >
                   <MapPin size={10} className="text-gold-400/30 group-hover:text-gold-400/60 transition-colors shrink-0" />
-                  <span className="text-xs font-black uppercase tracking-[0.2em] text-white/65 group-hover:text-white/60 transition-colors duration-300">{m}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.2em] text-white/65 group-hover:text-white/60 transition-colors duration-300">{market}</span>
                 </m.div>
               ))}
             </m.div>
@@ -747,7 +819,7 @@ export default function About() {
                 style={{ background: 'linear-gradient(90deg, transparent, var(--gold-35), transparent)' }} />
 
               <div className="relative z-10">
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">{t('about.open_a_trade')}</span>
+                <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">{t('about.open_a_trade')}</span>
                 <h3
                   className="font-black text-white tracking-tight leading-none mb-6"
                   style={{ fontSize: 'clamp(32px, 5vw, 72px)' }}
@@ -763,7 +835,7 @@ export default function About() {
                 <MagneticButton>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] transition hover:scale-105"
+                    className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105"
                     style={{
                       background: 'var(--gradient-gold)',
                       boxShadow: '0 12px 40px var(--gold-20)',

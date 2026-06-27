@@ -39,6 +39,8 @@ function mapDoc(snap: QueryDocumentSnapshot<DocumentData>): BlogPost {
     readTime: typeof data.readTime === 'number' ? data.readTime : 5,
     featured: Boolean(data.featured),
     imageUrl: typeof data.imageUrl === 'string' ? data.imageUrl : undefined,
+    author: typeof data.author === 'string' ? data.author : undefined,
+    authorTitle: typeof data.authorTitle === 'string' ? data.authorTitle : undefined,
   }
 }
 

@@ -22,7 +22,7 @@ export default function SRFProduct() {
           description="High-quality Solid Recovered Fuel with 17.1 MJ/kg calorific value and ultra-low chlorine content of 0.11% — a sustainable coal alternative for cement kilns and heavy industry."
           path="/products/srf"
           keywords={getSEO('/products/srf').keywords.join(', ')}
-          dateModified="2026-04-22"
+          dateModified="2026-06-24"
         />
 
         <SRFHero />

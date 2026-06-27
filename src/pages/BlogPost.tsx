@@ -72,6 +72,8 @@ export default function BlogPost() {
       tags: post.tags,
       publishedAt: post.publishedAt,
       category: post.category,
+      authorName: post.author ?? 'Trilogy Trading Editorial Team',
+      authorTitle: post.authorTitle ?? 'Market Intelligence, Trilogy Trading LLC',
     })
 
     const breadcrumbSchema = generateBreadcrumbSchema([
@@ -159,7 +161,7 @@ export default function BlogPost() {
                     aria-hidden
                   />
                   <span
-                    className="text-[0.6875rem] font-bold uppercase tracking-[0.25em]"
+                    className="text-xs font-bold uppercase tracking-[0.25em]"
                     style={{ color: CATEGORY_COLORS[post.category] }}
                   >
                     {t(`blog_page.categories.${post.category}`)}
@@ -188,14 +190,14 @@ export default function BlogPost() {
                     style={{ background: 'linear-gradient(135deg,#c9a84c,#a67c32)' }}
                     aria-hidden
                   >
-                    TT
+                    {post.author ? post.author.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() : 'TT'}
                   </div>
                   <div>
                     <p className="text-white/80 text-sm font-semibold leading-none mb-0.5">
-                      Trilogy Trading Editorial Team
+                      {post.author ?? 'Trilogy Trading Editorial Team'}
                     </p>
                     <p className="text-white/55 text-xs leading-none">
-                      Market Intelligence · Trilogy Supplies Commercial Agencies Trading LLC
+                      {post.authorTitle ?? 'Market Intelligence · Trilogy Supplies Commercial Agencies Trading LLC'}
                     </p>
                   </div>
                 </div>
@@ -205,7 +207,7 @@ export default function BlogPost() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded-md border border-white/10 text-[0.6875rem] text-white/50 font-mono"
+                        className="px-2 py-0.5 rounded-md border border-white/10 text-xs text-white/50 font-mono"
                       >
                         {tag}
                       </span>
@@ -234,9 +236,16 @@ export default function BlogPost() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="font-body text-base [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-white [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-xl [&_h3]:text-white [&_h3]:mt-8 [&_h3]:mb-3 [&_p]:text-white/70 [&_p]:leading-relaxed [&_p]:mb-6 [&_ul]:text-white/70 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-white/70 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_strong]:text-gold-400 [&_strong]:font-semibold [&_a]:text-gold-400 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-2 [&_blockquote]:border-gold-400/40 [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-white/60 [&_blockquote]:my-6 [&_code]:font-mono [&_code]:text-sm [&_code]:text-gold-300 [&_code]:bg-white/5 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded"
+                className="font-body text-base [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-white [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-xl [&_h3]:text-white [&_h3]:mt-8 [&_h3]:mb-3 [&_p]:text-white/70 [&_p]:leading-relaxed [&_p]:mb-6 [&_ul]:text-white/70 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-white/70 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_strong]:text-gold-400 [&_strong]:font-semibold [&_a]:text-gold-400 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border [&_blockquote]:border-gold-400/20 [&_blockquote]:bg-gold-400/[0.03] [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-white/60 [&_blockquote]:my-6 [&_code]:font-mono [&_code]:text-sm [&_code]:text-gold-300 [&_code]:bg-white/5 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded"
                 dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml((isAr && post.bodyAr) ? post.bodyAr : post.body) }}
               />
+
+              {/* Source attribution — improves AI citability */}
+              <div className="mt-12 pt-8 border-t border-white/[0.06]">
+                <p className="text-xs text-white/40 leading-relaxed">
+                  Market data and statistics referenced in this article are sourced from publicly available commodity market reports, trade databases, and industry publications. Figures are indicative and subject to market conditions at time of writing.
+                </p>
+              </div>
 
               {/* CTA */}
               <m.section

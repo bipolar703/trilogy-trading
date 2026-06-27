@@ -10,7 +10,6 @@ import { SERVICES, STATS } from '@/data/siteData'
 import { useTranslation } from 'react-i18next'
 import LogisticsPath from '@/components/LogisticsPath'
 import MagneticButton from '@/components/MagneticButton'
-import { AnimatedStat } from '@/components/AnimatedStat'
 import ServiceCard from '@/components/ServiceCard'
 import ProcessStep, { type ProcessStepData } from '@/components/ProcessStep'
 
@@ -26,7 +25,7 @@ const PRODUCT_SAVINGS: Record<string, { label: string; savingPct: number; basePr
 
 const PROCESS_STEPS: ProcessStepData[] = [
   { step: '01', kpi: '24h' },
-  { step: '02', kpi: '40+' },
+  { step: '02', kpi: '20' },
   { step: '03', kpi: '100%' },
   { step: '04', kpi: 'SGS' },
   { step: '05', kpi: '98%' },
@@ -56,7 +55,7 @@ function Ticker() {
         transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
       >
         {items.map((item, i) => (
-          <span key={i} className="flex items-center gap-3 text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50">
+          <span key={i} className="flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-white/50">
             <span className="w-1 h-1 rounded-full bg-gold-400/40 shrink-0" />
             {item}
           </span>
@@ -112,7 +111,7 @@ export default function Services() {
           description="End-to-end commodity trade services: global sourcing, logistics, trade finance, SGS quality assurance, market intelligence, and agency representation across MENA."
           path="/services"
           keywords={getSEO('/services').keywords.join(', ')}
-          dateModified="2026-04-22"
+          dateModified="2026-06-24"
         />
 
         {/* ══════════════════════════════════════════════════
@@ -138,8 +137,8 @@ export default function Services() {
             <m.div {...fadeUp(0)} className="mb-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">{t('services_page.hero_eyebrow')}</span>
-                <span className="text-[0.6875rem] font-mono text-white/50">EST. 2009</span>
+                <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">{t('services_page.hero_eyebrow')}</span>
+                <span className="text-xs font-mono text-white/50">EST. 2014</span>
               </div>
             </m.div>
 
@@ -165,12 +164,12 @@ export default function Services() {
               </m.div>
             </div>
 
-            {/* Stats row */}
-            <m.div {...fadeUp(0.2)} className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.05] rounded-2xl overflow-hidden border border-white/[0.05]">
+            {/* Stats strip */}
+            <m.div {...fadeUp(0.2)} className="flex flex-wrap items-center border border-white/[0.06] rounded-2xl overflow-hidden divide-x divide-white/[0.06]">
               {STATS.map((s, idx) => (
-                <div key={s.label} className="flex flex-col items-center justify-center py-8 px-6 bg-navy-950 hover:bg-navy-900 transition-colors duration-300">
-                  <AnimatedStat value={s.value} className="text-3xl font-black font-mono text-white tracking-tight mb-1 tabular-nums" />
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/50">{t(STAT_KEYS[idx])}</span>
+                <div key={s.label} className="flex flex-col gap-0.5 px-6 py-4 flex-1 min-w-[130px]">
+                  <span className="text-sm font-black font-mono text-white/80 leading-none tracking-tight tabular-nums">{s.value}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.18em] text-white/50 truncate">{t(STAT_KEYS[idx])}</span>
                 </div>
               ))}
             </m.div>
@@ -188,7 +187,7 @@ export default function Services() {
 
             <m.div {...fadeUp(0)} className="flex items-end justify-between mb-14 border-b border-white/[0.05] pb-8">
               <div>
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('services_page.grid_eyebrow')}</span>
+                <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('services_page.grid_eyebrow')}</span>
                 <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
                   {t('services_page.grid_heading')}
                 </h2>
@@ -225,7 +224,7 @@ export default function Services() {
           <div className="max-w-7xl mx-auto">
 
             <m.div {...fadeUp(0)} className="text-center mb-16">
-              <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-4">{t('services_page.flow_eyebrow')}</span>
+              <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-4">{t('services_page.flow_eyebrow')}</span>
               <h2 className="text-3xl md:text-4xl font-black text-white/85 tracking-tight mb-3">
                 {t('services_page.flow_heading')}
               </h2>
@@ -254,7 +253,7 @@ export default function Services() {
           <div className="max-w-5xl mx-auto relative z-10">
 
             <m.div {...fadeUp(0)} className="text-center mb-16">
-              <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-4">{t('services_page.calc_eyebrow')}</span>
+              <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-4">{t('services_page.calc_eyebrow')}</span>
               <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">
                 {t('services_page.calc_h1')}
                 <span className="italic text-gold-400"> {t('services_page.calc_h2')}</span>
@@ -272,9 +271,9 @@ export default function Services() {
               <div className="flex items-center justify-between px-8 py-4 border-b border-white/[0.05] bg-white/[0.02]">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-gold-400/40" />
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/65">ROI Calculator</span>
+                  <span className="text-xs font-black uppercase tracking-[0.3em] text-white/65">ROI Calculator</span>
                 </div>
-                <span className="text-[0.6875rem] font-mono text-white/55 uppercase tracking-widest">trilogy-trade.v2</span>
+                <span className="text-xs font-mono text-white/55 uppercase tracking-widest">trilogy-trade.v2</span>
               </div>
 
               <div className="grid md:grid-cols-2 gap-0">
@@ -282,14 +281,14 @@ export default function Services() {
                 {/* Left: inputs */}
                 <div className="p-8 md:p-10 border-r border-white/[0.05] rtl:border-r-0 rtl:border-l rtl:border-l-white/[0.05] space-y-9">
                   <div>
-                    <label className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 block mb-4">{t('services_page.calc_commodity_label')}</label>
+                    <label className="text-xs font-black uppercase tracking-[0.3em] text-white/50 block mb-4">{t('services_page.calc_commodity_label')}</label>
                     <div className="grid grid-cols-2 gap-2">
                       {Object.entries(PRODUCT_SAVINGS).map(([key]) => (
                         <m.button
                           key={key}
                           onClick={() => setProduct(key)}
                           whileTap={prefersReducedMotion ? {} : { scale: 0.96 }}
-                          className={`px-3 py-3 min-h-[44px] rounded-xl text-[0.6875rem] font-black uppercase tracking-widest text-left rtl:text-right transition duration-200 ${
+                          className={`px-3 py-3 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-left rtl:text-right transition duration-200 ${
                             product === key
                               ? 'bg-gold-400/15 border border-gold-400/35 text-gold-300'
                               : 'bg-white/[0.02] border border-white/[0.06] text-white/50 hover:border-white/15 hover:text-white/55'
@@ -303,7 +302,7 @@ export default function Services() {
 
                   <div>
                     <div className="flex justify-between items-center mb-4">
-                      <label className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50">{t('services_page.calc_volume_label')}</label>
+                      <label className="text-xs font-black uppercase tracking-[0.3em] text-white/50">{t('services_page.calc_volume_label')}</label>
                       <span className="text-gold-400 font-black font-mono tabular-nums">{volume.toLocaleString()} MT</span>
                     </div>
                     <input
@@ -315,7 +314,7 @@ export default function Services() {
                         [&::-webkit-slider-thumb]:bg-gold-400 [&::-webkit-slider-thumb]:cursor-pointer
                         [&::-webkit-slider-thumb]:shadow-[0_0_8px_rgba(212,175,55,0.6)]"
                     />
-                    <div className="flex justify-between text-[0.6875rem] text-white/55 font-black uppercase tracking-widest mt-2">
+                    <div className="flex justify-between text-xs text-white/55 font-black uppercase tracking-widest mt-2">
                       <span>{t('services_page.calc_vol_min')}</span><span>{t('services_page.calc_vol_max')}</span>
                     </div>
                   </div>
@@ -323,7 +322,7 @@ export default function Services() {
 
                 {/* Right: results */}
                 <div className="p-8 md:p-10 space-y-4">
-                  <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/50 mb-6">{t('services_page.calc_outcome')}</p>
+                  <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50 mb-6">{t('services_page.calc_outcome')}</p>
 
                   <div className="flex justify-between items-center py-4 border-b border-white/[0.05]">
                     <span className="text-xs font-black uppercase tracking-wider text-white/65">{t('services_page.calc_market_rate')}</span>
@@ -350,7 +349,7 @@ export default function Services() {
                       border: '1px solid var(--gold-20)',
                     }}
                   >
-                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('services_page.calc_savings')}</span>
+                    <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('services_page.calc_savings')}</span>
                     <span ref={savingsRef} className="text-5xl font-black font-mono text-gold-400 tabular-nums block mb-2">
                       ${Math.round(savings).toLocaleString()}
                     </span>
@@ -359,7 +358,7 @@ export default function Services() {
                     </span>
                   </m.div>
 
-                  <p className="text-[0.6875rem] text-white/55 font-mono text-center leading-relaxed pt-2">
+                  <p className="text-xs text-white/55 font-mono text-center leading-relaxed pt-2">
                     {t('services_page.calc_disclaimer')}
                   </p>
                 </div>
@@ -375,7 +374,7 @@ export default function Services() {
           <div className="max-w-4xl mx-auto">
 
             <m.div {...fadeUp(0)} className="text-center mb-24">
-              <span aria-hidden="true" className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-4">{t('services_page.process_eyebrow')}</span>
+              <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-4">{t('services_page.process_eyebrow')}</span>
               <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">
                 {t('services_page.process_heading')}
               </h2>
@@ -413,7 +412,7 @@ export default function Services() {
               <div className="absolute top-0 left-1/4 right-1/4 h-px"
                 style={{ background: 'linear-gradient(90deg, transparent, var(--gold-40), transparent)' }} />
 
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">{t('services_page.cta_eyebrow')}</span>
+              <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">{t('services_page.cta_eyebrow')}</span>
 
               <h2
                 className="font-black text-white mb-6 tracking-tight"
@@ -433,7 +432,7 @@ export default function Services() {
               <MagneticButton>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] transition duration-300 hover:scale-105 active:scale-95 rtl:flex-row-reverse"
+                  className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition duration-300 hover:scale-105 active:scale-95 rtl:flex-row-reverse"
                   style={{
                     background: 'var(--gradient-gold)',
                     boxShadow: '0 12px 40px var(--gold-20)',
@@ -446,7 +445,7 @@ export default function Services() {
 
               <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3">
                 {certBadges.map(item => (
-                  <div key={item} className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50">
+                  <div key={item} className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-white/50">
                     <CheckCircle2 size={11} className="text-gold-400/40" />
                     {item}
                   </div>

@@ -32,13 +32,15 @@ export async function getAuthInstance(): Promise<Auth> {
 }
 
 // ─── App Check ────────────────────────────────────────────────────────────────
-// Enabled when VITE_RECAPTCHA_SITE_KEY is set.
-// In production: register a reCAPTCHA v3 site key in the Firebase Console
-//   (App Check → Apps → your app → reCAPTCHA v3) and set this variable.
-// In development: leave it unset to skip App Check (functions emulator
-//   also skips verification when FUNCTIONS_EMULATOR=true).
-const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
-if (recaptchaSiteKey) {
+// Deferred: called from App.tsx after first paint so reCAPTCHA api.js does not
+// block render. ReCaptchaV3Provider injects a <script> into <head> on init,
+// which Lighthouse counts as a render-blocking resource when called synchronously.
+let appCheckInitialized = false;
+export function initAppCheck(): void {
+  if (appCheckInitialized) return;
+  const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
+  if (!recaptchaSiteKey) return;
+  appCheckInitialized = true;
   initializeAppCheck(app, {
     provider: new ReCaptchaV3Provider(recaptchaSiteKey),
     isTokenAutoRefreshEnabled: true,

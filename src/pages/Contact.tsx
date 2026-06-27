@@ -120,7 +120,7 @@ export default function Contact() {
           description="Submit an RFQ to Trilogy Trading LLC. Our trade desk responds within 24 hours with competitive pricing and supply terms."
           path="/contact"
           keywords={getSEO('/contact').keywords.join(', ')}
-          dateModified="2026-04-22"
+          dateModified="2026-06-24"
         />
 
         <ContactHero />

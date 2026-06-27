@@ -41,8 +41,8 @@ export const organizationSchema = {
   },
   image: `${BASE_URL}/hero/ship-side.webp`,
   description:
-    'Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity trading company founded in 2009, specialising in fertilizers, metals and steel, construction materials, energy products, solid recovered fuel (SRF/RDF), and elemental sulphur for buyers across the MENA region.',
-  foundingDate: '2009',
+    'Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity brokerage firm established in 2014, connecting verified commodity suppliers with institutional buyers of fertilizers, metals and steel, construction materials, energy products, solid recovered fuel (SRF/RDF), and elemental sulphur across the MENA region.',
+  foundingDate: '2014',
   foundingLocation: {
     '@type': 'Place',
     name: 'Amman, Jordan',
@@ -92,13 +92,13 @@ export const organizationSchema = {
   // sameAs: cross-platform entity linking — the single most important GEO property.
   // Add/verify each URL once the profiles are live or confirmed.
   sameAs: [
-    'https://linkedin.com/company/trilogy-trading',
-    // 'https://www.wikidata.org/wiki/[REPLACE: Wikidata QID once created]',
-    // 'https://en.wikipedia.org/wiki/[REPLACE: Wikipedia article if created]',
-    // 'https://www.crunchbase.com/organization/[REPLACE: Crunchbase slug]',
-    // 'https://www.facebook.com/[REPLACE: Facebook page handle]',
-    // 'https://twitter.com/[REPLACE: Twitter/X handle]',
-    // 'https://www.youtube.com/@[REPLACE: YouTube channel handle]',
+    'https://www.linkedin.com/company/trilogy-trading-llc',
+    // Add these once the external profiles are created:
+    // 'https://www.wikidata.org/wiki/[QID]',        ← Create at wikidata.org/wiki/Special:NewItem
+    // 'https://www.crunchbase.com/organization/trilogy-trading-llc',  ← Create free Crunchbase profile
+    // 'https://www.facebook.com/trilogytradingllc',
+    // 'https://twitter.com/trilogytradingllc',
+    // 'https://www.youtube.com/@trilogytradingllc',
   ],
   hasCredential: [
     {
@@ -166,7 +166,7 @@ export const localBusinessSchema = {
   logo: LOGO_URL,
   image: `${BASE_URL}/hero/ship-side.webp`,
   description:
-    'B2B commodity trading company in Amman, Jordan serving MENA buyers with fertilizers, metals, energy products, and construction materials since 2009. ISO 9001:2015 certified.',
+    'B2B commodity brokerage in Amman, Jordan connecting verified suppliers with MENA buyers of fertilizers, metals, energy products, and construction materials. Established 2014. ISO 9001:2015 certified.',
   telephone: '+962-79-656-4791',
   email: 'info@trilogytradingllc.com',
   address: {
@@ -205,7 +205,7 @@ export const localBusinessSchema = {
     'Iraq', 'Kuwait', 'Libya', 'Morocco', 'Algeria', 'Tunisia', 'Lebanon',
   ],
   sameAs: [
-    'https://linkedin.com/company/trilogy-trading',
+    'https://www.linkedin.com/company/trilogy-trading-llc',
   ],
 }
 
@@ -491,6 +491,45 @@ export const productSchemas = {
     ],
     offers: makeOffer('1,000 MT'),
   },
+
+  // ── 4g. Silica Sand ───────────────────────────────────────────────────────
+  silica: {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${BASE_URL}/products/silica#product`,
+    name: 'Silica Sand — High-Purity SiO₂ for Glass, Foundry, Frac Sand & Filtration',
+    description:
+      'High-purity silica sand (silicon dioxide, SiO₂) graded from Special Grade (SiO₂ 99.5%+, Fe₂O₃ ≤0.05%) to Grade-3. Particle sizes from 30 µm to 12,000 µm. Used in glass manufacturing, foundry casting, water filtration, ceramics and refractories, paints and coatings, construction, abrasives, and oil & gas frac sand. Inspection by SGS/Intertek, FOB Aqaba.',
+    url: `${BASE_URL}/products/silica`,
+    image: [
+      `${BASE_URL}/hero/mining.webp`,
+    ],
+    brand: {
+      '@type': 'Brand',
+      name: 'Trilogy Trading LLC',
+    },
+    manufacturer: {
+      '@id': `${BASE_URL}/#organization`,
+    },
+    category: 'Industrial Minerals / Silica Sand',
+    material: 'Silicon Dioxide (SiO₂)',
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'SiO₂ Purity (Special Grade)', value: '99.5%+' },
+      { '@type': 'PropertyValue', name: 'Fe₂O₃ (Special Grade)',       value: '≤ 0.05%' },
+      { '@type': 'PropertyValue', name: 'Grades',                       value: 'Special, Grade-1, Grade-2, Grade-3' },
+      { '@type': 'PropertyValue', name: 'Particle Size Range',          value: '30 – 12,000 µm' },
+      { '@type': 'PropertyValue', name: 'Origin',                       value: 'Jordan (Aqaba)' },
+      { '@type': 'PropertyValue', name: 'Incoterms',                    value: 'FOB Aqaba, CIF, CFR' },
+      { '@type': 'PropertyValue', name: 'Inspection',                   value: 'SGS / Intertek' },
+      { '@type': 'PropertyValue', name: 'Minimum Order',                value: '1,000 MT' },
+      { '@type': 'PropertyValue', name: 'Lead Time',                    value: '15–30 days' },
+    ],
+    offers: makeOffer('1,000 MT'),
+    isSimilarTo: [
+      { '@type': 'Product', name: 'Glass Grade Silica Sand' },
+      { '@type': 'Product', name: 'Frac Sand Proppant' },
+    ],
+  },
 }
 
 // ---------------------------------------------------------------------------
@@ -529,6 +568,7 @@ export const breadcrumbSchemas = {
   energy:       makeBreadcrumb('Energy Products', 'energy'),
   srf:          makeBreadcrumb('Solid Recovered Fuel (SRF)', 'srf'),
   sulphur:      makeBreadcrumb('Sulphur', 'sulphur'),
+  silica:       makeBreadcrumb('Silica Sand', 'silica'),
   // Generic breadcrumbs for non-product pages
   services: {
     '@context': 'https://schema.org',
@@ -638,7 +678,7 @@ export const faqSchema = {
       name: 'How long has Trilogy Trading been in business?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Trilogy Trading was founded in 2009 and has over 15 years of experience in B2B commodity trading across MENA markets. The company has sourced from more than 40 countries and delivered over 500 projects.',
+        text: 'Trilogy Trading was established in 2014 and has over 10 years of experience in B2B commodity brokerage across MENA markets. The company operates across 20 active markets and has facilitated 50+ verified transactions.',
       },
     },
     {
@@ -707,50 +747,50 @@ export const homeFaqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'What is DAP 18-46-0 fertilizer?',
+      name: 'What commodities does Trilogy Trading supply?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'DAP (Diammonium Phosphate) 18-46-0 is a high-analysis phosphate fertilizer containing 18% nitrogen and 46% P2O5. Trilogy Trading supplies DAP 18-46-0 sourced from GNFC and JPMC to buyers across MENA and global markets.',
+        text: 'Trilogy Supplies Commercial Agencies Trading LLC supplies six commodity categories to B2B buyers across MENA: agricultural fertilizers (Urea 46%N prilled/granular, DAP 18-46-0, MAP 12-61-0, NPK blends, Ammonium Sulphate 21%N), metals and steel (HR coil, cold rolled, galvanized, rebar, H-beam), construction materials (OPC/SRC cement, pozzolana, ceramics), energy products (Gas Oil EN590, fuel oil, jet fuel, LPG), solid recovered fuel (SRF/RDF, EN 15359 certified, NCV 17.1 MJ/kg), and elemental sulphur (99.5%+ purity, Iraqi/Middle Eastern origin).',
       },
     },
     {
       '@type': 'Question',
-      name: 'Where can I buy rock phosphate in bulk?',
+      name: 'What trade finance terms does Trilogy Trading accept?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Trilogy Trading LLC supplies rock phosphate in grades 73/75 BPL, 70-72% BPL, and 64-62% BPL in bulk quantities. We source from Jordan Phosphate Mines Company (JPMC) and GNFC for global delivery.',
+        text: 'Trilogy Trading supports Letters of Credit (LC at sight and deferred), Standby Letters of Credit (SBLC), and documentary collection under UCP 600. Payment is coordinated through MENA correspondent banks. Trade terms available under Incoterms 2020: FOB, CIF, CFR, DAP, and DDP.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What is pozzolana volcanic tuff used for?',
+      name: 'Which countries does Trilogy Trading serve?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pozzolana volcanic tuff is a natural cement additive used in construction. Trilogy Trading sources natural pozzolana from Mafraq, Jordan with 14 certified parameters per NARC COA reference F18/12/12.',
+        text: 'Trilogy Trading serves institutional buyers across 11 active MENA markets: Jordan, Saudi Arabia, Egypt, United Arab Emirates, Iraq, Kuwait, Libya, Morocco, Algeria, Tunisia, and Lebanon. The company is headquartered in Amman, Jordan, established 2014.',
       },
     },
     {
       '@type': 'Question',
-      name: 'How do I request a commodity quote from Trilogy Trading?',
+      name: 'How does Trilogy Trading ensure commodity quality?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Submit an RFQ through www.trilogytradingllc.com/contact. Trilogy Trading responds within 24 hours with pricing, availability, and shipping terms for phosphates, fertilizers, metals, and agricultural commodities.',
+        text: 'Every shipment undergoes third-party inspection by SGS or Intertek at point of loading. Trilogy Trading holds ISO 9001:2015 Quality Management System certification. All fertilizers include Certificate of Analysis (CoA), MSDS, and phytosanitary certificates where applicable. Steel products comply with GB, JIS, or ASTM standards as specified by the buyer.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What products does Trilogy Trading supply?',
+      name: 'What is the minimum order quantity for commodity purchases from Trilogy Trading?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Trilogy Trading supplies six commodity categories: agricultural fertilizers (Urea 46%N, DAP, MAP, NPK Blends, Ammonium Sulphate), metals and steel (HR coil/plate, rebar, H-beam), construction materials (OPC/SRC cement, pozzolana), energy products (Gas Oil EN590, diesel, fuel oil, LPG), solid recovered fuel (SRF/RDF — EN 15359 certified), and elemental sulphur (99.5%+ purity, Iraqi origin, FOB Basrah).',
+        text: 'Minimum order quantities: agricultural fertilizers (Urea, DAP, MAP) from 500 metric tonnes; metals and steel from 25 metric tonnes; construction materials (cement) from 500 metric tonnes; energy products from 500,000 litres; SRF (solid recovered fuel) from 1,000 metric tonnes; elemental sulphur from 500 metric tonnes. Smaller trial quantities may be available subject to prior arrangement.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What trade finance options does Trilogy Trading support?',
+      name: 'How do I request a commodity price quotation from Trilogy Trading?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Trilogy Trading supports Letters of Credit (LC), Standby Letters of Credit (SBLC), and documentary collection payment terms in accordance with UCP 600 and Incoterms 2020.',
+        text: 'Submit an RFQ through the contact form at trilogytradingllc.com/contact or email info@trilogytradingllc.com. Include commodity type, required grade/specification, quantity in metric tonnes, destination port, and preferred Incoterms. Trilogy Trading responds within 24 business hours with indicative pricing, availability, and shipping schedule.',
       },
     },
   ],
@@ -1136,6 +1176,54 @@ export const productFaqSchemas = {
       },
     ],
   },
+
+  silica: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${BASE_URL}/products/silica#faq`,
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is silica sand and what is it made of?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Silica sand is a granular form of silicon dioxide (SiO₂), one of the most abundant minerals on earth. Its high chemical purity, very high melting point (around 1,700 °C), and low thermal expansion make it essential for glass, foundry casting, water filtration, ceramics, and frac sand. Trilogy Trading supplies silica sand with SiO₂ purity up to 99.5%+.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What grades of silica sand does Trilogy Trading supply?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Trilogy Trading supplies four grades: Special Grade (SiO₂ ≥99.5%, Fe₂O₃ ≤0.05%), Grade-1 (SiO₂ ≥99.0%), Grade-2 (SiO₂ ≥98.5%), and Grade-3 (SiO₂ ≥97.5%). Each shipment is supplied with a Certificate of Analysis, with chemistry verified by SGS or Intertek.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What particle sizes of silica sand are available?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Trilogy Trading supplies silica sand in a continuous particle size range from 30 µm (ultra-fine) up to 12,000 µm (gravel), sieved and graded to the customer\'s specification for glass, foundry, filtration, frac sand, and construction applications.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Which industries use silica sand?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Silica sand is used across 11 industries: glass manufacturing, sports fields and golf courses, calcium silicate bricks, water filtration, metal casting and production, paints and coatings, construction, ceramics and refractories, industrial abrasives, kaolin applications, and oil & gas (frac sand).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is frac sand and does Trilogy Trading supply it?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Frac sand is a high-crush-strength silica sand used as a proppant in hydraulic fracturing to hold rock fractures open under reservoir pressure. Trilogy Trading supplies frac sand grades within its silica sand range, with particle sizes and crush resistance matched to oil & gas requirements.',
+        },
+      },
+    ],
+  },
 }
 
 // ---------------------------------------------------------------------------
@@ -1166,6 +1254,7 @@ export const productSpeakableSchemas = {
   energy:       makeProductSpeakable('/products/energy',       'energy'),
   srf:          makeProductSpeakable('/products/srf',          'srf'),
   sulphur:      makeProductSpeakable('/products/sulphur',      'sulphur'),
+  silica:       makeProductSpeakable('/products/silica',       'silica'),
 }
 
 // ---------------------------------------------------------------------------
@@ -1215,6 +1304,7 @@ export const pageSchemas: Record<string, object[]> = {
   '/products/energy':       [productSchemas.energy,        breadcrumbSchemas.energy,        productFaqSchemas.energy,        productSpeakableSchemas.energy],
   '/products/srf':          [productSchemas.srf,           breadcrumbSchemas.srf,           productFaqSchemas.srf,           productSpeakableSchemas.srf],
   '/products/sulphur':      [productSchemas.sulphur,       breadcrumbSchemas.sulphur,       productFaqSchemas.sulphur,       productSpeakableSchemas.sulphur],
+  '/products/silica':       [productSchemas.silica,        breadcrumbSchemas.silica,        productFaqSchemas.silica,        productSpeakableSchemas.silica],
   '/projects': [
     {
       '@context': 'https://schema.org',
