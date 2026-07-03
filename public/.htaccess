@@ -48,13 +48,18 @@ AddType font/woff .woff
   RewriteEngine On
   RewriteBase /
 
-  # Bypass rewrite for real files (use DOCUMENT_ROOT for reliability)
-  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]
-  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d
+  # Bypass rewrite for real files/dirs. REQUEST_FILENAME (not DOCUMENT_ROOT +
+  # REQUEST_URI) — on Hostinger's edge/CDN layer DOCUMENT_ROOT doesn't match
+  # the real filesystem path, so that form of the check silently always
+  # failed and even /api/ itself fell through to the SPA fallback below.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Bypass rewrite for static asset extensions
-  RewriteCond %{REQUEST_URI} \.(js|mjs|css|woff2|woff|webp|svg|png|jpg|jpeg|ico|txt|json|webmanifest|map)$ [NC]
+  # Bypass rewrite for static asset extensions (also covers the case above
+  # failing for any reason — belt and suspenders since php must never fall
+  # through to the SPA shell)
+  RewriteCond %{REQUEST_URI} \.(js|mjs|css|woff2|woff|webp|svg|png|jpg|jpeg|ico|txt|json|webmanifest|map|php)$ [NC]
   RewriteRule ^ - [L]
 
   # SPA fallback — everything else serves index.html
