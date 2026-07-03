@@ -23,6 +23,7 @@ import ProductHero from '@/components/product/ProductHero';
 import ProductSpecsTable from '@/components/product/ProductSpecsTable';
 import ProductCTASection from '@/components/product/ProductCTASection';
 import SilicaSections from '@/components/product/SilicaSections';
+import PozzolanaSections from '@/components/product/PozzolanaSections';
 
 export default function ProductDetail() {
   const { productId } = useParams();
@@ -157,16 +158,6 @@ export default function ProductDetail() {
                 a: 'Steel products are supplied to GB (Chinese National Standard), JIS (Japanese Industrial Standard), and ASTM (American Society for Testing and Materials) standards as specified by the buyer. Mill certificates (MTC) and pre-shipment inspection reports by SGS or Intertek are included with every shipment.',
               },
             ],
-            construction: [
-              {
-                q: 'What construction materials does Trilogy Trading supply?',
-                a: 'Trilogy Trading supplies Portland cement (OPC 42.5R/52.5N, 50 kg bags and bulk), pozzolana volcanic tuff, ceramic tiles (wall, floor, porcelain), float glass (4–12 mm, clear and tinted), gypsum board, insulation panels, and HDPE pipes. Materials are sourced from certified producers across Egypt, Jordan, Turkey, and Europe.',
-              },
-              {
-                q: 'What cement grades does Trilogy Trading supply?',
-                a: 'Trilogy Trading supplies OPC (Ordinary Portland Cement) Grade 42.5R and 52.5N, conforming to EN 197-1 and ES 4756-1 standards. Available in 50 kg bags or bulk. 28-day compressive strength: 42.5R achieves ≥42.5 N/mm²; 52.5N achieves ≥52.5 N/mm². SGS or Intertek pre-shipment inspection included.',
-              },
-            ],
             energy: [
               {
                 q: 'What energy products does Trilogy Trading supply?',
@@ -185,6 +176,16 @@ export default function ProductDetail() {
               {
                 q: 'Why do cement kilns use SRF instead of coal?',
                 a: 'SRF offers cement kilns approximately 40% lower CO₂ emissions compared to coal while achieving similar calorific values (NCV 17.1 MJ/kg). The 64.4% biomass fraction qualifies SRF as a partially renewable fuel. Trilogy Trading\'s SRF has 0.11% chlorine content — within kiln operational limits — and meets EN 15359 Class 3 classification for industrial co-processing.',
+              },
+            ],
+            pozzolana: [
+              {
+                q: 'What is natural pozzolana and what standard does it meet?',
+                a: 'Natural pozzolana is a volcanic material that reacts with calcium hydroxide in the presence of water to form additional cementitious compounds. Trilogy Trading supplies natural pozzolana from Azraq, Jordan, classified as ASTM C618 Class N, with active oxides (SiO₂ + Al₂O₃ + Fe₂O₃) of 72.80% against the ≥70% requirement, SO₃ of 0.066%, and loss on ignition of 1.94%. Analysis is SGS-certified by X-Ray Spectrometry (BS EN 15309:2007) at the Ministry of Energy & Mineral Resources laboratory in Jordan.',
+              },
+              {
+                q: 'How much clinker can natural pozzolana replace in cement production?',
+                a: 'Natural pozzolana can replace 15–40% of clinker in cement production (CEM II/A-P and CEM II/B-P blends) with no capital expenditure or production-line changes. Because it requires no calcination, every percentage point of replacement directly cuts CO₂ emissions and cost per tonne, while the pozzolanic reaction improves late strength, sulfate resistance, and durability. Minimum order: 500 MT. Incoterms: FOB, CIF, CFR, or DAP.',
               },
             ],
             sulphur: [
@@ -223,13 +224,16 @@ export default function ProductDetail() {
 
         {/* ─── Commercial Datasheets ────── */}
         {productId === 'fertilizers' && <ProductDatasheets datasheets={FERTILIZER_DATASHEETS} />}
-        {productId === 'construction' && <ProductDatasheets datasheets={CONSTRUCTION_DATASHEETS} />}
+        {productId === 'pozzolana' && <ProductDatasheets datasheets={CONSTRUCTION_DATASHEETS} />}
         {productId === 'metals' && <ProductDatasheets datasheets={METALS_DATASHEETS} />}
         {productId === 'energy' && <ProductDatasheets datasheets={ENERGY_DATASHEETS} />}
         {productId === 'petrochemicals' && <ProductDatasheets datasheets={PETROCHEMICALS_DATASHEETS} />}
 
         {/* ─── Silica-specific content (industries, grades, particle sizes, why-us, contact) ─── */}
         {productId === 'silica' && <SilicaSections />}
+
+        {/* ─── Pozzolana-specific content (overview, benefits, C618 compliance, grading, applications, sustainability) ─── */}
+        {productId === 'pozzolana' && <PozzolanaSections />}
 
         <ProductCTASection
           productId={productId!}
@@ -244,8 +248,6 @@ export default function ProductDetail() {
            </div>
         </div>
 
-        {/* ─── Footer Spacer ─── */}
-        <div className="h-20" />
       </div>
     </PageTransition>
   );
