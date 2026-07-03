@@ -60,6 +60,9 @@ vite.config.ts.timestamp-*
 
 .vercel
 .env*
+# Public client config — needed by CI builds (values ship in the JS bundle anyway)
+!.env.production
+!.env.example
 
 # Tool artifacts
 .refact/
