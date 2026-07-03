@@ -121,7 +121,6 @@ function buildSitemapEntries(blogEntries: BlogEntry[]): SitemapEntry[] {
     { path: '/products',               changefreq: 'monthly', priority: '0.8' },
     { path: '/products/fertilizers',   changefreq: 'monthly', priority: '0.8' },
     { path: '/products/metals',        changefreq: 'monthly', priority: '0.8' },
-    { path: '/products/construction',  changefreq: 'monthly', priority: '0.7' },
     { path: '/products/energy',        changefreq: 'monthly', priority: '0.7' },
     { path: '/products/srf',           changefreq: 'monthly', priority: '0.7' },
     { path: '/products/sulphur',       changefreq: 'monthly', priority: '0.7' },

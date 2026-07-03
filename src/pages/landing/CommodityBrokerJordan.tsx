@@ -18,7 +18,7 @@ export default function CommodityBrokerJordan() {
       specs={[
         { label: 'Fertilizers', value: 'Urea 46%N, DAP 18-46-0, MAP, NPK blends' },
         { label: 'Metals & Steel', value: 'Rebar, HR coil, wire rod, H-beam, galvanized sheet' },
-        { label: 'Construction Materials', value: 'Cement OPC/SRC, pozzolana tuff, ductile iron pipe' },
+        { label: 'Natural Pozzolana', value: 'Jordanian volcanic tuff, XRF-certified' },
         { label: 'Energy Products', value: 'Gas Oil EN590, Fuel Oil 180/380, LPG, Bitumen' },
         { label: 'Petrochemicals', value: 'HDPE, LDPE, PP, PVC resin, bitumen' },
         { label: 'Minerals', value: 'Elemental sulphur (Iraq), silica sand' },
@@ -35,7 +35,7 @@ export default function CommodityBrokerJordan() {
       ]}
       faqs={[
         { question: 'What is Trilogy Trading LLC?', answer: 'Trilogy Trading LLC (full name: Trilogy Supplies Commercial Agencies Trading LLC) is a B2B commodity brokerage firm established in Amman, Jordan in 2014. We act as a structured intermediary — connecting verified commodity suppliers with institutional buyers across the MENA region.' },
-        { question: 'What commodities does Trilogy Trading broker?', answer: 'We broker fertilizers (Urea, DAP, MAP, NPK), metals and steel (rebar, HR coil, wire rod, H-beam), construction materials (cement, pozzolana), energy products (gas oil, fuel oil, LPG), petrochemicals (HDPE, LDPE, PP, PVC), and minerals (sulphur, silica sand).' },
+        { question: 'What commodities does Trilogy Trading broker?', answer: 'We broker fertilizers (Urea, DAP, MAP, NPK), metals and steel (rebar, HR coil, wire rod, H-beam), energy products (gas oil, fuel oil, LPG), petrochemicals (HDPE, LDPE, PP, PVC), and minerals (natural pozzolana, sulphur, silica sand).' },
         { question: 'Does Trilogy Trading hold inventory?', answer: 'No. Trilogy Trading is a pure broker — we do not hold physical inventory. Our role is to source from pre-qualified suppliers, structure the documentation, and ensure delivery between verified counterparties.' },
         { question: 'Which markets does Trilogy Trading serve?', answer: 'We actively serve buyers in Jordan, Iraq, Egypt, Saudi Arabia, UAE, Libya, Kuwait, Lebanon, Tunisia, and Algeria. Our hub in Amman gives us direct access to Aqaba port for regional distribution.' },
         { question: 'Is Trilogy Trading ISO certified?', answer: 'Yes. Trilogy Trading operates under ISO 9001:2015 quality management standards. All our supplier relationships require third-party inspection (SGS, Intertek, or Bureau Veritas) at the load port.' },

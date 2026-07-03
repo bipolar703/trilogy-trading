@@ -19,7 +19,7 @@ export default function SRFCompliance() {
       <section aria-label="Certifications and compliance standards" className="border-t border-white/[0.04] py-24 bg-[#070f1e]/40">
         <div className="max-w-5xl mx-auto px-6">
           <m.div {...fadeUp(0)} className="text-center mb-14">
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Certification & Compliance</span>
+            <span className="text-xs font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Certification & Compliance</span>
             <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight">
               International Standards
             </h2>
@@ -51,7 +51,7 @@ export default function SRFCompliance() {
                     size={32}
                     className="text-emerald-400/60 group-hover:text-emerald-400 transition-colors duration-300"
                   />
-                  <Badge variant="outline" className="text-[0.6875rem] font-black text-emerald-400 border-emerald-500/25 bg-emerald-500/10 tracking-wide px-2">
+                  <Badge variant="outline" className="text-xs font-black text-emerald-400 border-emerald-500/25 bg-emerald-500/10 tracking-wide px-2">
                     Certified
                   </Badge>
                 </div>
@@ -82,7 +82,7 @@ export default function SRFCompliance() {
             </div>
             <div className="flex-shrink-0 text-center">
               <span className="text-5xl font-black font-mono text-emerald-400 leading-none block">−40%</span>
-              <span className="text-[0.6875rem] font-mono text-white/50 uppercase tracking-[0.15em] mt-1 block">CO₂ emissions</span>
+              <span className="text-xs font-mono text-white/50 uppercase tracking-[0.15em] mt-1 block">CO₂ emissions</span>
             </div>
           </m.div>
         </div>
@@ -106,7 +106,7 @@ export default function SRFCompliance() {
         <m.div {...fadeUp(0)} className="relative max-w-3xl mx-auto text-center space-y-8">
           <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-gold-400/20 bg-gold-400/[0.05]">
             <FlameKindling size={12} className="text-gold-400" />
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400">Request a Quote</span>
+            <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400">Request a Quote</span>
           </div>
 
           <h2
@@ -123,8 +123,8 @@ export default function SRFCompliance() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5 pt-4">
             <Link
               to="/contact"
-              className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95 shadow-[0_16px_50px_rgba(34,197,94,0.2)] focus:ring-4 focus:ring-emerald-500/30"
-              style={{ background: 'linear-gradient(135deg, #4ade80, #22c55e, #16a34a)' }}
+              className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95 shadow-[0_16px_50px_rgba(34,197,94,0.2)] focus:ring-4 focus:ring-emerald-500/30"
+              style={{ background: 'linear-gradient(135deg, var(--color-srf-green-300), var(--color-srf-green-400), var(--color-srf-green-600))' }}
             >
               Contact Us Now
               <ChevronLeft size={16} className="group-hover:translate-x-1 transition-transform duration-300" />

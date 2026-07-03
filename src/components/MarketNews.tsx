@@ -103,7 +103,7 @@ export default function MarketNews() {
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/20">
               <Newspaper size={10} className="text-gold-500" />
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400">{t('market_news.badge')}</span>
+              <span className="text-xs font-black uppercase tracking-[0.3em] text-gold-400">{t('market_news.badge')}</span>
             </div>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tighter flex items-center gap-4 flex-wrap">
               <span className="text-white">{t('market_news.title1')}</span>
@@ -146,7 +146,7 @@ export default function MarketNews() {
               >
                 {/* Top row */}
                 <div className="flex items-center justify-between mb-5">
-                  <span className={`px-2.5 py-1 rounded-full text-[0.6875rem] font-black uppercase tracking-widest border ${CATEGORY_COLORS[item.category] || 'text-white/55 bg-white/5 border-white/10'}`}>
+                  <span className={`px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-widest border ${CATEGORY_COLORS[item.category] || 'text-white/55 bg-white/5 border-white/10'}`}>
                     {item.category}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -155,7 +155,7 @@ export default function MarketNews() {
                     ) : (
                       <Minus size={12} className="text-white/55" />
                     )}
-                    <span className={`text-[0.6875rem] font-black uppercase tracking-widest ${item.trend === 'up' ? 'text-emerald-400' : 'text-white/55'}`}>
+                    <span className={`text-xs font-black uppercase tracking-widest ${item.trend === 'up' ? 'text-emerald-400' : 'text-white/55'}`}>
                       {item.tag}
                     </span>
                   </div>
@@ -179,7 +179,7 @@ export default function MarketNews() {
                     <Clock size={10} />
                     <span>{item.readTime}</span>
                   </div>
-                  <ChevronRight size={14} className="text-white/25 group-hover:text-gold-500 group-hover:translate-x-1 transition-[color,transform]" />
+                  <ChevronRight size={14} className="text-white/55 group-hover:text-gold-500 group-hover:translate-x-1 transition-[color,transform]" />
                 </div>
               </m.article>
             ))}

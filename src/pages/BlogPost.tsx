@@ -187,7 +187,7 @@ export default function BlogPost() {
                 <div className="flex items-center gap-3 mt-5 pt-5 border-t border-white/[0.06]">
                   <div
                     className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-black flex-shrink-0"
-                    style={{ background: 'linear-gradient(135deg,#c9a84c,#a67c32)' }}
+                    style={{ background: 'linear-gradient(135deg,var(--color-gold-400),var(--color-gold-500))' }}
                     aria-hidden
                   >
                     {post.author ? post.author.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() : 'TT'}
@@ -242,7 +242,7 @@ export default function BlogPost() {
 
               {/* Source attribution — improves AI citability */}
               <div className="mt-12 pt-8 border-t border-white/[0.06]">
-                <p className="text-xs text-white/40 leading-relaxed">
+                <p className="text-xs text-white/55 leading-relaxed">
                   Market data and statistics referenced in this article are sourced from publicly available commodity market reports, trade databases, and industry publications. Figures are indicative and subject to market conditions at time of writing.
                 </p>
               </div>
@@ -270,7 +270,7 @@ export default function BlogPost() {
                       <Link
                         to="/contact"
                         className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl text-black font-bold text-xs uppercase tracking-[0.25em] hover:scale-105 active:scale-95 transition-transform shadow-[0_16px_40px_var(--gold-20)]"
-                        style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e)' }}
+                        style={{ background: 'var(--gradient-gold-cta)' }}
                       >
                         Request a Quote
                         <ArrowRight size={14} />

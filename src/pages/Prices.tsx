@@ -77,7 +77,7 @@ export default function Prices() {
             <m.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-[0.6875rem] font-black uppercase tracking-[0.35em] text-gold-500 mb-4"
+              className="text-xs font-black uppercase tracking-[0.35em] text-gold-500 mb-4"
             >
               {t('prices_page.eyebrow')}
             </m.p>
@@ -109,7 +109,7 @@ export default function Prices() {
                 {t('prices_page.refresh')}
               </button>
               {state.lastFetched && (
-                <span className="text-[0.625rem] font-mono text-white/25">
+                <span className="text-xs font-mono text-white/55">
                   {t('prices_page.updated')}: {state.lastFetched.toLocaleTimeString()}
                 </span>
               )}
@@ -120,7 +120,7 @@ export default function Prices() {
         {/* Global market indices */}
         <section className="py-12 px-6">
           <div className="max-w-6xl mx-auto">
-            <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/35 mb-6">
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-white/35 mb-6">
               {t('prices_page.section_global')}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -147,7 +147,7 @@ export default function Prices() {
         {/* Fertilizer indices */}
         <section className="py-12 px-6 border-t border-white/[0.04]">
           <div className="max-w-6xl mx-auto">
-            <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/35 mb-6">
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-white/35 mb-6">
               {t('prices_page.section_fertilizer')}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -174,7 +174,7 @@ export default function Prices() {
         {/* Disclaimer */}
         <section className="pb-16 px-6">
           <div className="max-w-6xl mx-auto">
-            <p className="text-[0.6875rem] text-white/25 font-mono leading-relaxed">
+            <p className="text-xs text-white/50 font-mono leading-relaxed">
               {t('prices_page.disclaimer')}
             </p>
           </div>

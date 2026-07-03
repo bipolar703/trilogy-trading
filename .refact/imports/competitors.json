@@ -73,7 +73,7 @@
       "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\clarify",
       "dest_hash": "7551c631639f7df773912d101c241aaade650ac253e224d4fa68b7c4f0c55d26",
       "importer_version": "competitor_import_v2",
-      "last_imported_at": "2026-05-17T23:22:57.358436400Z",
+      "last_imported_at": "2026-06-04T22:03:12.084709200Z",
       "metadata": {
         "original_name": "clarify",
         "generated_name": "clarify",
@@ -105,7 +105,7 @@
       "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\critique",
       "dest_hash": "ed9f43b223e23f7e6bd814d395c0e578e875039307af64e103f5b73c03107d49",
       "importer_version": "competitor_import_v2",
-      "last_imported_at": "2026-05-17T23:22:57.402413600Z",
+      "last_imported_at": "2026-06-04T22:03:12.088074300Z",
       "metadata": {
         "original_name": "critique",
         "generated_name": "critique",
@@ -153,7 +153,7 @@
       "dest_path": "\\\\?\\C:\\Users\\zexc\\Desktop\\trilogy-starter\\.refact\\skills\\impeccable",
       "dest_hash": "3b0d8f51a84b0f5854c103d6ba67e60cd1b1712d50a94982e6dfc5cba30b25b8",
       "importer_version": "competitor_import_v2",
-      "last_imported_at": "2026-05-17T23:22:57.462435600Z",
+      "last_imported_at": "2026-05-21T17:09:11.881683300Z",
       "metadata": {
         "original_name": "impeccable",
         "generated_name": "impeccable",
@@ -275,12 +275,12 @@
     }
   ],
   "last_report": {
-    "generated_at": "2026-05-20T20:27:13.263900300+00:00",
-    "completed_at": "2026-05-20T20:27:13.663498300+00:00",
+    "generated_at": "2026-06-30T14:57:20.063236600+00:00",
+    "completed_at": "2026-06-30T14:57:21.887825600+00:00",
     "reported_scopes": [
       {
         "scope_kind": "project",
-        "scope_id": "e230d5a0b226ac26",
+        "scope_id": "74b00eef4823293c",
         "label": "project workspace"
       }
     ],
@@ -288,37 +288,37 @@
       {
         "competitor": "claude_code",
         "scope_kind": "project",
-        "scope_id": "e230d5a0b226ac26",
+        "scope_id": "74b00eef4823293c",
         "source_label": ".claude"
       },
       {
         "competitor": "open_code",
         "scope_kind": "project",
-        "scope_id": "e230d5a0b226ac26",
+        "scope_id": "74b00eef4823293c",
         "source_label": ".opencode"
       },
       {
         "competitor": "kilo_code",
         "scope_kind": "project",
-        "scope_id": "e230d5a0b226ac26",
+        "scope_id": "74b00eef4823293c",
         "source_label": ".kilo"
       },
       {
         "competitor": "kilo_code",
         "scope_kind": "project",
-        "scope_id": "e230d5a0b226ac26",
+        "scope_id": "74b00eef4823293c",
         "source_label": ".kilocode"
       },
       {
         "competitor": "continue_dev",
         "scope_kind": "project",
-        "scope_id": "e230d5a0b226ac26",
+        "scope_id": "74b00eef4823293c",
         "source_label": ".continue"
       }
     ],
     "discovered_candidates": 17,
     "status_counts": {
-      "unchanged": 17,
+      "conflict": 17,
       "error": 1
     },
     "competitor_counts": {
@@ -326,9 +326,9 @@
         "discovered": 17,
         "created": 0,
         "updated": 0,
-        "unchanged": 17,
+        "unchanged": 0,
         "stale": 0,
-        "conflicts": 0,
+        "conflicts": 17,
         "user_modified": 0,
         "unsupported": 0,
         "errors": 1
@@ -339,9 +339,9 @@
         "discovered": 17,
         "created": 0,
         "updated": 0,
-        "unchanged": 17,
+        "unchanged": 0,
         "stale": 0,
-        "conflicts": 0,
+        "conflicts": 17,
         "user_modified": 0,
         "unsupported": 0,
         "errors": 1
@@ -355,9 +355,108 @@
           "type": "project",
           "root": "<redacted>"
         },
-        "path": "<redacted>/.../SKILL.md",
-        "status": "error",
-        "message": "invalid frontmatter: mapping values are not allowed in this context at line 2 column 46"
+        "path": "skills/adapt",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
+      },
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "skills/animate",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
+      },
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "skills/audit",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
+      },
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "skills/bolder",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
+      },
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "skills/clarify",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
+      },
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "skills/colorize",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
+      },
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "skills/critique",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
+      },
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "skills/delight",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
+      },
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "skills/distill",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
+      },
+      {
+        "competitor": "claude_code",
+        "kind": "skill",
+        "scope": {
+          "type": "project",
+          "root": "<redacted>"
+        },
+        "path": "skills/impeccable",
+        "status": "conflict",
+        "message": "destination exists without import manifest ownership"
       }
     ]
   }

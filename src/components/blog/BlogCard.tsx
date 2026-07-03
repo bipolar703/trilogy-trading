@@ -64,7 +64,7 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
               aria-hidden
             />
             <span
-              className="text-[0.6875rem] font-bold uppercase tracking-[0.2em]"
+              className="text-xs font-bold uppercase tracking-[0.2em]"
               style={{ color: categoryColor }}
             >
               {categoryLabel}
@@ -113,7 +113,7 @@ export default function BlogCard({ post, featured = false }: BlogCardProps) {
               {post.tags.slice(0, featured ? 4 : 3).map((tag) => (
                 <span
                   key={tag}
-                  className="px-2 py-0.5 rounded-md border border-white/10 text-[0.6875rem] text-white/50 font-mono"
+                  className="px-2 py-0.5 rounded-md border border-white/10 text-xs text-white/50 font-mono"
                 >
                   {tag}
                 </span>

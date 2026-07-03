@@ -32,7 +32,7 @@ function writeCache(data: Record<string, CommodityPrice>) {
 
 export default function LiveTicker() {
   const prefersReducedMotion = useReducedMotion();
-  const [prices, setPrices] = useState<Record<string, CommodityPrice>>(() => readCache() ?? {});
+  const [prices, setPrices] = useState<Record<string, CommodityPrice>>({});
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const fetchingRef = useRef(false);
 
@@ -109,11 +109,11 @@ export default function LiveTicker() {
                 <span className="text-xs font-black uppercase tracking-widest text-white/55 group-hover:text-gold-500/50 transition-colors">
                   {symbol.replace('_', ' ')}
                 </span>
-                <span className="text-[0.6875rem] font-mono font-bold text-white/80">
+                <span className="text-xs font-mono font-bold text-white/80">
                   {data.value}
                 </span>
                 <div
-                  className="flex items-center gap-1 text-[0.6875rem] font-bold"
+                  className="flex items-center gap-1 text-xs font-bold"
                   style={{ color: (data.change || 0) >= 0 ? 'var(--tick-up)' : 'var(--tick-dn)' }}
                 >
                   {(data.change || 0) >= 0 ? <TrendingUp size={10} /> : <TrendingDown size={10} />}
@@ -127,7 +127,7 @@ export default function LiveTicker() {
       </div>
       <div className="absolute left-6 flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/20 z-20">
         <Activity size={10} className="text-gold-500 animate-pulse" />
-        <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-gold-500">Market Pulse</span>
+        <span className="text-xs font-black uppercase tracking-[0.2em] text-gold-500">Market Pulse</span>
       </div>
     </div>
   );

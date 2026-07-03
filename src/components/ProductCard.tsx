@@ -1,25 +1,20 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react'
-import { useLatest } from '@/hooks/useLatest'
 import { useTranslation } from 'react-i18next'
-import { m, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Globe2, MapPin, Anchor, ShieldCheck, ArrowUpRight, TrendingUp, X, ChevronLeft, ChevronRight, Images } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Sprout, Beaker, Cog, HardHat, Zap, Droplets, Factory } from 'lucide-react'
+import { Sprout, Beaker, Cog, HardHat, Zap, Droplets, Factory, Mountain } from 'lucide-react'
 import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 import { PRODUCT_META } from '@/data/productData'
 import { responsiveImg, IMG_SIZES } from '@/utils/responsiveImage'
 
-const PREFERS_REDUCED_MOTION =
-  typeof window !== 'undefined'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false
-
-const GOLD_RGB = '212,175,55' // mirrors --color-gold-400
+const HIGH_FETCH_PRIORITY = { fetchPriority: 'high' as const }
 
 const iconMap: Record<string, React.ElementType> = {
   '🌱': Sprout, '🧪': Beaker, '⚙️': Cog, '🏗️': HardHat,
   '⚡': Zap, '🛢️': Droplets, '🌍': Globe2, '🚢': Factory, '📋': ShieldCheck,
+  '⏳': Mountain,
 }
 
 const sectorColor: Record<string, string> = {
@@ -59,7 +54,9 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
   const prev = useCallback(() => setIdx((i) => (i - 1 + images.length) % images.length), [images.length])
   const next = useCallback(() => setIdx((i) => (i + 1) % images.length), [images.length])
 
-  const onCloseRef = useLatest(onClose)
+  // ponytail: inlined useLatest — avoids stale-closure onClose in the keydown listener below
+  const onCloseRef = useRef(onClose)
+  useEffect(() => { onCloseRef.current = onClose }, [onClose])
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -114,20 +111,20 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/92 backdrop-blur-xl"
+        className="absolute inset-0 bg-black/92"
         onClick={onClose}
       />
 
       {/* Header */}
       <div className="relative z-10 flex items-center justify-between px-6 pt-5 pb-3 shrink-0">
         <div>
-          <p className="text-[0.6875rem] font-mono font-bold uppercase tracking-[0.3em] text-white/55 mb-0.5">
+          <p className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-white/55 mb-0.5">
             {t('product_card.gallery_label')}
           </p>
           <h3 id="gallery-title" className="text-sm font-black uppercase tracking-widest text-white">{title}</h3>
         </div>
         <div className="flex items-center gap-4">
-          <span className="text-[0.6875rem] font-mono text-white/55">
+          <span className="text-xs font-mono text-white/55">
             {idx + 1} <span className="text-white/55">/</span> {images.length}
           </span>
           <button
@@ -204,10 +201,11 @@ function PhotoCarousel({
   title: string
   onOpenGallery: (idx: number) => void
 }) {
+  const prefersReducedMotion = useReducedMotion() ?? false
   const [current, setCurrent] = useState(0)
-  const [paused, setPaused] = useState(PREFERS_REDUCED_MOTION)
+  const [paused, setPaused] = useState(false)
 
-  // Fix 4 — stop auto-rotation when the card is off-screen (IntersectionObserver)
+  // Stop auto-rotation when the card is off-screen (IntersectionObserver)
   const cardRef = useRef<HTMLDivElement>(null)
   const visibleRef = useRef(false)
   useEffect(() => {
@@ -220,13 +218,13 @@ function PhotoCarousel({
 
   // Rotate every 3.5 s unless paused or reduced-motion is preferred
   useEffect(() => {
-    if (paused || PREFERS_REDUCED_MOTION || images.length < 2) return
+    if (paused || prefersReducedMotion || images.length < 2) return
     const id = setInterval(() => {
       if (!visibleRef.current) return
       setCurrent((i) => (i + 1) % images.length)
     }, 3500)
     return () => clearInterval(id)
-  }, [paused, images.length])
+  }, [paused, prefersReducedMotion, images.length])
 
   return (
     <div
@@ -237,7 +235,7 @@ function PhotoCarousel({
       aria-live="off"
       className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden rounded-t-[2rem] shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset focus-visible:outline-none"
       onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => { if (!PREFERS_REDUCED_MOTION) setPaused(false) }}
+      onMouseLeave={() => { if (!prefersReducedMotion) setPaused(false) }}
       onClick={() => onOpenGallery(current)}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenGallery(current) } }}
     >
@@ -254,7 +252,7 @@ function PhotoCarousel({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: PREFERS_REDUCED_MOTION ? 0 : 0.8 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.8 }}
         />
       </AnimatePresence>
 
@@ -262,32 +260,32 @@ function PhotoCarousel({
       <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-navy-800 pointer-events-none" />
 
       {/* Top-left: photo count badge */}
-      <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/50 backdrop-blur-md border border-white/10 rounded-lg px-2.5 py-1.5">
+      <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5">
         <Images size={11} className="text-gold-400" />
-        <span className="text-[0.6875rem] font-mono font-bold text-white/70">{images.length} photos</span>
+        <span className="text-xs font-mono font-bold text-white/70">{images.length} photos</span>
       </div>
 
       {/* Top-right: "click to expand" hint — only on hover */}
       <m.div
-        className="absolute top-3 right-3 bg-black/50 backdrop-blur-md border border-white/10 rounded-lg px-2.5 py-1.5"
+        className="absolute top-3 right-3 bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5"
         initial={{ opacity: 0 }}
         whileHover={{ opacity: 1 }}
       >
-        <span className="text-[0.6875rem] font-mono text-white/50 uppercase tracking-widest">View all</span>
+        <span className="text-xs font-mono text-white/50 uppercase tracking-widest">View all</span>
       </m.div>
 
-      {/* Manual prev/next for reduced-motion users (auto-rotation disabled) */}
-      {PREFERS_REDUCED_MOTION && images.length > 1 && (
+      {/* Manual prev/next for reduced-motion users (auto-rotation disabled) — 44px touch targets */}
+      {prefersReducedMotion && images.length > 1 && (
         <div className="absolute inset-y-0 inset-x-0 flex items-center justify-between px-2 pointer-events-none z-10">
           <button
-            className="pointer-events-auto w-7 h-7 flex items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/70 hover:text-white transition-colors"
+            className="pointer-events-auto w-11 h-11 flex items-center justify-center rounded-full bg-black/60 border border-white/10 text-white/70 hover:text-white transition-colors"
             onClick={(e) => { e.stopPropagation(); setCurrent((i) => (i - 1 + images.length) % images.length) }}
             aria-label="Previous photo"
           >
             <ChevronLeft size={14} />
           </button>
           <button
-            className="pointer-events-auto w-7 h-7 flex items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/70 hover:text-white transition-colors"
+            className="pointer-events-auto w-11 h-11 flex items-center justify-center rounded-full bg-black/60 border border-white/10 text-white/70 hover:text-white transition-colors"
             onClick={(e) => { e.stopPropagation(); setCurrent((i) => (i + 1) % images.length) }}
             aria-label="Next photo"
           >
@@ -336,6 +334,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
   const Icon = iconMap[cat.icon] || Globe2
   const demandVal = meta?.demand ?? 70
   const sectorCls = sectorColor[meta?.sector] ?? 'text-gold-400 bg-gold-400/10 border-gold-400/20'
+  const accentToken = meta?.sector === 'Agriculture' ? 'emerald' : meta?.sector === 'Energy' ? 'blue' : 'gold'
 
   const [galleryOpen, setGalleryOpen] = useState(false)
   const [galleryStart, setGalleryStart] = useState(0)
@@ -402,7 +401,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
         {/* Sector accent strip */}
         <div
           className="absolute left-0 top-8 bottom-8 w-[3px] rounded-full z-20 pointer-events-none"
-          style={{ background: `rgba(${meta?.accentRgb || GOLD_RGB}, 0.55)`, boxShadow: `0 0 18px rgba(${meta?.accentRgb || GOLD_RGB}, 0.35)` }}
+          style={{ background: `rgba(var(--accent-${accentToken}), 0.55)`, boxShadow: `0 0 18px rgba(var(--accent-${accentToken}), 0.35)` }}
         />
 
         {/* ── Photo area ── */}
@@ -423,29 +422,29 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
               alt={title}
               loading="lazy"
               decoding="async"
-              fetchPriority="high"
+              {...HIGH_FETCH_PRIORITY}
               className="w-full h-full object-cover brightness-75 group-hover:brightness-90 scale-105 group-hover:scale-100 transition duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-navy-800" />
-            <div className={`absolute top-3 left-3 text-[0.6875rem] font-black uppercase tracking-[0.22em] border px-2 py-1 rounded-lg backdrop-blur-md ${sectorCls}`}>
+            <div className={`absolute top-3 left-3 text-xs font-black uppercase tracking-[0.22em] border px-2 py-1 rounded-lg ${sectorCls}`}>
               {meta?.sector}
             </div>
           </div>
         ) : null}
 
         {/* Trade data strip */}
-        <div className="flex items-stretch divide-x divide-white/[0.06] bg-[#030a15]/80 shrink-0 border-b border-white/[0.05]">
+        <div className="flex items-stretch divide-x divide-white/[0.06] bg-navy-950/80 shrink-0 border-b border-white/[0.05]">
           <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
-            <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/60">Min Order</span>
-            <span className="text-[0.6875rem] font-mono font-bold text-white/65">{meta?.minOrder}</span>
+            <span className="text-xs font-black uppercase tracking-[0.25em] text-white/60">Min Order</span>
+            <span className="text-xs font-mono font-bold text-white/65">{meta?.minOrder}</span>
           </div>
           <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
-            <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/60">Lead Time</span>
-            <span className="text-[0.6875rem] font-mono font-bold text-white/65">{meta?.leadTime}</span>
+            <span className="text-xs font-black uppercase tracking-[0.25em] text-white/60">Lead Time</span>
+            <span className="text-xs font-mono font-bold text-white/65">{meta?.leadTime}</span>
           </div>
           <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
-            <span className="text-[0.55rem] font-black uppercase tracking-[0.25em] text-white/60">Inspection</span>
-            <span className="text-[0.6875rem] font-mono font-bold text-emerald-400/70 truncate">{meta?.inspection?.split(' / ')[0]}</span>
+            <span className="text-xs font-black uppercase tracking-[0.25em] text-white/60">Inspection</span>
+            <span className="text-xs font-mono font-bold text-emerald-400/70 truncate">{meta?.inspection?.split(' / ')[0]}</span>
           </div>
         </div>
 
@@ -465,7 +464,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
             <div className="flex flex-col items-end gap-1.5 shrink-0">
               <div className="flex items-center gap-1.5">
                 <TrendingUp size={10} className="text-gold-400/60" />
-                <span className="text-[0.6875rem] font-black uppercase tracking-widest text-white/50">Demand</span>
+                <span className="text-xs font-black uppercase tracking-widest text-white/50">Demand</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-20">
@@ -481,7 +480,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
             <h3 className="text-xl font-black tracking-tight text-white group-hover:text-gold-400 transition-colors duration-500 uppercase font-display leading-tight mb-1.5">
               {title}
             </h3>
-            <p className="text-white/60 text-[0.6875rem] leading-relaxed font-light line-clamp-2 group-hover:text-white/50 transition-colors duration-500">
+            <p className="text-white/60 text-xs leading-relaxed font-light line-clamp-2 group-hover:text-white/50 transition-colors duration-500">
               {subtitle}
             </p>
           </div>
@@ -490,7 +489,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
           {Array.isArray(items) && items.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mb-5">
               {items.slice(0, 4).map((item, i) => (
-                <span key={i} className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-[0.6875rem] font-mono text-white/60 group-hover:border-gold-400/15 group-hover:text-white/55 transition duration-500">
+                <span key={i} className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs font-mono text-white/60 group-hover:border-gold-400/15 group-hover:text-white/55 transition duration-500">
                   {item}
                 </span>
               ))}
@@ -525,14 +524,14 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
             <div>
               <div className="flex items-center gap-1.5 mb-1">
                 <MapPin size={9} className="text-white/50 shrink-0" />
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50">Sourcing</span>
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50">Sourcing</span>
               </div>
               <p className="text-xs font-mono text-white/60 truncate">{meta?.origin?.slice(0, 2).join(' · ')}</p>
             </div>
             <div>
               <div className="flex items-center gap-1.5 mb-1">
                 <Anchor size={9} className="text-white/50 shrink-0" />
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50">Incoterms</span>
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50">Incoterms</span>
               </div>
               <p className="text-xs font-mono text-white/60">{meta?.incoterms?.slice(0, 3).join(' · ')}</p>
             </div>
@@ -544,7 +543,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
               to={cat.id === 'srf' ? '/products/srf' : `/products/${cat.id}`}
               className="group/btn flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/[0.07] hover:border-white/20 bg-transparent transition duration-300"
             >
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/60 group-hover/btn:text-white/60 transition-colors">
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/60 group-hover/btn:text-white/60 transition-colors">
                 Specs
               </span>
               <ArrowUpRight size={11} className="text-white/60 group-hover/btn:text-white/50 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition duration-300" />
@@ -553,13 +552,13 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
               to={`/contact?product=${cat.id}`}
               className="group/rfq flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl transition duration-300 hover:brightness-110"
               style={{
-                background: `rgba(${meta?.accentRgb || GOLD_RGB}, 0.1)`,
-                border: `1px solid rgba(${meta?.accentRgb || GOLD_RGB}, 0.22)`,
+                background: `rgba(var(--accent-${accentToken}), 0.1)`,
+                border: `1px solid rgba(var(--accent-${accentToken}), 0.22)`,
               }}
             >
               <span
-                className="text-[0.6875rem] font-black uppercase tracking-[0.2em] opacity-70 group-hover/rfq:opacity-100 transition-opacity duration-300"
-                style={{ color: `rgb(${meta?.accentRgb || GOLD_RGB})` }}
+                className="text-xs font-black uppercase tracking-[0.2em] opacity-70 group-hover/rfq:opacity-100 transition-opacity duration-300"
+                style={{ color: `rgb(var(--accent-${accentToken}))` }}
               >
                 Request RFQ
               </span>

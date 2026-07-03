@@ -10,7 +10,6 @@ const REGIONS = [
     label: 'Europe',
     products: ['Steel Rebar', 'Hot Rolled Coils', 'NPK Blends'],
     cx: 480, cy: 132,
-    volume: '$2.8B',
     routes: 12,
   },
   {
@@ -18,7 +17,6 @@ const REGIONS = [
     label: 'Asia & China',
     products: ['Urea 46%N', 'DAP', 'HDPE', 'PP Granules', 'PVC Resin'],
     cx: 718, cy: 172,
-    volume: '$4.2B',
     routes: 18,
   },
   {
@@ -26,7 +24,6 @@ const REGIONS = [
     label: 'Americas',
     products: ['Ammonium Sulphate', 'MAP', 'Gas Oil', 'Bitumen'],
     cx: 195, cy: 192,
-    volume: '$1.9B',
     routes: 9,
   },
   {
@@ -34,7 +31,6 @@ const REGIONS = [
     label: 'N. Africa',
     products: ['Cement OPC', 'Pozzolana', 'Diesel', 'Fuel Oil'],
     cx: 456, cy: 258,
-    volume: '$1.1B',
     routes: 7,
   },
   {
@@ -42,7 +38,6 @@ const REGIONS = [
     label: 'Gulf & MENA',
     products: ['LPG', 'Gas Oil 0.1%', 'Bitumen', 'Copper Wire'],
     cx: 576, cy: 246,
-    volume: '$3.5B',
     routes: 14,
   },
 ]
@@ -72,7 +67,7 @@ export default function SupplyMap() {
       {/* ── Header ── */}
       <div className="flex items-center justify-between mb-2 px-0.5">
         <div className="flex items-center gap-3">
-          <span className="text-[0.6875rem] font-mono font-bold tracking-[0.3em] text-white/50 uppercase">
+          <span className="text-xs font-mono font-bold tracking-[0.3em] text-white/50 uppercase">
             {t('supply_map.title')}
           </span>
           <span className="flex items-center gap-1.5">
@@ -80,14 +75,14 @@ export default function SupplyMap() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
             </span>
-            <span className="text-[0.6875rem] font-mono font-bold tracking-widest text-emerald-400/60 uppercase">{t('supply_map.live')}</span>
+            <span className="text-xs font-mono font-bold tracking-widest text-emerald-400/60 uppercase">{t('supply_map.live')}</span>
           </span>
         </div>
         <div className="flex items-center gap-5">
-          {[['5', t('supply_map.regions')], ['60', t('supply_map.routes')], ['$13.5B', t('supply_map.volume')]].map(([val, label]) => (
+          {[['5', t('supply_map.regions')], ['60', t('supply_map.routes')]].map(([val, label]) => (
             <span key={label} className="flex items-baseline gap-1">
-              <span className="text-[0.6875rem] font-mono font-black text-gold-400">{val}</span>
-              <span className="text-[0.6875rem] font-mono text-white/50 uppercase tracking-widest">{label}</span>
+              <span className="text-xs font-mono font-black text-gold-400">{val}</span>
+              <span className="text-xs font-mono text-white/50 uppercase tracking-widest">{label}</span>
             </span>
           ))}
         </div>
@@ -101,6 +96,7 @@ export default function SupplyMap() {
       >
         <svg
           viewBox="0 0 1000 500"
+          preserveAspectRatio="xMidYMid meet"
           className="w-full h-full"
           role="img"
           aria-label="Global supply network map — Trilogy Trading routes across Europe, Asia, Americas, North Africa, and Gulf/MENA"
@@ -135,10 +131,10 @@ export default function SupplyMap() {
             </filter>
 
             <linearGradient id="grad-route" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#d4af37" stopOpacity="0" />
-              <stop offset="45%" stopColor="#d4af37" stopOpacity="1" />
+              <stop offset="0%" stopColor="var(--color-gold-400)" stopOpacity="0" />
+              <stop offset="45%" stopColor="var(--color-gold-400)" stopOpacity="1" />
               <stop offset="55%" stopColor="#f2c94c" stopOpacity="1" />
-              <stop offset="100%" stopColor="#d4af37" stopOpacity="0" />
+              <stop offset="100%" stopColor="var(--color-gold-400)" stopOpacity="0" />
             </linearGradient>
 
             <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
@@ -174,7 +170,7 @@ export default function SupplyMap() {
               <m.path
                 key={`halo-${r.id}`}
                 d={`M ${r.cx} ${r.cy} Q ${mx} ${my} ${HUB.cx} ${HUB.cy}`}
-                fill="none" stroke="#d4af37" strokeWidth="10" strokeLinecap="round"
+                fill="none" stroke="var(--color-gold-400)" strokeWidth="10" strokeLinecap="round"
                 initial={{ opacity: 0.06 }}
                 animate={{ opacity: hovered === r.id ? 0.22 : 0.06 }}
                 transition={{ duration: 0.4 }}
@@ -218,10 +214,10 @@ export default function SupplyMap() {
                 <circle r="3.5" fill="#f2c94c" filter="url(#glow-gold)">
                   <animateMotion dur={`${dur}s`} repeatCount="indefinite" path={pathD} begin={`${i * 0.7}s`} />
                 </circle>
-                <circle r="2" fill="#d4af37" opacity="0.7">
+                <circle r="2" fill="var(--color-gold-400)" opacity="0.7">
                   <animateMotion dur={`${dur}s`} repeatCount="indefinite" path={pathD} begin={`${i * 0.7 + 0.25}s`} />
                 </circle>
-                <circle r="1" fill="#d4af37" opacity="0.35">
+                <circle r="1" fill="var(--color-gold-400)" opacity="0.35">
                   <animateMotion dur={`${dur}s`} repeatCount="indefinite" path={pathD} begin={`${i * 0.7 + 0.45}s`} />
                 </circle>
               </g>
@@ -248,7 +244,7 @@ export default function SupplyMap() {
               style={{ transformOrigin: `${HUB.cx}px ${HUB.cy}px` }}
             />
             <circle cx={HUB.cx} cy={HUB.cy} r="14" fill="var(--gold-20)" filter="url(#glow-hub)" />
-            <circle cx={HUB.cx} cy={HUB.cy} r="7" fill="#d4af37" />
+            <circle cx={HUB.cx} cy={HUB.cy} r="7" fill="var(--color-gold-400)" />
             <circle cx={HUB.cx} cy={HUB.cy} r="3" fill="white" />
             <text x={HUB.cx} y={HUB.cy - 22}
               textAnchor="middle" fontSize="7"
@@ -345,12 +341,6 @@ export default function SupplyMap() {
                     fill="rgba(212,175,55,0.95)">
                     {activeRegion.label}
                   </text>
-                  <text x={tp.x + 48} y={tp.y - 14}
-                    textAnchor="end" fontSize="9"
-                    fontFamily="'JetBrains Mono', monospace" fontWeight="bold"
-                    fill="rgba(255,255,255,0.85)">
-                    {activeRegion.volume}
-                  </text>
                   <text x={tp.x + 48} y={tp.y - 3}
                     textAnchor="end" fontSize="5.5"
                     fontFamily="'JetBrains Mono', monospace"
@@ -393,9 +383,8 @@ export default function SupplyMap() {
           <div key={r.id} className="flex items-start gap-2 p-3 rounded-xl border border-white/[0.06] bg-navy-900">
             <MapPin size={10} className="text-gold-400/50 mt-0.5 shrink-0" />
             <div>
-              <p className="text-[0.6875rem] font-mono font-bold uppercase tracking-[0.2em] text-white/70 mb-1">{r.label}</p>
-              <p className="text-xs font-mono font-black text-gold-400">{r.volume}</p>
-              <p className="text-[0.6875rem] font-mono text-white/55">{r.routes} {t('supply_map.routes_label')}</p>
+              <p className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-white/70 mb-1">{r.label}</p>
+              <p className="text-xs font-mono text-white/55">{r.routes} {t('supply_map.routes_label')}</p>
             </div>
           </div>
         ))}
@@ -412,15 +401,12 @@ export default function SupplyMap() {
               onMouseLeave={() => setHovered(null)}
               className="border rounded-xl px-3 py-2.5 cursor-pointer transition-colors duration-[250ms] border-white/[0.05] hover:border-gold-500/35 hover:bg-gold-500/[0.06]"
             >
-              <div className="text-[0.6875rem] font-mono font-bold uppercase tracking-[0.22em] text-white/55 mb-1.5">
+              <div className="text-xs font-mono font-bold uppercase tracking-[0.22em] text-white/55 mb-1.5">
                 {r.label}
               </div>
-              <div className="text-xs font-mono font-black text-gold-400 leading-none">
-                {r.volume}
-              </div>
               <div className="flex items-center justify-between mt-1.5">
-                <span className="text-[0.6875rem] font-mono text-white/50">{r.products.length} {t('supply_map.commodities')}</span>
-                <span className="text-[0.6875rem] font-mono text-gold-500/70">{r.routes} {t('supply_map.routes_label')}</span>
+                <span className="text-xs font-mono text-white/50">{r.products.length} {t('supply_map.commodities')}</span>
+                <span className="text-xs font-mono text-gold-500/70">{r.routes} {t('supply_map.routes_label')}</span>
               </div>
               <div className="mt-2 h-[2px] rounded-full bg-white/[0.04] overflow-hidden">
                 <m.div

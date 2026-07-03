@@ -39,7 +39,8 @@ if (import.meta.env.DEV) {
 
 const rootEl = document.getElementById('root')
 if (!rootEl) throw new Error('[Trilogy] Root element #root not found in DOM')
-ReactDOM.createRoot(rootEl).render(
+
+const app = (
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
@@ -50,3 +51,10 @@ ReactDOM.createRoot(rootEl).render(
     </HelmetProvider>
   </React.StrictMode>
 )
+
+// Home's route-level sections are React.lazy() + Suspense, so the client's
+// first render always shows fallbacks that don't match the prerendered
+// snapshot's resolved content — hydrateRoot reliably fails on that and falls
+// back to a full re-render anyway, paying the failed-hydration-attempt cost
+// on top. createRoot skips straight to the same outcome without the tax.
+ReactDOM.createRoot(rootEl).render(app)

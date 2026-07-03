@@ -45,10 +45,12 @@ function mapDoc(snap: QueryDocumentSnapshot<DocumentData>): BlogPost {
 }
 
 /**
- * Fetch all published blog posts ordered by publishedAt desc.
- * Optionally cap the results at `limitN`.
+ * Fetch published blog posts ordered by publishedAt desc.
+ * Defaults to the 24 most-recent posts so an unbounded full-collection scan can
+ * never happen by accident; pass an explicit `limitN` to override (use 0/negative
+ * intentionally only if a true "fetch all" is ever required).
  */
-export async function fetchPosts(limitN?: number): Promise<BlogPost[]> {
+export async function fetchPosts(limitN = 24): Promise<BlogPost[]> {
   const ref = collection(db, COLLECTION)
   const constraints: QueryConstraint[] = [orderBy('publishedAt', 'desc')]
   if (typeof limitN === 'number' && limitN > 0) {

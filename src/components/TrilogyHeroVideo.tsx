@@ -2,6 +2,15 @@ import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { useTouchDevice } from '@/hooks/useTouchDevice';
 
+// True only during the prerender capture visit itself (prerender.ts sets this
+// before page JS runs). Used to suppress side effects that would corrupt the
+// static snapshot (carousel advance, #lcp-bg fade-out) — NOT used for the
+// first-paint render below, since that must stay viewport-independent (see
+// heroBgUrl comment).
+const IS_PRERENDERING =
+  typeof window !== 'undefined' &&
+  (window as unknown as Record<string, unknown>).__IS_PRERENDERING__ === true;
+
 const SLIDES_ALL = [
   '/hero/ship-side.webp',
   '/hero/port.webp',
@@ -14,23 +23,17 @@ const SLIDES_ALL = [
 const SLIDES_MOBILE = SLIDES_ALL.slice(0, 3);
 const DURATION = 5000;
 
+type Quality = '768' | '1200' | 'full'
+
 // Resolve the responsive image URL for use as a CSS background-image.
 // CSS background-image does not support srcset, so we pick the correct
-// variant client-side based on viewport width. The first two slides are
-// already in the browser's preload cache (from index.html link[rel=preload])
-// so the URL lookup is instant regardless of which variant we pick.
-//
-// Using background-image (not <img>) is intentional: Chrome's LCP algorithm
-// only tracks <img>, <video poster>, SVG, and text as LCP candidates.
-// If we used <img> here, Chrome would register a new full-viewport LCP
-// candidate at React mount time (~5 s on throttled mobile), overriding the
-// early LCP recorded from the inline #lcp-bg img in index.html.
-function heroBgUrl(src: string): string {
+// variant based on a `quality` tier resolved from viewport width — see the
+// `quality` state below for why this isn't computed inline from
+// window.innerWidth at render time.
+function heroBgUrl(src: string, quality: Quality): string {
   const base = src.replace('.webp', '')
-  if (typeof window !== 'undefined') {
-    if (window.innerWidth > 1200) return `url(${src})`
-    if (window.innerWidth > 768)  return `url(${base}-1200.webp)`
-  }
+  if (quality === 'full') return `url(${src})`
+  if (quality === '1200') return `url(${base}-1200.webp)`
   return `url(${base}-768.webp)`
 }
 
@@ -41,12 +44,26 @@ export default function TrilogyHeroVideo() {
   const [current, setCurrent] = useState(0);
   // Pre-render first two slides so port.webp is fetched on mount, not at 5 s.
   const [loaded, setLoaded] = useState<Set<number>>(new Set([0, 1]));
+  // Always paint the small variant first — this must be viewport-independent
+  // so a real client's first render matches the single fixed-viewport
+  // prerender capture exactly (no hydration mismatch), then upgrade to the
+  // viewport-appropriate variant right after mount.
+  const [quality, setQuality] = useState<Quality>('768');
+  useEffect(() => {
+    // Skip during capture too — otherwise the snapshot bakes in whatever
+    // quality tier the capture browser's own viewport happens to resolve to,
+    // which then mismatches every real visitor's own first-render tier.
+    if (IS_PRERENDERING) return;
+    if (window.innerWidth > 1200) setQuality('full');
+    else if (window.innerWidth > 768) setQuality('1200');
+  }, []);
 
   // Fade the inline LCP placeholder (index.html #lcp-bg) once React has
   // painted its own copy. We keep opacity:0 (not display:none) to avoid
   // removing the element from layout, which would invalidate the early LCP
   // timestamp Chrome already recorded for the inline img.
   useEffect(() => {
+    if (IS_PRERENDERING) return;
     const el = document.getElementById('lcp-bg') as HTMLElement | null;
     if (!el) return;
     el.style.transition = 'opacity 0.4s ease';
@@ -55,7 +72,7 @@ export default function TrilogyHeroVideo() {
   }, []);
 
   useEffect(() => {
-    if (prefersReduced) return;
+    if (prefersReduced || IS_PRERENDERING) return;
     const timer = setInterval(() => {
       if (document.hidden) return;
       setCurrent((c) => {
@@ -101,7 +118,7 @@ export default function TrilogyHeroVideo() {
             style={{
               opacity: i === current ? 1 : 0,
               zIndex:  i === current ? 1 : 0,
-              backgroundImage: heroBgUrl(src),
+              backgroundImage: heroBgUrl(src, quality),
             }}
           />
         ) : null

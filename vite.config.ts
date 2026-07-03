@@ -91,28 +91,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
 
         runtimeCaching: [
-          // ── Google Fonts CSS (stylesheet requests) ─────────────────────
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-cache',
-              // Keep font stylesheets for a full year; they rarely change.
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-          // ── Google Fonts binary files (woff2, etc.) ────────────────────
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'gstatic-fonts-cache',
-              // Binary font assets are immutable; cache for a year.
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
+          // Fonts are self-hosted via @fontsource (precached by globPatterns
+          // above) — no Google Fonts runtime routes needed.
           // ── Runtime image cache ────────────────────────────────────────
           // Serve images (png, jpg, webp, gif) from cache-first so pages
           // feel instant on repeat visits. Cap at 50 entries and expire
@@ -186,6 +166,7 @@ export default defineConfig({
         './src/components/Navbar.tsx',
         './src/components/Footer.tsx',
         './src/components/CinematicHero.tsx',
+        './src/components/TrilogyHeroVideo.tsx',
         './src/components/SmoothScroll.tsx',
       ],
     },

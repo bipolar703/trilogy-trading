@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import { Cookie, Shield } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useFooterInView } from '@/hooks/useFooterInView'
 
 type ConsentState = 'accepted' | 'declined' | null
 
@@ -9,6 +10,9 @@ export default function CookieBanner() {
   const { t } = useTranslation()
   const [consent, setConsent] = useState<ConsentState>(null)
   const [showDetails, setShowDetails] = useState(false)
+  // Fades out while the footer is in view — otherwise this fixed bottom-0
+  // banner permanently covers the footer's links/social icons on every page.
+  const footerInView = useFooterInView()
 
   useEffect(() => {
     const stored = localStorage.getItem('trilogy-cookie-consent') as ConsentState
@@ -31,9 +35,10 @@ export default function CookieBanner() {
     <AnimatePresence>
       <m.div
         initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
+        animate={footerInView ? { opacity: 0, y: 100 } : { opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 100 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 2 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: footerInView ? 0 : 2 }}
+        style={{ pointerEvents: footerInView ? 'none' : 'auto' }}
         className="fixed bottom-0 left-0 right-0 z-[60] p-4 md:p-6"
       >
         <div className="max-w-5xl mx-auto rounded-2xl bg-navy-850/98 border border-white/[0.08] backdrop-blur-2xl shadow-[0_-20px_60px_rgba(0,0,0,0.5)] p-6 md:p-8">
@@ -79,7 +84,7 @@ export default function CookieBanner() {
                           <div className="flex items-center gap-2 mb-1.5">
                             <item.icon size={12} className="text-gold-500/50" />
                             <span className="text-xs font-black uppercase tracking-widest text-white/60">{t(item.titleKey)}</span>
-                            {item.always && <span className="ml-auto text-[0.6875rem] font-black uppercase tracking-widest text-emerald-400/60">{t('cookie_banner.always_on')}</span>}
+                            {item.always && <span className="ml-auto text-xs font-black uppercase tracking-widest text-emerald-400/60">{t('cookie_banner.always_on')}</span>}
                           </div>
                           <p className="text-xs text-white/50 font-light leading-relaxed">{t(item.descKey)}</p>
                         </div>

@@ -192,7 +192,7 @@ export default function BlogAdmin() {
             <div>
               <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full border border-gold-400/30 bg-gold-400/5">
                 <Sparkles size={11} className="text-gold-400" />
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-gold-400">
+                <span className="text-xs font-black uppercase tracking-[0.25em] text-gold-400">
                   Content Studio — Admin
                 </span>
               </div>
@@ -219,7 +219,7 @@ export default function BlogAdmin() {
 
               {/* Category */}
               <div>
-                <label className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                <label className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
                   Category
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -229,7 +229,7 @@ export default function BlogAdmin() {
                       type="button"
                       onClick={() => setCategory(cat)}
                       disabled={isBusy}
-                      className={`px-3.5 py-1.5 rounded-full text-[0.6875rem] font-black uppercase tracking-[0.18em] transition duration-200 disabled:opacity-40 ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-[0.18em] transition duration-200 disabled:opacity-40 ${
                         category === cat
                           ? 'bg-gold-400 text-black'
                           : 'border border-white/10 text-white/50 hover:border-gold-400/30 hover:text-white/90'
@@ -243,7 +243,7 @@ export default function BlogAdmin() {
 
               {/* Tone */}
               <div>
-                <label className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                <label className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
                   Tone
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -259,10 +259,10 @@ export default function BlogAdmin() {
                           : 'border-white/[0.07] bg-white/[0.02] hover:border-white/20'
                       }`}
                     >
-                      <span className={`block text-[0.6875rem] font-black uppercase tracking-[0.15em] mb-0.5 ${tone === t.value ? 'text-gold-300' : 'text-white/70'}`}>
+                      <span className={`block text-xs font-black uppercase tracking-[0.15em] mb-0.5 ${tone === t.value ? 'text-gold-300' : 'text-white/70'}`}>
                         {t.label}
                       </span>
-                      <span className="block text-[0.6875rem] text-white/55 leading-snug">{t.desc}</span>
+                      <span className="block text-xs text-white/55 leading-snug">{t.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -270,7 +270,7 @@ export default function BlogAdmin() {
 
               {/* Length */}
               <div>
-                <label className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                <label className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
                   Length
                 </label>
                 <div className="flex gap-2">
@@ -286,7 +286,7 @@ export default function BlogAdmin() {
                           : 'border-white/[0.07] bg-white/[0.02] hover:border-white/20'
                       }`}
                     >
-                      <span className={`block text-[0.6875rem] font-black uppercase tracking-[0.15em] ${length === l.value ? 'text-gold-300' : 'text-white/60'}`}>
+                      <span className={`block text-xs font-black uppercase tracking-[0.15em] ${length === l.value ? 'text-gold-300' : 'text-white/60'}`}>
                         {l.label}
                       </span>
                       <span className="block text-[0.625rem] text-white/30 mt-0.5">{l.words}</span>
@@ -300,10 +300,10 @@ export default function BlogAdmin() {
                 <button
                   type="button"
                   onClick={() => setShowAudience(!showAudience)}
-                  className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 hover:text-white/60 transition-colors mb-2"
+                  className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-white/55 hover:text-white/60 transition-colors mb-2"
                 >
                   <span>Target Audience</span>
-                  <span className="text-white/25">{showAudience ? '▲' : '▼'}</span>
+                  <span aria-hidden="true" className="text-white/55">{showAudience ? '▲' : '▼'}</span>
                 </button>
                 <AnimatePresence>
                   {showAudience && (
@@ -332,7 +332,7 @@ export default function BlogAdmin() {
               <div>
                 <label
                   htmlFor="topic-input"
-                  className="block text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3"
+                  className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3"
                 >
                   Topic
                 </label>
@@ -349,7 +349,7 @@ export default function BlogAdmin() {
 
               {/* Suggested topics */}
               <div>
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                <p className="text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
                   Suggested Topics
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -359,7 +359,7 @@ export default function BlogAdmin() {
                       type="button"
                       onClick={() => setTopic(s)}
                       disabled={isBusy}
-                      className="text-left px-3.5 py-2.5 rounded-xl border border-white/[0.07] bg-white/[0.015] text-[0.6875rem] text-white/50 hover:border-gold-400/25 hover:text-white hover:bg-white/[0.04] transition duration-200 disabled:opacity-40 leading-snug"
+                      className="text-left px-3.5 py-2.5 rounded-xl border border-white/[0.07] bg-white/[0.015] text-xs text-white/50 hover:border-gold-400/25 hover:text-white hover:bg-white/[0.04] transition duration-200 disabled:opacity-40 leading-snug"
                     >
                       {s}
                     </button>
@@ -372,8 +372,8 @@ export default function BlogAdmin() {
                 type="button"
                 onClick={handleGenerate}
                 disabled={!topic.trim() || isBusy}
-                className="w-full flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-black font-black text-[0.6875rem] uppercase tracking-[0.3em] transition shadow-[0_16px_40px_rgba(212,175,55,0.2)] disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_16px_60px_rgba(212,175,55,0.35)] active:scale-[0.98]"
-                style={{ background: status === 'generating' ? '#8a6f20' : 'linear-gradient(135deg,#f2ea79,#d9981e)' }}
+                className="w-full flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-black font-black text-xs uppercase tracking-[0.3em] transition shadow-[0_16px_40px_rgba(212,175,55,0.2)] disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_16px_60px_rgba(212,175,55,0.35)] active:scale-[0.98]"
+                style={{ background: status === 'generating' ? '#8a6f20' : 'var(--gradient-gold-cta)' }}
               >
                 {status === 'generating' ? (
                   <>
@@ -398,7 +398,7 @@ export default function BlogAdmin() {
             {/* ── Right: Preview ────────────────────────────────── */}
             <div ref={previewRef} className="lg:sticky lg:top-32 lg:self-start">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55">Preview</p>
+                <p className="text-xs font-black uppercase tracking-[0.25em] text-white/55">Preview</p>
                 {preview && status !== 'saved' && (
                   <div className="flex items-center gap-3">
                     <span className="text-[0.625rem] text-white/30 font-mono">{wordCount.toLocaleString()} words</span>
@@ -459,14 +459,14 @@ export default function BlogAdmin() {
                       <div className="flex flex-wrap items-center justify-center gap-3">
                         <Link
                           to={`/blog/${savedSlug}`}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-400 text-black text-[0.6875rem] font-black uppercase tracking-[0.2em] hover:bg-gold-300 transition-colors"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.2em] hover:bg-gold-300 transition-colors"
                         >
                           View post <ExternalLink size={12} />
                         </Link>
                         <button
                           type="button"
                           onClick={handleDiscard}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/10 text-white/60 text-[0.6875rem] font-black uppercase tracking-[0.2em] hover:border-white/30 hover:text-white transition-colors"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/10 text-white/60 text-xs font-black uppercase tracking-[0.2em] hover:border-white/30 hover:text-white transition-colors"
                         >
                           New article
                         </button>
@@ -509,7 +509,7 @@ export default function BlogAdmin() {
                         disabled={isBusy}
                         className="w-full bg-transparent text-white font-display font-semibold text-xl md:text-2xl tracking-tight leading-snug mb-1 focus:outline-none border-b border-transparent focus:border-white/20 transition-colors pb-1 disabled:opacity-60"
                       />
-                      <p className="text-white/25 text-[0.625rem] font-mono mb-4">/blog/{preview.slug}</p>
+                      <p className="text-white/50 text-xs font-mono mb-4">/blog/{preview.slug}</p>
 
                       {/* Editable excerpt */}
                       <textarea
@@ -525,7 +525,7 @@ export default function BlogAdmin() {
                         type="button"
                         onClick={() => setFeatured(!featured)}
                         disabled={isBusy}
-                        className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-[0.6875rem] font-black uppercase tracking-widest transition mb-5 border ${
+                        className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest transition mb-5 border ${
                           featured
                             ? 'border-amber-400/50 bg-amber-400/10 text-amber-300'
                             : 'border-white/10 text-white/30 hover:border-white/20 hover:text-white/50'
@@ -553,7 +553,7 @@ export default function BlogAdmin() {
                       <button
                         type="button"
                         onClick={() => setShowFullBody(!showFullBody)}
-                        className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-widest text-white/55 hover:text-white/60 transition-colors mb-4"
+                        className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-white/55 hover:text-white/60 transition-colors mb-4"
                       >
                         {showFullBody ? <EyeOff size={12} /> : <Eye size={12} />}
                         {showFullBody ? 'Hide full body' : 'Preview full body'}
@@ -570,6 +570,7 @@ export default function BlogAdmin() {
                           >
                             <div className="min-h-0 overflow-hidden">
                               <div
+                                data-lenis-prevent
                                 className="rounded-xl border border-white/[0.06] bg-black/30 px-6 py-5 prose prose-sm prose-invert prose-headings:text-white/90 prose-p:text-white/60 prose-strong:text-white/80 prose-li:text-white/60 max-w-none max-h-96 overflow-y-auto"
                                 dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(preview.body) }}
                               />
@@ -591,7 +592,7 @@ export default function BlogAdmin() {
                           type="button"
                           onClick={handleSave}
                           disabled={isBusy}
-                          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gold-400 text-black text-[0.6875rem] font-black uppercase tracking-[0.2em] hover:bg-gold-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.2em] hover:bg-gold-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {status === 'saving' ? (
                             <>
@@ -608,7 +609,7 @@ export default function BlogAdmin() {
                           type="button"
                           onClick={handleGenerate}
                           disabled={isBusy}
-                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-white/50 text-[0.6875rem] font-black uppercase tracking-[0.2em] hover:border-white/30 hover:text-white transition-colors disabled:opacity-50"
+                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-white/50 text-xs font-black uppercase tracking-[0.2em] hover:border-white/30 hover:text-white transition-colors disabled:opacity-50"
                         >
                           <RotateCcw size={12} />
                           Regenerate
@@ -617,7 +618,7 @@ export default function BlogAdmin() {
                           type="button"
                           onClick={handleDiscard}
                           disabled={isBusy}
-                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-white/55 text-[0.6875rem] font-black uppercase tracking-[0.2em] hover:border-red-500/30 hover:text-red-400 transition-colors disabled:opacity-50"
+                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-white/55 text-xs font-black uppercase tracking-[0.2em] hover:border-red-500/30 hover:text-red-400 transition-colors disabled:opacity-50"
                         >
                           <Trash2 size={12} />
                           Discard
@@ -635,12 +636,12 @@ export default function BlogAdmin() {
           {recentPosts.length > 0 && (
             <div className="mt-16 pt-10 border-t border-white/[0.05]">
               <div className="flex items-center justify-between mb-6">
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55">
+                <p className="text-xs font-black uppercase tracking-[0.25em] text-white/55">
                   Published Articles
                 </p>
                 <Link
                   to="/blog"
-                  className="text-[0.6875rem] font-black uppercase tracking-widest text-gold-400/70 hover:text-gold-400 transition-colors flex items-center gap-1"
+                  className="text-xs font-black uppercase tracking-widest text-gold-400/70 hover:text-gold-400 transition-colors flex items-center gap-1"
                 >
                   View all <ArrowRight size={11} />
                 </Link>
@@ -664,7 +665,7 @@ export default function BlogAdmin() {
                     <h3 className="text-white/80 text-sm font-semibold leading-snug mb-2 group-hover:text-white transition-colors line-clamp-2">
                       {post.title}
                     </h3>
-                    <div className="flex items-center gap-2 text-white/25 text-[0.625rem] font-mono mt-auto pt-3 border-t border-white/[0.04]">
+                    <div className="flex items-center gap-2 text-white/50 text-xs font-mono mt-auto pt-3 border-t border-white/[0.04]">
                       <Clock size={9} />
                       <span>{post.readTime} min</span>
                       <span>·</span>

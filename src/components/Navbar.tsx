@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
-import { m, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence, useMotionValueEvent } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { setLanguage } from '@/i18n'
+import { scrollY } from '@/lib/scrollMotionValues'
 import { NAV_LINKS } from '@/data/siteData'
 import MagneticButton from '@/components/MagneticButton'
 import Logo from '@/components/Logo'
@@ -41,19 +42,12 @@ export default function Navbar() {
     '/track':     'nav.track',
   }
 
-  useEffect(() => {
-    let ticking = false
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 20)
-        ticking = false
-      })
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  // Derive `scrolled` from the shared scrollY MotionValue (written once per frame
+  // by SmoothScroll — Lenis on desktop, native scroll on touch) instead of
+  // registering a second window scroll listener. One source of scroll truth.
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setScrolled(latest > 20)
+  })
 
   useEffect(() => { setOpen(false) }, [pathname])
 
@@ -132,7 +126,7 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 md:h-16">
+          <div className="flex items-center justify-between h-14 xl:h-16">
 
             {/* Logo */}
             <Link to="/" className="flex items-center shrink-0" aria-label="Trilogy Trading Home">
@@ -140,10 +134,10 @@ export default function Navbar() {
             </Link>
 
             {/* Thin vertical separator after logo */}
-            <div className="hidden md:block w-px h-5 bg-white/[0.06] mx-6 shrink-0" />
+            <div className="hidden xl:block w-px h-5 bg-white/[0.06] mx-2 shrink-0" />
 
             {/* Desktop links */}
-            <div className="hidden md:flex items-center flex-1 gap-0">
+            <div className="hidden xl:flex items-center flex-1 gap-0 min-w-0">
               <ul className="flex items-center">
                 {NAV_LINKS.map((link) => {
                   const isActive = pathname === link.href
@@ -152,10 +146,10 @@ export default function Navbar() {
                       <Link
                         to={link.href}
                         aria-current={isActive ? 'page' : undefined}
-                        className={`relative px-4 py-2 pb-3 block transition-colors duration-200 ${
+                        className={`relative px-1.5 py-2 pb-3 block transition-colors duration-200 ${
                           isAr
                             ? 'text-sm font-bold'
-                            : 'text-xs font-black uppercase tracking-[0.3em]'
+                            : 'text-xs font-black uppercase tracking-[0.04em]'
                         } ${
                           isActive
                             ? 'text-gold-400'
@@ -180,8 +174,8 @@ export default function Navbar() {
               <Link
                 to="/track"
                 aria-current={pathname === '/track' ? 'page' : undefined}
-                className={`relative flex items-center gap-2 px-4 py-2 pb-3 transition-colors duration-200 ${
-                  isAr ? 'text-sm font-bold' : 'text-xs font-black uppercase tracking-[0.3em]'
+                className={`relative flex items-center gap-1.5 px-1.5 py-2 pb-3 transition-colors duration-200 shrink-0 ${
+                  isAr ? 'text-sm font-bold' : 'text-xs font-black uppercase tracking-[0.04em]'
                 } ${
                   pathname === '/track'
                     ? 'text-gold-400'
@@ -201,12 +195,12 @@ export default function Navbar() {
             </div>
 
             {/* Right-side actions */}
-            <div className="hidden md:flex items-center gap-4 pl-6 border-l border-white/[0.06] rtl:pl-0 rtl:pr-6 rtl:border-l-0 rtl:border-r rtl:border-r-white/[0.06]">
+            <div className="hidden xl:flex items-center gap-1.5 pl-3 border-l border-white/[0.06] rtl:pl-0 rtl:pr-3 rtl:border-l-0 rtl:border-r rtl:border-r-white/[0.06] shrink-0">
               {/* Language Toggle */}
               <MagneticButton>
                 <button
                   onClick={toggleLang}
-                  className="text-[0.6875rem] font-black tracking-[0.3em] uppercase border border-white/[0.08] px-3 py-1.5 rounded-lg text-white/50 hover:text-white/80 hover:border-gold-400/40 transition min-h-[44px] flex items-center"
+                  className="text-xs font-black tracking-[0.04em] uppercase border border-white/25 px-2 py-1.5 rounded-lg text-white/75 bg-white/[0.05] hover:text-white hover:border-gold-400/60 hover:bg-white/[0.08] transition min-h-[44px] flex items-center"
                   aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
                 >
                   {isAr ? 'EN' : 'AR'}
@@ -217,7 +211,7 @@ export default function Navbar() {
               <MagneticButton>
                 <Link
                   to="/contact"
-                  className="group relative flex items-center gap-2 text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] px-6 py-2.5 rounded-full overflow-hidden transition duration-500 hover:scale-[1.05] active:scale-[0.97] rtl:flex-row-reverse"
+                  className="group relative flex items-center gap-2 text-black text-xs font-black uppercase tracking-[0.06em] px-3.5 py-2.5 rounded-full overflow-hidden transition duration-500 hover:scale-[1.05] active:scale-[0.97] rtl:flex-row-reverse"
                   style={{
                     background: 'var(--gradient-gold-btn)',
                     boxShadow: '0 0 0 1px var(--gold-20), 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',
@@ -233,7 +227,7 @@ export default function Navbar() {
             {/* Mobile hamburger */}
             <button
               ref={hamburgerRef}
-              className="md:hidden p-2 rounded-lg text-white/50 hover:text-white/90 hover:bg-white/[0.04] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="xl:hidden p-2 rounded-lg text-white/50 hover:text-white/90 hover:bg-white/[0.04] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 min-h-[44px] min-w-[44px] flex items-center justify-center"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
               aria-expanded={open}
@@ -257,7 +251,7 @@ export default function Navbar() {
               // Solid bg — drawer is 98 % opaque so backdrop-blur blurs 2 % of
               // the content behind it. The visual effect is invisible but the
               // GPU layer it creates is real. Use opaque navy instead.
-              className="md:hidden bg-navy-950 border-t border-white/[0.05]"
+              className="xl:hidden bg-navy-950 border-t border-white/[0.05]"
             >
               <ul className="px-4 py-5 space-y-0.5">
                 {NAV_LINKS.map((link) => {
@@ -306,7 +300,7 @@ export default function Navbar() {
                 <li className="pt-4 border-t border-white/[0.05]">
                   <button
                     onClick={toggleLang}
-                    className="w-full min-h-[44px] text-[0.6875rem] font-black tracking-[0.3em] uppercase border border-white/[0.08] px-4 py-3 rounded-lg text-white/50 hover:text-white/80 hover:border-gold-400/40 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60"
+                    className="w-full min-h-[44px] text-xs font-black tracking-[0.3em] uppercase border border-white/25 px-4 py-3 rounded-lg text-white/75 bg-white/[0.05] hover:text-white hover:border-gold-400/60 hover:bg-white/[0.08] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60"
                     aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
                   >
                     {isAr ? 'EN' : 'AR'}
@@ -316,7 +310,7 @@ export default function Navbar() {
                 <li className="pt-2">
                   <Link
                     to="/contact"
-                    className="group relative flex items-center justify-center gap-2 min-h-[44px] text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] px-4 py-3.5 rounded-full overflow-hidden transition duration-500 active:scale-[0.97] w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rtl:flex-row-reverse"
+                    className="group relative flex items-center justify-center gap-2 min-h-[44px] text-black text-xs font-black uppercase tracking-[0.3em] px-4 py-3.5 rounded-full overflow-hidden transition duration-500 active:scale-[0.97] w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rtl:flex-row-reverse"
                     style={{
                       background: 'var(--gradient-gold-btn)',
                       boxShadow: '0 0 0 1px var(--gold-20), 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',

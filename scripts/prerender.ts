@@ -94,7 +94,6 @@ const ROUTES = [
   '/products',
   '/products/fertilizers',
   '/products/metals',
-  '/products/construction',
   '/products/energy',
   '/products/srf',
   '/products/sulphur',
@@ -167,6 +166,13 @@ async function main(): Promise<void> {
     const context = await browser.newContext({
       userAgent:
         'Mozilla/5.0 (compatible; Prerenderer/1.0; +https://www.trilogytradingllc.com)',
+    })
+
+    // Signal to React components that we are in prerender mode so they skip
+    // side-effects that would corrupt the snapshot (carousel advance, #lcp-bg
+    // fade-out). Must run before any page JS executes.
+    await context.addInitScript(() => {
+      (window as unknown as Record<string, unknown>).__IS_PRERENDERING__ = true
     })
 
     // Inject blog posts before every page load so Blog.tsx can read them from

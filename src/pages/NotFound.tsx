@@ -50,14 +50,14 @@ const NotFound: React.FC = () => {
         >
           <Link
             to="/"
-            className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gold-500 hover:bg-gold-400 text-black font-black uppercase text-[0.6875rem] tracking-[0.2em] transition-colors duration-300 shadow-[0_8px_32px_var(--gold-30)]"
+            className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gold-500 hover:bg-gold-400 text-black font-black uppercase text-xs tracking-[0.2em] transition-colors duration-300 shadow-[0_8px_32px_var(--gold-30)]"
           >
             <Home size={16} />
             {t('not_found.back_home')}
           </Link>
           <Link
             to="/products"
-            className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md hover:bg-white/[0.08] hover:border-gold-500/30 text-white font-bold uppercase text-[0.6875rem] tracking-[0.2em] transition duration-300"
+            className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-gold-500/30 text-white font-bold uppercase text-xs tracking-[0.2em] transition duration-300"
           >
             <Package size={16} />
             {t('nav.products')}

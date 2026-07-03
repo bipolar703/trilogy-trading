@@ -22,7 +22,7 @@
 
 Trilogy Trading operates across three integrated verticals:
 
-1. **Commodity Trading** — bulk procurement and supply of fertilizers, metals, construction materials, energy products, SRF fuel, and sulphur across international markets
+1. **Commodity Trading** — bulk procurement and supply of fertilizers, metals, energy products, SRF fuel, natural pozzolana, silica sand, and sulphur across international markets
 2. **Logistics & Supply Chain** — end-to-end cargo management, freight forwarding, customs clearance, and warehousing from origin to destination
 3. **Infrastructure Projects** — EPC+F (Engineering, Procurement, Construction + Finance), BOT (Build-Operate-Transfer), and EBC (Engineering, Business & Construction) project structuring and delivery for government and private sector clients
 
@@ -33,9 +33,6 @@ Urea (prilled and granular, 46% N), DAP (Diammonium Phosphate, 18-46-0), MAP (Mo
 
 ### Metals
 Steel billets (carbon steel, 100x100mm to 150x150mm, length 6-12m), hot-rolled coils, steel rebar (grade 60), iron ore (Fe 62%+), copper cathodes (Grade A, LME registered), aluminum ingots (99.7% purity). Origin: Ukraine, Turkey, China, Russia, Brazil.
-
-### Construction Materials
-Portland cement (OPC 42.5R/52.5N, 50kg bags and bulk), ceramic tiles (wall, floor, porcelain), float glass (clear and tinted, 4-12mm), gypsum board, insulation panels, HDPE pipes.
 
 ### Energy Products
 ULSD diesel (10 ppm sulfur, ASTM D975), fuel oil (IFO 380, IFO 180), jet fuel (Jet A-1, DEF STAN 91-091), crude oil (various API grades), LPG (propane/butane mix). Delivery: CIF, CFR, FOB.
@@ -110,7 +107,6 @@ MENA (Middle East and North Africa), Sub-Saharan Africa, Central Asia, South and
 - [Homepage](https://www.trilogytradingllc.com/): Company overview, product portfolio, and market coverage
 - [Fertilizers](https://www.trilogytradingllc.com/products/fertilizers): Urea 46%N, DAP 18-46-0, MAP 12-61-0, NPK blends, Ammonium Sulphate
 - [Metals & Steel](https://www.trilogytradingllc.com/products/metals): HR coil, cold rolled, galvanized, rebar, H-beam, wire rod
-- [Construction Materials](https://www.trilogytradingllc.com/products/construction): OPC/SRC cement, pozzolana, ceramics, float glass, HDPE pipe
 - [Energy Products](https://www.trilogytradingllc.com/products/energy): ULSD diesel, fuel oil, jet fuel, crude oil, LPG
 - [Solid Recovered Fuel](https://www.trilogytradingllc.com/products/srf): EN 15359 SRF/RDF, NCV 17.1 MJ/kg, chlorine 0.11%
 - [Elemental Sulphur](https://www.trilogytradingllc.com/products/sulphur): Granular sulphur 99.5%+ purity, Iraqi/Middle Eastern origin

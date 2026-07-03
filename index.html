@@ -264,6 +264,30 @@
       ]
     }
     </script>
+  <style>
+    @keyframes pl-sweep {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(400%); }
+    }
+    #page-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #050d1a;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem;
+      transition: opacity 0.5s ease 0.1s;
+    }
+    #page-loader.done { opacity: 0; pointer-events: none; }
+    #pl-track {
+      width: 200px; height: 2px;
+      background: rgba(212,175,55,0.15);
+      border-radius: 2px; overflow: hidden;
+    }
+    #pl-bar {
+      height: 100%; width: 40%; background: #d4af37;
+      border-radius: 2px;
+      animation: pl-sweep 1.4s cubic-bezier(0.4,0,0.6,1) infinite;
+    }
+  </style>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
@@ -286,6 +310,10 @@
         decoding="sync"
         style="width:100%;height:100%;object-fit:cover;object-position:center;"
       />
+    </div>
+    <div id="page-loader" aria-hidden="true">
+      <img src="/logo-en.svg" alt="" width="220" height="60" style="opacity:0.9;" />
+      <div id="pl-track"><div id="pl-bar"></div></div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

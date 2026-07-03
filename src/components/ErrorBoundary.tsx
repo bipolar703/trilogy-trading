@@ -2,6 +2,8 @@ import { Component, type ReactNode } from 'react'
 
 interface Props {
   children: ReactNode
+  /** Render nothing on error instead of the full-page fallback — for non-critical sections. */
+  silent?: boolean
 }
 
 interface State {
@@ -18,6 +20,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
+      if (this.props.silent) return null
       return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-navy-950 px-6 text-center">
           <div className="w-16 h-16 rounded-2xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center mb-6">
@@ -34,7 +37,7 @@ export default class ErrorBoundary extends Component<Props, State> {
           )}
           <button
             onClick={() => window.location.reload()}
-            className="px-6 py-3 rounded-xl bg-gold-500 text-black text-[0.6875rem] font-black uppercase tracking-widest hover:bg-gold-400 transition-colors"
+            className="px-6 py-3 rounded-xl bg-gold-500 text-black text-xs font-black uppercase tracking-widest hover:bg-gold-400 transition-colors"
           >
             Refresh Page
           </button>

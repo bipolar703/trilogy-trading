@@ -1,6 +1,6 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, useState, lazy, Suspense } from 'react'
-import { initAppCheck } from '@/lib/firebase'
+import { useFooterInView } from '@/hooks/useFooterInView'
 import { generateBreadcrumbSchema, getBreadcrumbsForPath } from '@/utils/schema'
 import { AnimatePresence, m, LazyMotion, domMax } from 'framer-motion'
 
@@ -14,15 +14,14 @@ import { useTranslation } from 'react-i18next'
 import { reportWebVitals } from '@/lib/analytics'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import CustomCursor from '@/components/CustomCursor'
 import SmoothScroll from '@/components/SmoothScroll'
-import { useTouchDevice } from '@/hooks/useTouchDevice'
 import WhatsAppButton from '@/components/WhatsAppButton'
 const TradeDeskWidget = lazy(() => import('@/components/TradeDeskWidget'))
 const CookieBanner     = lazy(() => import('@/components/CookieBanner'))
 const PWAInstallPrompt = lazy(() => import('@/components/PWAInstallPrompt'))
 import ScrollToTop from '@/components/ScrollToTop'
 import ErrorBoundary from '@/components/ErrorBoundary'
+import NavigationProgress from '@/components/NavigationProgress'
 import { MessageSquare, X } from 'lucide-react'
 
 const Home     = lazy(() => import('./pages/Home'))
@@ -48,10 +47,18 @@ const DAPFertilizerSupplier = lazy(() => import('./pages/landing/DAPFertilizerSu
 const HDPESupplierMENA      = lazy(() => import('./pages/landing/HDPESupplierMENA'))
 const CommodityBrokerJordan = lazy(() => import('./pages/landing/CommodityBrokerJordan'))
 
-function PageSpinner() {
+const GRAIN_BG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+
+function PageLoader() {
   return (
-    <div className="min-h-[calc(100dvh-8rem)] flex items-center justify-center">
-      <div className="w-8 h-8 border-2 border-gold-500/20 border-t-gold-500 rounded-full animate-spin" />
+    <div data-page-loader className="fixed inset-0 z-[9998] bg-[#050d1a] flex flex-col items-center justify-center gap-8">
+      <img src="/logo-en.svg" alt="" width={220} height={60} style={{ opacity: 0.9 }} />
+      <div className="w-48 h-[2px] rounded-full overflow-hidden" style={{ background: 'rgba(212,175,55,0.15)' }}>
+        <div
+          className="h-full w-[40%] rounded-full"
+          style={{ background: '#d4af37', animation: 'pl-sweep 1.4s cubic-bezier(0.4,0,0.6,1) infinite' }}
+        />
+      </div>
     </div>
   )
 }
@@ -59,12 +66,41 @@ function PageSpinner() {
 export default function App() {
   const { t } = useTranslation()
   const location = useLocation()
-  const isTouch = useTouchDevice()
   // Tracks whether TradeDeskWidget (and its 282 KB Gemini chunk) has been mounted.
   // Starts false — the shell button is shown instead. On first click the real
   // widget mounts with the panel already open, saving Gemini from the critical path.
   const [tradeDeskMounted, setTradeDeskMounted] = useState(false)
   const [tradeDeskDismissed, setTradeDeskDismissed] = useState(false)
+  const footerInView = useFooterInView()
+
+  // Footer sits right after <main> in the flow. On the very first cold load,
+  // the routed page is still behind its per-route Suspense (PageLoader
+  // fallback, which is `position: fixed` and so contributes 0 height to
+  // <main>) — Footer briefly sits directly under the navbar, then jumps down
+  // by the page's full height once the lazy chunk resolves. That's a huge,
+  // real layout shift Chrome's CLS metric counts even though PageLoader's
+  // opaque overlay hides it visually. Delay Footer's first mount until
+  // <main> actually has laid-out content, so the jump never happens.
+  // Only matters once per app boot — subsequent route navigations already
+  // have real content in <main> throughout (AnimatePresence keeps the
+  // outgoing page mounted until the incoming one is ready).
+  const [firstContentReady, setFirstContentReady] = useState(false)
+  useEffect(() => {
+    if (firstContentReady) return
+    const mainEl = document.getElementById('main-content')
+    if (!mainEl) return
+    // main is a flex-1 child, so its scrollHeight reflects flexbox-stretched
+    // space (roughly a full viewport) even with zero real content — a height
+    // threshold can never reliably tell "loading" from "loaded". Check for
+    // the PageLoader fallback's absence instead: deterministic, no guessing.
+    const check = () => !mainEl.querySelector('[data-page-loader]')
+    if (check()) { setFirstContentReady(true); return }
+    const observer = new MutationObserver(() => {
+      if (check()) { setFirstContentReady(true); observer.disconnect() }
+    })
+    observer.observe(mainEl, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [firstContentReady])
   // AI Trade Desk (chat + voice) needs a server-side /api/gemini* backend.
   // On static-only hosts it is disabled to avoid dead same-origin calls.
   // Enabled in dev (local key) and in prod only when VITE_AI_CHAT_ENABLED=true.
@@ -74,16 +110,37 @@ export default function App() {
   // the first paint, and on every languageChanged event) so it stays correct on
   // a hard refresh before React mounts.
 
+  // Dismiss the HTML preloader once React has mounted.
+  useEffect(() => {
+    const el = document.getElementById('page-loader')
+    if (el) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; el.classList.add('done') }
+  }, [])
+
   // Report Core Web Vitals once on mount (CLS, INP, LCP, FCP, TTFB).
   useEffect(() => { reportWebVitals() }, [])
 
+  // Prefetch all route chunks on idle so page navigations are instant.
+  useEffect(() => {
+    const prefetch = () => {
+      import('./pages/Products'); import('./pages/Services'); import('./pages/About')
+      import('./pages/Contact');  import('./pages/Projects'); import('./pages/Markets')
+      import('./pages/Prices');   import('./pages/Track');    import('./pages/Blog')
+    }
+    // ponytail: rIC falls back to setTimeout for Safari
+    if ('requestIdleCallback' in window) requestIdleCallback(prefetch, { timeout: 3000 })
+    else setTimeout(prefetch, 2000)
+  }, [])
+
   // Defer App Check / reCAPTCHA until after first paint to avoid render-blocking
   // the recaptcha api.js script (was adding ~200ms to FCP on cold loads).
+  // Dynamic import here (not a static top-level one) so the firebase/firestore
+  // chunk itself isn't fetched on every route — only once this idle callback fires.
   useEffect(() => {
+    const load = () => { import('@/lib/firebase').then((m) => m.initAppCheck()) }
     if (typeof requestIdleCallback !== 'undefined') {
-      requestIdleCallback(() => initAppCheck())
+      requestIdleCallback(load)
     } else {
-      setTimeout(initAppCheck, 1000)
+      setTimeout(load, 1000)
     }
   }, [])
 
@@ -108,11 +165,11 @@ export default function App() {
     <LazyMotion features={domMax}>
     <SmoothScroll>
       <div className="flex flex-col min-h-screen bg-navy-850">
-        {/* Grain texture — hidden on mobile: fixed mix-blend-overlay forces an extra
-            compositor layer on every scroll frame, which tanks paint performance. */}
+        {/* Grain texture — mix-blend-overlay removed: it forced GPU compositing on every
+            scroll frame. At 0.03 opacity the visual difference without blend mode is nil. */}
         <div
-          className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] mix-blend-overlay hidden md:block"
-          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
+          className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] hidden md:block"
+          style={{ backgroundImage: GRAIN_BG }}
         />
         
         {/* Skip-to-content link for keyboard/screen-reader users */}
@@ -123,7 +180,7 @@ export default function App() {
           Skip to main content
         </a>
 
-        {!isTouch && <CustomCursor />}
+        <NavigationProgress />
 
         <ScrollToTop />
         <Navbar />
@@ -138,33 +195,33 @@ export default function App() {
               taken out of flow — the entering page never causes a layout shift. */}
           <AnimatePresence mode="sync">
             <Routes location={location} key={location.pathname}>
-              <Route path="/"          element={<Suspense fallback={<PageSpinner />}><Home /></Suspense>} />
-              <Route path="/products"  element={<Suspense fallback={<PageSpinner />}><Products /></Suspense>} />
-              <Route path="/products/srf"       element={<Suspense fallback={<PageSpinner />}><SRFProduct /></Suspense>} />
-              <Route path="/products/:productId" element={<Suspense fallback={<PageSpinner />}><ProductDetail /></Suspense>} />
-              <Route path="/services"  element={<Suspense fallback={<PageSpinner />}><Services /></Suspense>} />
-              <Route path="/projects"  element={<Suspense fallback={<PageSpinner />}><Projects /></Suspense>} />
-              <Route path="/markets"   element={<Suspense fallback={<PageSpinner />}><Markets /></Suspense>} />
-              <Route path="/prices"   element={<Suspense fallback={<PageSpinner />}><Prices /></Suspense>} />
-              <Route path="/about"     element={<Suspense fallback={<PageSpinner />}><About /></Suspense>} />
-              <Route path="/contact"   element={<Suspense fallback={<PageSpinner />}><Contact /></Suspense>} />
-              <Route path="/track"     element={<Suspense fallback={<PageSpinner />}><Track /></Suspense>} />
-              <Route path="/blog"      element={<Suspense fallback={<PageSpinner />}><Blog /></Suspense>} />
-              <Route path="/login"      element={<Suspense fallback={<PageSpinner />}><Login /></Suspense>} />
-              <Route path="/admin/rfqs" element={<Suspense fallback={<PageSpinner />}><AdminRFQ /></Suspense>} />
-              <Route path="/blog/admin" element={<Suspense fallback={<PageSpinner />}><BlogAdmin /></Suspense>} />
-              <Route path="/blog/:slug" element={<Suspense fallback={<PageSpinner />}><BlogPost /></Suspense>} />
-              <Route path="/buy-urea-jordan"           element={<Suspense fallback={<PageSpinner />}><UreaJordan /></Suspense>} />
-              <Route path="/steel-rebar-supplier-mena" element={<Suspense fallback={<PageSpinner />}><SteelRebarMENA /></Suspense>} />
-              <Route path="/dap-fertilizer-supplier"  element={<Suspense fallback={<PageSpinner />}><DAPFertilizerSupplier /></Suspense>} />
-              <Route path="/hdpe-supplier-mena"        element={<Suspense fallback={<PageSpinner />}><HDPESupplierMENA /></Suspense>} />
-              <Route path="/commodity-broker-jordan"  element={<Suspense fallback={<PageSpinner />}><CommodityBrokerJordan /></Suspense>} />
-              <Route path="*"          element={<Suspense fallback={<PageSpinner />}><NotFound /></Suspense>} />
+              <Route path="/"          element={<Suspense fallback={<PageLoader />}><Home /></Suspense>} />
+              <Route path="/products"  element={<Suspense fallback={<PageLoader />}><Products /></Suspense>} />
+              <Route path="/products/srf"       element={<Suspense fallback={<PageLoader />}><SRFProduct /></Suspense>} />
+              <Route path="/products/:productId" element={<Suspense fallback={<PageLoader />}><ProductDetail /></Suspense>} />
+              <Route path="/services"  element={<Suspense fallback={<PageLoader />}><Services /></Suspense>} />
+              <Route path="/projects"  element={<Suspense fallback={<PageLoader />}><Projects /></Suspense>} />
+              <Route path="/markets"   element={<Suspense fallback={<PageLoader />}><Markets /></Suspense>} />
+              <Route path="/prices"   element={<Suspense fallback={<PageLoader />}><Prices /></Suspense>} />
+              <Route path="/about"     element={<Suspense fallback={<PageLoader />}><About /></Suspense>} />
+              <Route path="/contact"   element={<Suspense fallback={<PageLoader />}><Contact /></Suspense>} />
+              <Route path="/track"     element={<Suspense fallback={<PageLoader />}><Track /></Suspense>} />
+              <Route path="/blog"      element={<Suspense fallback={<PageLoader />}><Blog /></Suspense>} />
+              <Route path="/login"      element={<Suspense fallback={<PageLoader />}><Login /></Suspense>} />
+              <Route path="/admin/rfqs" element={<Suspense fallback={<PageLoader />}><AdminRFQ /></Suspense>} />
+              <Route path="/blog/admin" element={<Suspense fallback={<PageLoader />}><BlogAdmin /></Suspense>} />
+              <Route path="/blog/:slug" element={<Suspense fallback={<PageLoader />}><BlogPost /></Suspense>} />
+              <Route path="/buy-urea-jordan"           element={<Suspense fallback={<PageLoader />}><UreaJordan /></Suspense>} />
+              <Route path="/steel-rebar-supplier-mena" element={<Suspense fallback={<PageLoader />}><SteelRebarMENA /></Suspense>} />
+              <Route path="/dap-fertilizer-supplier"  element={<Suspense fallback={<PageLoader />}><DAPFertilizerSupplier /></Suspense>} />
+              <Route path="/hdpe-supplier-mena"        element={<Suspense fallback={<PageLoader />}><HDPESupplierMENA /></Suspense>} />
+              <Route path="/commodity-broker-jordan"  element={<Suspense fallback={<PageLoader />}><CommodityBrokerJordan /></Suspense>} />
+              <Route path="*"          element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
             </Routes>
           </AnimatePresence>
         </ErrorBoundary>
       </main>
-      <Footer />
+      {firstContentReady && <Footer />}
       <WhatsAppButton />
       {aiChatEnabled && (tradeDeskMounted ? (
         <Suspense fallback={null}>
@@ -173,7 +230,10 @@ export default function App() {
       ) : !tradeDeskDismissed && (
         // Lightweight shell button — visually identical to the real toggle.
         // Mounts TradeDeskWidget (and downloads the 282 KB Gemini chunk) only on first click.
-        <div className="fixed bottom-24 right-5 z-50 flex items-center gap-1">
+        <div
+          className="fixed bottom-24 right-5 z-50 flex items-center gap-1 transition-opacity duration-300"
+          style={{ opacity: footerInView ? 0 : 1, pointerEvents: footerInView ? 'none' : 'auto' }}
+        >
           <m.button
             onClick={() => setTradeDeskMounted(true)}
             whileHover={{ scale: 1.06 }}

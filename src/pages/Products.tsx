@@ -109,7 +109,7 @@ export default function Products() {
 
           {/* Large background wordmark */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden" aria-hidden="true">
-            <span className="font-display font-black text-[clamp(100px,20vw,280px)] leading-none select-none whitespace-nowrap uppercase opacity-[0.012] tracking-tighter text-gold-400">
+            <span className="font-display font-black text-[clamp(100px,20vw,280px)] leading-none select-none whitespace-nowrap uppercase opacity-0 tracking-tighter text-gold-400">
               {t('products_page.bg_text', { defaultValue: 'COMMODITIES' })}
             </span>
           </div>
@@ -120,52 +120,33 @@ export default function Products() {
               {/* ── Left column: badge + headline + filters ── */}
               <div className="flex-1 min-w-0 space-y-8 text-center lg:text-left">
 
-                {/* Live badge */}
-                <m.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                  className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-gold-400/15 bg-navy-800/70 shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
+                {/* Live badge — above the fold on load, so a viewport-gated
+                    framer-motion animation only delays first paint for free;
+                    native CSS keyframe gives the same reveal with no JS gate. */}
+                <div
+                  className="animate-fade-slide inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-gold-400/15 bg-navy-800/70 shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-gold-400/80" />
                   <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">{t('products_page.portfolio_badge')}</span>
                   <div className="w-px h-3 bg-white/10" />
                   <span className="text-xs font-mono text-white/55 tracking-widest">Q2 · 2026</span>
-                </m.div>
+                </div>
 
                 {/* Headline */}
                 <div className="space-y-5">
                   <div className="border-b border-gold-400/[0.12] pb-5">
                     <h1 className="font-display font-black text-[clamp(44px,7vw,100px)] leading-[0.85] tracking-tighter text-white uppercase">
-                      <m.span
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                        className="block"
-                      >
+                      <span className="animate-fade-slide block">
                         {t('products_page.title1')}
-                      </m.span>
-                      <m.span
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.4 }}
-                        className="block text-gold-400 italic font-serif mt-3 lowercase text-[0.8em]"
-                      >
+                      </span>
+                      <span className="animate-fade-slide block text-gold-400 italic font-serif mt-3 lowercase text-[0.8em]">
                         {t('products_page.title2')}
-                      </m.span>
+                      </span>
                     </h1>
                   </div>
-                  <m.p
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.2, delay: 0.6 }}
-                    className="text-base md:text-lg text-white/50 max-w-2xl leading-relaxed font-light italic font-serif lg:mx-0 mx-auto"
-                  >
+                  <p className="animate-fade-slide text-base md:text-lg text-white/50 max-w-2xl leading-relaxed font-light italic font-serif lg:mx-0 mx-auto">
                     {t('products_page.subtitle')}
-                  </m.p>
+                  </p>
                 </div>
 
                 {/* Filter Console */}
@@ -237,7 +218,7 @@ export default function Products() {
                       <span className="w-2 h-2 rounded-full bg-white/10" />
                       <span className="w-2 h-2 rounded-full bg-white/10" />
                     </div>
-                    <span className="text-xs font-mono text-white/40 uppercase tracking-[0.3em]">trilogy.market // live</span>
+                    <span className="text-xs font-mono text-white/55 uppercase tracking-[0.3em]">trilogy.market // live</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -256,7 +237,7 @@ export default function Products() {
                     { sym: 'SULPHUR_99',  usd: '127.50', chg: '+1.1%', up: true,  tag: 'CHEM'  },
                   ].map(({ sym, usd, chg, up, tag }) => (
                     <div key={sym} className="flex items-center py-2.5 gap-2.5">
-                      <span className="text-xs font-black uppercase tracking-[0.05em] text-white/40 w-9 shrink-0 tabular-nums">{tag}</span>
+                      <span className="text-xs font-black uppercase tracking-[0.05em] text-white/55 w-9 shrink-0 tabular-nums">{tag}</span>
                       <span className="flex-1 text-xs font-mono font-bold text-white/55 truncate">{sym}</span>
                       <span className="text-xs font-mono font-bold text-white/75 tabular-nums">${usd}</span>
                       <span className={`text-xs font-mono font-black w-9 text-right tabular-nums shrink-0 ${up ? 'text-emerald-400' : 'text-red-400'}`}>{chg}</span>
@@ -266,8 +247,8 @@ export default function Products() {
 
                 {/* Terminal footer */}
                 <div className="flex items-center justify-between px-5 py-2.5 border-t border-white/[0.04] bg-white/[0.01]">
-                  <span aria-hidden="true" className="text-xs font-mono text-white/40 uppercase tracking-wider">Node TR-09 // MENA</span>
-                  <span className="text-xs font-mono text-white/40 uppercase tracking-wider">Indicative only</span>
+                  <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-wider">Node TR-09 // MENA</span>
+                  <span className="text-xs font-mono text-white/55 uppercase tracking-wider">Indicative only</span>
                 </div>
               </m.div>
 
@@ -329,9 +310,9 @@ export default function Products() {
             </div>
           </div>
           <div className="hidden lg:flex items-center gap-4">
-            <span aria-hidden="true" className="text-xs font-mono text-white/40 uppercase tracking-[0.3em]">Indicative · Q2 2026</span>
+            <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-[0.3em]">Indicative · Q2 2026</span>
             <div className="w-px h-3 bg-white/10" />
-            <span aria-hidden="true" className="text-xs font-mono text-white/40 uppercase tracking-widest">MENA · ASIA · EU</span>
+            <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-widest">MENA · ASIA · EU</span>
           </div>
         </div>
 

@@ -41,7 +41,7 @@ export const organizationSchema = {
   },
   image: `${BASE_URL}/hero/ship-side.webp`,
   description:
-    'Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity brokerage firm established in 2014, connecting verified commodity suppliers with institutional buyers of fertilizers, metals and steel, construction materials, energy products, solid recovered fuel (SRF/RDF), and elemental sulphur across the MENA region.',
+    'Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity brokerage firm established in 2014, connecting verified commodity suppliers with institutional buyers of fertilizers, metals and steel, energy products, solid recovered fuel (SRF/RDF), natural pozzolana, silica sand, and elemental sulphur across the MENA region.',
   foundingDate: '2014',
   foundingLocation: {
     '@type': 'Place',
@@ -137,7 +137,6 @@ export const organizationSchema = {
     'Fertilizer Trading',
     'Metals and Steel Trading',
     'Energy Products Trading',
-    'Construction Materials Supply',
     'Solid Recovered Fuel (SRF)',
     'Elemental Sulphur',
     'Trade Finance',
@@ -166,7 +165,7 @@ export const localBusinessSchema = {
   logo: LOGO_URL,
   image: `${BASE_URL}/hero/ship-side.webp`,
   description:
-    'B2B commodity brokerage in Amman, Jordan connecting verified suppliers with MENA buyers of fertilizers, metals, energy products, and construction materials. Established 2014. ISO 9001:2015 certified.',
+    'B2B commodity brokerage in Amman, Jordan connecting verified suppliers with MENA buyers of fertilizers, metals, energy products, and industrial minerals. Established 2014. ISO 9001:2015 certified.',
   telephone: '+962-79-656-4791',
   email: 'info@trilogytradingllc.com',
   address: {
@@ -337,39 +336,6 @@ export const productSchemas = {
       { '@type': 'PropertyValue', name: 'Lead Time',                        value: '20–40 days' },
     ],
     offers: makeOffer('100 MT'),
-  },
-
-  // ── 4c. Construction Materials ────────────────────────────────────────────
-  construction: {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': `${BASE_URL}/products/construction#product`,
-    name: 'Construction Materials — Cement OPC/SRC, Pozzolana, Steel Pipes',
-    description:
-      'Standard and specialty building materials for civil engineering and commercial development. Products: Cement OPC 42.5/52.5, Sulphate Resistant Cement (SRC), White Cement, Construction Pozzolana, and Steel Pipes. Origins include Jordan, Saudi Arabia, and Egypt. CPT/DAP/FOB terms.',
-    url: `${BASE_URL}/products/construction`,
-    image: [
-      `${BASE_URL}/pozzolana/pozzolana-1.webp`,
-      `${BASE_URL}/product-construction.webp`,
-    ],
-    brand: {
-      '@type': 'Brand',
-      name: 'Trilogy Trading LLC',
-    },
-    manufacturer: {
-      '@id': `${BASE_URL}/#organization`,
-    },
-    category: 'Construction Materials',
-    additionalProperty: [
-      { '@type': 'PropertyValue', name: 'Cement Grade',   value: 'OPC 42.5 / OPC 52.5 / SRC / White' },
-      { '@type': 'PropertyValue', name: 'Pozzolana Type', value: 'Construction Pozzolana (volcanic)' },
-      { '@type': 'PropertyValue', name: 'Origins',        value: 'Jordan, Saudi Arabia, Egypt' },
-      { '@type': 'PropertyValue', name: 'Incoterms',      value: 'CPT, DAP, FOB' },
-      { '@type': 'PropertyValue', name: 'Inspection',     value: 'Local Lab / SGS' },
-      { '@type': 'PropertyValue', name: 'Minimum Order',  value: '1,000 MT' },
-      { '@type': 'PropertyValue', name: 'Lead Time',      value: '7–15 days' },
-    ],
-    offers: makeOffer('1,000 MT'),
   },
 
   // ── 4d. Energy Products ───────────────────────────────────────────────────
@@ -564,7 +530,6 @@ const makeBreadcrumb = (productName: string, productSlug: string) => ({
 export const breadcrumbSchemas = {
   fertilizers:  makeBreadcrumb('Fertilizers', 'fertilizers'),
   metals:       makeBreadcrumb('Metals & Steel', 'metals'),
-  construction: makeBreadcrumb('Construction Materials', 'construction'),
   energy:       makeBreadcrumb('Energy Products', 'energy'),
   srf:          makeBreadcrumb('Solid Recovered Fuel (SRF)', 'srf'),
   sulphur:      makeBreadcrumb('Sulphur', 'sulphur'),
@@ -622,7 +587,7 @@ export const faqSchema = {
       name: 'What products does Trilogy Trading supply?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Trilogy Trading supplies six commodity categories: agricultural fertilizers (Urea 46%N, DAP, MAP, NPK Blends, Ammonium Sulphate), metals and steel (HR coil/plate, cold rolled, galvanized, PPGI, wire rod, rebar, H-beam), construction materials (OPC/SRC cement, pozzolana, steel pipes), energy products (Gas Oil EN590, diesel, fuel oil, LPG, bitumen), solid recovered fuel (SRF/RDF — EN 15359 certified), and elemental sulphur (99.5%+ purity, Iraqi origin, FOB Basrah).',
+        text: 'Trilogy Trading supplies these commodity categories: agricultural fertilizers (Urea 46%N, DAP, MAP, NPK Blends, Ammonium Sulphate), metals and steel (HR coil/plate, cold rolled, galvanized, PPGI, wire rod, rebar, H-beam), energy products (Gas Oil EN590, diesel, fuel oil, LPG, bitumen), solid recovered fuel (SRF/RDF — EN 15359 certified), natural pozzolana (Jordanian volcanic tuff), silica sand, and elemental sulphur (99.5%+ purity, Iraqi origin, FOB Basrah).',
       },
     },
     {
@@ -750,7 +715,7 @@ export const homeFaqSchema = {
       name: 'What commodities does Trilogy Trading supply?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Trilogy Supplies Commercial Agencies Trading LLC supplies six commodity categories to B2B buyers across MENA: agricultural fertilizers (Urea 46%N prilled/granular, DAP 18-46-0, MAP 12-61-0, NPK blends, Ammonium Sulphate 21%N), metals and steel (HR coil, cold rolled, galvanized, rebar, H-beam), construction materials (OPC/SRC cement, pozzolana, ceramics), energy products (Gas Oil EN590, fuel oil, jet fuel, LPG), solid recovered fuel (SRF/RDF, EN 15359 certified, NCV 17.1 MJ/kg), and elemental sulphur (99.5%+ purity, Iraqi/Middle Eastern origin).',
+        text: 'Trilogy Supplies Commercial Agencies Trading LLC supplies these commodity categories to B2B buyers across MENA: agricultural fertilizers (Urea 46%N prilled/granular, DAP 18-46-0, MAP 12-61-0, NPK blends, Ammonium Sulphate 21%N), metals and steel (HR coil, cold rolled, galvanized, rebar, H-beam), energy products (Gas Oil EN590, fuel oil, jet fuel, LPG), solid recovered fuel (SRF/RDF, EN 15359 certified, NCV 17.1 MJ/kg), natural pozzolana (Jordanian volcanic tuff), silica sand, and elemental sulphur (99.5%+ purity, Iraqi/Middle Eastern origin).',
       },
     },
     {
@@ -782,7 +747,7 @@ export const homeFaqSchema = {
       name: 'What is the minimum order quantity for commodity purchases from Trilogy Trading?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Minimum order quantities: agricultural fertilizers (Urea, DAP, MAP) from 500 metric tonnes; metals and steel from 25 metric tonnes; construction materials (cement) from 500 metric tonnes; energy products from 500,000 litres; SRF (solid recovered fuel) from 1,000 metric tonnes; elemental sulphur from 500 metric tonnes. Smaller trial quantities may be available subject to prior arrangement.',
+        text: 'Minimum order quantities: agricultural fertilizers (Urea, DAP, MAP) from 500 metric tonnes; metals and steel from 25 metric tonnes; energy products from 500,000 litres; SRF (solid recovered fuel) from 1,000 metric tonnes; elemental sulphur from 500 metric tonnes. Smaller trial quantities may be available subject to prior arrangement.',
       },
     },
     {
@@ -810,7 +775,7 @@ export const speakableForHomepage = {
   url: BASE_URL,
   name: 'Trilogy Trading LLC — Trusted B2B Commodity Trading for MENA Markets',
   description:
-    'Trilogy Supplies Commercial Agencies Trading LLC connects MENA buyers with verified global suppliers of fertilizers, metals, energy products, construction materials, SRF/RDF, and sulphur.',
+    'Trilogy Supplies Commercial Agencies Trading LLC connects MENA buyers with verified global suppliers of fertilizers, metals, energy products, SRF/RDF, pozzolana, silica sand, and sulphur.',
   isPartOf: {
     '@id': `${BASE_URL}/#website`,
   },
@@ -1004,46 +969,6 @@ export const productFaqSchemas = {
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Yes. Trilogy Trading supplies deformed rebar (6–50 mm diameter) to ASTM A615, BS 4449, and SASO standards, certified for use in GCC infrastructure and building projects. Mill Test Certificates and third-party inspection by SGS are included.',
-        },
-      },
-    ],
-  },
-
-  construction: {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    '@id': `${BASE_URL}/products/construction#faq`,
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What construction materials does Trilogy Trading supply?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Trilogy Trading supplies Portland cement OPC 42.5 and OPC 52.5, Sulphate Resistant Cement (SRC), White Cement, construction pozzolana (volcanic tuff from Mafraq, Jordan), and steel pipes. Available in 50 kg bags and bulk. Incoterms: CPT, DAP, FOB.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the difference between OPC 42.5 and OPC 52.5 cement?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'OPC 42.5 (Ordinary Portland Cement) reaches a compressive strength of 42.5 MPa at 28 days — suitable for standard construction. OPC 52.5 reaches 52.5 MPa and is used in high-strength structures, precast elements, and fast-track construction. Trilogy Trading supplies both grades from Jordanian, Saudi, and Egyptian producers.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is pozzolana and why is it used in cement?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Pozzolana is a natural volcanic ash that reacts with calcium hydroxide to form cementitious compounds. It improves concrete durability, reduces permeability, and lowers heat of hydration. Trilogy Trading sources natural pozzolana from Mafraq, Jordan, certified to 14 parameters per NARC COA reference F18/12/12.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the minimum order quantity for cement?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'The minimum order quantity for cement is 1,000 metric tonnes (MT). Delivery lead time is 7–15 days. Available in 50 kg bags, 1 MT big bags, and bulk vessel. Incoterms CPT, DAP, and FOB.',
         },
       },
     ],
@@ -1250,7 +1175,6 @@ function makeProductSpeakable(productPath: string, productId: string) {
 export const productSpeakableSchemas = {
   fertilizers:  makeProductSpeakable('/products/fertilizers',  'fertilizers'),
   metals:       makeProductSpeakable('/products/metals',       'metals'),
-  construction: makeProductSpeakable('/products/construction', 'construction'),
   energy:       makeProductSpeakable('/products/energy',       'energy'),
   srf:          makeProductSpeakable('/products/srf',          'srf'),
   sulphur:      makeProductSpeakable('/products/sulphur',      'sulphur'),
@@ -1300,7 +1224,6 @@ export const pageSchemas: Record<string, object[]> = {
   ],
   '/products/fertilizers':  [productSchemas.fertilizers,  breadcrumbSchemas.fertilizers,  productFaqSchemas.fertilizers,  productSpeakableSchemas.fertilizers],
   '/products/metals':       [productSchemas.metals,        breadcrumbSchemas.metals,        productFaqSchemas.metals,        productSpeakableSchemas.metals],
-  '/products/construction': [productSchemas.construction,  breadcrumbSchemas.construction,  productFaqSchemas.construction,  productSpeakableSchemas.construction],
   '/products/energy':       [productSchemas.energy,        breadcrumbSchemas.energy,        productFaqSchemas.energy,        productSpeakableSchemas.energy],
   '/products/srf':          [productSchemas.srf,           breadcrumbSchemas.srf,           productFaqSchemas.srf,           productSpeakableSchemas.srf],
   '/products/sulphur':      [productSchemas.sulphur,       breadcrumbSchemas.sulphur,       productFaqSchemas.sulphur,       productSpeakableSchemas.sulphur],

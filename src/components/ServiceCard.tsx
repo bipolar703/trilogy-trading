@@ -58,7 +58,7 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
             {t(`services.${svc.id}.desc`, svc.description)}
           </p>
         </div>
-        <div className="shrink-0 flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 group-hover:text-gold-400/60 transition-colors duration-500">
+        <div className="shrink-0 flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-white/55 group-hover:text-gold-400/60 transition-colors duration-500">
           <span>{t('services_page.learn_more')}</span>
           <ChevronRight size={10} className="group-hover:translate-x-1 transition-transform duration-300 rtl-flip" />
         </div>
@@ -92,12 +92,12 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
         </p>
         <div className="flex flex-wrap gap-3 pt-6 border-t border-white/[0.05] mb-6">
           {featuredMetrics.map(m => (
-            <span key={m} className="px-3 py-1 rounded-lg bg-gold-400/[0.06] border border-gold-400/[0.12] text-[0.6875rem] font-black uppercase tracking-[0.2em] text-gold-400/70">
+            <span key={m} className="px-3 py-1 rounded-lg bg-gold-400/[0.06] border border-gold-400/[0.12] text-xs font-black uppercase tracking-[0.2em] text-gold-400/70">
               {m}
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 group-hover:text-gold-400/60 transition-colors duration-500">
+        <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-white/55 group-hover:text-gold-400/60 transition-colors duration-500">
           <span>{t('services_page.learn_more')}</span>
           <ChevronRight size={10} className="group-hover:translate-x-1 transition-transform duration-300 rtl-flip" />
         </div>
@@ -132,7 +132,7 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
           {t(`services.${svc.id}.desc`, svc.description)}
         </p>
       </div>
-      <div className="flex items-center gap-2 text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/55 group-hover:text-gold-400/60 transition-colors duration-500">
+      <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-white/55 group-hover:text-gold-400/60 transition-colors duration-500">
         <span>{t('services_page.learn_more')}</span>
         <ChevronRight size={10} className="group-hover:translate-x-1 transition-transform duration-300 rtl-flip" />
       </div>

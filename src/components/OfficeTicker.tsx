@@ -3,11 +3,11 @@ import { m, useInView, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 
 const OFFICES = [
-  { city: 'AMMAN',   code: 'AMM', statusKey: 'online',  color: '#34d399' },
-  { city: 'DUBAI',   code: 'DXB', statusKey: 'online',  color: '#34d399' },
-  { city: 'CAIRO',   code: 'CAI', statusKey: 'active',  color: '#34d399' },
-  { city: 'RIYADH',  code: 'RUH', statusKey: 'syncing', color: '#d4af37' },
-  { city: 'BAGHDAD', code: 'BGW', statusKey: 'online',  color: '#34d399' },
+  { city: 'AMMAN',   code: 'AMM', statusKey: 'online',  color: 'var(--color-emerald-400)' },
+  { city: 'DUBAI',   code: 'DXB', statusKey: 'online',  color: 'var(--color-emerald-400)' },
+  { city: 'CAIRO',   code: 'CAI', statusKey: 'active',  color: 'var(--color-emerald-400)' },
+  { city: 'RIYADH',  code: 'RUH', statusKey: 'syncing', color: '#e8c84a' },
+  { city: 'BAGHDAD', code: 'BGW', statusKey: 'online',  color: 'var(--color-emerald-400)' },
 ]
 
 export default function OfficeTicker() {
@@ -29,9 +29,9 @@ export default function OfficeTicker() {
         {items.map((o, i) => (
           <div key={i} className="flex items-center gap-3">
             <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: o.color, boxShadow: `0 0 6px ${o.color}` }} />
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.35em] text-white/65">{o.city}</span>
-            <span className="text-[0.6875rem] font-mono" style={{ color: o.color, opacity: 0.6 }}>{t(`about.ticker_status_${o.statusKey}`)}</span>
-            <span className="text-[0.6875rem] font-mono text-white/60">{o.code}</span>
+            <span className="text-xs font-black uppercase tracking-[0.35em] text-white/65">{o.city}</span>
+            <span className="text-xs font-mono" style={{ color: o.color, opacity: 0.6 }}>{t(`about.ticker_status_${o.statusKey}`)}</span>
+            <span className="text-xs font-mono text-white/60">{o.code}</span>
           </div>
         ))}
       </m.div>

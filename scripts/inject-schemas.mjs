@@ -16,7 +16,7 @@
  * via useEffect, making them invisible to AI crawlers.
  */
 
-import { readFile, writeFile, access } from 'node:fs/promises'
+import { readFile, writeFile, access, readdir } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 
 // ---------------------------------------------------------------------------
@@ -133,33 +133,6 @@ const productSchemas = {
       { '@type': 'PropertyValue', name: 'Lead Time',                       value: '20–40 days' },
     ],
     offers: makeOffer('100 MT'),
-  },
-
-  construction: {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': `${BASE_URL}/products/construction#product`,
-    name: 'Construction Materials — Cement OPC/SRC, Pozzolana, Steel Pipes',
-    description:
-      'Standard and specialty building materials for civil engineering and commercial development. Products: Cement OPC 42.5/52.5, Sulphate Resistant Cement (SRC), White Cement, Construction Pozzolana, and Steel Pipes. Origins include Jordan, Saudi Arabia, and Egypt. CPT/DAP/FOB terms.',
-    url: `${BASE_URL}/products/construction`,
-    image: [
-      `${BASE_URL}/pozzolana/pozzolana-1.webp`,
-      `${BASE_URL}/product-construction.webp`,
-    ],
-    brand: { '@type': 'Brand', name: 'Trilogy Trading LLC' },
-    manufacturer: { '@id': `${BASE_URL}/#organization` },
-    category: 'Construction Materials',
-    additionalProperty: [
-      { '@type': 'PropertyValue', name: 'Cement Grade',   value: 'OPC 42.5 / OPC 52.5 / SRC / White' },
-      { '@type': 'PropertyValue', name: 'Pozzolana Type', value: 'Construction Pozzolana (volcanic)' },
-      { '@type': 'PropertyValue', name: 'Origins',        value: 'Jordan, Saudi Arabia, Egypt' },
-      { '@type': 'PropertyValue', name: 'Incoterms',      value: 'CPT, DAP, FOB' },
-      { '@type': 'PropertyValue', name: 'Inspection',     value: 'Local Lab / SGS' },
-      { '@type': 'PropertyValue', name: 'Minimum Order',  value: '1,000 MT' },
-      { '@type': 'PropertyValue', name: 'Lead Time',      value: '7–15 days' },
-    ],
-    offers: makeOffer('1,000 MT'),
   },
 
   energy: {
@@ -382,46 +355,6 @@ const productFaqSchemas = {
     ],
   },
 
-  construction: {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    '@id': `${BASE_URL}/products/construction#faq`,
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What construction materials does Trilogy Trading supply?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Trilogy Trading supplies Portland cement OPC 42.5 and OPC 52.5, Sulphate Resistant Cement (SRC), White Cement, construction pozzolana (volcanic tuff from Mafraq, Jordan), and steel pipes. Available in 50 kg bags and bulk. Incoterms: CPT, DAP, FOB.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the difference between OPC 42.5 and OPC 52.5 cement?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'OPC 42.5 (Ordinary Portland Cement) reaches a compressive strength of 42.5 MPa at 28 days — suitable for standard construction. OPC 52.5 reaches 52.5 MPa and is used in high-strength structures, precast elements, and fast-track construction. Trilogy Trading supplies both grades from Jordanian, Saudi, and Egyptian producers.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is pozzolana and why is it used in cement?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Pozzolana is a natural volcanic ash that reacts with calcium hydroxide to form cementitious compounds. It improves concrete durability, reduces permeability, and lowers heat of hydration. Trilogy Trading sources natural pozzolana from Mafraq, Jordan, certified to 14 parameters per NARC COA reference F18/12/12.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the minimum order quantity for cement?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'The minimum order quantity for cement is 1,000 metric tonnes (MT). Delivery lead time is 7–15 days. Available in 50 kg bags, 1 MT big bags, and bulk vessel. Incoterms CPT, DAP, and FOB.',
-        },
-      },
-    ],
-  },
-
   energy: {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -635,7 +568,7 @@ const homeFaqSchema = {
       name: 'What is the minimum order quantity?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Minimum order quantities by commodity: Fertilizers (Urea, DAP, MAP, NPK) — 500 MT; Metals & steel (HR coil, rebar, H-beam) — 100 MT; Construction materials (cement, pozzolana) — 1,000 MT; Energy products (gas oil, diesel, LPG, fuel oil) — 5,000 MT; Solid Recovered Fuel (SRF/RDF) — 500 MT; Elemental sulphur — 1,000 MT; Silica sand — 1,000 MT. All quantities are in metric tonnes (MT). Contact us for spot cargo availability at lower quantities.',
+        text: 'Minimum order quantities by commodity: Fertilizers (Urea, DAP, MAP, NPK) — 500 MT; Metals & steel (HR coil, rebar, H-beam) — 100 MT; Energy products (gas oil, diesel, LPG, fuel oil) — 5,000 MT; Solid Recovered Fuel (SRF/RDF) — 500 MT; Elemental sulphur — 1,000 MT; Silica sand — 1,000 MT. All quantities are in metric tonnes (MT). Contact us for spot cargo availability at lower quantities.',
       },
     },
     {
@@ -661,7 +594,7 @@ const contactFaqSchema = {
       name: 'What products does Trilogy Trading supply?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Trilogy Trading supplies six commodity categories: agricultural fertilizers (Urea 46%N, DAP, MAP, NPK Blends, Ammonium Sulphate), metals and steel (HR coil/plate, cold rolled, galvanized, PPGI, wire rod, rebar, H-beam), construction materials (OPC/SRC cement, pozzolana, steel pipes), energy products (Gas Oil EN590, diesel, fuel oil, LPG, bitumen), solid recovered fuel (SRF/RDF — EN 15359 certified), and elemental sulphur (99.5%+ purity, Iraqi origin, FOB Basrah).',
+        text: 'Trilogy Trading supplies these commodity categories: agricultural fertilizers (Urea 46%N, DAP, MAP, NPK Blends, Ammonium Sulphate), metals and steel (HR coil/plate, cold rolled, galvanized, PPGI, wire rod, rebar, H-beam), energy products (Gas Oil EN590, diesel, fuel oil, LPG, bitumen), solid recovered fuel (SRF/RDF — EN 15359 certified), natural pozzolana (Jordanian volcanic tuff), silica sand, and elemental sulphur (99.5%+ purity, Iraqi origin, FOB Basrah).',
       },
     },
     {
@@ -726,7 +659,7 @@ const organizationSchema = {
   },
   image: `${BASE_URL}/hero/ship-side.webp`,
   description:
-    'Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity brokerage firm established in 2014, connecting verified commodity suppliers with institutional buyers of fertilizers, metals and steel, construction materials, energy products, solid recovered fuel (SRF/RDF), and elemental sulphur across the MENA region.',
+    'Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity brokerage firm established in 2014, connecting verified commodity suppliers with institutional buyers of fertilizers, metals and steel, energy products, solid recovered fuel (SRF/RDF), natural pozzolana, silica sand, and elemental sulphur across the MENA region.',
   foundingDate: '2014',
   foundingLocation: { '@type': 'Place', name: 'Amman, Jordan' },
   numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 10, maxValue: 49 },
@@ -772,7 +705,7 @@ const organizationSchema = {
   ],
   knowsAbout: [
     'Commodity Trading', 'Fertilizer Trading', 'Metals and Steel Trading',
-    'Energy Products Trading', 'Construction Materials Supply',
+    'Energy Products Trading',
     'Solid Recovered Fuel (SRF)', 'Elemental Sulphur',
     'Trade Finance', 'Letters of Credit', 'MENA Markets', 'Incoterms 2020',
   ],
@@ -793,7 +726,7 @@ const localBusinessSchema = {
   logo: `${BASE_URL}/logo-en.png`,
   image: `${BASE_URL}/hero/ship-side.webp`,
   description:
-    'B2B commodity brokerage in Amman, Jordan connecting verified suppliers with MENA buyers of fertilizers, metals, energy products, and construction materials. Established 2014. ISO 9001:2015 certified.',
+    'B2B commodity brokerage in Amman, Jordan connecting verified suppliers with MENA buyers of fertilizers, metals, energy products, and industrial minerals. Established 2014. ISO 9001:2015 certified.',
   telephone: '+962-79-656-4791',
   email: 'info@trilogytradingllc.com',
   address: {
@@ -878,12 +811,6 @@ const ROUTE_SCHEMAS = {
     makeBreadcrumb('Metals & Steel', 'metals'),
     makeProductSpeakable('/products/metals', 'metals'),
   ],
-  '/products/construction': [
-    productSchemas.construction,
-    productFaqSchemas.construction,
-    makeBreadcrumb('Construction Materials', 'construction'),
-    makeProductSpeakable('/products/construction', 'construction'),
-  ],
   '/products/energy': [
     productSchemas.energy,
     productFaqSchemas.energy,
@@ -927,6 +854,112 @@ const ROUTE_SCHEMAS = {
     blogWebPageSchema,
     makePageBreadcrumb('Blog', 'blog'),
   ],
+}
+
+// ---------------------------------------------------------------------------
+// Performance fixes (applied to every prerendered HTML file)
+// ---------------------------------------------------------------------------
+
+/**
+ * Find the self-hosted Barlow Condensed 900 woff2 file produced by Vite.
+ * The filename includes a content hash so we must scan /assets/ at build time.
+ */
+async function findBarlowCondensed900(distDir) {
+  try {
+    const assetsDir = join(distDir, 'assets')
+    const entries = await readdir(assetsDir)
+    const font = entries.find(f => /barlow-condensed.*900.*\.woff2/.test(f))
+    return font ? `/assets/${font}` : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Prerender captures the live DOM via Playwright after page.waitForLoadState('networkidle').
+ * By that point the CSS <link>'s onload has fired, flipping rel from "preload" back to
+ * "stylesheet". This undoes the async-loading pattern beasties injected.
+ * Restore it so the CSS is non-blocking again.
+ */
+function fixRenderBlockingCss(html) {
+  // Pattern captured by Playwright after onload fires:
+  //   <link rel="stylesheet" ... as="style" onload="this.rel='stylesheet'">
+  // → restore to:
+  //   <link rel="preload" ... as="style" onload="this.rel='stylesheet'">
+  html = html.replace(
+    /(<link) rel="stylesheet"([^>]*onload="this\.rel='stylesheet'"[^>]*>)/g,
+    '$1 rel="preload"$2'
+  )
+  // Remove the duplicate plain blocking link (noscript fallback captured by prerender DOM)
+  html = html.replace(
+    /<link rel="stylesheet" crossorigin href="\/assets\/[^"]+\.css">/g,
+    ''
+  )
+  return html
+}
+
+/**
+ * Remove runtime-injected scripts that Playwright captures but should not appear in
+ * static HTML:
+ *
+ * 1. reCAPTCHA api.js — ReCaptchaV3Provider injects this synchronously (no defer/async)
+ *    when App Check initialises via requestIdleCallback during prerender. It blocks the
+ *    parser and is the primary cause of 6+ s FCP. At runtime it re-loads via the idle
+ *    callback — no user-facing impact from removing it here.
+ *
+ * 2. reCAPTCHA instance script (gstatic.com) — loaded dynamically by api.js.
+ *
+ * 3. Breadcrumb JSON-LD — injected by App.tsx useEffect on every route change; re-added
+ *    at runtime so removing the prerender copy prevents duplication.
+ */
+function removePrerenderedRuntimeScripts(html) {
+  // Synchronous reCAPTCHA loader — render-blocking, no defer/async on the injected tag
+  html = html.replace(
+    /<script src="https:\/\/www\.google\.com\/recaptcha\/api\.js"[^>]*><\/script>/g,
+    ''
+  )
+  // Dynamic reCAPTCHA instance script loaded by api.js
+  html = html.replace(
+    /<script[^>]*src="https:\/\/www\.gstatic\.com\/recaptcha\/releases\/[^"]*"[^>]*><\/script>/g,
+    ''
+  )
+  // Breadcrumb schema added by App.tsx useEffect — re-added at runtime
+  html = html.replace(
+    /<script type="application\/ld\+json" data-breadcrumb="global">[\s\S]*?<\/script>/g,
+    ''
+  )
+  // App Check's reCAPTCHA container (fire_app_check_[DEFAULT]) — injected during
+  // capture with the full grecaptcha badge DOM inside (including a localhost
+  // iframe URL). Shipping it non-empty makes the real visit's App Check init
+  // throw "reCAPTCHA placeholder element must be empty". Nested divs, so walk
+  // tag depth instead of regexing.
+  const acStart = html.indexOf('<div id="fire_app_check_')
+  if (acStart !== -1) {
+    const tagRe = /<div\b|<\/div>/g
+    tagRe.lastIndex = acStart
+    let depth = 0
+    let match
+    while ((match = tagRe.exec(html))) {
+      depth += match[0] === '<div' ? 1 : -1
+      if (depth === 0) {
+        html = html.slice(0, acStart) + html.slice(match.index + '</div>'.length)
+        break
+      }
+    }
+  }
+  return html
+}
+
+/** Recursively collect all index.html files under a directory. */
+async function findAllHtmlFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true })
+  const files = []
+  for (const entry of entries) {
+    const full = join(dir, entry.name)
+    if (entry.isDirectory()) files.push(...(await findAllHtmlFiles(full)))
+    else if (entry.name === 'index.html') files.push(full)
+  }
+  return files
 }
 
 // ---------------------------------------------------------------------------
@@ -992,6 +1025,79 @@ async function main() {
   console.log('[inject-schemas] Starting per-route schema injection...')
   console.log(`[inject-schemas] dist directory: ${DIST}`)
 
+  // ── Step 1: Performance fixes on ALL prerendered HTML files ──────────────
+  const allHtmlFiles = await findAllHtmlFiles(DIST)
+  const fontPath = await findBarlowCondensed900(DIST)
+  if (fontPath) {
+    console.log(`[inject-schemas] Barlow Condensed 900 font: ${fontPath}`)
+  } else {
+    console.warn('[inject-schemas] Warning: Barlow Condensed 900 woff2 not found in assets/')
+  }
+
+  const homeHtmlPath = join(DIST, 'index.html')
+
+  let cssFixed = 0
+  for (const htmlPath of allHtmlFiles) {
+    try {
+      let html = await readFile(htmlPath, 'utf8')
+      const before = html
+
+      // CSS async restore + reCAPTCHA cleanup
+      html = fixRenderBlockingCss(html)
+      html = removePrerenderedRuntimeScripts(html)
+
+      // The #lcp-bg placeholder + its fetchpriority=high preload exist in the
+      // shared index.html shell for every route, but only Home's TrilogyHeroVideo
+      // ever fades/uses it. Every other route was shipping a permanently-visible,
+      // high-priority hero image it doesn't need — wasted bytes, a stray LCP
+      // candidate, and (per Lighthouse) the actual mobile LCP bottleneck on
+      // non-Home pages. Strip both for every route except Home.
+      if (htmlPath !== homeHtmlPath) {
+        html = html.replace(
+          /<link rel="preload" as="image" href="\/hero\/ship-side\.webp"[^>]*>\n?/,
+          ''
+        )
+        html = html.replace(
+          /<div id="lcp-bg"[\s\S]*?<\/div>\n?/,
+          ''
+        )
+      }
+
+      // Stamp data-prerendered on <html> so CinematicHero can detect hydration
+      // and skip framer-motion initial states (fixes LCP 13s → ~1s on mobile).
+      if (!html.includes('data-prerendered')) {
+        html = html.replace(/<html([^>]*)>/, '<html$1 data-prerendered="1">')
+      }
+
+      // Preload Barlow Condensed 900 so the font is ready before first paint.
+      // Without this, font-swap on the 128px H1 causes CLS ~1.0 on mobile.
+      if (fontPath && !html.includes(`href="${fontPath}"`)) {
+        html = html.replace(
+          '</head>',
+          `  <link rel="preload" as="font" type="font/woff2" crossorigin href="${fontPath}">\n</head>`
+        )
+      }
+
+      // Restore #lcp-bg visibility: TrilogyHeroVideo.useEffect fires during prerender
+      // and sets opacity:0 on the inline hero placeholder (so the React component can
+      // take over cleanly). This bakes opacity:0 into the prerendered HTML.
+      // PSI then sees the hero image as invisible → no early LCP candidate → LCP ~10s.
+      // Resetting to 1 here means the prerendered HTML shows the image immediately,
+      // and TrilogyHeroVideo fades it to 0 again when React mounts (correct behavior).
+      html = html.replace(
+        /(id="lcp-bg"[^>]*?style="[^"]*?)opacity:\s*0;?\s*/,
+        '$1opacity: 1; '
+      )
+
+      if (html !== before) {
+        await writeFile(htmlPath, html, 'utf8')
+        cssFixed++
+      }
+    } catch { /* skip unreadable files */ }
+  }
+  console.log(`[inject-schemas] CSS async-restore + runtime script cleanup: ${cssFixed}/${allHtmlFiles.length} files updated`)
+
+  // ── Step 2: Per-route JSON-LD schema injection ────────────────────────────
   let processed = 0
   let skipped = 0
   let duplicatesDropped = 0

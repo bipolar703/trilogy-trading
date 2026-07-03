@@ -97,7 +97,7 @@ function StepIndicator({ step }: { step: number }) {
               initial={false}
               animate={{
                 scale: active ? 1.1 : 1,
-                backgroundColor: done ? '#d4af37' : active ? 'var(--gold-10)' : 'var(--color-navy-950)',
+                backgroundColor: done ? 'var(--color-gold-400)' : active ? 'var(--gold-10)' : 'var(--color-navy-950)',
                 borderColor: done ? 'var(--gold-80)' : active ? 'var(--gold-50)' : 'rgba(255,255,255,0.07)',
                 boxShadow: active ? '0 0 20px var(--gold-30), 0 0 40px var(--gold-10)' : 'none',
               }}
@@ -109,7 +109,7 @@ function StepIndicator({ step }: { step: number }) {
                 <StepIcon size={15} className={`transition-colors duration-500 ${active ? 'text-gold-400' : 'text-white/55'}`} />
               )}
             </m.div>
-            <span className={`mt-2 text-[0.6875rem] font-black uppercase tracking-[0.22em] transition duration-500 text-center leading-tight max-w-[64px] ${done || active ? 'text-gold-400/70' : 'text-white/55'}`}>
+            <span className={`mt-2 text-xs font-black uppercase tracking-[0.22em] transition duration-500 text-center leading-tight max-w-[64px] ${done || active ? 'text-gold-400/70' : 'text-white/55'}`}>
               {label}
             </span>
           </div>
@@ -193,6 +193,7 @@ export default function ContactForm({
           /* ── Success state ── */
           <m.div
             key="success"
+            role="status"
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             className="flex flex-col items-center justify-center text-center bg-navy-900 rounded-2xl border border-white/[0.06] p-16 gap-8 min-h-[400px] md:min-h-[500px]"
@@ -222,7 +223,7 @@ export default function ContactForm({
             </m.div>
 
             <div>
-              <p className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 mb-3">
+              <p className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 mb-3">
                 Trilogy Trading LLC
               </p>
               <h3 className="font-black text-3xl text-white mb-3">{t('contact.rfq_success_title')}</h3>
@@ -233,7 +234,7 @@ export default function ContactForm({
 
             <MagneticButton>
               <button
-                className="px-10 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-black font-black uppercase tracking-[0.2em] text-[0.6875rem] hover:opacity-90 transition active:scale-95"
+                className="px-10 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-black font-black uppercase tracking-[0.2em] text-xs hover:opacity-90 transition active:scale-95"
                 onClick={onNewRfq}
               >
                 {t('contact.new_rfq')}
@@ -256,7 +257,7 @@ export default function ContactForm({
                 <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
                 <span className="w-3 h-3 rounded-full bg-green-500/70" />
               </div>
-              <p className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50">
+              <p className="text-xs font-black uppercase tracking-[0.4em] text-white/50">
                 {formData.product === 'epcf' ? 'PROJECT INQUIRY' : `RFQ WIZARD — STEP ${step}/4`}
               </p>
               <div className="w-16" />
@@ -279,7 +280,7 @@ export default function ContactForm({
                       transition={{ duration: 0.28, ease: 'easeInOut' }}
                     >
                       <div className="mb-6">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step1')}</span>
+                        <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step1')}</span>
                         <h3 className="text-white font-black text-xl uppercase tracking-tight">{t('contact.sourcing_q')}</h3>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -315,10 +316,10 @@ export default function ContactForm({
                                 {PRODUCT_ICON_MAP[cat.id] ?? <Package size={20} className="text-white/55" />}
                               </div>
                               <div className="min-w-0">
-                                <p className={`text-[0.6875rem] font-black uppercase tracking-[0.15em] leading-tight ${selected ? 'text-gold-300' : isEpcf ? 'text-gold-400/70 group-hover:text-gold-400' : 'text-white/60 group-hover:text-white/80'} transition-colors`}>
+                                <p className={`text-xs font-black uppercase tracking-[0.15em] leading-tight ${selected ? 'text-gold-300' : isEpcf ? 'text-gold-400/70 group-hover:text-gold-400' : 'text-white/60 group-hover:text-white/80'} transition-colors`}>
                                   {isEpcf ? cat.title : t(`products.${cat.id}.title`, cat.title)}
                                 </p>
-                                <p className="text-[0.6875rem] text-white/50 mt-1 leading-tight">{cat.subtitle}</p>
+                                <p className="text-xs text-white/50 mt-1 leading-tight">{cat.subtitle}</p>
                               </div>
                             </m.button>
                           )
@@ -342,12 +343,12 @@ export default function ContactForm({
                       className="space-y-5"
                     >
                       <div className="mb-6">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step2')}</span>
+                        <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step2')}</span>
                         <h3 className="text-white font-black text-xl uppercase tracking-tight flex items-center gap-3"><Globe2 size={18} className="text-gold-400/50" />{t('contact.step2')}</h3>
                       </div>
 
                       <div className="space-y-2">
-                        <label htmlFor="rfq-volume" className="text-[0.6875rem] font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.volume_label')}</label>
+                        <label htmlFor="rfq-volume" className="text-xs font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.volume_label')}</label>
                         <input
                           id="rfq-volume"
                           value={formData.volume}
@@ -361,7 +362,7 @@ export default function ContactForm({
                       </div>
 
                       <div className="space-y-2">
-                        <label htmlFor="rfq-destination" className="text-[0.6875rem] font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.destination_label')}</label>
+                        <label htmlFor="rfq-destination" className="text-xs font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.destination_label')}</label>
                         <input
                           id="rfq-destination"
                           value={formData.destination}
@@ -375,7 +376,7 @@ export default function ContactForm({
                       </div>
 
                       <div className="space-y-2">
-                        <label htmlFor="rfq-incoterm" className="text-[0.6875rem] font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.incoterm_label')}</label>
+                        <label htmlFor="rfq-incoterm" className="text-xs font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.incoterm_label')}</label>
                         <select
                           id="rfq-incoterm"
                           value={formData.incoterm}
@@ -403,13 +404,13 @@ export default function ContactForm({
                       className="space-y-8"
                     >
                       <div className="mb-6">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step3')}</span>
+                        <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step3')}</span>
                         <h3 className="text-white font-black text-xl uppercase tracking-tight flex items-center gap-3"><CalendarClock size={18} className="text-gold-400/50" />{t('contact.step3')}</h3>
                       </div>
 
                       {/* Delivery timeline */}
                       <fieldset className="space-y-3 border-0 p-0 m-0">
-                        <legend className="text-[0.6875rem] font-black text-white/65 uppercase tracking-[0.25em]">{t('contact.timeline_label')}</legend>
+                        <legend className="text-xs font-black text-white/65 uppercase tracking-[0.25em]">{t('contact.timeline_label')}</legend>
                         <div className="grid grid-cols-2 gap-2.5">
                           {TIMELINES.map(tl => {
                             const sel = formData.timeline === tl.id
@@ -438,7 +439,7 @@ export default function ContactForm({
 
                       {/* Payment method */}
                       <fieldset className="space-y-3 border-0 p-0 m-0">
-                        <legend className="text-[0.6875rem] font-black text-white/65 uppercase tracking-[0.25em] flex items-center gap-2"><CreditCard size={11} className="text-gold-400/40" aria-hidden="true" />{t('contact.payment_label')}</legend>
+                        <legend className="text-xs font-black text-white/65 uppercase tracking-[0.25em] flex items-center gap-2"><CreditCard size={11} className="text-gold-400/40" aria-hidden="true" />{t('contact.payment_label')}</legend>
                         <div className="grid grid-cols-2 gap-2.5">
                           {PAYMENTS.map(pm => {
                             const sel = formData.payment === pm.id
@@ -458,7 +459,7 @@ export default function ContactForm({
                                 <span className={`text-xs font-black uppercase tracking-widest ${sel ? 'text-gold-300' : 'text-white/65'}`}>
                                   {t(`contact.payments.${pm.id}.label`, pm.label)}
                                 </span>
-                                <span className="text-[0.6875rem] text-white/65 leading-tight">{t(`contact.payments.${pm.id}.sub`, pm.sub)}</span>
+                                <span className="text-xs text-white/65 leading-tight">{t(`contact.payments.${pm.id}.sub`, pm.sub)}</span>
                               </button>
                             )
                           })}
@@ -480,13 +481,13 @@ export default function ContactForm({
                       className="space-y-5"
                     >
                       <div className="mb-6">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step4')}</span>
+                        <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-1">{t('contact.step4')}</span>
                         <h3 className="text-white font-black text-xl uppercase tracking-tight flex items-center gap-3"><User size={18} className="text-gold-400/50" />{t('contact.step4')}</h3>
                       </div>
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <label htmlFor="rfq-name" className="text-[0.6875rem] font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.name_label')}</label>
+                          <label htmlFor="rfq-name" className="text-xs font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.name_label')}</label>
                           <input
                             id="rfq-name"
                             value={formData.name}
@@ -501,7 +502,7 @@ export default function ContactForm({
                           {errors.name && <p id="rfq-name-error" className="text-xs text-red-400 font-bold uppercase ml-1 rtl:ml-0 rtl:mr-1">{errors.name}</p>}
                         </div>
                         <div className="space-y-2">
-                          <label htmlFor="rfq-company" className="text-[0.6875rem] font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.company_label')}</label>
+                          <label htmlFor="rfq-company" className="text-xs font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.company_label')}</label>
                           <input
                             id="rfq-company"
                             value={formData.company}
@@ -514,7 +515,7 @@ export default function ContactForm({
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <label htmlFor="rfq-email" className="text-[0.6875rem] font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.email_label')}</label>
+                          <label htmlFor="rfq-email" className="text-xs font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.email_label')}</label>
                           <input
                             id="rfq-email"
                             type="email"
@@ -530,7 +531,7 @@ export default function ContactForm({
                           {errors.email && <p id="rfq-email-error" className="text-xs text-red-400 font-bold uppercase ml-1 rtl:ml-0 rtl:mr-1">{errors.email}</p>}
                         </div>
                         <div className="space-y-2">
-                          <label htmlFor="rfq-phone" className="text-[0.6875rem] font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.phone_label')}</label>
+                          <label htmlFor="rfq-phone" className="text-xs font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.phone_label')}</label>
                           <input
                             id="rfq-phone"
                             type="tel"
@@ -548,7 +549,7 @@ export default function ContactForm({
                       </div>
 
                       <div className="space-y-2">
-                        <label htmlFor="rfq-message" className="text-[0.6875rem] font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.additional_label')}</label>
+                        <label htmlFor="rfq-message" className="text-xs font-black text-white/55 uppercase tracking-[0.25em] ml-1 rtl:ml-0 rtl:mr-1 block">{t('contact.additional_label')}</label>
                         <textarea
                           id="rfq-message"
                           value={formData.message}
@@ -623,7 +624,7 @@ export default function ContactForm({
             role="alert"
             aria-live="polite"
           >
-            <p className="text-red-400 text-[0.6875rem] font-black uppercase tracking-widest">
+            <p className="text-red-400 text-xs font-black uppercase tracking-widest">
               Submission failed — please try again or email{' '}
               <a href={`mailto:${SITE.email}`} className="underline hover:text-red-300">
                 {SITE.email}

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import { Download, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useFooterInView } from '@/hooks/useFooterInView'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -13,6 +14,9 @@ export default function PWAInstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [visible, setVisible] = useState(false)
   const [dismissed, setDismissed] = useState(false)
+  // Fades out while the footer is in view — otherwise this fixed bottom-24
+  // card permanently covers the footer's content on every page.
+  const footerInView = useFooterInView()
 
   useEffect(() => {
     const stored = localStorage.getItem('pwa-prompt-dismissed')
@@ -48,9 +52,10 @@ export default function PWAInstallPrompt() {
     <AnimatePresence>
       <m.div
         initial={{ opacity: 0, y: 80 }}
-        animate={{ opacity: 1, y: 0 }}
+        animate={footerInView ? { opacity: 0, y: 80 } : { opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 80 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        style={{ pointerEvents: footerInView ? 'none' : 'auto' }}
         className="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 sm:w-80 z-40 rounded-2xl bg-navy-850/95 border border-gold-500/20 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] p-5"
       >
         <button onClick={handleDismiss} className="absolute top-3 right-3 text-white/55 hover:text-white transition-colors">

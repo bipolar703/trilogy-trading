@@ -41,7 +41,7 @@ export default function SRFGallery() {
   return (
     <section aria-label="SRF/RDF product photo gallery" className="max-w-7xl mx-auto px-6 py-20">
       <m.div {...fadeUp(0)} className="text-center mb-10">
-        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Real Product Photos</span>
+        <span className="text-xs font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Real Product Photos</span>
         <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight flex items-center justify-center gap-3">
           <Images size={28} className="text-emerald-400/60" />
           Photo Gallery
@@ -91,7 +91,7 @@ export default function SRFGallery() {
       <AnimatePresence>
         {lightbox != null && (
           <m.div
-            className="fixed inset-0 z-[9999] flex flex-col bg-black/95 backdrop-blur-xl"
+            className="fixed inset-0 z-[9999] flex flex-col bg-black/95"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

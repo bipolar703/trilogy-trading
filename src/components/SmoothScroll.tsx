@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type Lenis from 'lenis'
 import { LenisProvider } from './LenisContext'
 import { useVisibilityChange } from '@/hooks/useVisibilityChange'
+import { scrollY as scrollYMV, scrollProgress } from '@/lib/scrollMotionValues'
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null)
@@ -15,7 +16,17 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     // constant RAF loop that hurts mobile performance without any benefit.
     // Guard FIRST, then import the lib: the ~Lenis bundle never reaches the
     // critical path on phones (it used to ship in the main chunk regardless).
-    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+      // Touch devices skip Lenis — keep scrollMotionValues in sync via native events
+      // so scroll-linked animations (progress bar, process thread) still work on mobile.
+      const updateScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        scrollYMV.set(window.scrollY)
+        scrollProgress.set(max > 0 ? window.scrollY / max : 0)
+      }
+      window.addEventListener('scroll', updateScroll, { passive: true })
+      return () => window.removeEventListener('scroll', updateScroll)
+    }
 
     let instance: Lenis | null = null
     let rafId = 0
@@ -34,8 +45,19 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         touchMultiplier: 1.8,
       })
 
+      // Reset to top immediately on init — guards against any scroll offset the
+      // browser set before history.scrollRestoration='manual' took effect.
+      if (window.scrollY !== 0) {
+        instance.scrollTo(0, { immediate: true })
+      }
+
       lenisRef.current = instance
       setLenis(instance)
+
+      instance.on('scroll', ({ scroll, progress }: { scroll: number; progress: number }) => {
+        scrollYMV.set(scroll)
+        scrollProgress.set(progress)
+      })
 
       const active = instance
       function raf(time: number) {

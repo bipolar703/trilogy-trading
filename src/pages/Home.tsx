@@ -1,6 +1,6 @@
 import React from 'react';
 import SEO from '@/components/SEO';
-import SilentBoundary from '@/components/SilentBoundary';
+import ErrorBoundary from '@/components/ErrorBoundary';
 import { m, useTransform } from 'framer-motion';
 import PageTransition from '@/components/PageTransition';
 import { useTranslation } from 'react-i18next';
@@ -19,8 +19,8 @@ import { PRODUCT_CATEGORIES } from '../data/siteData';
 import MagneticButton from '@/components/MagneticButton';
 import { scrollProgress } from '@/lib/scrollMotionValues';
 const SupplyMap = React.lazy(() => import('@/components/SupplyMap'));
-import CinematicHero from '@/components/CinematicHero';
-import TrilogyHeroVideo from '@/components/TrilogyHeroVideo';
+const CinematicHero = React.lazy(() => import('@/components/CinematicHero'));
+const TrilogyHeroVideo = React.lazy(() => import('@/components/TrilogyHeroVideo'));
 const MarketNews = React.lazy(() => import('@/components/MarketNews'));
 const PartnersCarousel = React.lazy(() => import('@/components/PartnersCarousel'));
 import { useStructuredData } from '@/hooks/useStructuredData';
@@ -80,17 +80,19 @@ const Home: React.FC = () => {
         <div className="relative min-h-screen">
           {/* Remotion video — full-bleed background */}
           <div className="absolute inset-0 z-0">
-            <SilentBoundary>
+            <ErrorBoundary silent>
               <React.Suspense fallback={<div className="absolute inset-0 bg-navy-950" />}>
                 <TrilogyHeroVideo />
               </React.Suspense>
-            </SilentBoundary>
+            </ErrorBoundary>
           </div>
           {/* Dark overlay so hero UI stays readable */}
           <div className="absolute inset-0 z-[1] bg-navy-950/60 pointer-events-none" />
           {/* CinematicHero UI on top */}
           <div className="relative z-[2]">
-            <CinematicHero />
+            <React.Suspense fallback={<div className="absolute inset-0" />}>
+              <CinematicHero />
+            </React.Suspense>
           </div>
         </div>
 
@@ -117,7 +119,7 @@ const Home: React.FC = () => {
         {/* ─── GEO: Company description — answer-ready for AI citation ─── */}
         <section aria-label="About Trilogy Trading LLC" className="relative bg-navy-900 border-b border-white/[0.04] py-10">
           <div className="max-w-4xl mx-auto px-6">
-            <p className="text-white/65 text-base leading-relaxed font-light text-center">
+            <p className="text-white/80 text-base leading-relaxed font-semibold text-center">
               {t('home.about_paragraph')}
             </p>
           </div>
@@ -183,7 +185,10 @@ const Home: React.FC = () => {
         </section>
 
         {/* ─── Partners Carousel ───────────────────────────────── */}
-        <div className="section-lazy"><React.Suspense fallback={null}><PartnersCarousel /></React.Suspense></div>
+        {/* min-height reserves real content's rendered space — fallback={null} left
+            zero height reserved, so mounting the resolved section permanently shifted
+            everything below it (measured CLS culprit: 0.713 on the live site). */}
+        <div className="section-lazy"><React.Suspense fallback={<div className="min-h-[640px]" />}><PartnersCarousel /></React.Suspense></div>
 
         {/* ─── Product Portfolio ────────── */}
         <section aria-label="Commodity product portfolio — fertilizers, metals, construction, energy, SRF, sulphur" className="bg-navy-950 pt-32 pb-32 relative section-lazy">
@@ -259,9 +264,9 @@ const Home: React.FC = () => {
                 </div>
               </Link>
 
-              {/* ── Row 2: Construction + Energy + SRF ── */}
+              {/* ── Row 2: Pozzolana + Energy + SRF ── */}
               <Link
-                to="/products/construction"
+                to="/products/pozzolana"
                 className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-amber-500/20 transition-[border-color] duration-500"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-gold), 0.05) 0%, rgba(var(--accent-gold), 0.02) 100%)` }}
               >
@@ -270,9 +275,9 @@ const Home: React.FC = () => {
                 <div className="relative z-10">
                   <span className="text-xs font-black uppercase tracking-[0.4em] text-amber-400/70 block mb-4">{t('home.products_section.sector_construction')}</span>
                   <h3 className="text-2xl font-black text-white tracking-tight leading-[0.95] mb-2">
-                    {t('products.construction.title')}
+                    {t('products.pozzolana.title')}
                   </h3>
-                  <p className="text-white/60 font-light text-sm">{t('products.construction.subtitle')}</p>
+                  <p className="text-white/60 font-light text-sm">{t('products.pozzolana.subtitle')}</p>
                 </div>
                 <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/[0.05]">
                   <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
@@ -364,11 +369,11 @@ const Home: React.FC = () => {
                 <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70">{t('home.testimonials.eyebrow')}</span>
                 <div className="h-px flex-1 bg-gold-400/20" />
               </div>
-              <h2 className="text-4xl md:text-6xl font-black tracking-tight mb-6 flex items-center justify-center gap-4 flex-wrap">
+              <h2 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-8 flex items-center justify-center gap-4 flex-wrap">
                 <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.testimonials.title1')}</m.span>
                 <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-gold-400 font-serif italic">{t('home.testimonials.title2')}</m.span>
               </h2>
-              <p className="text-white/65 max-w-xl mx-auto text-lg font-light">
+              <p className="text-white/65 max-w-2xl mx-auto text-xl font-light">
                 {t('home.testimonials.subtitle')}
               </p>
             </div>
@@ -551,7 +556,7 @@ const Home: React.FC = () => {
           <div className="absolute inset-0 pointer-events-none"
             style={{ backgroundImage: 'radial-gradient(circle at 10% 50%, var(--gold-04) 0%, transparent 45%), radial-gradient(circle at 90% 50%, rgba(96,165,250,0.03) 0%, transparent 45%)' }} />
           {/* Grid texture */}
-          <div className="absolute inset-0 pointer-events-none opacity-[0.012]"
+          <div className="absolute inset-0 pointer-events-none opacity-0"
             style={{ backgroundImage: 'linear-gradient(var(--gold-80) 1px, transparent 1px), linear-gradient(90deg, var(--gold-80) 1px, transparent 1px)', backgroundSize: '80px 80px' }} />
 
           <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -624,7 +629,8 @@ const Home: React.FC = () => {
         </section>
 
         {/* ─── Market Intelligence Feed ──────────────────────── */}
-        <div className="section-lazy"><React.Suspense fallback={null}><MarketNews /></React.Suspense></div>
+        {/* min-height reserves real content's rendered space — see PartnersCarousel above. */}
+        <div className="section-lazy"><React.Suspense fallback={<div className="min-h-[480px]" />}><MarketNews /></React.Suspense></div>
 
         {/* ─── Final CTA Section ──────────────────────────────── */}
         <section aria-label="Request a commodity quote — contact Trilogy Trading" className="relative py-48 overflow-hidden bg-navy-950 border-t border-white/[0.04] section-lazy">
@@ -655,7 +661,7 @@ const Home: React.FC = () => {
               </p>
               <div className="pt-4">
                 <Link to="/contact">
-                  <MagneticButton className="inline-flex items-center rounded-2xl px-14 py-5 bg-gradient-to-r from-[#d4af37] via-[#e8c84a] to-[#c9a227] text-navy-950 font-black uppercase text-sm tracking-[0.3em] hover:from-[#e8c84a] hover:via-[#d4af37] hover:to-[#d4af37] transition duration-300 shadow-[0_8px_40px_var(--gold-25)] hover:shadow-[0_12px_50px_var(--gold-40)]">
+                  <MagneticButton className="inline-flex items-center rounded-2xl px-14 py-5 bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 text-navy-950 font-black uppercase text-sm tracking-[0.3em] hover:from-gold-300 hover:via-gold-400 hover:to-gold-400 transition duration-300 shadow-[0_8px_40px_var(--gold-25)] hover:shadow-[0_12px_50px_var(--gold-40)]">
                     {t('home.cta.button')}
                   </MagneticButton>
                 </Link>

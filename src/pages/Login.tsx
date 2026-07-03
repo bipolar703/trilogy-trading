@@ -37,11 +37,13 @@ export default function Login() {
           <h1 className="text-2xl font-bold text-white mb-8 text-center tracking-tight">Admin Login</h1>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-black uppercase tracking-widest text-white/55 mb-1.5">
+              <label htmlFor="login-email" className="block text-xs font-black uppercase tracking-widest text-white/55 mb-1.5">
                 Email
               </label>
               <input
+                id="login-email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={e => setEmail(e.target.value)}
@@ -49,11 +51,13 @@ export default function Login() {
               />
             </div>
             <div>
-              <label className="block text-xs font-black uppercase tracking-widest text-white/55 mb-1.5">
+              <label htmlFor="login-password" className="block text-xs font-black uppercase tracking-widest text-white/55 mb-1.5">
                 Password
               </label>
               <input
+                id="login-password"
                 type="password"
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={e => setPassword(e.target.value)}

@@ -1,6 +1,5 @@
 import { useRef, type ReactNode } from 'react'
 import { m, useReducedMotion, useInView } from 'framer-motion'
-import TextReveal from './TextReveal'
 
 interface AnimatedHeaderProps {
   title: ReactNode
@@ -86,7 +85,7 @@ export default function AnimatedHeader({
           transition={{ duration: 1.2, delay: badge ? 0.2 : 0, ease: [0.16, 1, 0.3, 1] }}
           className="font-display text-4xl md:text-5xl lg:text-7xl font-bold leading-[0.9] tracking-tighter text-white"
         >
-          {typeof title === 'string' ? <TextReveal>{title}</TextReveal> : title}
+          {title}
         </m.h1>
 
         {subtitle && (

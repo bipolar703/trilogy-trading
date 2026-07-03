@@ -1,0 +1,11 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Storage is not currently used in production.
+    // All access denied by default (defense in depth).
+    // Remove this block and add specific rules when Storage is activated.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

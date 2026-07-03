@@ -177,7 +177,7 @@ export default function About() {
           {/* Scrolling wordmark */}
           <m.div
             style={{ x: wordmarkX }}
-            className="absolute bottom-12 left-0 pointer-events-none select-none opacity-[0.012]"
+            className="absolute bottom-12 left-0 pointer-events-none select-none opacity-0"
           >
             <span className="text-[22vw] font-black leading-none tracking-tighter whitespace-nowrap text-white uppercase">
               TRILOGY TRADING LLC
@@ -676,7 +676,7 @@ export default function About() {
             TIMELINE
         ══════════════════════════════════════════════════ */}
         <section aria-label="Company history — milestones from 2009 to 2026" className="section-lazy py-28 px-6 relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none opacity-[0.015]"
+          <div className="absolute inset-0 pointer-events-none opacity-0"
             style={{
               backgroundImage: 'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
               backgroundSize: '80px 80px',

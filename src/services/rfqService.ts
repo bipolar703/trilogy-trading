@@ -15,12 +15,15 @@ export interface RFQRecord extends LeadRecord {
 export async function subscribeToLeads(
   callback: (leads: RFQRecord[]) => void
 ): Promise<() => void> {
-  const [{ collection, onSnapshot, orderBy, query }, { db }] = await Promise.all([
+  const [{ collection, onSnapshot, orderBy, query, limit }, { db }] = await Promise.all([
     import('firebase/firestore'),
     import('@/lib/firebase'),
   ])
 
-  const q = query(collection(db, 'leads'), orderBy('saved_at', 'desc'))
+  // Bounded read: the leads collection grows monotonically, so cap the realtime
+  // window at the 100 most-recent leads. Prevents the admin page from downloading
+  // (and re-rendering) the entire collection on every snapshot as volume scales.
+  const q = query(collection(db, 'leads'), orderBy('saved_at', 'desc'), limit(100))
 
   const unsub = onSnapshot(q, (snap) => {
     const leads: RFQRecord[] = snap.docs.map((doc) => ({

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { m, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import {
   ArrowLeft,
@@ -11,10 +11,10 @@ import {
   Globe,
   MousePointer2,
 } from 'lucide-react';
-import TextReveal from '@/components/TextReveal';
 import { type ProductMeta } from '@/data/productData';
 import { PRODUCT_CATEGORIES } from '@/data/siteData';
 import { responsiveImg, IMG_SIZES } from '@/utils/responsiveImage';
+import { scrollY } from '@/lib/scrollMotionValues';
 
 type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
@@ -23,11 +23,16 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
   const hintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+
   const close = useCallback(() => setLightbox(null), []);
   const prev = useCallback(() => setLightbox(i => i != null ? (i - 1 + images.length) % images.length : 0), [images.length]);
   const next = useCallback(() => setLightbox(i => i != null ? (i + 1) % images.length : 0), [images.length]);
 
   const openLightbox = useCallback((index: number) => {
+    triggerRef.current = document.activeElement as HTMLElement;
     setLightbox(index);
     setShowHint(true);
     if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
@@ -36,6 +41,20 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
 
   useEffect(() => () => { if (hintTimerRef.current) clearTimeout(hintTimerRef.current); }, []);
 
+  // Focus first button on open; restore focus on close
+  useEffect(() => {
+    if (lightbox != null && !wasOpenRef.current) {
+      wasOpenRef.current = true;
+      requestAnimationFrame(() => {
+        lightboxRef.current?.querySelector<HTMLElement>('button')?.focus();
+      });
+    } else if (lightbox == null && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      requestAnimationFrame(() => { triggerRef.current?.focus(); });
+    }
+  }, [lightbox]);
+
+  // Keyboard navigation
   useEffect(() => {
     if (lightbox == null) return;
     const h = (e: KeyboardEvent) => {
@@ -47,6 +66,30 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
     return () => window.removeEventListener('keydown', h);
   }, [lightbox, close, prev, next]);
 
+  // Tab focus trap
+  useEffect(() => {
+    if (lightbox == null) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return;
+      const modal = lightboxRef.current;
+      if (!modal) return;
+      const focusable = Array.from(
+        modal.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [lightbox]);
+
+  // Prevent body scroll while open
   useEffect(() => {
     document.body.style.overflow = lightbox != null ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -61,7 +104,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
         transition={{ duration: 0.7 }}
         className="text-center mb-10"
       >
-        <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">Real Product Photos</span>
+        <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">Real Product Photos</span>
         <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight flex items-center justify-center gap-3">
           <Images size={28} className="text-gold-400/60" />
           {title}
@@ -77,12 +120,16 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
         className="grid grid-cols-3 grid-rows-2 gap-2 h-[280px] sm:h-[380px] md:h-[480px]"
       >
         {/* Hero — spans 1 col × 2 rows (left third, full height) */}
-        <button className="col-span-1 row-span-2 relative overflow-hidden rounded-2xl group" onClick={() => openLightbox(0)} aria-label={`View ${title} — image 1 of ${images.length}`}>
+        <button
+          className="col-span-1 row-span-2 relative overflow-hidden rounded-2xl group"
+          onClick={() => openLightbox(0)}
+          aria-label={`View ${title} — image 1 of ${images.length}`}
+        >
           <img src={images[0]} {...responsiveImg(images[0], IMG_SIZES.gridTile)} alt={`${title} — image 1`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/50 backdrop-blur-md border border-white/10 rounded-lg px-2.5 py-1.5">
+          <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5">
             <Images size={11} className="text-gold-400" />
-            <span className="text-[0.6875rem] font-mono font-bold text-white/70">{images.length} photos</span>
+            <span className="text-xs font-mono font-bold text-white/70">{images.length} photos</span>
           </div>
         </button>
 
@@ -104,18 +151,27 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
         ))}
       </m.div>
 
-      {/* Lightbox */}
+      {/* Lightbox — accessible dialog */}
       <AnimatePresence>
         {lightbox != null && (
           <m.div
-            className="fixed inset-0 z-[9999] flex flex-col bg-black/95 backdrop-blur-xl"
+            ref={lightboxRef}
+            key="gallery-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pozzolana-gallery-title"
+            tabIndex={-1}
+            className="fixed inset-0 z-[9999] flex flex-col bg-black/95 outline-none"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
             <div className="flex items-center justify-between px-6 py-4 shrink-0">
-              <span className="text-xs font-mono text-white/55">{lightbox + 1} / {images.length}</span>
+              <div>
+                <h3 id="pozzolana-gallery-title" className="text-sm font-black uppercase tracking-widest text-white">{title}</h3>
+                <span className="text-xs font-mono text-white/55">{lightbox + 1} / {images.length}</span>
+              </div>
               <div className="flex items-center gap-4">
                 <AnimatePresence>
                   {showHint && (
@@ -123,13 +179,17 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      className="text-[0.6875rem] font-mono text-white/50 tracking-widest pointer-events-none"
+                      className="text-xs font-mono text-white/50 tracking-widest pointer-events-none"
                     >
                       ← → navigate · Esc close
                     </m.span>
                   )}
                 </AnimatePresence>
-                <button onClick={close} aria-label="Close image gallery" className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition">
+                <button
+                  onClick={close}
+                  aria-label="Close image gallery"
+                  className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition"
+                >
                   <X size={16} />
                 </button>
               </div>
@@ -149,16 +209,30 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
                   transition={{ duration: 0.2 }}
                 />
               </AnimatePresence>
-              <button onClick={prev} aria-label="Previous photo" className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition">
+              <button
+                onClick={prev}
+                aria-label="Previous photo"
+                className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition"
+              >
                 <ChevronLeft size={20} />
               </button>
-              <button onClick={next} aria-label="Next photo" className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition">
+              <button
+                onClick={next}
+                aria-label="Next photo"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white transition"
+              >
                 <ChevronRight size={20} />
               </button>
             </div>
             <div className="flex gap-2 justify-center px-6 py-4 shrink-0 overflow-x-auto">
               {images.map((src, i) => (
-                <button key={i} onClick={() => setLightbox(i)} className={`shrink-0 w-14 h-10 rounded-lg overflow-hidden border-2 transition ${i === lightbox ? 'border-gold-400 opacity-100' : 'border-transparent opacity-40 hover:opacity-70'}`}>
+                <button
+                  key={i}
+                  onClick={() => setLightbox(i)}
+                  aria-label={`View ${title} — photo ${i + 1} of ${images.length}`}
+                  aria-pressed={i === lightbox}
+                  className={`shrink-0 w-14 h-10 rounded-lg overflow-hidden border-2 transition ${i === lightbox ? 'border-gold-400 opacity-100' : 'border-transparent opacity-40 hover:opacity-70'}`}
+                >
                   <img src={src} {...responsiveImg(src, IMG_SIZES.thumb)} alt={`${title} — thumbnail ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </button>
               ))}
@@ -183,22 +257,17 @@ export interface ProductHeroProps {
 export default function ProductHero({ productId, meta, title, subtitle, description }: ProductHeroProps) {
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === 'ar';
-  const containerRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
-
-  const heroY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0, 400]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.3], shouldReduceMotion ? [1, 1] : [1, 1.1]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
+  // Use module-level scrollY MotionValue (single-RAF architecture — no useScroll)
+  const heroY = useTransform(scrollY, [0, 900], shouldReduceMotion ? [0, 0] : [0, 400]);
+  const heroScale = useTransform(scrollY, [0, 270], shouldReduceMotion ? [1, 1] : [1, 1.1]);
+  const heroOpacity = useTransform(scrollY, [0, 360], [1, 0]);
 
   return (
     <>
       {/* ─── Luxury Hero Section ────────────────────────────── */}
-      <section ref={containerRef} className="relative h-screen flex items-center justify-center overflow-visible">
+      <section className="relative h-screen flex items-center justify-center overflow-visible">
         {/* Parallax Background */}
         <div className="absolute inset-0 z-0 overflow-hidden">
         <m.div
@@ -207,15 +276,16 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
         >
           {meta.image ? (
             <div className="relative w-full h-full">
+              {/* lowercase attr: react-dom 18.3 doesn't map camelCase fetchPriority (React 19+) */}
               <img
                 src={meta.image}
                 {...responsiveImg(meta.image, IMG_SIZES.full)}
                 alt={title}
-                fetchPriority="high"
+                {...{ fetchpriority: 'high' }}
                 decoding="async"
                 className="w-full h-full object-cover saturate-[0.7] brightness-[0.35] contrast-[1.1]"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#05070a] via-transparent to-[#05070a]" />
+              <div className="absolute inset-0 bg-gradient-to-b from-navy-950 via-transparent to-navy-950" />
             </div>
           ) : (
               <div className="w-full h-full bg-navy-850" />
@@ -235,7 +305,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
              transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className={`flex items-center gap-6 mb-16 ${isAr ? 'flex-row-reverse' : ''}`}>
-              <Link to="/products" className={`group flex items-center gap-4 px-6 py-3 rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-xl hover:border-gold-500/30 transition shadow-2xl ${isAr ? 'flex-row-reverse' : ''}`}>
+              <Link to="/products" className={`group flex items-center gap-4 px-6 py-3 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-gold-500/30 transition shadow-2xl ${isAr ? 'flex-row-reverse' : ''}`}>
                 <ArrowLeft size={16} className={`text-white/50 group-hover:text-gold-500 transition ${isAr ? 'rotate-180 group-hover:translate-x-1' : 'group-hover:-translate-x-1'}`} />
                 <span className="text-xs font-black uppercase tracking-[0.3em] text-white/55 group-hover:text-white transition-colors">{t('product_detail.labels.back_to_portfolio', { defaultValue: 'PORTFOLIO' })}</span>
               </Link>
@@ -245,7 +315,14 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
             <div className="grid lg:grid-cols-12 gap-16 items-end relative">
               <div className="lg:col-span-8">
                 <h1 className={`text-[clamp(48px,12vw,160px)] font-black leading-none tracking-tighter text-white mb-10 uppercase font-display select-none overflow-visible py-2 ${isAr ? 'text-right' : 'text-left'}`}>
-                  <TextReveal>{title}</TextReveal>
+                  <m.span
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    {title}
+                  </m.span>
                 </h1>
               </div>
               <div className="lg:col-span-4 pb-12">
@@ -253,7 +330,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                    initial={{ opacity: 0, x: 30 }}
                    animate={{ opacity: 1, x: 0 }}
                    transition={{ duration: 1.2, delay: 0.6 }}
-                   className="bg-navy-900/80 border border-white/[0.08] backdrop-blur-sm overflow-hidden"
+                   className="bg-navy-900/80 border border-white/[0.08] overflow-hidden"
                  >
                     {/* Card header */}
                     <div className={`flex items-center justify-between px-8 py-4 border-b border-white/[0.06] ${isAr ? 'flex-row-reverse' : ''}`}>
@@ -282,7 +359,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                           key={item.label}
                           className={`px-8 py-5 ${i % 2 === 0 ? (isAr ? 'border-l border-white/[0.04]' : 'border-r border-white/[0.04]') : ''} ${i >= 2 ? 'border-t border-white/[0.04]' : ''} ${isAr ? 'text-right' : ''}`}
                         >
-                          <span className="text-[0.5875rem] font-black uppercase tracking-[0.35em] text-white/25 block mb-2">{item.label}</span>
+                          <span className="text-[0.5875rem] font-black uppercase tracking-[0.35em] text-white/55 block mb-2">{item.label}</span>
                           <p className="text-[0.8125rem] font-bold text-white/70 uppercase tracking-wide leading-tight">{item.value}</p>
                         </div>
                       ))}
@@ -299,7 +376,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
           transition={{ duration: 2, repeat: Infinity }}
           className={`absolute bottom-12 hidden lg:flex flex-col items-center gap-4 opacity-30 group ${isAr ? 'left-12' : 'right-12'}`}
         >
-           <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white vertical-text">{t('product_detail.scroll_down', { defaultValue: 'Scroll to Explore' })}</span>
+           <span className="text-xs font-black uppercase tracking-[0.4em] text-white vertical-text">{t('product_detail.scroll_down', { defaultValue: 'Scroll to Explore' })}</span>
            <MousePointer2 size={16} className="text-white" />
         </m.div>
       </section>
@@ -314,7 +391,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
             {/* Section identifier */}
             <div className={`flex items-baseline justify-between px-6 py-4 border-b border-white/[0.04] ${isAr ? 'flex-row-reverse' : ''}`}>
               <span className="text-[0.6125rem] font-black uppercase tracking-[0.5em] text-gold-400/70">Product Overview</span>
-              <span className="text-[0.5875rem] font-mono text-white/15 uppercase tracking-widest hidden md:block">{productId?.toUpperCase()} / SPEC-SHEET</span>
+              <span aria-hidden="true" className="text-[0.5875rem] font-mono text-white/55 uppercase tracking-widest hidden md:block">{productId?.toUpperCase()} / SPEC-SHEET</span>
             </div>
 
             {/* Two-column: description + spec rows */}
@@ -338,7 +415,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                     key={label}
                     className={`flex items-baseline justify-between gap-8 px-6 py-4 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.012] transition-colors group cursor-default ${isAr ? 'flex-row-reverse' : ''}`}
                   >
-                    <dt className="text-[0.5875rem] font-black uppercase tracking-[0.4em] text-white/30 group-hover:text-white/45 transition-colors shrink-0">
+                    <dt className="text-[0.5875rem] font-black uppercase tracking-[0.4em] text-white/55 group-hover:text-white/65 transition-colors shrink-0">
                       {abbrTitle ? <abbr title={abbrTitle} className="no-underline">{label}</abbr> : label}
                     </dt>
                     <dd className={`text-[0.8125rem] font-semibold text-white/60 uppercase tracking-wide leading-tight group-hover:text-white/80 transition-colors ${isAr ? 'text-left' : 'text-right'}`}>
@@ -358,8 +435,8 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
       )}
 
       {/* ─── Pozzolana Photo Gallery ────── */}
-      {productId === 'construction' && meta?.images && meta.images.length > 0 && (
-        <PozzolanaGallery images={meta.images} />
+      {productId === 'pozzolana' && meta?.images && meta.images.length > 0 && (
+        <PozzolanaGallery images={meta.images} title="Pozzolana Gallery" />
       )}
 
       {/* ─── SRF Photo Gallery ────── */}
@@ -375,6 +452,11 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
       {/* ─── Sulphur Photo Gallery ────── */}
       {productId === 'sulphur' && meta?.images && meta.images.length > 0 && (
         <PozzolanaGallery images={meta.images} title="Sulphur Gallery" />
+      )}
+
+      {/* ─── Silica Photo Gallery ────── */}
+      {productId === 'silica' && meta?.images && meta.images.length > 0 && (
+        <PozzolanaGallery images={meta.images} title="Silica Sand Gallery" />
       )}
     </>
   );

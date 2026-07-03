@@ -13,8 +13,10 @@ export default function ScrollToTop() {
       // the jump fires even if Lenis is currently mid-scroll.
       lenis.scrollTo(0, { immediate: true, force: true })
     } else {
-      // Fallback for SSR or before the Lenis instance has initialised.
-      window.scrollTo(0, 0)
+      // Fallback for SSR or before Lenis initialises.
+      // `behavior: 'instant'` bypasses scroll-behavior:smooth so there's no
+      // visible animated slide-to-top when the fallback path is taken.
+      window.scrollTo({ top: 0, behavior: 'instant' })
     }
   }, [pathname, lenis])
 

@@ -263,42 +263,39 @@ export const CONSTRUCTION_DATASHEETS: Datasheet[] = [
   {
     id: 'pozzolana-tuff',
     title: 'Pozzolana Volcanic Tuff',
-    grade: 'Agricultural & Construction Grade',
+    grade: 'SGS XRF — BS EN 15309:2007',
     hsCode: '2529.30',
-    source: 'NARC Jordan Certified Laboratory Analysis\nTrilogy Supplies Trading LLC',
+    source: 'SGS — Ministry of Energy & Mineral Resources, Jordan\nReport No. 00247/09/2025-CH-001-093 · 18/09/2025',
     type: 'Natural Mineral · معدن طبيعي · 天然矿物',
     description: {
-      en: 'Natural Pozzolana is a volcanic tuff mineral sourced from the Mafraq Governorate of Jordan. It is a naturally occurring siliceous and aluminous material with pozzolanic properties — meaning it reacts with calcium hydroxide in the presence of water to form cementitious compounds. Rich in calcium, sodium, iron, and magnesium, it serves as a sustainable additive for cement production, soil conditioning, and construction blending.',
-      ar: 'البوزولانا الطبيعية هي معدن توف بركاني يُستخرج من محافظة المفرق بالأردن. وهي مادة طبيعية غنية بالسيليكا والألومينا تتمتع بخصائص بوزولانية، مما يعني أنها تتفاعل مع هيدروكسيد الكالسيوم بوجود الماء لتكوين مركبات إسمنتية. غنية بالكالسيوم والصوديوم والحديد والمغنيسيوم، وتُستخدم كإضافة مستدامة في إنتاج الإسمنت وتحسين التربة والمزج الإنشائي.',
-      zh: '天然火山灰（普佐兰）是一种来自约旦马弗拉克省的火山凝灰岩矿物。这是一种天然含硅铝质材料，具有火山灰活性——即在有水存在的情况下与氢氧化钙反应，形成胶凝化合物。富含钙、钠、铁和镁，是水泥生产、土壤改良和建筑混合的可持续添加剂。'
+      en: 'Natural Pozzolana is a volcanic tuff mineral sourced from Azraq, Jordan. SGS-certified via X-Ray Spectrometric analysis (BS EN 15309:2007, Report 00247/09/2025-CH-001-093). A naturally occurring siliceous-aluminous material with pozzolanic properties — reacts with calcium hydroxide in the presence of water to form cementitious compounds. Used as a supplementary cementitious material (SCM) for cement manufacturing, concrete blending, and infrastructure projects across MENA.',
+      ar: 'البوزولانا الطبيعية معدن توف بركاني مُستخرج من الأزرق، الأردن. معتمدة من SGS بموجب التحليل الطيفي بالأشعة السينية (BS EN 15309:2007، تقرير 00247/09/2025-CH-001-093). مادة طبيعية غنية بالسيليكا والألومينا تتمتع بخصائص بوزولانية، وتُستخدم كمادة سمنتية تكميلية في تصنيع الأسمنت والخرسانة ومشاريع البنية التحتية.',
+      zh: '天然火山灰（普佐兰）来自约旦阿兹拉克。经SGS按BS EN 15309:2007（X射线荧光光谱法）认证，报告编号00247/09/2025-CH-001-093。天然含硅铝质火山凝灰岩，具有火山灰活性，用作水泥生产和混凝土掺合的辅助胶凝材料（SCM）。'
     },
     physical: [
       { label: 'Material', value: 'Volcanic Tuff (Pozzolana)' },
-      { label: 'Origin', value: 'Mafraq — Jordan' },
-      { label: 'pH', value: '7.9 (Neutral)' },
+      { label: 'Origin', value: 'Azraq — Jordan' },
       { label: 'Bulk Density', value: '0.63 gm/cm³' },
-      { label: 'Ash Content', value: '98.0 %' },
       { label: 'Moisture', value: '0.7 %' },
-      { label: 'Organic Matter', value: '1.3 %' },
-      { label: 'EC', value: '0.06 dS/m' },
       { label: 'HS Code', value: '2529.30' },
-      { label: 'Packing', value: 'Bulk / Bags' }
+      { label: 'Packing', value: 'Bulk / Bags' },
+      { label: 'Inspection', value: 'SGS BS EN 15309:2007' },
+      { label: 'Report No.', value: '00247/09/2025-CH-001-093' }
     ],
     chemical: [
-      { parameter: { en: 'pH — Acidity Level', ar: 'الرقم الهيدروجيني', zh: '酸碱度' }, value: '7.9' },
-      { parameter: { en: 'EC — Electrical Conductivity', ar: 'الموصلية الكهربائية', zh: '电导率' }, value: '0.06 dS/m' },
-      { parameter: { en: 'Ash Content', ar: 'الرماد', zh: '灰分' }, value: '98.0 %' },
-      { parameter: { en: 'Moisture', ar: 'الرطوبة', zh: '水分' }, value: '0.7 %' },
-      { parameter: { en: 'Organic Matter', ar: 'المادة العضوية', zh: '有机质' }, value: '1.3 %' },
-      { parameter: { en: 'Ca — Calcium', ar: 'كالسيوم', zh: '钙' }, value: '3,867.8 ppm' },
-      { parameter: { en: 'Mg — Magnesium', ar: 'مغنيسيوم', zh: '镁' }, value: '1,291.6 ppm' },
-      { parameter: { en: 'Na — Sodium', ar: 'صوديوم', zh: '钠' }, value: '5,300.8 ppm' },
-      { parameter: { en: 'K — Potassium', ar: 'بوتاسيوم', zh: '钾' }, value: '609.6 ppm' },
-      { parameter: { en: 'Fe — Iron', ar: 'حديد', zh: '铁' }, value: '5,300.8 ppm' },
-      { parameter: { en: 'Mn — Manganese', ar: 'منغنيز', zh: '锰' }, value: '103.7 ppm' },
-      { parameter: { en: 'Zn — Zinc', ar: 'زنك', zh: '锌' }, value: '22.3 ppm' },
-      { parameter: { en: 'Cu — Copper', ar: 'نحاس', zh: '铜' }, value: '30.1 ppm' },
-      { parameter: { en: 'Bulk Density', ar: 'الكثافة الظاهرية', zh: '容积密度' }, value: '0.63 gm/cm³' }
+      { parameter: { en: 'SiO₂ — Silicon Dioxide', ar: 'ثاني أكسيد السيليكون', zh: '二氧化硅' }, value: '43.80 Wt.%' },
+      { parameter: { en: 'Al₂O₃ — Aluminium Oxide', ar: 'أكسيد الألومينيوم', zh: '氧化铝' }, value: '16.70 Wt.%' },
+      { parameter: { en: 'Fe₂O₃ — Iron Oxide', ar: 'أكسيد الحديد', zh: '氧化铁' }, value: '12.30 Wt.%' },
+      { parameter: { en: 'CaO — Calcium Oxide', ar: 'أكسيد الكالسيوم', zh: '氧化钙' }, value: '10.40 Wt.%' },
+      { parameter: { en: 'MgO — Magnesium Oxide', ar: 'أكسيد المغنيسيوم', zh: '氧化镁' }, value: '5.07 Wt.%' },
+      { parameter: { en: 'Na₂O — Sodium Oxide', ar: 'أكسيد الصوديوم', zh: '氧化钠' }, value: '4.00 Wt.%' },
+      { parameter: { en: 'TiO₂ — Titanium Dioxide', ar: 'ثاني أكسيد التيتانيوم', zh: '二氧化钛' }, value: '2.96 Wt.%' },
+      { parameter: { en: 'K₂O — Potassium Oxide', ar: 'أكسيد البوتاسيوم', zh: '氧化钾' }, value: '1.24 Wt.%' },
+      { parameter: { en: 'P₂O₅ — Phosphorus Pentoxide', ar: 'خماسي أكسيد الفوسفور', zh: '五氧化二磷' }, value: '0.94 Wt.%' },
+      { parameter: { en: 'MnO — Manganese Oxide', ar: 'أكسيد المنغنيز', zh: '氧化锰' }, value: '0.15 Wt.%' },
+      { parameter: { en: 'SO₃ — Sulphur Trioxide', ar: 'ثالث أكسيد الكبريت', zh: '三氧化硫' }, value: '0.066 Wt.%' },
+      { parameter: { en: 'Cl — Chlorine', ar: 'كلور', zh: '氯' }, value: '0.060 Wt.%' },
+      { parameter: { en: 'L.O.I — Loss on Ignition', ar: 'فقدان الحرق', zh: '烧失量' }, value: '1.94 Wt.%' }
     ]
   }
 ];

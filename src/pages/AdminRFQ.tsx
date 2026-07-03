@@ -92,12 +92,12 @@ export default function AdminRFQ() {
       {/* Top bar */}
       <div className="border-b border-white/[0.06] bg-navy-900 px-6 py-4 flex items-center justify-between">
         <div>
-          <p className="text-[0.6875rem] font-mono uppercase tracking-[0.3em] text-gold-500 mb-0.5">Trilogy Trading</p>
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-gold-500 mb-0.5">Trilogy Trading</p>
           <h1 className="text-base font-black text-white">RFQ Pipeline</h1>
         </div>
         <div className="flex items-center gap-3">
           {loading && <RefreshCw size={14} className="text-white/30 animate-spin" />}
-          <button onClick={() => void handleSignOut()} className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white transition-colors">
+          <button onClick={() => void handleSignOut()} className="flex items-center gap-1.5 text-xs text-white/55 hover:text-white transition-colors">
             <LogOut size={13} /> Sign out
           </button>
         </div>
@@ -166,7 +166,7 @@ export default function AdminRFQ() {
                 <div className="shrink-0 hidden sm:block">
                   <StatusBadge status={lead.status} />
                 </div>
-                <p className="shrink-0 text-[0.625rem] font-mono text-white/25">
+                <p className="shrink-0 text-xs font-mono text-white/50">
                   {lead.source}
                 </p>
               </m.div>

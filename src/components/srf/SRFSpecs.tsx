@@ -28,7 +28,7 @@ export default function SRFSpecs() {
       <section aria-label="SRF technical specifications" className="border-t border-white/[0.04] py-24 bg-[#070f1e]/60">
         <div className="max-w-5xl mx-auto px-6">
           <m.div {...fadeUp(0)} className="text-center mb-14">
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Certified Data</span>
+            <span className="text-xs font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Certified Data</span>
             <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight">
               Technical Specifications
             </h2>
@@ -43,7 +43,7 @@ export default function SRFSpecs() {
             {/* Header */}
             <div className="grid grid-cols-4 bg-white/[0.03] border-b border-white/[0.06] px-6 py-4">
               {['Parameter', 'Value', 'Unit', 'Level'].map((h) => (
-                <span key={h} className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/55">{h}</span>
+                <span key={h} className="text-xs font-black uppercase tracking-[0.3em] text-white/55">{h}</span>
               ))}
             </div>
 
@@ -70,7 +70,7 @@ export default function SRFSpecs() {
                     </div>
                     <div>
                       <span className="text-sm font-bold text-white/70 group-hover/row:text-white/90 transition-colors block leading-tight">{ar}</span>
-                      <span className="text-[0.6875rem] font-mono text-white/50 uppercase">{en}</span>
+                      <span className="text-xs font-mono text-white/50 uppercase">{en}</span>
                     </div>
                   </div>
 
@@ -98,7 +98,7 @@ export default function SRFSpecs() {
                       />
                     </div>
                     {coalCompare && (
-                      <span className="text-[0.6875rem] font-mono text-white/50 whitespace-nowrap">{coalCompare}</span>
+                      <span className="text-xs font-mono text-white/50 whitespace-nowrap">{coalCompare}</span>
                     )}
                   </div>
                 </m.div>
@@ -113,7 +113,7 @@ export default function SRFSpecs() {
       ════════════════════════════════════════════════ */}
       <section aria-label="SRF versus coal comparison" className="py-20 max-w-5xl mx-auto px-6">
         <m.div {...fadeUp(0)} className="text-center mb-10">
-          <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Comparative Analysis</span>
+          <span className="text-xs font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Comparative Analysis</span>
           <h2 className="text-3xl md:text-4xl font-black text-white/80 tracking-tight">
             SRF/RDF vs Coal
           </h2>
@@ -126,7 +126,7 @@ export default function SRFSpecs() {
           {/* Comparison header */}
           <div className="grid grid-cols-3 border-b border-white/[0.06]">
             <div className="px-6 py-4 bg-white/[0.02]">
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/55">Parameter</span>
+              <span className="text-xs font-black uppercase tracking-[0.3em] text-white/55">Parameter</span>
             </div>
             <div className="px-6 py-4 bg-emerald-500/[0.07] border-x border-emerald-500/10">
               <div className="flex items-center gap-2">

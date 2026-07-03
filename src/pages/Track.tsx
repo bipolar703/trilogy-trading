@@ -156,7 +156,7 @@ export default function Track() {
                 <Package size={48} className="mx-auto text-red-500/40 mb-6" />
                 <h3 className="text-xl font-bold text-white mb-2">{t('track.error_title')}</h3>
                 <p className="text-white/55 mb-8">{t('track.error_desc')}</p>
-                <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gold-500 text-black font-black text-[0.6875rem] uppercase tracking-widest hover:bg-gold-400 transition-colors">
+                <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gold-500 text-black font-black text-xs uppercase tracking-widest hover:bg-gold-400 transition-colors">
                   {t('track.contact_cta')} <ArrowRight size={14} />
                 </Link>
               </m.div>
@@ -166,11 +166,11 @@ export default function Track() {
             {notFound && !result && !loading && (
               <m.div key="notfound" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="text-center py-20">
-                <Package size={48} className="mx-auto text-white/25 mb-6" />
+                <Package size={48} aria-hidden="true" className="mx-auto text-white/25 mb-6" />
                 <h3 className="text-xl font-bold text-white mb-2">{t('track.not_found_title')}</h3>
                 <p className="text-white/55 mb-2">{t('track.not_found_desc', { ref: query.toUpperCase() })}</p>
                 <p className="text-white/50 text-sm mb-8">{t('track.not_found_hint')}</p>
-                <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gold-500 text-black font-black text-[0.6875rem] uppercase tracking-widest hover:bg-gold-400 transition-colors">
+                <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gold-500 text-black font-black text-xs uppercase tracking-widest hover:bg-gold-400 transition-colors">
                   {t('track.contact_cta')} <ArrowRight size={14} />
                 </Link>
               </m.div>
@@ -229,14 +229,14 @@ export default function Track() {
                           </m.div>
                         </m.div>
                         {/* GPS coordinates — dynamic or subdued unavailable label */}
-                        <div className="absolute -top-6 left-0 text-[0.6875rem] font-mono text-white/55 uppercase tracking-widest">
+                        <div className="absolute -top-6 left-0 text-xs font-mono text-white/55 uppercase tracking-widest">
                           {result.lat != null ? `Lat: ${result.lat.toFixed(4)}° N` : ''}
                         </div>
-                        <div className="absolute -top-6 right-0 text-[0.6875rem] font-mono text-white/55 uppercase tracking-widest">
+                        <div className="absolute -top-6 right-0 text-xs font-mono text-white/55 uppercase tracking-widest">
                           {result.lng != null ? `Long: ${result.lng.toFixed(4)}° E` : ''}
                         </div>
                         {(result.lat == null || result.lng == null) && (
-                          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.6875rem] font-mono text-white/55 tracking-widest">
+                          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-mono text-white/55 tracking-widest">
                             {t('track.no_gps')}
                           </div>
                         )}
@@ -257,7 +257,7 @@ export default function Track() {
                 <div className="p-8 rounded-3xl bg-navy-850/80 border border-white/[0.06]">
                   <div className="flex flex-wrap items-start justify-between gap-6 mb-8">
                     <div>
-                      <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-500/60 mb-2">{t('track.reference')}</p>
+                      <p className="text-xs font-black uppercase tracking-[0.3em] text-gold-500/60 mb-2">{t('track.reference')}</p>
                       <h2 className="text-3xl font-black text-white tracking-tight">{result.ref}</h2>
                     </div>
                     <span className="px-4 py-2 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-black uppercase tracking-widest">
@@ -274,7 +274,7 @@ export default function Track() {
                       <div key={label}>
                         <div className="flex items-center gap-1.5 text-white/50 mb-1">
                           <Icon size={10} />
-                          <span className="text-[0.6875rem] font-black uppercase tracking-widest">{label}</span>
+                          <span className="text-xs font-black uppercase tracking-widest">{label}</span>
                         </div>
                         <p className="text-white/80 text-sm font-bold">{value}</p>
                       </div>
@@ -287,7 +287,7 @@ export default function Track() {
                       { label: t('track.fields.bl'),       value: result.bl },
                     ].map(item => (
                       <div key={item.label} className="px-4 py-2 rounded-xl bg-white/[0.03] border border-white/[0.05]">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-widest text-white/50">{item.label}: </span>
+                        <span className="text-xs font-black uppercase tracking-widest text-white/50">{item.label}: </span>
                         <span className="text-sm font-bold text-white/70">{item.value}</span>
                       </div>
                     ))}
@@ -308,7 +308,7 @@ export default function Track() {
                           <div className="pt-1 pb-6">
                             <div className="flex items-center gap-3 mb-1 flex-wrap">
                               <span className={`font-bold text-base ${stage.done ? 'text-white' : 'text-white/55'}`}>{stage.label}</span>
-                              <span className="text-[0.6875rem] font-black uppercase tracking-widest text-white/50">{stage.date}</span>
+                              <span className="text-xs font-black uppercase tracking-widest text-white/50">{stage.date}</span>
                             </div>
                             <p className={`text-sm font-light leading-relaxed ${stage.done ? 'text-white/50' : 'text-white/50'}`}>{stage.detail}</p>
                           </div>
@@ -320,12 +320,12 @@ export default function Track() {
 
                 {/* CTAs */}
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <Link to="/contact" className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl bg-gold-500 text-black font-black text-[0.6875rem] uppercase tracking-widest hover:bg-gold-400 transition-colors">
+                  <Link to="/contact" className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl bg-gold-500 text-black font-black text-xs uppercase tracking-widest hover:bg-gold-400 transition-colors">
                     {t('track.contact_cta')} <ArrowRight size={14} />
                   </Link>
                   <button
                     onClick={() => setDocModalOpen(true)}
-                    className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl border border-gold-500/30 text-gold-400 font-black text-[0.6875rem] uppercase tracking-widest hover:bg-gold-500/10 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl border border-gold-500/30 text-gold-400 font-black text-xs uppercase tracking-widest hover:bg-gold-500/10 transition-colors"
                   >
                     <FileText size={14} /> {t('track.request_docs')}
                   </button>
@@ -384,7 +384,7 @@ export default function Track() {
                 </button>
 
                 <div className="mb-6">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-500/60 block mb-1">{t('track.reference')}: {result.ref}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-500/60 block mb-1">{t('track.reference')}: {result.ref}</span>
                   <h3 id="track-modal-title" className="text-xl font-black text-white">{t('track.doc_modal_title')}</h3>
                   <p className="text-white/55 text-sm mt-1 font-light">{t('track.doc_modal_desc')}</p>
                 </div>
@@ -401,7 +401,7 @@ export default function Track() {
                     </div>
                     <div>
                       <p className="text-emerald-400 font-bold text-sm">WhatsApp</p>
-                      <p className="text-white/55 text-[0.6875rem]">{t('track.doc_whatsapp_sub', { ref: result.ref })}</p>
+                      <p className="text-white/55 text-xs">{t('track.doc_whatsapp_sub', { ref: result.ref })}</p>
                     </div>
                     <ArrowRight size={14} className="ml-auto text-emerald-400/40 group-hover:text-emerald-400 transition-colors" />
                   </a>
@@ -415,7 +415,7 @@ export default function Track() {
                     </div>
                     <div>
                       <p className="text-gold-400 font-bold text-sm">Email</p>
-                      <p className="text-white/55 text-[0.6875rem]">{t('track.doc_email_sub')}</p>
+                      <p className="text-white/55 text-xs">{t('track.doc_email_sub')}</p>
                     </div>
                     <ArrowRight size={14} className="ml-auto text-gold-400/40 group-hover:text-gold-400 transition-colors" />
                   </a>

@@ -27,12 +27,10 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Bodoni Moda"', 'Georgia', 'serif'],
-        serif:   ['"Bodoni Moda"', 'Georgia', 'serif'],
-        body: ['"Source Sans 3"', 'sans-serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
-        'cta-display': ['"Big Shoulders Display"', 'sans-serif'],
-        'cta-serif':   ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        display: ['"Barlow Condensed"', '"Barlow Condensed Fallback"', 'sans-serif'],
+        serif:   ['"Bodoni Moda"', '"Bodoni Moda Fallback"', 'Georgia', 'serif'],
+        body:    ['"Figtree"', 'sans-serif'],
+        mono:    ['"JetBrains Mono"', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
       },
       backgroundImage: {
         'gold-gradient': 'linear-gradient(135deg, #d4af37, #b8860b, #92400e)',

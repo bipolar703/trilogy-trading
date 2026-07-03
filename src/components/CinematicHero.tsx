@@ -6,8 +6,24 @@ import MagneticButton from '@/components/MagneticButton'
 import { useTranslation } from 'react-i18next'
 import { useTouchDevice } from '@/hooks/useTouchDevice'
 
-/* ─── Live trade data ───────────────────────────────────── */
-const LIVE_DATA = [
+// True when this page was captured by the Playwright prerenderer, OR is
+// being captured right now. Two flags because they exist at different times:
+//  - __IS_PRERENDERING__ is set by prerender.ts before page JS runs, true
+//    only during the capture visit itself.
+//  - data-prerendered is stamped onto <html> by inject-schemas.mjs AFTER
+//    the capture, present only in the shipped static file a real visitor gets.
+// Both must resolve to the same settled (phase 4, no animation) render, or
+// the snapshot captures a mid-cascade frame that won't match what a real
+// visitor's client render produces — a hydration mismatch that makes React
+// discard the prerendered DOM and rebuild it, which is worse than not
+// prerendering at all.
+const IS_PRERENDERED = typeof document !== 'undefined'
+  ? document.documentElement.hasAttribute('data-prerendered') ||
+    (window as unknown as Record<string, unknown>).__IS_PRERENDERING__ === true
+  : false
+
+/* ─── Indicative trade data (static reference values, not a live feed) ─── */
+const INDICATIVE_DATA = [
   { code: 'UREA-46N',   price: '$312',   change: '+2.1%', up: true  },
   { code: 'DAP-18/46',  price: '$578',   change: '+0.8%', up: true  },
   { code: 'REBAR-A615', price: '$524',   change: '-1.2%', up: false },
@@ -75,7 +91,7 @@ const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolea
     <m.div
       aria-hidden="true"
       className="absolute inset-0 pointer-events-none"
-      initial={{ opacity: 0 }}
+      initial={IS_PRERENDERED ? false : { opacity: 0 }}
       animate={{ opacity: visible ? 1 : 0 }}
       transition={{ duration: 1.2, delay: 0.4 }}
     >
@@ -87,7 +103,7 @@ const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolea
         }}
       />
       {/* Fine grid */}
-      <div className="absolute inset-0 opacity-[0.01]"
+      <div className="absolute inset-0 opacity-0"
         style={{
           backgroundImage: 'linear-gradient(var(--gold-70) 1px, transparent 1px), linear-gradient(90deg, var(--gold-70) 1px, transparent 1px)',
           backgroundSize: '20px 20px',
@@ -104,7 +120,7 @@ const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolea
           <m.path
             d="M300,20 L300,580"
             fill="none" stroke="currentColor" strokeWidth="1"
-            initial={{ pathLength: 0, opacity: 0 }}
+            initial={IS_PRERENDERED ? false : { pathLength: 0, opacity: 0 }}
             animate={visible ? { pathLength: 1, opacity: 0.15 } : {}}
             transition={{ duration: 1.5, ease: 'easeInOut' }}
           />
@@ -130,7 +146,7 @@ const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: bool
               fontSize: 'clamp(60px, 18vw, 280px)',
               letterSpacing: '0.05em',
             }}
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: (i - 3) * 80, scale: 0.9 }}
+            initial={IS_PRERENDERED ? false : (prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: (i - 3) * 80, scale: 0.9 })}
             animate={prefersReducedMotion
               ? (visible ? { opacity: 0.028 } : { opacity: 0 })
               : (visible ? { opacity: 0.028, x: 0, scale: 1 } : { opacity: 0 })
@@ -150,17 +166,17 @@ const BrandWatermark = memo(function BrandWatermark({ visible }: { visible: bool
 })
 
 /* ─── Live data ticker card ─────────────────────────────── */
-const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof LIVE_DATA[0]; delay: number; visible: boolean }) {
+const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof INDICATIVE_DATA[0]; delay: number; visible: boolean }) {
   return (
     <m.div
       aria-hidden="true"
-      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+      initial={IS_PRERENDERED ? false : { opacity: 0, y: 12, scale: 0.97 }}
       animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="flex items-center gap-3 px-3 py-2 rounded-lg border border-white/[0.06] bg-navy-900/90"
     >
       <div className="flex flex-col min-w-0">
-        <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.2em] text-white/55 leading-none mb-0.5">
+        <span className="text-xs font-black font-mono uppercase tracking-[0.2em] text-white/55 leading-none mb-0.5">
           {item.code}
         </span>
         <span className="text-[0.8125rem] font-black font-mono text-white/80 leading-none">
@@ -168,7 +184,7 @@ const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof
         </span>
       </div>
       <span
-        className="text-[0.6875rem] font-black font-mono leading-none px-1.5 py-0.5 rounded"
+        className="text-xs font-black font-mono leading-none px-1.5 py-0.5 rounded"
         style={{
           color: item.up ? 'var(--tick-up)' : 'var(--tick-dn)',
           background: item.up
@@ -196,16 +212,14 @@ const AmbientOrbs = memo(function AmbientOrbs() {
     <div ref={containerRef} aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
       <m.div
         className="absolute top-[-15%] right-[-5%] w-[70vw] h-[70vw] rounded-full"
-        style={{ background: 'radial-gradient(circle, var(--gold-06) 0%, var(--gold-03) 40%, transparent 65%)' }}
-        initial={{ opacity: 0 }}
-        animate={shouldAnimate ? { opacity: [0.7, 1, 0.7] } : { opacity: 0.7 }}
+        style={{ background: 'radial-gradient(circle, var(--gold-06) 0%, var(--gold-03) 40%, transparent 65%)', opacity: 0.7 }}
+        animate={shouldAnimate ? { scale: [0.97, 1.03, 0.97] } : {}}
         transition={{ duration: 18, repeat: shouldAnimate ? Infinity : 0, ease: 'easeInOut', delay: 0.5 }}
       />
       <m.div
         className="absolute bottom-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(30,41,80,0.35) 0%, rgba(30,41,80,0.1) 45%, transparent 65%)' }}
-        initial={{ opacity: 0 }}
-        animate={shouldAnimate ? { opacity: [0.6, 1, 0.6] } : { opacity: 0.6 }}
+        style={{ background: 'radial-gradient(circle, rgba(30,41,80,0.35) 0%, rgba(30,41,80,0.1) 45%, transparent 65%)', opacity: 0.6 }}
+        animate={shouldAnimate ? { scale: [0.97, 1.03, 0.97] } : {}}
         transition={{ duration: 22, repeat: shouldAnimate ? Infinity : 0, ease: 'easeInOut', delay: 3.5 }}
       />
     </div>
@@ -214,21 +228,30 @@ const AmbientOrbs = memo(function AmbientOrbs() {
 
 /* ─── Main component ────────────────────────────────────── */
 export default function CinematicHero() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isAr = i18n.language === 'ar'
   const prefersReducedMotion = useReducedMotion()
   const isTouch = useTouchDevice()
-  const [phase, setPhase] = useState(0)
+  // If prerendered: start at final phase so no setState churn during hydration.
+  // If fresh SPA navigation: start at 0 and animate through phases normally.
+  const [phase, setPhase] = useState(() => IS_PRERENDERED ? 4 : 0)
   const [scanActive, setScanActive] = useState(false)
 
   useEffect(() => {
+    // Scan line always plays on mount (visual polish, not LCP-critical)
     const t0  = setTimeout(() => setScanActive(true),  100)
     const t0b = setTimeout(() => setScanActive(false), 900)
-    const t1  = setTimeout(() => setPhase(1), 150)   // grid + watermark
-    const t2  = setTimeout(() => setPhase(2), 400)   // badge + headline
-    const t3  = setTimeout(() => setPhase(3), 700)   // subtitle + data
-    const t4  = setTimeout(() => setPhase(4), 950)   // CTAs + trust badges
 
-    return () => { clearTimeout(t0); clearTimeout(t0b); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
+    if (!IS_PRERENDERED) {
+      // Phase cascade — only needed for non-prerendered loads (SPA navigation)
+      const t1 = setTimeout(() => setPhase(1), 150)   // grid + watermark
+      const t2 = setTimeout(() => setPhase(2), 400)   // badge + headline
+      const t3 = setTimeout(() => setPhase(3), 700)   // subtitle + data
+      const t4 = setTimeout(() => setPhase(4), 950)   // CTAs + trust badges
+      return () => { clearTimeout(t0); clearTimeout(t0b); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
+    }
+
+    return () => { clearTimeout(t0); clearTimeout(t0b) }
   }, [])
 
   return (
@@ -245,25 +268,25 @@ export default function CinematicHero() {
       <m.div
         aria-hidden="true"
         className="absolute top-8 left-8 flex flex-col gap-1 pointer-events-none z-20"
-        initial={{ opacity: 0 }}
+        initial={IS_PRERENDERED ? false : { opacity: 0 }}
         animate={{ opacity: phase >= 2 ? 1 : 0 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-white/40">AMMAN, JO — HQ</span>
-        <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.3em] text-gold-400/25">TRILOGY TRADING LLC</span>
+        <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-white/55">AMMAN, JO — HQ</span>
+        <span className="text-xs font-black font-mono uppercase tracking-[0.3em] text-gold-400/25">TRILOGY TRADING LLC</span>
       </m.div>
       <m.div
         aria-hidden="true"
         className="absolute top-8 right-8 flex flex-col items-end gap-1 pointer-events-none z-20"
-        initial={{ opacity: 0 }}
+        initial={IS_PRERENDERED ? false : { opacity: 0 }}
         animate={{ opacity: phase >= 2 ? 1 : 0 }}
         transition={{ duration: 0.6, delay: 0.1 }}
       >
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.3em] text-emerald-400/50">MARKETS OPEN</span>
+          <span className="text-xs font-black font-mono uppercase tracking-[0.3em] text-emerald-400/50">MARKETS OPEN</span>
         </div>
-        <span className="text-[0.6875rem] font-mono text-white/40 uppercase tracking-widest">EST. 2009</span>
+        <span className="text-xs font-mono text-white/55 uppercase tracking-widest">EST. 2014</span>
       </m.div>
 
       {/* ── Main content ── */}
@@ -272,7 +295,7 @@ export default function CinematicHero() {
         {/* Badge */}
         <m.div
           className="flex justify-center mb-10"
-          initial={{ opacity: 0, y: 16 }}
+          initial={IS_PRERENDERED ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 16 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -281,11 +304,11 @@ export default function CinematicHero() {
               <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
               <span className="w-1 h-1 rounded-full bg-gold-400/40" />
             </div>
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">
+            <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">
               {t('home.hero.badge', 'Amman Headquartered · Global Commodity Trading')}
             </span>
-            <span className="hidden md:block text-[0.6875rem] font-mono text-white/50 border-l border-white/10 pl-3">
-              40+ COUNTRIES
+            <span className="hidden md:block text-xs font-mono text-white/50 border-l border-white/10 pl-3">
+              20 ACTIVE MARKETS
             </span>
           </div>
         </m.div>
@@ -293,9 +316,9 @@ export default function CinematicHero() {
         {/* Headline */}
         <div className="text-center mb-8 overflow-hidden">
           <m.h1
-            className="font-black text-white leading-[0.88] tracking-tight"
+            className={`font-black text-white tracking-tight ${isAr ? 'leading-[1.15]' : 'leading-[0.88]'}`}
             style={{ fontSize: 'clamp(52px, 9vw, 128px)' }}
-            initial={{ opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
+            initial={IS_PRERENDERED ? false : { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
             animate={phase >= 2
               ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }
               : {}
@@ -306,7 +329,7 @@ export default function CinematicHero() {
           </m.h1>
           <m.div
             className="overflow-hidden"
-            initial={{ opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
+            initial={IS_PRERENDERED ? false : { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
             animate={phase >= 2
               ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }
               : {}
@@ -314,7 +337,7 @@ export default function CinematicHero() {
             transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
             <span
-              className="font-black italic leading-[0.88] tracking-tight text-gold-400"
+              className={`font-black tracking-tight text-gold-400 ${isAr ? 'leading-[1.15]' : 'leading-[0.88] italic'}`}
               style={{ fontSize: 'clamp(52px, 9vw, 128px)' }}
             >
               {t('home.hero.title2')}
@@ -324,8 +347,8 @@ export default function CinematicHero() {
 
         {/* Subtitle */}
         <m.p
-          className="text-center text-white/70 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-12"
-          initial={{ opacity: 0, y: 16 }}
+          className="text-center text-white/80 text-lg md:text-xl max-w-2xl mx-auto font-semibold leading-relaxed mb-12"
+          initial={IS_PRERENDERED ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -335,14 +358,14 @@ export default function CinematicHero() {
         {/* CTAs */}
         <m.div
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-          initial={{ opacity: 0, y: 16 }}
+          initial={IS_PRERENDERED ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 4 ? 1 : 0, y: phase >= 4 ? 0 : 16 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <MagneticButton>
             <Link
               to="/products"
-              className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95"
               style={{
                 background: 'var(--gradient-gold-btn)',
                 boxShadow: '0 12px 40px var(--gold-22)',
@@ -354,7 +377,7 @@ export default function CinematicHero() {
           </MagneticButton>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] text-white/60 hover:text-white hover:border-white/20 text-[0.6875rem] font-black uppercase tracking-[0.3em] transition"
+            className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] text-white/60 hover:text-white hover:border-white/20 text-xs font-black uppercase tracking-[0.3em] transition"
           >
             {t('home.hero.cta_quote')}
           </Link>
@@ -362,24 +385,24 @@ export default function CinematicHero() {
 
         {/* Live data strip */}
         <m.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={IS_PRERENDERED ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 12 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap items-center justify-center gap-2 mb-14"
         >
           <div className="flex items-center gap-2 mr-2">
             <Activity size={11} className="text-emerald-400/60" />
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/60">Live Indicative</span>
+            <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60">Indicative Prices</span>
           </div>
-          {LIVE_DATA.map((item, i) => (
+          {INDICATIVE_DATA.map((item, i) => (
             <DataCard key={item.code} item={item} delay={i * 0.07} visible={phase >= 3} />
           ))}
         </m.div>
 
         {/* Trust badges */}
         <m.div
-          className="flex flex-wrap justify-center gap-6 text-[0.6875rem] font-black tracking-[0.25em] text-white/55 uppercase"
-          initial={{ opacity: 0 }}
+          className="flex flex-wrap justify-center gap-6 text-xs font-black tracking-[0.25em] text-white/55 uppercase"
+          initial={IS_PRERENDERED ? false : { opacity: 0 }}
           animate={{ opacity: phase >= 4 ? 1 : 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
@@ -402,7 +425,7 @@ export default function CinematicHero() {
         {/* Credential stats — mobile only (md+ uses the absolute-positioned strip below) */}
         <m.div
           className="flex md:hidden flex-wrap justify-center gap-x-8 gap-y-4 pt-10"
-          initial={{ opacity: 0 }}
+          initial={IS_PRERENDERED ? false : { opacity: 0 }}
           animate={{ opacity: phase >= 4 ? 1 : 0 }}
           transition={{ duration: 0.8, delay: 0.35 }}
         >
@@ -418,7 +441,7 @@ export default function CinematicHero() {
                   ? <LiveNumber to={item.num} suffix={item.suffix ?? ''} />
                   : (item.text ?? `${item.num}${item.suffix ?? ''}`)}
               </span>
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
             </div>
           ))}
         </m.div>
@@ -431,7 +454,7 @@ export default function CinematicHero() {
       {/* ── Unified bottom bar — credential stats + scroll cue ── */}
       <m.div
         className="absolute bottom-0 left-0 right-0 hidden md:flex flex-col items-center gap-3 pb-7 z-20"
-        initial={{ opacity: 0, y: 16 }}
+        initial={IS_PRERENDERED ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
         transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
       >
@@ -439,11 +462,11 @@ export default function CinematicHero() {
         <m.div
           aria-hidden="true"
           className="flex flex-col items-center gap-1.5"
-          initial={{ opacity: 0 }}
+          initial={IS_PRERENDERED ? false : { opacity: 0 }}
           animate={{ opacity: phase >= 4 ? 0.4 : 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/55">Scroll</span>
+          <span className="text-xs font-black uppercase tracking-[0.4em] text-white/55">Scroll</span>
           <m.div
             className="w-px h-6 bg-gradient-to-b from-gold-400/40 to-transparent"
             animate={prefersReducedMotion ? {} : { scaleY: [0.3, 1, 0.3], originY: 0 }}
@@ -461,7 +484,7 @@ export default function CinematicHero() {
           ].map((item, i) => (
             <m.div
               key={item.label}
-              initial={{ opacity: 0 }}
+              initial={IS_PRERENDERED ? false : { opacity: 0 }}
               animate={{ opacity: phase >= 3 ? 1 : 0 }}
               transition={{ delay: 0.35 + i * 0.07, duration: 0.5 }}
               className="flex items-baseline gap-2"
@@ -471,7 +494,7 @@ export default function CinematicHero() {
                   ? <LiveNumber to={item.num} suffix={item.suffix ?? ''} />
                   : (item.text ?? `${item.num}${item.suffix ?? ''}`)}
               </span>
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
             </m.div>
           ))}
         </div>

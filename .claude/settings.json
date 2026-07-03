@@ -1,8 +1,22 @@
 {
+  "enabledPlugins": {
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "playground@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": [
+      "WebFetch",
+      "WebSearch"
+    ]
+  },
   "mcpServers": {
     "firebase": {
       "command": "npx",
-      "args": ["-y", "firebase-tools@latest", "mcp"]
+      "args": [
+        "-y",
+        "firebase-tools@latest",
+        "mcp"
+      ]
     }
   }
 }

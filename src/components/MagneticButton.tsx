@@ -28,7 +28,14 @@ export default function MagneticButton({ children, className, onClick }: Props) 
   // the spring machinery wastes memory for zero visible benefit.
   if (isTouch) {
     return (
-      <div onClick={onClick} style={{ display: 'inline-block' }} className={className}>
+      <div
+        role={onClick ? 'button' : undefined}
+        tabIndex={onClick ? 0 : undefined}
+        onClick={onClick}
+        onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } : undefined}
+        style={{ display: 'inline-block' }}
+        className={`${className ?? ''}${onClick ? ' focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:rounded-2xl' : ''}`}
+      >
         {children}
       </div>
     )
@@ -48,12 +55,15 @@ export default function MagneticButton({ children, className, onClick }: Props) 
   return (
     <div
       ref={ref}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
       onMouseEnter={handleEnter}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       onClick={onClick}
+      onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } : undefined}
       style={{ display: 'inline-block' }}
-      className={className}
+      className={`${className ?? ''}${onClick ? ' focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:rounded-2xl' : ''}`}
     >
       <m.div style={{ x: sx, y: sy, display: 'inline-block' }}>
         {children}

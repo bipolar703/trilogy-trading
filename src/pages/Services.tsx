@@ -125,7 +125,7 @@ export default function Services() {
               backgroundImage: 'radial-gradient(circle at 20% 50%, var(--gold-04) 0%, transparent 50%), radial-gradient(circle at 80% 20%, var(--gold-03) 0%, transparent 40%)',
             }}
           />
-          <div className="absolute inset-0 pointer-events-none opacity-[0.018]"
+          <div className="absolute inset-0 pointer-events-none opacity-0"
             style={{
               backgroundImage: 'linear-gradient(var(--gold-80) 1px, transparent 1px), linear-gradient(90deg, var(--gold-80) 1px, transparent 1px)',
               backgroundSize: '80px 80px',

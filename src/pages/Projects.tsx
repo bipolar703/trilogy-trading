@@ -1,6 +1,6 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { m, useReducedMotion, useTransform } from 'framer-motion'
+import { scrollProgress } from '@/lib/scrollMotionValues'
 import { useTranslation } from 'react-i18next'
 import SEO from '@/components/SEO'
 import PageTransition from '@/components/PageTransition'
@@ -80,8 +80,8 @@ function SectorTicker() {
         {items.map((s, i) => (
           <div key={i} className="flex items-center gap-3">
             <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: s.color, boxShadow: `0 0 6px ${s.color}` }} />
-            <span className="text-[0.6875rem] font-black uppercase tracking-[0.35em] text-white/60">{s.label}</span>
-            <span className="text-[0.6875rem] font-mono text-white/30">{s.code}</span>
+            <span className="text-xs font-black uppercase tracking-[0.35em] text-white/60">{s.label}</span>
+            <span className="text-xs font-mono text-white/30">{s.code}</span>
           </div>
         ))}
       </m.div>
@@ -125,7 +125,7 @@ function CapabilityCard({ cap, index }: { cap: CapItem; index: number }) {
 
       <div className="flex items-start justify-between">
         <span
-          className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.35em]"
+          className="text-xs font-black font-mono uppercase tracking-[0.35em]"
           style={{ color: `rgba(${cap.accent},0.55)` }}
         >
           {cap.num}
@@ -239,7 +239,6 @@ function BotCard({ sector, index }: { sector: BotItem; index: number }) {
 export default function Projects() {
   useStructuredData('/projects')
   const { t } = useTranslation()
-  const containerRef = useRef<HTMLDivElement>(null)
 
   /* Derived translated data */
   type CapData  = { title: string; items: string[] }
@@ -286,12 +285,11 @@ export default function Projects() {
     title: ebcPillarsText[i]?.title ?? '',
     desc:  ebcPillarsText[i]?.desc  ?? '',
   }))
-  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] })
-  const wordmarkX = useTransform(scrollYProgress, [0, 1], [0, -120])
+  const wordmarkX = useTransform(scrollProgress, [0, 1], [0, -120])
 
   return (
     <PageTransition>
-      <div ref={containerRef} className="min-h-screen bg-navy-950 overflow-hidden">
+      <div className="min-h-screen bg-navy-950 overflow-hidden">
         <SEO
           title="EPC+F & BOT Strategic Projects"
           description="Trilogy Trading LLC delivers integrated EPC+F and BOT project solutions across energy, water, infrastructure, and reconstruction in the Middle East, Africa, and global markets."
@@ -330,7 +328,7 @@ export default function Projects() {
           {/* Scrolling wordmark */}
           <m.div
             style={{ x: wordmarkX }}
-            className="absolute bottom-16 left-0 pointer-events-none select-none opacity-[0.012]"
+            className="absolute bottom-16 left-0 pointer-events-none select-none opacity-0"
           >
             <span className="text-[20vw] font-black leading-none tracking-tighter whitespace-nowrap text-white uppercase">
               EPC+F · BOT · INFRASTRUCTURE
@@ -342,9 +340,9 @@ export default function Projects() {
             <m.div {...fadeUp(0)} className="mb-10">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/80">{t('projects_page.hero_eyebrow')}</span>
+                <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">{t('projects_page.hero_eyebrow')}</span>
                 <span className="w-px h-3 bg-white/10" />
-                <span className="text-[0.6875rem] font-mono text-white/55 uppercase tracking-widest">EST. 2009</span>
+                <span className="text-xs font-mono text-white/55 uppercase tracking-widest">EST. 2014</span>
               </div>
             </m.div>
 
@@ -362,16 +360,16 @@ export default function Projects() {
             </div>
 
             {/* Two-col descriptor */}
-            <div className="grid lg:grid-cols-[1fr_360px] gap-12 items-end mb-24">
-              <m.p {...fadeUp(0.12)} className="text-white/55 text-lg font-light leading-[1.8] max-w-2xl">
+            <div className="grid lg:grid-cols-[1fr_400px] gap-16 items-end mb-28">
+              <m.p {...fadeUp(0.12)} className="text-white/65 text-2xl md:text-3xl font-light leading-[1.7] max-w-3xl">
                 {t('projects_page.hero_desc')}
               </m.p>
-              <m.div {...fadeUp(0.18)} className="flex flex-col gap-4">
+              <m.div {...fadeUp(0.18)} className="flex flex-col gap-5">
                 <div className="h-px bg-gradient-to-r from-gold-400/25 to-transparent" />
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-white/30">{t('projects_page.hero_sectors_label')}</p>
-                <div className="flex flex-wrap gap-2">
+                <p className="text-sm font-black uppercase tracking-[0.3em] text-white/40">{t('projects_page.hero_sectors_label')}</p>
+                <div className="flex flex-wrap gap-2.5">
                   {heroSectors.map((s) => (
-                    <span key={s} className="px-3 py-1.5 rounded-lg bg-gold-400/[0.05] border border-gold-400/[0.12] text-[0.6875rem] font-black uppercase tracking-[0.2em] text-gold-400/70">
+                    <span key={s} className="px-4 py-2 rounded-lg bg-gold-400/[0.05] border border-gold-400/[0.12] text-sm font-black uppercase tracking-[0.2em] text-gold-400/70">
                       {s}
                     </span>
                   ))}
@@ -382,17 +380,17 @@ export default function Projects() {
             {/* KPI strip */}
             <m.div
               {...fadeUp(0.22)}
-              className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04]"
+              className="flex flex-wrap items-center border border-white/[0.06] rounded-2xl overflow-hidden divide-x divide-white/[0.06]"
             >
               {[
                 { value: '10+',   label: t('projects_page.kpi_sectors')   },
-                { value: '40+',   label: t('projects_page.kpi_countries') },
-                { value: '500+',  label: t('projects_page.kpi_projects')  },
+                { value: '20',    label: t('projects_page.kpi_countries') },
+                { value: '50+',   label: t('projects_page.kpi_projects')  },
                 { value: 'EPC+F', label: t('projects_page.kpi_framework') },
               ].map((kpi) => (
-                <div key={kpi.label} className="flex flex-col items-center justify-center py-8 px-6 bg-navy-950 hover:bg-navy-950 transition-colors duration-300">
-                  <span className="text-3xl font-black font-mono text-white tracking-tight mb-1">{kpi.value}</span>
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/50">{kpi.label}</span>
+                <div key={kpi.label} className="flex flex-col gap-1.5 px-8 py-6 flex-1 min-w-[140px]">
+                  <span className="text-2xl md:text-3xl font-black font-mono text-white/90 leading-none tracking-tight tabular-nums">{kpi.value}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.22em] text-white/50 truncate">{kpi.label}</span>
                 </div>
               ))}
             </m.div>
@@ -408,7 +406,7 @@ export default function Projects() {
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('projects_page.what_we_do')}</span>
+                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('projects_page.what_we_do')}</span>
                 </div>
                 {/* EPC+F vertical flow */}
                 <div className="space-y-2">
@@ -449,7 +447,7 @@ export default function Projects() {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">PILLARS — 01</span>
+                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">PILLARS — 01</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-none"
@@ -458,7 +456,7 @@ export default function Projects() {
                   {t('projects_page.epcf_heading')}
                 </h2>
               </div>
-              <span className="hidden md:block text-[0.6875rem] font-black font-mono text-white/25 uppercase tracking-widest">{t('projects_page.epcf_caps_count')}</span>
+              <span aria-hidden="true" className="hidden md:block text-xs font-black font-mono text-white/25 uppercase tracking-widest">{t('projects_page.epcf_caps_count')}</span>
             </m.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -478,7 +476,7 @@ export default function Projects() {
             <m.div {...fadeUp(0)} className="mb-16">
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-px w-8 bg-gold-400/30" />
-                <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">SECTORS — 02</span>
+                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">SECTORS — 02</span>
               </div>
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                 <h2
@@ -518,7 +516,7 @@ export default function Projects() {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">NETWORK — 03</span>
+                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">NETWORK — 03</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-none"
@@ -543,8 +541,8 @@ export default function Projects() {
               >
                 <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 100% 0%, var(--gold-04) 0%, transparent 60%)' }} />
                 <div className="p-8 border-b border-white/[0.05] flex items-center justify-between">
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-400/70">{t('projects_page.chinese_ecosystem')}</span>
-                  <span className="text-[0.6875rem] font-black font-mono text-white/20">CN · {chinesePartners.length} Types</span>
+                  <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70">{t('projects_page.chinese_ecosystem')}</span>
+                  <span aria-hidden="true" className="text-xs font-black font-mono text-white/20">CN · {chinesePartners.length} Types</span>
                 </div>
                 <ul className="p-8 space-y-3">
                   {chinesePartners.map((partner, i) => (
@@ -556,7 +554,7 @@ export default function Projects() {
                       transition={{ duration: 0.5, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
                       className="group flex items-center gap-4 cursor-default"
                     >
-                      <span className="text-[0.5625rem] font-black font-mono text-white/18 group-hover:text-gold-400/35 transition-colors duration-300 shrink-0 w-5">
+                      <span aria-hidden="true" className="text-xs font-black font-mono text-white/35 group-hover:text-gold-400/35 transition-colors duration-300 shrink-0 w-5">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span className="w-1 h-1 rounded-full bg-gold-400/35 shrink-0 group-hover:bg-gold-400/70 transition-colors duration-300" />
@@ -572,8 +570,8 @@ export default function Projects() {
                   {...fadeUp(0.1)}
                   className="px-6 py-4 rounded-xl border border-white/[0.05] bg-navy-900/50 flex items-center justify-between"
                 >
-                  <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/55">{t('projects_page.global_network')}</span>
-                  <span className="text-[0.6875rem] font-black font-mono text-white/20">GL · {GLOBAL_SPECIALISTS.length} Sectors</span>
+                  <span className="text-xs font-black uppercase tracking-[0.4em] text-white/55">{t('projects_page.global_network')}</span>
+                  <span aria-hidden="true" className="text-xs font-black font-mono text-white/20">GL · {GLOBAL_SPECIALISTS.length} Sectors</span>
                 </m.div>
                 {GLOBAL_SPECIALISTS.map((s, i) => (
                   <m.div
@@ -584,7 +582,7 @@ export default function Projects() {
                     transition={{ duration: 0.55, delay: 0.1 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
                     className="group flex items-center gap-4 px-6 py-4 rounded-xl border border-white/[0.05] bg-navy-900/40 hover:border-white/[0.1] hover:bg-navy-900/70 transition-[border-color,background-color] duration-300 cursor-default"
                   >
-                    <span className="text-[0.5625rem] font-black font-mono text-white/18 group-hover:text-white/35 transition-colors duration-300 shrink-0 w-5">
+                    <span aria-hidden="true" className="text-xs font-black font-mono text-white/35 group-hover:text-white/35 transition-colors duration-300 shrink-0 w-5">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div
@@ -592,7 +590,7 @@ export default function Projects() {
                       style={{ background: `rgba(${s.accent},1)`, boxShadow: `0 0 8px rgba(${s.accent},0.45)` }}
                     />
                     <span className="text-sm font-black text-white/60 uppercase tracking-[0.1em] group-hover:text-white/85 transition-colors duration-300 flex-1">{s.sector}</span>
-                    <ChevronRight size={11} className="text-white/12 group-hover:text-white/30 transition-colors duration-300 shrink-0" />
+                    <ChevronRight size={11} aria-hidden="true" className="text-white/12 group-hover:text-white/30 transition-colors duration-300 shrink-0" />
                   </m.div>
                 ))}
               </div>
@@ -628,7 +626,7 @@ export default function Projects() {
               <m.div {...fadeUp(0)}>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">EBC MODEL — 04</span>
+                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">EBC MODEL — 04</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-[0.92] mb-8"
@@ -648,7 +646,7 @@ export default function Projects() {
                     className="relative p-5 rounded-xl border border-white/[0.06] overflow-hidden"
                     style={{ background: 'var(--color-navy-950)' }}
                   >
-                    <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/70 mb-2">EPC+F</p>
+                    <p className="text-xs font-black uppercase tracking-[0.3em] text-gold-400/70 mb-2">EPC+F</p>
                     <p className="text-xs text-white/55 font-light leading-relaxed">{t('projects_page.epcf_comp_sub')}</p>
                   </div>
                   <div
@@ -656,7 +654,7 @@ export default function Projects() {
                     style={{ background: 'rgba(212,175,55,0.03)' }}
                   >
                     <div className="absolute top-0 right-0 w-16 h-16 pointer-events-none" style={{ background: 'radial-gradient(circle at 100% 0%, var(--gold-07) 0%, transparent 70%)' }} />
-                    <p className="text-[0.6875rem] font-black uppercase tracking-[0.3em] text-gold-400/80 mb-2">EBC</p>
+                    <p className="text-xs font-black uppercase tracking-[0.3em] text-gold-400/80 mb-2">EBC</p>
                     <p className="text-xs text-white/55 font-light leading-relaxed">{t('projects_page.ebc_comp_sub')}</p>
                   </div>
                 </div>
@@ -733,7 +731,7 @@ export default function Projects() {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">ADVANTAGE — 05</span>
+                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">ADVANTAGE — 05</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-none"
@@ -811,7 +809,7 @@ export default function Projects() {
                 style={{ background: 'linear-gradient(90deg, transparent, var(--gold-40), transparent)' }}
               />
 
-              <span className="relative z-10 text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">{t('projects_page.cta_eyebrow')}</span>
+              <span className="relative z-10 text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-6">{t('projects_page.cta_eyebrow')}</span>
 
               <h2
                 className="relative z-10 font-black text-white mb-6 tracking-tight"
@@ -830,7 +828,7 @@ export default function Projects() {
                 <MagneticButton>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-[0.6875rem] font-black uppercase tracking-[0.3em] transition duration-300 hover:scale-105 active:scale-95"
+                    className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition duration-300 hover:scale-105 active:scale-95"
                     style={{
                       background: 'var(--gradient-gold)',
                       boxShadow: '0 12px 40px var(--gold-20)',
@@ -844,7 +842,7 @@ export default function Projects() {
 
               <div className="relative z-10 mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
                 {(t('projects_page.cta_tags', { returnObjects: true }) as string[]).map((tag) => (
-                  <span key={tag} className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/30">{tag}</span>
+                  <span key={tag} className="text-xs font-black uppercase tracking-[0.2em] text-white/30">{tag}</span>
                 ))}
               </div>
 
@@ -854,7 +852,7 @@ export default function Projects() {
                 style={{ background: 'var(--gradient-gold)', boxShadow: '0 16px 40px var(--gold-30)' }}
               >
                 <Globe2 size={22} className="text-black mb-2" />
-                <p className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-black/80 text-center leading-tight">{t('projects_page.cta_badge_line1')}<br />{t('projects_page.cta_badge_line2')}</p>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-black/80 text-center leading-tight">{t('projects_page.cta_badge_line1')}<br />{t('projects_page.cta_badge_line2')}</p>
               </div>
             </div>
           </m.div>

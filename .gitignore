@@ -75,3 +75,12 @@ public/api/prices-cache.json.lock
 
 # Playwright MCP session artifacts
 .playwright-mcp/
+
+# Local audit/perf artifacts
+lighthouse-report*.json
+audit-*.png
+psi-*.png
+pagespeed-result.png
+silica-*.png
+trilogy-hostinger*.zip
+ts_errors.log

@@ -446,7 +446,7 @@ export default function Markets() {
                   <m.span
                     layoutId="region-pill"
                     className="absolute inset-0 rounded-full"
-                    style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e)' }}
+                    style={{ background: 'var(--gradient-gold-cta)' }}
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                   />
                 )}
@@ -507,7 +507,7 @@ export default function Markets() {
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black font-black text-xs uppercase tracking-[0.25em] hover:scale-105 active:scale-95 transition shadow-[0_16px_40px_var(--gold-20)]"
-                style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e)' }}
+                style={{ background: 'var(--gradient-gold-cta)' }}
               >
                 {t('markets_page.request_brief')} <ArrowRight size={16} />
               </Link>
@@ -605,7 +605,7 @@ export default function Markets() {
                   to={`/contact?product=${selectedMarket.keyProducts[0].toLowerCase().replace(/\s+/g, '-')}`}
                   onClick={() => setSelectedMarket(null)}
                   className="flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-black font-black text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
-                  style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e)' }}
+                  style={{ background: 'var(--gradient-gold-cta)' }}
                 >
                   {t('markets_page.modal_cta', { name: selectedMarket.name })} <ArrowRight size={14} />
                 </Link>

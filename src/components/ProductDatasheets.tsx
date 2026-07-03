@@ -121,7 +121,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                 />
               )}
               <div className="relative z-10">
-                <span className="block text-[0.6875rem] font-black uppercase tracking-[0.4em] text-gold-500/70 mb-2">{ds.grade}</span>
+                <span className="block text-xs font-black uppercase tracking-[0.4em] text-gold-500/70 mb-2">{ds.grade}</span>
                 <span className="text-lg font-bold tracking-tight uppercase">{ds.title}</span>
                 {activeTab === idx && (
                   <m.div 
@@ -156,8 +156,11 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                   </span>
                 </div>
                 <h3 className={`text-4xl md:text-6xl font-black text-white tracking-tighter uppercase font-display leading-[0.9] ${isAr ? 'text-right' : 'text-left'}`}>
-                  {currentDatasheet.title} <span className="text-gold-500/40 text-4xl block md:inline md:ml-4">{currentDatasheet.grade}</span>
+                  {currentDatasheet.title}
                 </h3>
+                <span className="inline-block text-xs font-black uppercase tracking-[0.35em] text-gold-500/60 border border-gold-500/20 px-3 py-1 rounded-full">
+                  {currentDatasheet.grade}
+                </span>
                 <div className="h-px w-full bg-gradient-to-r from-white/10 to-transparent" />
                 
                 {/* Multi-lang Description Grid */}
@@ -166,7 +169,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     <m.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
                       <div className="flex items-center gap-2 text-gold-500/70">
                         <Globe2 size={12} />
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em]">ENGLISH_PROTOCOL</span>
+                        <span className="text-xs font-black uppercase tracking-[0.3em]">ENGLISH_PROTOCOL</span>
                       </div>
                       <p className="text-white/50 text-sm font-light leading-relaxed font-serif italic">{currentDatasheet.description.en}</p>
                     </m.div>
@@ -174,7 +177,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                   {(lang === 'ar' || lang === 'all') && (
                     <m.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 dir-rtl">
                       <div className="flex items-center justify-end gap-2 text-gold-500/70">
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em] font-sans">البروتوكول العربي</span>
+                        <span className="text-xs font-black uppercase tracking-[0.3em] font-sans">البروتوكول العربي</span>
                         <Globe2 size={12} />
                       </div>
                       <p className="text-white/50 text-base font-medium leading-relaxed text-right font-arabic">{currentDatasheet.description.ar}</p>
@@ -184,7 +187,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     <m.div variants={itemVariants} className="space-y-3 p-8 rounded-[2rem] bg-white/[0.02] border border-white/5">
                       <div className="flex items-center gap-2 text-gold-500/70">
                         <Globe2 size={12} />
-                        <span className="text-[0.6875rem] font-black uppercase tracking-[0.3em]">中文协议</span>
+                        <span className="text-xs font-black uppercase tracking-[0.3em]">中文协议</span>
                       </div>
                       <p className="text-white/50 text-sm font-light leading-relaxed font-chinese">{currentDatasheet.description.zh}</p>
                     </m.div>
@@ -198,7 +201,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     <FlaskConical size={120} />
                   </div>
                   <div className={isAr ? 'text-right' : 'text-left'}>
-                    <span className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/50 block mb-4">
+                    <span className="text-xs font-black uppercase tracking-[0.4em] text-white/50 block mb-4">
                       {t('common.datasheets.certified_source')}
                     </span>
                     <p className="text-sm font-bold text-white/80 whitespace-pre-line leading-relaxed">{currentDatasheet.source}</p>
@@ -232,7 +235,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     variants={itemVariants}
                     className={`p-6 rounded-2xl bg-white/[0.01] border border-white/[0.05] hover:border-gold-500/30 transition group ${isAr ? 'text-right' : 'text-left'}`}
                   >
-                    <span className={`block text-[0.6875rem] font-black uppercase tracking-widest text-white/70 group-hover:text-gold-500/70 transition-colors mb-2`}>
+                    <span className={`block text-xs font-black uppercase tracking-widest text-white/70 group-hover:text-gold-500/70 transition-colors mb-2`}>
                       {prop.label}
                     </span>
                     <span className="text-[0.8125rem] font-bold text-white/80 group-hover:text-white">{prop.value}</span>
@@ -338,7 +341,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                         {t('common.datasheets.typical_profiling')}
                       </h4>
                     </div>
-                    <div className="rounded-3xl border border-white/5 bg-white/[0.01] overflow-hidden h-96 overflow-y-auto no-scrollbar relative">
+                    <div data-lenis-prevent className="rounded-3xl border border-white/5 bg-white/[0.01] overflow-hidden h-96 overflow-y-auto no-scrollbar relative">
                       <table className="w-full text-left">
                         <thead className="sticky top-0 z-10">
                           <tr className="bg-navy-800 border-b border-white/10">
@@ -419,7 +422,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
           <MagneticButton>
             <Link 
               to="/contact?type=custom_spec"
-              className="px-12 py-5 rounded-2xl bg-gold-500 text-black font-black uppercase tracking-[0.3em] text-[0.6875rem] hover:scale-105 active:scale-95 transition shadow-2xl flex items-center gap-3"
+              className="px-12 py-5 rounded-2xl bg-gold-500 text-black font-black uppercase tracking-[0.3em] text-xs hover:scale-105 active:scale-95 transition shadow-2xl flex items-center gap-3"
             >
               {t('common.datasheets.custom_blend.button')}
               <ArrowRight size={16} className={isAr ? 'rotate-180' : ''} />

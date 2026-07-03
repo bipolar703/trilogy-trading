@@ -38,10 +38,29 @@
     "cta_button": "Contact Our Team",
     "cta_badge_line1": "Global",
     "cta_badge_line2": "Projects",
-    "cta_tags": ["EPC+F", "BOT", "Infrastructure", "Investment", "Trade Finance"],
-    "ticker_sectors": ["Energy & Power", "Water & Utilities", "Infrastructure", "Telecommunications", "Reconstruction", "Industrial Zones"],
+    "cta_tags": [
+      "EPC+F",
+      "BOT",
+      "Infrastructure",
+      "Investment",
+      "Trade Finance"
+    ],
+    "ticker_sectors": [
+      "Energy & Power",
+      "Water & Utilities",
+      "Infrastructure",
+      "Telecommunications",
+      "Reconstruction",
+      "Industrial Zones"
+    ],
     "hero_sectors_label": "Sectors Covered",
-    "hero_sectors": ["Energy", "Water", "Infrastructure", "Telecom", "Reconstruction"],
+    "hero_sectors": [
+      "Energy",
+      "Water",
+      "Infrastructure",
+      "Telecom",
+      "Reconstruction"
+    ],
     "kpi_sectors": "Sectors",
     "kpi_countries": "Countries",
     "kpi_projects": "Projects",
@@ -55,25 +74,121 @@
     "epcf_editorial2": "Our BOT (Build-Operate-Transfer) model enables strategic infrastructure investments through government–investor–operator collaboration, delivering lasting economic value across energy, water, logistics, and urban development sectors.",
     "epcf_caps_count": "4 Pillars",
     "epcf_caps": [
-      { "title": "Project Development & Structuring", "items": ["Feasibility studies and project evaluation", "Commercial and technical coordination", "Financial modeling and investment structuring", "Public-private partnership support", "International consortium development"] },
-      { "title": "Procurement & Supply Chain",       "items": ["Global sourcing and supplier coordination", "Industrial equipment procurement", "Strategic commodity sourcing", "Logistics and international trade facilitation", "Customs and supply chain coordination"] },
-      { "title": "Construction Coordination",        "items": ["Coordination with international EPC contractors", "Infrastructure project management support", "Technical supervision partnerships", "Multi-country operational coordination", "Turnkey project facilitation"] },
-      { "title": "Financing & Investment",           "items": ["Investor engagement and financial partnerships", "Export financing coordination", "Development finance support", "Private and institutional investment facilitation", "Structured financing solutions"] }
+      {
+        "title": "Project Development & Structuring",
+        "items": [
+          "Feasibility studies and project evaluation",
+          "Commercial and technical coordination",
+          "Financial modeling and investment structuring",
+          "Public-private partnership support",
+          "International consortium development"
+        ]
+      },
+      {
+        "title": "Procurement & Supply Chain",
+        "items": [
+          "Global sourcing and supplier coordination",
+          "Industrial equipment procurement",
+          "Strategic commodity sourcing",
+          "Logistics and international trade facilitation",
+          "Customs and supply chain coordination"
+        ]
+      },
+      {
+        "title": "Construction Coordination",
+        "items": [
+          "Coordination with international EPC contractors",
+          "Infrastructure project management support",
+          "Technical supervision partnerships",
+          "Multi-country operational coordination",
+          "Turnkey project facilitation"
+        ]
+      },
+      {
+        "title": "Financing & Investment",
+        "items": [
+          "Investor engagement and financial partnerships",
+          "Export financing coordination",
+          "Development finance support",
+          "Private and institutional investment facilitation",
+          "Structured financing solutions"
+        ]
+      }
     ],
     "bot_sector_data": [
-      { "title": "Energy & Power Generation",            "items": ["Renewable energy projects", "Solar and hybrid power plants", "Grid infrastructure development", "Energy storage systems"] },
-      { "title": "Water & Utilities",                    "items": ["Desalination plants", "Water treatment facilities", "Wastewater infrastructure", "Smart utility systems"] },
-      { "title": "Infrastructure & Urban Development",   "items": ["Smart cities", "Transportation infrastructure", "Industrial zones & economic corridors", "Ports and logistics hubs"] },
-      { "title": "Telecommunications & Digital",         "items": ["Fiber and communication networks", "Data centers", "Smart infrastructure technologies", "Digital transformation projects"] },
-      { "title": "Reconstruction & Development",         "items": ["Post-conflict reconstruction programs", "Integrated housing and urban redevelopment", "Sustainable infrastructure initiatives", "Economic recovery and industrial rehabilitation"] }
+      {
+        "title": "Energy & Power Generation",
+        "items": [
+          "Renewable energy projects",
+          "Solar and hybrid power plants",
+          "Grid infrastructure development",
+          "Energy storage systems"
+        ]
+      },
+      {
+        "title": "Water & Utilities",
+        "items": [
+          "Desalination plants",
+          "Water treatment facilities",
+          "Wastewater infrastructure",
+          "Smart utility systems"
+        ]
+      },
+      {
+        "title": "Infrastructure & Urban Development",
+        "items": [
+          "Smart cities",
+          "Transportation infrastructure",
+          "Industrial zones & economic corridors",
+          "Ports and logistics hubs"
+        ]
+      },
+      {
+        "title": "Telecommunications & Digital",
+        "items": [
+          "Fiber and communication networks",
+          "Data centers",
+          "Smart infrastructure technologies",
+          "Digital transformation projects"
+        ]
+      },
+      {
+        "title": "Reconstruction & Development",
+        "items": [
+          "Post-conflict reconstruction programs",
+          "Integrated housing and urban redevelopment",
+          "Sustainable infrastructure initiatives",
+          "Economic recovery and industrial rehabilitation"
+        ]
+      }
     ],
     "why_subtitle": "Five pillars that make Trilogy Trading the ideal partner for complex infrastructure initiatives.",
     "why_pillars": [
-      { "title": "International Network",    "desc": "Deep regional connections across the Middle East, Africa, Asia, and global markets.",                                   "stat": "20 Countries" },
-      { "title": "Project Coordination",     "desc": "Ability to orchestrate complex initiatives involving multiple international stakeholders.",                            "stat": "50+ Transactions" },
-      { "title": "Commercial & Financial",   "desc": "Trade, investment, logistics, procurement, and financing within one strategic framework.",                            "stat": "EPC+F Model"   },
-      { "title": "Sustainable Vision",       "desc": "Projects aligned with economic growth, sustainability, innovation, and long-term development.",                       "stat": "BOT Structure" },
-      { "title": "Multi-Sector Experience",  "desc": "Infrastructure, industrial, energy, trade, logistics, reconstruction, and development sectors.",                     "stat": "10+ Sectors"   }
+      {
+        "title": "International Network",
+        "desc": "Deep regional connections across the Middle East, Africa, Asia, and global markets.",
+        "stat": "20 Countries"
+      },
+      {
+        "title": "Project Coordination",
+        "desc": "Ability to orchestrate complex initiatives involving multiple international stakeholders.",
+        "stat": "50+ Transactions"
+      },
+      {
+        "title": "Commercial & Financial",
+        "desc": "Trade, investment, logistics, procurement, and financing within one strategic framework.",
+        "stat": "EPC+F Model"
+      },
+      {
+        "title": "Sustainable Vision",
+        "desc": "Projects aligned with economic growth, sustainability, innovation, and long-term development.",
+        "stat": "BOT Structure"
+      },
+      {
+        "title": "Multi-Sector Experience",
+        "desc": "Infrastructure, industrial, energy, trade, logistics, reconstruction, and development sectors.",
+        "stat": "10+ Sectors"
+      }
     ],
     "chinese_ecosystem": "Chinese Strategic Ecosystem",
     "global_network": "Global Specialist Network",
@@ -112,9 +227,18 @@
     "epcf_comp_sub": "Engineering · Procurement · Construction · Finance",
     "ebc_comp_sub": "Engineering · Business · Construction",
     "ebc_pillars": [
-      { "title": "Engineering",   "desc": "Design and technical development — feasibility studies, specifications, and engineering oversight from concept to delivery." },
-      { "title": "Business",      "desc": "Structuring, investment coordination, and commercial planning — connecting financing with project viability and stakeholder alignment." },
-      { "title": "Construction",  "desc": "Execution and project delivery — coordinating international contractors, timelines, and turnkey completion at scale." }
+      {
+        "title": "Engineering",
+        "desc": "Design and technical development — feasibility studies, specifications, and engineering oversight from concept to delivery."
+      },
+      {
+        "title": "Business",
+        "desc": "Structuring, investment coordination, and commercial planning — connecting financing with project viability and stakeholder alignment."
+      },
+      {
+        "title": "Construction",
+        "desc": "Execution and project delivery — coordinating international contractors, timelines, and turnkey completion at scale."
+      }
     ]
   },
   "home": {
@@ -126,17 +250,35 @@
       "desc": "Beyond commodity trading — Trilogy Trading delivers integrated EPC+F and BOT solutions across energy, water, infrastructure, and reconstruction projects in the Middle East, Africa, and beyond.",
       "cta": "Explore Projects",
       "sectors": [
-        { "label": "Energy & Power",     "sub": "Solar · Grid · Storage"       },
-        { "label": "Water & Utilities",  "sub": "Desalination · Treatment"     },
-        { "label": "Infrastructure",     "sub": "Smart Cities · Ports"         },
-        { "label": "Telecom & Digital",  "sub": "Fiber · Data Centers"         },
-        { "label": "Reconstruction",     "sub": "Recovery · Rehabilitation"    },
-        { "label": "Industrial Zones",   "sub": "Corridors · Logistics"        }
+        {
+          "label": "Energy & Power",
+          "sub": "Solar · Grid · Storage"
+        },
+        {
+          "label": "Water & Utilities",
+          "sub": "Desalination · Treatment"
+        },
+        {
+          "label": "Infrastructure",
+          "sub": "Smart Cities · Ports"
+        },
+        {
+          "label": "Telecom & Digital",
+          "sub": "Fiber · Data Centers"
+        },
+        {
+          "label": "Reconstruction",
+          "sub": "Recovery · Rehabilitation"
+        },
+        {
+          "label": "Industrial Zones",
+          "sub": "Corridors · Logistics"
+        }
       ]
     },
     "hero": {
       "badge": "Jordan Headquartered • Global Reach",
-      "title1": "Your Bridge to",
+      "title1": "Your Gateway to",
       "title2": "Global Markets",
       "subtitle": "Trilogy Trading LLC connects MENA buyers with world-class suppliers of fertilizers, metals, energy products, and construction materials.",
       "cta_products": "Explore Products",
@@ -203,7 +345,19 @@
       "title": "Ready to Source?",
       "subtitle": "Our trade desk responds within 24 hours — with a real offer, not a brochure.",
       "button": "Open a Trade"
-    }
+    },
+    "verified_network_title": "Verified Supply Network",
+    "verified_network_desc": "We work with a curated network of verified commodity suppliers — screened for compliance, certification, and delivery reliability.",
+    "verified_network_heading_1": "Built on",
+    "verified_network_heading_2": "verified relationships.",
+    "cred_sgs": "Third-Party Inspection",
+    "cred_sgs_val": "SGS / Intertek",
+    "cred_iso": "Quality Standard",
+    "cred_iso_val": "ISO 9001:2015",
+    "cred_geo": "Source Countries",
+    "cred_geo_val": "20+",
+    "cred_speed": "Response Time",
+    "cred_speed_val": "24h"
   },
   "footer": {
     "description": "Institutional commodity brokerage connecting global producers with MENA buyers. Established 2014.",
@@ -215,7 +369,11 @@
     "commodities_title": "Commodities",
     "services_title": "Services",
     "legal_title": "Legal",
-    "legal_items": ["Privacy Policy", "Terms of Trade", "Cookie Policy"],
+    "legal_items": [
+      "Privacy Policy",
+      "Terms of Trade",
+      "Cookie Policy"
+    ],
     "years_active": "Years Active",
     "source_countries": "Source Countries",
     "contracts": "Contracts Delivered",
@@ -223,23 +381,50 @@
     "indicative": "All commodity prices are indicative only",
     "not_advice": "Not financial advice",
     "trade_desk_online": "Trade Desk Online",
-    "compliance": ["SGS Protocols", "ISO 9001:2015", "Incoterms 2020", "UCP 600"],
+    "compliance": [
+      "SGS Protocols",
+      "ISO 9001:2015",
+      "Incoterms 2020",
+      "UCP 600"
+    ],
     "email_error": "Enter a valid email address",
     "email_placeholder": "you@company.com",
-    "response": "24h Response Guaranteed"
+    "response": "24h Response Guaranteed",
+    "contact_title": "Contact"
   },
   "products": {
     "fertilizers": {
       "title": "Fertilizers",
       "subtitle": "Crop nutrition solutions",
-      "items": ["Urea (46%N)", "DAP", "MAP", "NPK Blends", "Ammonium Sulphate"],
+      "items": [
+        "Urea (46%N)",
+        "DAP",
+        "MAP",
+        "NPK Blends",
+        "Ammonium Sulphate"
+      ],
       "long_description": "Our fertilizers vertical provides essential crop nutrition solutions designed for large-scale agricultural operations. We source premium-grade nitrogenous, phosphatic, and complex fertilizers from world-class manufacturing facilities in Egypt, Russia, and the Gulf.",
-      "specs": ["Urea 46% Prilled/Granular", "DAP 18-46-0", "MAP 11-52-0", "NPK 15-15-15 / 12-24-12", "Ammonium Sulphate Grade A"]
+      "specs": [
+        "Urea 46% Prilled/Granular",
+        "DAP 18-46-0",
+        "MAP 11-52-0",
+        "NPK 15-15-15 / 12-24-12",
+        "Ammonium Sulphate Grade A"
+      ]
     },
     "metals": {
       "title": "Metals & Steel",
       "subtitle": "Chinese mill supply — GB/JIS/ASTM",
-      "items": ["HR Coil & Plate", "Cold Rolled Coil", "Galvanized / Aluzinc", "PPGI / PPGL", "Wire Rod", "Deformed Bar", "H-Beam", "Angle & Channel"],
+      "items": [
+        "HR Coil & Plate",
+        "Cold Rolled Coil",
+        "Galvanized / Aluzinc",
+        "PPGI / PPGL",
+        "Wire Rod",
+        "Deformed Bar",
+        "H-Beam",
+        "Angle & Channel"
+      ],
       "long_description": "Full-range structural and flat steel products sourced directly from certified Chinese mills (via Chuangyuan Investment, Singapore). Our portfolio covers hot and cold rolled coils, galvanized and pre-painted sheet, wire rod, deformed bar, H-beam, angle, and channel — all to GB, JIS, and ASTM standards with SGS/Bureau Veritas certification.",
       "specs": [
         "Hot Rolled Coil/Sheet (0.8–25mm × 900–2000mm)",
@@ -254,26 +439,42 @@
         "Steel Channel (50×25 – 300×90mm) — GB / JIS"
       ]
     },
-    "construction": {
-      "title": "Construction Materials",
-      "subtitle": "Quality infrastructure inputs",
-      "items": ["Cement (OPC / SRC)", "Pozzolana", "Ready Mix", "Steel Pipes"],
-      "long_description": "Foundational materials for large-scale infrastructure projects. Our sourcing strategy focuses on bulk cement, volcanic pozzolana, and structural piping systems for civil engineering applications.",
-      "specs": ["Portland Cement Type I/II (OPC)", "Sulphate Resistant Cement (SRC)", "Natural Pozzolana (Volcanic)", "Structural Hollow Sections", "Ductile Iron Pipes"]
-    },
     "energy": {
       "title": "Energy Products",
       "subtitle": "Power & fuel solutions",
-      "items": ["Gas Oil 0.1%", "Diesel", "Fuel Oil", "LPG"],
+      "items": [
+        "Gas Oil 0.1%",
+        "Diesel",
+        "Fuel Oil",
+        "LPG"
+      ],
       "long_description": "Refined petroleum products and fuel solutions for industrial power generation and transport sectors. We maintain strategic relationships with North African and Mediterranean refineries.",
-      "specs": ["Gas Oil 0.1% Sulphur (LGO)", "Diesel Euro 4 / Euro 5", "Fuel Oil 180 / 380 CST", "LPG (Propane/Butane Blends)", "Base Oil SN 150 / SN 500"]
+      "specs": [
+        "Gas Oil 0.1% Sulphur (LGO)",
+        "Diesel Euro 4 / Euro 5",
+        "Fuel Oil 180 / 380 CST",
+        "LPG (Propane/Butane Blends)",
+        "Base Oil SN 150 / SN 500"
+      ]
     },
     "petrochemicals": {
       "title": "Petrochemicals",
       "subtitle": "Industrial feedstocks",
-      "items": ["HDPE", "LDPE", "PP Granules", "PVC Resin", "Bitumen"],
+      "items": [
+        "HDPE",
+        "LDPE",
+        "PP Granules",
+        "PVC Resin",
+        "Bitumen"
+      ],
       "long_description": "Essential polymer resins and industrial feedstocks for the regional manufacturing sector. Our portfolio includes high-quality polyethylene, polypropylene, and specialized bitumen for road infrastructure.",
-      "specs": ["HDPE Film / Pipe Grade", "LDPE General Purpose", "PP Raffia / Injection Grade", "PVC Resin K-65 / K-67", "Bitumen 60/70 / 80/100"]
+      "specs": [
+        "HDPE Film / Pipe Grade",
+        "LDPE General Purpose",
+        "PP Raffia / Injection Grade",
+        "PVC Resin K-65 / K-67",
+        "Bitumen 60/70 / 80/100"
+      ]
     },
     "srf": {
       "title": "Solid Recovered Fuel",
@@ -286,44 +487,47 @@
     "silica": {
       "title": "Silica Sand",
       "subtitle": "High-purity SiO₂ — glass, foundry & frac",
-      "items": ["SiO₂ 99.5%+", "Special–Grade 3", "30–12,000 µm", "FOB Aqaba"],
+      "items": [
+        "SiO₂ 99.5%+",
+        "Special–Grade 3",
+        "30–12,000 µm",
+        "FOB Aqaba"
+      ],
       "long_description": "High-purity silica sand (silicon dioxide, SiO₂) for glass, foundry casting, water filtration, ceramics, frac sand, and construction. Available from Special Grade (SiO₂ 99.5%+) to Grade-3, with particle sizes from 30 µm to 12,000 µm. Certificate of Analysis issued per shipment.",
-      "specs": ["SiO₂ 99.5%+ (Special Grade)", "Fe₂O₃ ≤ 0.05%", "Special / Grade-1 / Grade-2 / Grade-3", "Particle size 30–12,000 µm", "Glass · Foundry · Frac · Filtration"]
-    },
-    "cement_425n": {
-      "title": "Portland Cement CEM I 42.5N",
-      "subtitle": "OPC — EN 197-1:2011 certified",
-      "items": ["28-day: 46.80 N/mm²", "Blaine: 3,241 cm²/g", "ES 4756-1:2022", "Egyptian origin"],
-      "long_description": "Portland Cement Class CEM I 42.5N conforming to ES 4756-1:2022 and EN 197-1:2011. Monthly QC-certified by the producer's Quality Control Department. Suitable for all ordinary concrete and civil engineering applications requiring reliable 42.5 MPa performance.",
       "specs": [
-        "Class CEM I 42.5N — ES 4756-1:2022 / EN 197-1:2011",
-        "28-day compressive strength: 46.80 N/mm² (min 42.5)",
-        "2-day compressive strength: 20.60 N/mm² (min 10)",
-        "Initial setting time: 150 min (min 60 min)",
-        "Final setting time: 3h 40min",
-        "Fineness (Blaine): 3,241 cm²/g",
-        "Expansion: 0 mm (max 10 mm)",
-        "Chlorine Cl: 0.06% (max 0.1%)",
-        "Alkalis Equivalent: 0.44%",
-        "LOI: 2.98% / Free Lime: 0.95%"
+        "SiO₂ 99.5%+ (Special Grade)",
+        "Fe₂O₃ ≤ 0.05%",
+        "Special / Grade-1 / Grade-2 / Grade-3",
+        "Particle size 30–12,000 µm",
+        "Glass · Foundry · Frac · Filtration"
       ]
     },
-    "cement_525n": {
-      "title": "Portland Cement CEM I 52.5N",
-      "subtitle": "High-strength OPC — EN 197-1:2011",
-      "items": ["28-day: 55.5 N/mm²", "Blaine: 3,480 cm²/g", "ES 4756-1:2022", "Egyptian origin"],
-      "long_description": "Portland Cement Class CEM I 52.5N conforming to ES 4756-1:2022 and EN 197-1:2011. Monthly QC-certified by the producer's Quality Control Department. High-strength formulation for pre-stressed concrete, high-rise construction, and demanding structural applications.",
+    "pozzolana": {
+      "title": "Natural Pozzolana (Volcanic Tuff)",
+      "subtitle": "XRF-certified — Jordanian origin",
+      "items": [
+        "SiO₂ 43.80%",
+        "Al₂O₃ 16.70%",
+        "Fe₂O₃ 12.30%",
+        "SGS BS EN 15309:2007"
+      ],
+      "long_description": "Natural volcanic tuff (pozzolana) sourced from Azraq, Jordan — SGS-certified via X-Ray Spectrometric analysis (BS EN 15309:2007, Report 00247/09/2025-CH-001-093). Used as a supplementary cementitious material (SCM) for cement manufacturing, concrete blending, and infrastructure projects across MENA.",
       "specs": [
-        "Class CEM I 52.5N — ES 4756-1:2022 / EN 197-1:2011",
-        "28-day compressive strength: 55.5 N/mm² (min 52.5)",
-        "2-day compressive strength: 21.50 N/mm² (min 10)",
-        "Initial setting time: 120 min (min 60 min)",
-        "Final setting time: 3h 20min",
-        "Fineness (Blaine): 3,480 cm²/g",
-        "Expansion: 0 mm (max 10 mm)",
-        "Chlorine Cl: 0.062% (max 0.1%)",
-        "Alkalis Equivalent: 0.43%",
-        "LOI: 2.25% / Free Lime: 1.55%"
+        "SiO₂ 43.80 Wt.%",
+        "Al₂O₃ 16.70 Wt.%",
+        "Fe₂O₃ 12.30 Wt.%",
+        "CaO 10.40 Wt.%",
+        "MgO 5.07 Wt.%",
+        "Na₂O 4.00 Wt.%",
+        "TiO₂ 2.96 Wt.%",
+        "K₂O 1.24 Wt.%",
+        "P₂O₅ 0.94 Wt.%",
+        "MnO 0.15 Wt.%",
+        "SO₃ 0.066 Wt.%",
+        "Cl 0.060 Wt.%",
+        "L.O.I 1.94 Wt.%",
+        "Method: BS EN 15309:2007 — X-Ray Spectrometry",
+        "Lab: Ministry of Energy & Mineral Resources, Jordan"
       ]
     }
   },
@@ -388,10 +592,22 @@
     "values_title2": "Foundations",
     "values_subtitle": "Trilogy operates at the intersection of global trade protocols and local market dynamics, ensuring absolute compliance and transparency at every port.",
     "values": {
-      "integrity": { "title": "Integrity", "desc": "We do what we say. Every contract, every shipment, every time." },
-      "precision": { "title": "Precision", "desc": "Spec compliance is non-negotiable. We inspect at origin and destination." },
-      "reach": { "title": "Reach", "desc": "Supplier relationships spanning 20 countries and 6 commodity verticals." },
-      "speed": { "title": "Speed", "desc": "Competitive offers back to you within 24 hours of your RFQ." }
+      "integrity": {
+        "title": "Integrity",
+        "desc": "We do what we say. Every contract, every shipment, every time."
+      },
+      "precision": {
+        "title": "Precision",
+        "desc": "Spec compliance is non-negotiable. We inspect at origin and destination."
+      },
+      "reach": {
+        "title": "Reach",
+        "desc": "Supplier relationships spanning 20 countries and 6 commodity verticals."
+      },
+      "speed": {
+        "title": "Speed",
+        "desc": "Competitive offers back to you within 24 hours of your RFQ."
+      }
     },
     "team_badge": "People",
     "team_title1": "The",
@@ -410,13 +626,39 @@
     "cta_button": "Talk to Our Trade Desk",
     "conversation_cta": "Start a Conversation",
     "milestones": {
-      "2014": { "event": "Founded in Amman, Jordan", "detail": "Established as a B2B commodity brokerage with a focus on Levant markets." },
-      "2016": { "event": "Trade finance desk launched", "detail": "In-house LC/SBLC structuring capability, reducing reliance on third-party banks." },
-      "2019": { "event": "Gulf & North Africa coverage", "detail": "Opened commercial relationships across UAE, Saudi Arabia, Egypt, and Libya." },
-      "2022": { "event": "Energy & petrochemicals added", "detail": "Diversified into gas oil, fuel oil, HDPE, and bitumen to serve industrial clients." },
-      "2026": { "event": "Digital trade platform", "detail": "Launched online RFQ portal enabling 24h response cycle for all commodity verticals." }
+      "2014": {
+        "event": "Founded in Amman, Jordan",
+        "detail": "Established as a B2B commodity brokerage with a focus on Levant markets."
+      },
+      "2016": {
+        "event": "Trade finance desk launched",
+        "detail": "In-house LC/SBLC structuring capability, reducing reliance on third-party banks."
+      },
+      "2019": {
+        "event": "Gulf & North Africa coverage",
+        "detail": "Opened commercial relationships across UAE, Saudi Arabia, Egypt, and Libya."
+      },
+      "2022": {
+        "event": "Energy & petrochemicals added",
+        "detail": "Diversified into gas oil, fuel oil, HDPE, and bitumen to serve industrial clients."
+      },
+      "2026": {
+        "event": "Digital trade platform",
+        "detail": "Launched online RFQ portal enabling 24h response cycle for all commodity verticals."
+      }
     },
-    "markets_list": ["Jordan", "Iraq", "Syria", "Lebanon", "Saudi Arabia", "UAE", "Egypt", "Libya", "Tunisia", "Algeria"],
+    "markets_list": [
+      "Jordan",
+      "Iraq",
+      "Syria",
+      "Lebanon",
+      "Saudi Arabia",
+      "UAE",
+      "Egypt",
+      "Libya",
+      "Tunisia",
+      "Algeria"
+    ],
     "operations_heading": "Operations",
     "operations_subheading": "Across Borders",
     "operations_desc": "From origin to destination — our brokerage operations span ports, warehouses, farmlands, and mineral sites across 20 active markets.",
@@ -425,7 +667,12 @@
     "footprint_desc": "Active trade presence across key MENA import markets, serviced from our Amman hub.",
     "quote_attribution": "CEO, Trilogy Trading LLC · Est. 2014",
     "quote_author": "Ziad Shneikat · Co-Founder · Est. 2014",
-    "cert_tags": ["ISO 9001:2015", "SGS Inspected", "UCP 600", "20 Active Markets"],
+    "cert_tags": [
+      "ISO 9001:2015",
+      "SGS Inspected",
+      "UCP 600",
+      "20 Active Markets"
+    ],
     "iso_badge_line1": "ISO 9001",
     "iso_badge_line2": "Certified",
     "epcf_eyebrow": "Beyond Commodity Trading",
@@ -433,22 +680,64 @@
     "epcf_desc": "Beyond commodity supply, Trilogy Trading delivers integrated Engineering, Procurement, Construction + Finance (EPC+F) and Build-Operate-Transfer (BOT) solutions — connecting governments, investors, and technical partners for large-scale infrastructure across energy, water, logistics, and urban development.",
     "epcf_cta": "View EPC+F & BOT Projects",
     "epcf_sectors": [
-      { "label": "Energy & Power",     "sub": "Solar · Hybrid · Grid" },
-      { "label": "Water & Utilities",  "sub": "Desalination · Treatment" },
-      { "label": "Infrastructure",     "sub": "Ports · Smart Cities · Corridors" },
-      { "label": "Telecommunications", "sub": "Fiber · Data Centers · Digital" },
-      { "label": "Reconstruction",     "sub": "Recovery · Rehabilitation" },
-      { "label": "Industrial Zones",   "sub": "Manufacturing · Logistics Hubs" }
+      {
+        "label": "Energy & Power",
+        "sub": "Solar · Hybrid · Grid"
+      },
+      {
+        "label": "Water & Utilities",
+        "sub": "Desalination · Treatment"
+      },
+      {
+        "label": "Infrastructure",
+        "sub": "Ports · Smart Cities · Corridors"
+      },
+      {
+        "label": "Telecommunications",
+        "sub": "Fiber · Data Centers · Digital"
+      },
+      {
+        "label": "Reconstruction",
+        "sub": "Recovery · Rehabilitation"
+      },
+      {
+        "label": "Industrial Zones",
+        "sub": "Manufacturing · Logistics Hubs"
+      }
     ],
     "showcase_frames": {
-      "port":         { "label": "Port Operations",          "tag": "AQABA · JORDAN" },
-      "ship":         { "label": "Maritime Freight",         "tag": "RED SEA CORRIDOR" },
-      "farm":         { "label": "Agri-Input Sourcing",      "tag": "ORIGIN SUPPLY" },
-      "warehouse":    { "label": "Storage & QC",             "tag": "SGS SUPERVISED" },
-      "mining":       { "label": "Mineral Extraction",       "tag": "BULK COMMODITIES" },
-      "construction": { "label": "Construction Materials",   "tag": "MENA PROJECTS" },
-      "sulphur":      { "label": "Sulphur — Iraqi Origin",   "tag": "BASRAH · IRAQ" },
-      "deal":         { "label": "Trade & Finance",          "tag": "LC · SBLC · TT" }
+      "port": {
+        "label": "Port Operations",
+        "tag": "AQABA · JORDAN"
+      },
+      "ship": {
+        "label": "Maritime Freight",
+        "tag": "RED SEA CORRIDOR"
+      },
+      "farm": {
+        "label": "Agri-Input Sourcing",
+        "tag": "ORIGIN SUPPLY"
+      },
+      "warehouse": {
+        "label": "Storage & QC",
+        "tag": "SGS SUPERVISED"
+      },
+      "mining": {
+        "label": "Mineral Extraction",
+        "tag": "BULK COMMODITIES"
+      },
+      "construction": {
+        "label": "Construction Materials",
+        "tag": "MENA PROJECTS"
+      },
+      "sulphur": {
+        "label": "Sulphur — Iraqi Origin",
+        "tag": "BASRAH · IRAQ"
+      },
+      "deal": {
+        "label": "Trade & Finance",
+        "tag": "LC · SBLC · TT"
+      }
     },
     "value_credentials": [
       "ISO 9001:2015 · UCP 600",
@@ -457,12 +746,36 @@
       "14–45 Day Lead Time"
     ],
     "team_members": {
-      "TR_CEO_01": { "role": "Managing Director & Co-Founder", "bio": "10+ years in commodity brokerage across the MENA region. Leads strategic direction and institutional trade relationships for fertilizers, metals, and energy verticals.", "tenure": "Co-Founder · Est. 2014" },
-      "TR_CMO_04": { "role": "Co-Founder & Head of Commercial", "bio": "Oversees procurement, supplier partnerships, and trade execution across all commodity verticals. Deep network across GCC buyers and MENA distributors.", "tenure": "Co-Founder · Est. 2014" },
-      "TR_FND_02": { "role": "Founder", "bio": "Visionary behind Trilogy Trading LLC. Established the company in 2014 with a mission to connect MENA buyers with verified global commodity suppliers.", "tenure": "Founder · Est. 2014" },
-      "TR_MKT_05": { "role": "Marketing Manager", "bio": "Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.", "tenure": "Marketing" },
-      "TR_OPS_08": { "role": "Logistics Manager", "bio": "Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.", "tenure": "Logistics" },
-      "TR_PRM_09": { "role": "PR Manager", "bio": "Leads public relations strategy, media outreach, and stakeholder communications across MENA. Builds and maintains Trilogy's institutional reputation with partners, press, and industry bodies.", "tenure": "Public Relations" }
+      "TR_CEO_01": {
+        "role": "Managing Director & Co-Founder",
+        "bio": "10+ years in commodity brokerage across the MENA region. Leads strategic direction and institutional trade relationships for fertilizers, metals, and energy verticals.",
+        "tenure": "Co-Founder · Est. 2014"
+      },
+      "TR_CMO_04": {
+        "role": "Co-Founder & Head of Commercial",
+        "bio": "Oversees procurement, supplier partnerships, and trade execution across all commodity verticals. Deep network across GCC buyers and MENA distributors.",
+        "tenure": "Co-Founder · Est. 2014"
+      },
+      "TR_FND_02": {
+        "role": "Founder",
+        "bio": "Visionary behind Trilogy Trading LLC. Established the company in 2014 with a mission to connect MENA buyers with verified global commodity suppliers.",
+        "tenure": "Founder · Est. 2014"
+      },
+      "TR_MKT_05": {
+        "role": "Marketing Manager",
+        "bio": "Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.",
+        "tenure": "Marketing"
+      },
+      "TR_OPS_08": {
+        "role": "Logistics Manager",
+        "bio": "Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.",
+        "tenure": "Logistics"
+      },
+      "TR_PRM_09": {
+        "role": "PR Manager",
+        "bio": "Leads public relations strategy, media outreach, and stakeholder communications across MENA. Builds and maintains Trilogy's institutional reputation with partners, press, and industry bodies.",
+        "tenure": "Public Relations"
+      }
     },
     "ticker_status_online": "ONLINE",
     "ticker_status_active": "ACTIVE",
@@ -503,16 +816,40 @@
     "rfq_success_desc": "Our commercial desk will confirm receipt and provide a preliminary offer within 24 hours.",
     "new_rfq": "Submit New RFQ",
     "timelines": {
-      "urgent": { "label": "Urgent", "sub": "Within 2 weeks" },
-      "standard": { "label": "Standard", "sub": "1–2 months" },
-      "planned": { "label": "Planned", "sub": "3–6 months" },
-      "flexible": { "label": "Flexible", "sub": "Open timeline" }
+      "urgent": {
+        "label": "Urgent",
+        "sub": "Within 2 weeks"
+      },
+      "standard": {
+        "label": "Standard",
+        "sub": "1–2 months"
+      },
+      "planned": {
+        "label": "Planned",
+        "sub": "3–6 months"
+      },
+      "flexible": {
+        "label": "Flexible",
+        "sub": "Open timeline"
+      }
     },
     "payments": {
-      "lc": { "label": "LC", "sub": "Letter of Credit" },
-      "sblc": { "label": "SBLC", "sub": "Standby LC" },
-      "tt": { "label": "TT", "sub": "Telegraphic Transfer" },
-      "open_account": { "label": "Open Account", "sub": "For established partners" }
+      "lc": {
+        "label": "LC",
+        "sub": "Letter of Credit"
+      },
+      "sblc": {
+        "label": "SBLC",
+        "sub": "Standby LC"
+      },
+      "tt": {
+        "label": "TT",
+        "sub": "Telegraphic Transfer"
+      },
+      "open_account": {
+        "label": "Open Account",
+        "sub": "For established partners"
+      }
     },
     "office_hours": "Office Hours",
     "office_hours_schedule": "Sun – Thu · 09:00 – 18:00 GST",
@@ -641,7 +978,11 @@
     "grid_eyebrow": "Trade Disciplines",
     "grid_heading": "Six Capabilities",
     "grid_count_suffix": "Services",
-    "featured_metrics": ["20 Origins", "50+ Transactions", "ISO 9001"],
+    "featured_metrics": [
+      "20 Origins",
+      "50+ Transactions",
+      "ISO 9001"
+    ],
     "flow_eyebrow": "Supply Chain Architecture",
     "flow_heading": "End-to-End Trade Flow",
     "flow_desc": "Every shipment follows a structured, documented pipeline from verified origin to buyer delivery — with independent inspection at each critical node.",
@@ -671,18 +1012,48 @@
     "process_heading": "How It Works",
     "process_desc": "Our five-stage trade execution protocol delivers structured efficiency from mandate to settlement — every time.",
     "steps": {
-      "01": { "title": "Mandate & Strategy", "sub": "Alignment Phase", "desc": "We define the commodity specification, volume requirements, destination terminals, and financial instrument structure with precision — before a single call is made to market.", "kpiLabel": "Onboarding" },
-      "02": { "title": "Sourcing Intelligence", "sub": "Origin Identification", "desc": "Our verified supplier network spans 20 producer countries. We extract real-time capacity data, screen counterparties, and negotiate directly — cutting out intermediary layers.", "kpiLabel": "Origins" },
-      "03": { "title": "Institutional Contracting", "sub": "Legal & Finance", "desc": "Contracts governed by English law with full LC/SBLC verification, anti-bribery compliance, and force majeure protocols. Your capital protected at every stage.", "kpiLabel": "LC Secured" },
-      "04": { "title": "Quality & Dispatch", "sub": "SGS / Intertek", "desc": "Independent third-party inspection at load port: sampling, grading, moisture testing, and CoA issuance before BL endorsement. No shipment departs without sign-off.", "kpiLabel": "Certified" },
-      "05": { "title": "Delivery & Settlement", "sub": "Final Mile", "desc": "Terminal arrival confirmed, discharge supervised, documents surrendered. Post-delivery settlement executed within banking cycle. Clean close on every trade.", "kpiLabel": "On-Time" }
+      "01": {
+        "title": "Mandate & Strategy",
+        "sub": "Alignment Phase",
+        "desc": "We define the commodity specification, volume requirements, destination terminals, and financial instrument structure with precision — before a single call is made to market.",
+        "kpiLabel": "Onboarding"
+      },
+      "02": {
+        "title": "Sourcing Intelligence",
+        "sub": "Origin Identification",
+        "desc": "Our verified supplier network spans 20 producer countries. We extract real-time capacity data, screen counterparties, and negotiate directly — cutting out intermediary layers.",
+        "kpiLabel": "Origins"
+      },
+      "03": {
+        "title": "Institutional Contracting",
+        "sub": "Legal & Finance",
+        "desc": "Contracts governed by English law with full LC/SBLC verification, anti-bribery compliance, and force majeure protocols. Your capital protected at every stage.",
+        "kpiLabel": "LC Secured"
+      },
+      "04": {
+        "title": "Quality & Dispatch",
+        "sub": "SGS / Intertek",
+        "desc": "Independent third-party inspection at load port: sampling, grading, moisture testing, and CoA issuance before BL endorsement. No shipment departs without sign-off.",
+        "kpiLabel": "Certified"
+      },
+      "05": {
+        "title": "Delivery & Settlement",
+        "sub": "Final Mile",
+        "desc": "Terminal arrival confirmed, discharge supervised, documents surrendered. Post-delivery settlement executed within banking cycle. Clean close on every trade.",
+        "kpiLabel": "On-Time"
+      }
     },
     "cta_eyebrow": "Open a Trade",
     "cta_h1": "Ready to Source",
     "cta_h2": "Smarter?",
     "cta_desc": "Direct access to Trilogy's MENA trade desk. No obligation. Just a conversation about your commodity requirements.",
     "cta_button": "Contact the Trade Desk",
-    "cert_badges": ["ISO 9001", "SGS Certified", "LC Settlement", "MENA Focused"]
+    "cert_badges": [
+      "ISO 9001",
+      "SGS Certified",
+      "LC Settlement",
+      "MENA Focused"
+    ]
   },
   "markets_page": {
     "badge": "Coverage Area",
@@ -729,36 +1100,125 @@
     "trade_label_active": "ACTIVE",
     "trade_label_growth": "GROWTH",
     "trade_opportunities_data": [
-      { "country": "Iraq",         "demand": ["Steel Rebar", "Cement", "HDPE"],            "focus": "Reconstruction"  },
-      { "country": "Saudi Arabia", "demand": ["Petrochemicals", "Steel", "LPG"],           "focus": "Vision 2030"     },
-      { "country": "Egypt",        "demand": ["Urea", "DAP", "Gas Oil"],                   "focus": "Agriculture"     },
-      { "country": "Jordan",       "demand": ["Fertilizers", "Cement", "Fuel Oil"],        "focus": "Infrastructure"  },
-      { "country": "Libya",        "demand": ["Cement", "Steel Rebar", "Fuel Oil"],        "focus": "Post-Conflict"   },
-      { "country": "UAE",          "demand": ["Metals", "Energy", "Petrochemicals"],       "focus": "Re-export Hub"   }
+      {
+        "country": "Iraq",
+        "demand": [
+          "Steel Rebar",
+          "Cement",
+          "HDPE"
+        ],
+        "focus": "Reconstruction"
+      },
+      {
+        "country": "Saudi Arabia",
+        "demand": [
+          "Petrochemicals",
+          "Steel",
+          "LPG"
+        ],
+        "focus": "Vision 2030"
+      },
+      {
+        "country": "Egypt",
+        "demand": [
+          "Urea",
+          "DAP",
+          "Gas Oil"
+        ],
+        "focus": "Agriculture"
+      },
+      {
+        "country": "Jordan",
+        "demand": [
+          "Fertilizers",
+          "Cement",
+          "Fuel Oil"
+        ],
+        "focus": "Infrastructure"
+      },
+      {
+        "country": "Libya",
+        "demand": [
+          "Cement",
+          "Steel Rebar",
+          "Fuel Oil"
+        ],
+        "focus": "Post-Conflict"
+      },
+      {
+        "country": "UAE",
+        "demand": [
+          "Metals",
+          "Energy",
+          "Petrochemicals"
+        ],
+        "focus": "Re-export Hub"
+      }
     ],
     "market_highlights": {
-      "jordan":   "Strategic Aqaba port hub for regional re-export. Strong infrastructure demand.",
-      "iraq":     "Largest reconstruction market in MENA. Massive infrastructure pipeline through 2030.",
-      "saudi":    "Vision 2030 driving unprecedented demand for construction and industrial inputs.",
-      "egypt":    "Largest Arab economy. Major agricultural buyer and energy transit corridor.",
-      "uae":      "Regional trade and finance hub. Jebel Ali port as primary distribution gateway.",
-      "libya":    "Post-conflict reconstruction creating significant demand for building materials.",
-      "algeria":  "Large domestic market with growing agricultural and infrastructure spend.",
-      "lebanon":  "Port of Beirut as historic Levant gateway. Recovery-phase demand for essentials.",
-      "tunisia":  "Active agricultural sector with strong fertilizer and crop protection demand.",
-      "kuwait":   "Ongoing urban development projects sustaining demand for building materials."
+      "jordan": "Strategic Aqaba port hub for regional re-export. Strong infrastructure demand.",
+      "iraq": "Largest reconstruction market in MENA. Massive infrastructure pipeline through 2030.",
+      "saudi": "Vision 2030 driving unprecedented demand for construction and industrial inputs.",
+      "egypt": "Largest Arab economy. Major agricultural buyer and energy transit corridor.",
+      "uae": "Regional trade and finance hub. Jebel Ali port as primary distribution gateway.",
+      "libya": "Post-conflict reconstruction creating significant demand for building materials.",
+      "algeria": "Large domestic market with growing agricultural and infrastructure spend.",
+      "lebanon": "Port of Beirut as historic Levant gateway. Recovery-phase demand for essentials.",
+      "tunisia": "Active agricultural sector with strong fertilizer and crop protection demand.",
+      "kuwait": "Ongoing urban development projects sustaining demand for building materials."
     },
     "market_key_products": {
-      "jordan":   ["Fertilizers", "Cement", "Steel Rebar", "Fuel Oil"],
-      "iraq":     ["Steel Rebar", "Cement", "HDPE", "NPK Blends"],
-      "saudi":    ["Petrochemicals", "Steel", "LPG"],
-      "egypt":    ["Urea", "DAP", "Gas Oil", "Bitumen"],
-      "uae":      ["Petrochemicals", "Metals", "Energy Products"],
-      "libya":    ["Cement", "Steel Rebar", "Fuel Oil", "Construction Materials"],
-      "algeria":  ["Fertilizers", "Steel"],
-      "lebanon":  ["Fuel Oil", "Gas Oil"],
-      "tunisia":  ["Fertilizers", "Cement"],
-      "kuwait":   ["Petrochemicals", "Steel", "Construction Materials"]
+      "jordan": [
+        "Fertilizers",
+        "Cement",
+        "Steel Rebar",
+        "Fuel Oil"
+      ],
+      "iraq": [
+        "Steel Rebar",
+        "Cement",
+        "HDPE",
+        "NPK Blends"
+      ],
+      "saudi": [
+        "Petrochemicals",
+        "Steel",
+        "LPG"
+      ],
+      "egypt": [
+        "Urea",
+        "DAP",
+        "Gas Oil",
+        "Bitumen"
+      ],
+      "uae": [
+        "Petrochemicals",
+        "Metals",
+        "Energy Products"
+      ],
+      "libya": [
+        "Cement",
+        "Steel Rebar",
+        "Fuel Oil",
+        "Construction Materials"
+      ],
+      "algeria": [
+        "Fertilizers",
+        "Steel"
+      ],
+      "lebanon": [
+        "Fuel Oil",
+        "Gas Oil"
+      ],
+      "tunisia": [
+        "Fertilizers",
+        "Cement"
+      ],
+      "kuwait": [
+        "Petrochemicals",
+        "Steel",
+        "Construction Materials"
+      ]
     }
   },
   "supply_map": {
@@ -854,10 +1314,16 @@
     "voice_end": "End Call",
     "voice_connecting": "Connecting…",
     "voice_ready": "Ready — speak now",
-    "voice_ai_speaking": "Zephyr is speaking",
+    "voice_ai_speaking": "Agent is speaking",
+    "voice_not_supported": "Voice isn't supported in this browser. Please use Chrome or Edge.",
     "voice_user_speaking": "Listening to you…",
     "voice_title": "Trilogy Voice AI",
-    "voice_powered": "Powered by Gemini Live · Zephyr voice",
+    "voice_powered": "Live conversation — speak freely",
+    "mode_chat": "Chat",
+    "mode_voice": "Voice",
+    "chip_quote": "Get a quote",
+    "chip_track": "Track my shipment",
+    "chip_call": "Schedule a call",
     "voice_description": "Speak naturally in English or Arabic",
     "agent_speaking": "Speaking",
     "agent_listening": "Listening",
@@ -869,68 +1335,68 @@
     "wa_rfq_opened": "WhatsApp opened with your RFQ details. Our team will reply shortly. Is there anything else I can help with?"
   },
   "product_detail": {
-      "offline": {
-        "title": "Security Protocol: Offline",
-        "desc": "The requested commodity channel is restricted or unavailable.",
-        "back": "Return to Terminal"
-      },
-      "labels": {
-        "back_to_portfolio": "PORTFOLIO",
-        "classification": "Classification",
-        "market_status": "Market Status",
-        "base_origin": "Base Origin",
-        "verification": "Asset Verification",
-        "origin": "Primary Origin",
-        "moq": "Min. Order",
-        "lead_time": "Lead Time",
-        "financing": "Financing",
-        "terminal_id": "Terminal Node ID",
-        "market_engagement": "Market Engagement"
-      },
-      "values": {
-        "dynamic_allocation": "Dynamic Allocation"
-      },
-      "scroll_down": "Scroll to Explore",
-      "governance_title": "Quality & Governance",
-      "compliance": {
-        "title": "Compliance Protocol",
-        "desc": "Every shipment undergoes rigorous multi-stage testing at load port and discharge by Tier-1 independent surveyors to ensure contract zero-deviation."
-      },
-      "specs_overview": "Technical Specs",
-      "specs_subtitle": "Global Grading Standards",
-      "intelligence": {
-        "badge": "Live Intel Flow",
-        "title_part1": "Market",
-        "title_part2": "intelligence"
-      },
-      "logistics": {
-        "title_part1": "Supply Chain",
-        "title_part2": "integrated",
-        "desc": "Real-time tracking and multi-modal logistics management for seamless global movement.",
-        "steps": {
-          "origin": {
-            "title": "Source Extraction",
-            "desc": "Initial processing and high-precision grading at the mining or production site."
-          },
-          "transit": {
-            "title": "Vessel Loading",
-            "desc": "Bulk carrier loading operations with continuous independent supervision and quality sampling."
-          },
-          "entry": {
-            "title": "Port Execution",
-            "desc": "Final discharge and domestic logistics coordination to the end-user facility."
-          }
+    "offline": {
+      "title": "Security Protocol: Offline",
+      "desc": "The requested commodity channel is restricted or unavailable.",
+      "back": "Return to Terminal"
+    },
+    "labels": {
+      "back_to_portfolio": "PORTFOLIO",
+      "classification": "Classification",
+      "market_status": "Market Status",
+      "base_origin": "Base Origin",
+      "verification": "Asset Verification",
+      "origin": "Primary Origin",
+      "moq": "Min. Order",
+      "lead_time": "Lead Time",
+      "financing": "Financing",
+      "terminal_id": "Terminal Node ID",
+      "market_engagement": "Market Engagement"
+    },
+    "values": {
+      "dynamic_allocation": "Dynamic Allocation"
+    },
+    "scroll_down": "Scroll to Explore",
+    "governance_title": "Quality & Governance",
+    "compliance": {
+      "title": "Compliance Protocol",
+      "desc": "Every shipment undergoes rigorous multi-stage testing at load port and discharge by Tier-1 independent surveyors to ensure contract zero-deviation."
+    },
+    "specs_overview": "Technical Specs",
+    "specs_subtitle": "Global Grading Standards",
+    "intelligence": {
+      "badge": "Live Intel Flow",
+      "title_part1": "Market",
+      "title_part2": "intelligence"
+    },
+    "logistics": {
+      "title_part1": "Supply Chain",
+      "title_part2": "integrated",
+      "desc": "Real-time tracking and multi-modal logistics management for seamless global movement.",
+      "steps": {
+        "origin": {
+          "title": "Source Extraction",
+          "desc": "Initial processing and high-precision grading at the mining or production site."
+        },
+        "transit": {
+          "title": "Vessel Loading",
+          "desc": "Bulk carrier loading operations with continuous independent supervision and quality sampling."
+        },
+        "entry": {
+          "title": "Port Execution",
+          "desc": "Final discharge and domestic logistics coordination to the end-user facility."
         }
-      },
-      "cta": {
-        "badge": "Institutional Access Only",
-        "title_part1": "Initiate",
-        "title_part2": "procurement",
-        "desc": "Direct access to the {{title}} trade desk for verified corporate clients and governmental entities.",
-        "button": "Contact Trade Desk",
-        "other_verticals": "Other Verticals"
       }
     },
+    "cta": {
+      "badge": "Institutional Access Only",
+      "title_part1": "Initiate",
+      "title_part2": "procurement",
+      "desc": "Direct access to the {{title}} trade desk for verified corporate clients and governmental entities.",
+      "button": "Contact Trade Desk",
+      "other_verticals": "Other Verticals"
+    }
+  },
   "product_card": {
     "gallery_label": "Product Gallery"
   },

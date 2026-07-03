@@ -163,7 +163,6 @@ const PRODUCTS = { name: 'Products', url: `${BASE_URL}/products` }
 const PRODUCT_LABEL_MAP: Record<string, string> = {
   fertilizers:  'Fertilizers',
   metals:       'Metals & Steel',
-  construction: 'Construction Materials',
   energy:       'Energy Products',
   srf:          'Solid Recovered Fuel (SRF)',
   sulphur:      'Sulphur',

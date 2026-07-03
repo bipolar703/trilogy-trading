@@ -4,6 +4,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Page loader sweep animation ───────────────────────── */
+@keyframes pl-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+/* ─── NProgress loading bar ─────────────────────────────── */
+#nprogress .bar {
+  background: #d4af37;
+  height: 2px;
+}
+#nprogress .peg {
+  box-shadow: 0 0 10px #d4af37, 0 0 5px #d4af37;
+}
+
 /* ─── Design Tokens ─────────────────────────────────────── */
 :root {
   /* Mirror of the Tailwind `navy` scale (tailwind.config.js) so that
@@ -24,9 +39,17 @@
   --color-gold-500: #b8860b;
   --color-gold-700: #92400e;
 
+  /* ── SRF Sub-brand (Solid Recovered Fuel — eco-green signalling) ── */
+  --color-srf-green-300: #4ade80;
+  --color-srf-green-400: #22c55e;
+  --color-srf-green-600: #16a34a;
+  --gradient-srf-green: linear-gradient(135deg, #16a34a, #22c55e, #4ade80);
+
   --gradient-gold: linear-gradient(135deg, #d4af37, #b8860b, #92400e);
   --gradient-gold-shine: linear-gradient(to right, #f2ea79, #d9981e, #a67e33, #d9981e, #f2ea79);
   --gradient-gold-btn: linear-gradient(135deg, #d4af37 0%, #f0d060 50%, #c9a227 100%);
+  /* Diagonal 2-stop gold CTA gradient — used on blog/markets action buttons */
+  --gradient-gold-cta: linear-gradient(135deg, #f2ea79, #d9981e);
   --gradient-navy: linear-gradient(180deg, #0f172a, #111827 40%, #1f2937);
 
   --shadow-gold: 0 8px 25px rgba(212, 175, 55, 0.3);
@@ -56,8 +79,9 @@
   --gold-80: rgba(212, 175, 55, 0.80);
   --gold-90: rgba(212, 175, 55, 0.90);
 
-  --font-display: 'Bodoni Moda', Georgia, serif;
-  --font-body: 'Source Sans 3', sans-serif;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Figtree', sans-serif;
+  --font-mono-data: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 
   /* Ticker status colors — referenced by PriceTicker and other live-data components */
   --tick-up:      #22c55e;
@@ -70,7 +94,7 @@
   --tick-label:  #94a3b8;
   --tick-price:  #e2e8f0;
   --tick-live:   #f59e0b;
-  --tick-font:   ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --tick-font:   'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* Accent palette tokens — used by LogisticsPath and other non-gold accents */
   --color-blue-400:    #60a5fa;
@@ -81,6 +105,11 @@
 
   /* Live-status emerald glow — used by the pulsing "online" dots */
   --emerald-glow: rgba(52, 211, 153, 0.8);
+
+  /* RGB channel tokens for trade-cycle card accents — use as rgba(var(--accent-X), alpha) */
+  --accent-emerald: 16,185,129;
+  --accent-gold:    212,175,55;
+  --accent-blue:    96,165,250;
 }
 
 
@@ -520,7 +549,7 @@ h1, h2, h3, h4, h5, h6,
 [dir='rtl'] code,
 [dir='rtl'] pre,
 [dir='rtl'] .tabular-nums {
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace !important;
+  font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace !important;
   direction: ltr;
   unicode-bidi: embed;
 }
@@ -710,8 +739,8 @@ h1, h2, h3, h4, h5, h6,
 
 @layer base {
   .theme {
-    --font-heading: 'Bodoni Moda', Georgia, serif;
-    --font-sans: 'Source Sans 3', sans-serif;
+    --font-heading: 'Barlow Condensed', sans-serif;
+    --font-sans: 'Figtree', sans-serif;
   }
   /* ── Trilogy Navy/Gold theme override for shadcn tokens ── */
   :root,

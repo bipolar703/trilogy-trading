@@ -1,10 +1,36 @@
-@import '@fontsource/barlow-condensed/700.css';
-@import '@fontsource/barlow-condensed/800.css';
-@import '@fontsource/barlow-condensed/900.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-800.css';
+@import '@fontsource/barlow-condensed/latin-900.css';
 @import '@fontsource-variable/figtree/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
-@import '@fontsource/bodoni-moda/400.css';
-@import '@fontsource/bodoni-moda/400-italic.css';
-@import '@fontsource/bodoni-moda/700-italic.css';
-@import '@fontsource/noto-sans-arabic/400.css';
-@import '@fontsource/noto-sans-arabic/700.css';
+@import '@fontsource/bodoni-moda/latin-400.css';
+@import '@fontsource/bodoni-moda/latin-400-italic.css';
+@import '@fontsource/bodoni-moda/latin-700-italic.css';
+@import '@fontsource/noto-sans-arabic/arabic-400.css';
+@import '@fontsource/noto-sans-arabic/arabic-700.css';
+@import '@fontsource-variable/cairo/index.css';
+
+/* Metric-matched fallbacks for the two heaviest CLS contributors (Lighthouse
+   attributed ~0.85 CLS to these two web fonts loading late and reflowing
+   every heading on the page). Values computed from the actual .woff2 files'
+   ascent/descent/unitsPerEm against their real fallback (Arial / Georgia),
+   using the standard override formula (same technique Next.js's font
+   optimizer and the Fontaine/Capsize tools use) — see tailwind.config.js
+   for where these are slotted into the font-family stacks. */
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial');
+  ascent-override: 93.10%;
+  descent-override: 18.62%;
+  line-gap-override: 0.00%;
+  size-adjust: 107.41%;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda Fallback';
+  src: local('Georgia');
+  ascent-override: 83.82%;
+  descent-override: 29.80%;
+  line-gap-override: 0.00%;
+  size-adjust: 134.22%;
+}

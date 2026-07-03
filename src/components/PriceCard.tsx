@@ -26,13 +26,13 @@ export default function PriceCard({ label, proxy, value, unit, date, change = 0,
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-white/40 mb-0.5">
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-0.5">
             {label}
           </p>
-          <p className="text-[0.6875rem] text-white/30 font-light">{proxy}</p>
+          <p className="text-xs text-white/55 font-light">{proxy}</p>
         </div>
         {isMock && (
-          <span className="shrink-0 text-[0.625rem] font-mono uppercase tracking-wider text-white/30 border border-white/10 rounded px-1.5 py-0.5">
+          <span className="shrink-0 text-xs font-mono uppercase tracking-wider text-white/50 border border-white/10 rounded px-1.5 py-0.5">
             indicative
           </span>
         )}
@@ -46,17 +46,17 @@ export default function PriceCard({ label, proxy, value, unit, date, change = 0,
           <span className="text-2xl font-black text-white font-mono tracking-tight">
             {value}
           </span>
-          <span className="text-xs text-white/40 font-mono">{unit}</span>
+          <span className="text-xs text-white/55 font-mono">{unit}</span>
         </div>
       )}
 
       {/* Change */}
       <div className="flex items-center justify-between">
-        <div className={`flex items-center gap-1 text-xs font-mono font-bold ${up ? 'text-emerald-400' : down ? 'text-red-400' : 'text-white/40'}`}>
+        <div className={`flex items-center gap-1 text-xs font-mono font-bold ${up ? 'text-emerald-400' : down ? 'text-red-400' : 'text-white/55'}`}>
           {up ? <TrendingUp size={13} /> : down ? <TrendingDown size={13} /> : <Minus size={13} />}
           {change !== 0 ? `${up ? '+' : ''}${change.toFixed(2)}%` : '—'}
         </div>
-        <span className="text-[0.625rem] font-mono text-white/25">{date}</span>
+        <span className="text-xs font-mono text-white/55">{date}</span>
       </div>
     </m.div>
   )

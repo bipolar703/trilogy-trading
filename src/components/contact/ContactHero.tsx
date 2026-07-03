@@ -25,7 +25,7 @@ export default function ContactHero() {
 
       <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
         <div>
-          <p className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 mb-5">
+          <p className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 mb-5">
             {t('contact.badge')}
           </p>
           <h1 className="font-black text-4xl lg:text-6xl text-white leading-[1.0] tracking-tight mb-4">

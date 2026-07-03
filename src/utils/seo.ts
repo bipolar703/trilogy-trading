@@ -133,25 +133,6 @@ const SEO_DATA: Record<string, PageSEO> = {
     canonical: `${BASE_URL}/products/metals`,
   },
 
-  // ── Construction ─────────────────────────────────────────────────────────────
-  '/products/construction': {
-    title: 'Construction Materials — Cement OPC/SRC, Pozzolana Tuff | Trilogy Trading',
-    description:
-      'Cement OPC 42.5/52.5, sulphate resistant cement (SRC), white cement, and natural pozzolana volcanic tuff from Mafraq, Jordan (NARC COA F18/12/12). Construction materials for MENA infrastructure projects.',
-    keywords: [
-      'pozzolana volcanic tuff supplier',
-      'cement OPC 42.5 MENA',
-      'sulphate resistant cement Jordan',
-      'natural pozzolana Mafraq',
-      'construction materials bulk MENA',
-      'white cement supplier',
-      'NARC pozzolana certification',
-      'cement bulk import Jordan',
-    ],
-    ogImage: `${BASE_URL}/product-construction.webp`,
-    canonical: `${BASE_URL}/products/construction`,
-  },
-
   // ── Energy ───────────────────────────────────────────────────────────────────
   '/products/energy': {
     title: 'Energy Products — Gas Oil EN590, Diesel, Fuel Oil, LPG | Trilogy Trading',

@@ -14,18 +14,13 @@ const WhatsAppIcon = ({ size = 12 }: { size?: number }) => (
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
 );
-import { GoogleGenAI, Modality, type Session } from '@google/genai';
-import type { LiveServerMessage } from '@google/genai';
 import {
-  createTradeDeskAgent, extractRFQ, getGenAIClient,
-  SYSTEM_PROMPT, VOICE_MODEL,
+  createTradeDeskAgent, extractRFQ,
   type TradeDeskAgent,
 } from '@/services/tradeDeskAgent';
 import { saveLeadToFirestore } from '@/services/leadsService';
 import { trackEvent, EVENTS } from '@/lib/analytics';
 import { readSession, writeSession, clearSession } from '@/lib/sessionStorageUtils';
-import AudioVisualizer from '@/components/AudioVisualizer';
-import { createPcmBlob, base64ToFloat32Array } from '@/utils/audioUtils';
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 interface ChatMessage {
@@ -35,13 +30,7 @@ interface ChatMessage {
 }
 type RfqStatus = 'idle' | 'extracting' | 'sending' | 'sent' | 'error';
 type Mode = 'chat' | 'voice';
-
-// Gemini Live part shape — the SDK doesn't export this with the `thought` field.
-interface GeminiPart {
-  text?: string;
-  inlineData?: { data: string; mimeType?: string };
-  thought?: boolean;
-}
+type VoiceLang = 'en-US' | 'ar-JO';
 
 // ─── Web Speech API shim ───────────────────────────────────────────────────────
 interface SpeechRecognitionEvent extends Event {
@@ -81,7 +70,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
 
   // ── Agent (isolated factory — no shared module-level state) ──────────────────
   // useMemo with [] ensures exactly one agent per widget mount. The agent
-  // persists its API chatHistory to sessionStorage automatically.
+  // persists its slot-filling state to sessionStorage automatically.
   const agent = useMemo<TradeDeskAgent>(() => createTradeDeskAgent('widget'), []);
 
   // ── Chat state ───────────────────────────────────────────────────────────────
@@ -102,31 +91,116 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
     [messages]
   );
 
-  // ── Voice transcript (built from Live API text turns if available) ───────────
-  const voiceMessagesRef = useRef<{ role: 'user' | 'agent'; text: string }[]>([]);
-
-  // ── Voice state ──────────────────────────────────────────────────────────────
-  const [voiceConnected, setVoiceConnected] = useState(false);
-  const [isAiSpeaking, setIsAiSpeaking] = useState(false);
-  const [isUserSpeaking, setIsUserSpeaking] = useState(false);
-  const [voiceLogs, setVoiceLogs] = useState<string[]>([]);
+  // ── Voice state (FREE — Web Speech API both directions, zero API billing) ────
+  // STT: SpeechRecognition (Chrome/Edge). TTS: speechSynthesis (all browsers).
+  // Same local rule-based agent brain as chat mode.
+  const [voiceActive, setVoiceActive] = useState(false);
+  const [aiSpeaking, setAiSpeaking] = useState(false);
+  const [voiceLang, setVoiceLang] = useState<VoiceLang>('en-US');
+  const [voiceLines, setVoiceLines] = useState<string[]>([]);
   const [voiceError, setVoiceError] = useState<string | null>(null);
-  const [voiceConnecting, setVoiceConnecting] = useState(false);
-  const voiceRecognitionRef = useRef<InstanceType<SpeechRecognitionCtor> | null>(null);
+  const voiceActiveRef = useRef(false);
+  const voiceLangRef = useRef<VoiceLang>('en-US');
+  const voiceRecRef = useRef<InstanceType<SpeechRecognitionCtor> | null>(null);
+  const voiceMsgsRef = useRef<{ role: 'user' | 'agent'; text: string }[]>([]);
 
-  const inputAudioCtxRef = useRef<AudioContext | null>(null);
-  const outputAudioCtxRef = useRef<AudioContext | null>(null);
-  const inputSourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
-  const processorRef = useRef<ScriptProcessorNode | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
-  const nextStartTimeRef = useRef<number>(0);
-  const activeSourcesRef = useRef<Set<AudioBufferSourceNode>>(new Set());
-  const sessionRef = useRef<Promise<Session> | null>(null);
-  const genAIRef = useRef<GoogleGenAI | null>(null);
+  const addVoiceLine = useCallback((s: string) => {
+    setVoiceLines((prev) => [...prev.slice(-5), s]);
+  }, []);
+
+  // ponytail: very long utterances can stall speechSynthesis in some Chrome
+  // builds — chunk by sentence if that ever bites.
+  const speak = useCallback((text: string, onDone?: () => void) => {
+    try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = /[؀-ۿ]/.test(text) ? 'ar-SA' : 'en-US';
+    const done = () => { setAiSpeaking(false); onDone?.(); };
+    u.onend = done;
+    u.onerror = done;
+    setAiSpeaking(true);
+    window.speechSynthesis.speak(u);
+  }, []);
+
+  function startListening() {
+    const SR = getSpeechRecognition();
+    if (!SR || !voiceActiveRef.current) return;
+    const rec = new SR();
+    rec.continuous = false;
+    rec.interimResults = false;
+    rec.lang = voiceLangRef.current;
+    let gotResult = false;
+    rec.onresult = (e: SpeechRecognitionEvent) => {
+      gotResult = true;
+      const text = Array.from(e.results).map((r) => r[0].transcript).join(' ').trim();
+      if (text) void handleVoiceTurn(text);
+    };
+    rec.onerror = () => { /* silence / no-speech — onend restarts */ };
+    rec.onend = () => {
+      // Silence timeout without a result — keep the mic hot until End Call.
+      if (!gotResult && voiceActiveRef.current) {
+        try { rec.start(); } catch { /* already running */ }
+      }
+    };
+    voiceRecRef.current = rec;
+    try { rec.start(); } catch { /* ignore */ }
+  }
+
+  async function handleVoiceTurn(text: string) {
+    voiceRecRef.current = null;
+    voiceMsgsRef.current.push({ role: 'user', text });
+    addVoiceLine(`${t('chat.user_label')}: ${text}`);
+    try {
+      const reply = await agent.sendMessage(text);
+      voiceMsgsRef.current.push({ role: 'agent', text: reply });
+      addVoiceLine(`${t('chat.agent_label')}: ${reply}`);
+      speak(reply, () => { if (voiceActiveRef.current) startListening(); });
+    } catch {
+      if (voiceActiveRef.current) startListening();
+    }
+  }
+
+  function startVoice() {
+    setVoiceError(null);
+    if (!getSpeechRecognition() || !('speechSynthesis' in window)) {
+      setVoiceError(t('chat.voice_not_supported'));
+      return;
+    }
+    voiceMsgsRef.current = [];
+    setVoiceLines([]);
+    voiceActiveRef.current = true;
+    setVoiceActive(true);
+    const greeting = t('chat.greeting');
+    addVoiceLine(`${t('chat.agent_label')}: ${greeting}`);
+    speak(greeting, () => { if (voiceActiveRef.current) startListening(); });
+  }
+
+  function endVoice() {
+    voiceActiveRef.current = false;
+    setVoiceActive(false);
+    setAiSpeaking(false);
+    try { voiceRecRef.current?.stop(); } catch { /* ignore */ }
+    voiceRecRef.current = null;
+    try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
+    // Save the voice conversation as a lead — same Firestore path as chat.
+    const msgs = voiceMsgsRef.current;
+    if (msgs.some((m) => m.role === 'user')) {
+      saveLeadToFirestore(msgs, 'voice').catch(() => {});
+      voiceMsgsRef.current = [];
+    }
+  }
+
+  // Stop mic + speech on unmount.
+  useEffect(() => {
+    return () => {
+      voiceActiveRef.current = false;
+      try { voiceRecRef.current?.stop(); } catch { /* ignore */ }
+      try { window.speechSynthesis?.cancel(); } catch { /* ignore */ }
+    };
+  }, []);
 
   // ── Session rehydration on mount ──────────────────────────────────────────────
   // Restore UI messages from the previous tab session. The agent already
-  // rehydrated its API history (chatHistory) inside createTradeDeskAgent().
+  // rehydrated its state inside createTradeDeskAgent().
   useEffect(() => {
     const saved = readSession<ChatMessage[]>(MESSAGES_STORAGE_KEY, []);
     if (saved.length > 1) {
@@ -169,228 +243,6 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
   useEffect(() => {
     return () => { recognitionRef.current?.stop(); };
   }, []);
-
-  // ── Voice helpers ─────────────────────────────────────────────────────────────
-  const addVoiceLog = useCallback((msg: string) => {
-    setVoiceLogs((prev) => [...prev.slice(-6), msg]);
-  }, []);
-
-  const playAudioChunk = useCallback(async (base64Audio: string) => {
-    if (!outputAudioCtxRef.current) return;
-    try {
-      setIsAiSpeaking(true);
-      const float32Data = base64ToFloat32Array(base64Audio);
-      const ctx = outputAudioCtxRef.current;
-      const buffer = ctx.createBuffer(1, float32Data.length, 24000);
-      buffer.getChannelData(0).set(float32Data);
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      source.connect(ctx.destination);
-
-      const now = ctx.currentTime;
-      if (nextStartTimeRef.current < now) nextStartTimeRef.current = now;
-      source.start(nextStartTimeRef.current);
-      nextStartTimeRef.current += buffer.duration;
-
-      activeSourcesRef.current.add(source);
-      source.onended = () => {
-        activeSourcesRef.current.delete(source);
-        if (activeSourcesRef.current.size === 0) {
-          setTimeout(() => setIsAiSpeaking(false), 200);
-        }
-      };
-    } catch (err) {
-      addVoiceLog(`Playback error: ${err}`);
-    }
-  }, [addVoiceLog]);
-
-  const disconnectVoice = useCallback(() => {
-    setVoiceConnected(false);
-    setIsAiSpeaking(false);
-    setIsUserSpeaking(false);
-
-    // Stop Web Speech transcript
-    try { voiceRecognitionRef.current?.stop(); } catch (_) {}
-    voiceRecognitionRef.current = null;
-
-    streamRef.current?.getTracks().forEach((t) => t.stop());
-    streamRef.current = null;
-    inputSourceRef.current?.disconnect();
-    inputSourceRef.current = null;
-    processorRef.current?.disconnect();
-    processorRef.current = null;
-
-    if (inputAudioCtxRef.current?.state !== 'closed') inputAudioCtxRef.current?.close();
-    if (outputAudioCtxRef.current?.state !== 'closed') outputAudioCtxRef.current?.close();
-
-    activeSourcesRef.current.forEach((s) => s.stop());
-    activeSourcesRef.current.clear();
-    nextStartTimeRef.current = 0;
-    sessionRef.current = null;
-    addVoiceLog('Call ended. Saving lead…');
-
-    // Auto-save voice lead to Firestore
-    const voiceMsgs = voiceMessagesRef.current;
-    if (voiceMsgs.length > 0) {
-      saveLeadToFirestore(voiceMsgs, 'voice')
-        .then((id) => {
-          if (id) addVoiceLog(`Lead saved ✓ (${id.slice(0, 6)}…)`);
-        })
-        .catch(() => addVoiceLog('Lead save failed.'));
-      voiceMessagesRef.current = [];
-    }
-  }, [addVoiceLog]);
-
-  const connectVoice = async () => {
-    setVoiceError(null);
-    setVoiceConnecting(true);
-    setVoiceLogs([]);
-
-    try {
-      addVoiceLog('Initialising audio…');
-      const AudioCtx = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) {
-        addVoiceLog('AudioContext not supported in this browser');
-        setVoiceError('Voice is not supported in this browser. Please use Chrome or Edge.');
-        setVoiceConnecting(false);
-        return;
-      }
-      inputAudioCtxRef.current = new AudioCtx({ sampleRate: 16000 });
-      outputAudioCtxRef.current = new AudioCtx({ sampleRate: 24000 });
-
-      addVoiceLog('Requesting microphone…');
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          channelCount: 1,
-          sampleRate: 16000,
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-        },
-      });
-      streamRef.current = stream;
-
-      addVoiceLog('Obtaining API credentials…');
-      genAIRef.current = await getGenAIClient();
-      addVoiceLog('Connecting to Gemini Live…');
-
-      // ── Start Web Speech API for user transcript capture ─────────────
-      const SR = getSpeechRecognition();
-      if (SR) {
-        const rec = new SR();
-        rec.continuous = true;
-        rec.interimResults = false;
-        rec.lang = 'en-US';
-        rec.onresult = (e: SpeechRecognitionEvent) => {
-          const text = Array.from(e.results)
-            .slice(-1)
-            .map((r) => r[0].transcript)
-            .join(' ')
-            .trim();
-          if (text) {
-            voiceMessagesRef.current.push({ role: 'user', text });
-            addVoiceLog(`You: ${text.slice(0, 60)}${text.length > 60 ? '…' : ''}`);
-          }
-        };
-        rec.onerror = () => {};
-        rec.onend = () => {
-          // Restart if still connected
-          if (voiceRecognitionRef.current) {
-            try { voiceRecognitionRef.current.start(); } catch (_) {}
-          }
-        };
-        voiceRecognitionRef.current = rec;
-        try { rec.start(); } catch (_) {}
-      }
-
-      if (!genAIRef.current) throw new Error('Gemini client not initialised');
-      const sessionPromise = genAIRef.current.live.connect({
-        model: VOICE_MODEL,
-        config: {
-          responseModalities: [Modality.AUDIO],
-          speechConfig: {
-            voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Zephyr' } },
-          },
-          systemInstruction: SYSTEM_PROMPT,
-        },
-        callbacks: {
-          onopen: () => {
-            addVoiceLog('Connected — speak now.');
-            setVoiceConnected(true);
-            setVoiceConnecting(false);
-
-            // Guard: both refs must be set before onopen fires.
-            // connectVoice() initialises them before calling live.connect(), so
-            // this should never trip — but we check rather than use ! assertions.
-            const ctx = inputAudioCtxRef.current;
-            const micStream = streamRef.current;
-            if (!ctx || !micStream) {
-              addVoiceLog('Audio context not ready — please retry.');
-              disconnectVoice();
-              return;
-            }
-
-            inputSourceRef.current = ctx.createMediaStreamSource(micStream);
-            processorRef.current = ctx.createScriptProcessor(4096, 1, 1);
-
-            // Chrome requires ScriptProcessorNode to be connected to an output
-            // or onaudioprocess will never fire. Use a silent gain to avoid echo.
-            const silentGain = ctx.createGain();
-            silentGain.gain.value = 0;
-            processorRef.current.connect(silentGain);
-            silentGain.connect(ctx.destination);
-
-            processorRef.current.onaudioprocess = (e) => {
-              const data = e.inputBuffer.getChannelData(0);
-              let sum = 0;
-              for (let i = 0; i < data.length; i++) sum += data[i] * data[i];
-              setIsUserSpeaking(Math.sqrt(sum / data.length) > 0.02);
-
-              // Skip if already disconnected — sessionRef is nulled in disconnectVoice().
-              if (!sessionRef.current) return;
-              const blob = createPcmBlob(data);
-              sessionPromise.then((session) => {
-                // Double-check after the async gap: session may have been closed.
-                if (!sessionRef.current) return;
-                session.sendRealtimeInput({ media: blob });
-              }).catch(() => { /* session closed — ignore */ });
-            };
-
-            inputSourceRef.current.connect(processorRef.current);
-          },
-          onmessage: (message: LiveServerMessage) => {
-            // ── Play audio chunks ──────────────────────────────────────────
-            const parts = message.serverContent?.modelTurn?.parts ?? [];
-            for (const part of parts) {
-              if (part.inlineData?.data) playAudioChunk(part.inlineData.data);
-              // Capture non-thought text as agent transcript.
-              // Cast to GeminiPart to safely access the undocumented `thought` field.
-              if (part.text && !(part as GeminiPart).thought) {
-                voiceMessagesRef.current.push({ role: 'agent', text: part.text });
-              }
-            }
-          },
-          onclose: () => {
-            addVoiceLog('Session closed.');
-            disconnectVoice();
-          },
-          onerror: (err: any) => {
-            addVoiceLog(`Error: ${err}`);
-            setVoiceError(String(err));
-            disconnectVoice();
-          },
-        },
-      });
-
-      sessionRef.current = sessionPromise;
-    } catch (err: any) {
-      const msg = err.message ?? 'Connection failed';
-      setVoiceError(msg);
-      addVoiceLog(`Failed: ${msg}`);
-      setVoiceConnecting(false);
-      disconnectVoice();
-    }
-  };
 
   // ── Chat handlers ─────────────────────────────────────────────────────────────
   async function handleSend(overrideText?: string) {
@@ -495,7 +347,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
 
   // ── Auto-save chat lead then close ───────────────────────────────────────────
   function handleClose() {
-    if (voiceConnected) disconnectVoice();
+    if (voiceActive) endVoice();
     // Save chat lead when closing if there are real user messages
     const userMsgs = messages.filter((m) => m.role === 'user');
     if (userMsgs.length >= 1) {
@@ -517,19 +369,19 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
         className="fixed bottom-24 end-5 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-2xl shadow-xl transition-shadow"
         style={{
           background: open
-            ? 'rgba(13,21,32,0.95)'
-            : 'linear-gradient(135deg,#c9a84c,#a67c32)',
-          border: open ? '1px solid rgba(201,168,76,0.3)' : 'none',
+            ? 'var(--color-navy-950)'
+            : 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.65))',
+          border: open ? '1px solid rgba(var(--accent-gold),0.3)' : 'none',
           boxShadow: open
             ? '0 8px 32px rgba(0,0,0,0.4)'
-            : '0 8px 32px rgba(201,168,76,0.35)',
+            : '0 8px 32px rgba(var(--accent-gold),0.35)',
         }}
         aria-label={t('chat.open_button')}
       >
         <m.div
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.25 }}
-          className={open ? 'text-[#c9a84c]' : 'text-black'}
+          className={open ? 'text-gold-400' : 'text-black'}
         >
           {open ? <ChevronDown size={17} /> : <MessageSquare size={17} />}
         </m.div>
@@ -538,7 +390,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
         >
           {open ? t('chat.close_button') : t('chat.open_button')}
         </span>
-        {!open && voiceConnected && (
+        {!open && voiceActive && (
           <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
         )}
       </m.button>
@@ -552,11 +404,11 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-24 end-5 z-50 w-[350px] sm:w-[400px] flex flex-col rounded-3xl overflow-hidden"
+            className="fixed bottom-24 end-5 z-50 w-[min(400px,calc(100vw-2.5rem))] flex flex-col rounded-3xl overflow-hidden"
             style={{
               maxHeight: '78vh',
-              background: 'linear-gradient(160deg,#0d1520 0%,#0a1018 100%)',
-              border: '1px solid rgba(201,168,76,0.12)',
+              background: 'linear-gradient(160deg,var(--color-navy-900) 0%,var(--color-navy-950) 100%)',
+              border: '1px solid rgba(var(--accent-gold),0.12)',
               boxShadow: '0 24px 64px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.04)',
             }}
           >
@@ -571,18 +423,18 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                   {/* Avatar */}
                   <div
                     className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-black text-sm"
-                    style={{ background: 'linear-gradient(135deg,#c9a84c,#a67c32)' }}
+                    style={{ background: 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.65))' }}
                   >
                     T
                   </div>
                   <div>
                     <p className="text-white font-bold text-sm leading-none">{t('chat.open_button')}</p>
-                    <p className="text-white/55 text-xs mt-0.5 font-medium">
-                      {voiceConnected
-                        ? `🟢 ${t('chat.voice_start')}`
-                        : voiceConnecting
-                        ? `⏳ ${t('chat.voice_connecting')}`
-                        : '● Trilogy Trading LLC'}
+                    <p className="flex items-center gap-1.5 text-white/55 text-xs mt-0.5 font-medium">
+                      <span className="relative flex w-1.5 h-1.5">
+                        <span className="absolute inline-flex w-full h-full rounded-full bg-green-400 opacity-60 animate-ping" />
+                        <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-green-400" />
+                      </span>
+                      {voiceActive ? t('chat.voice_title') : 'Trilogy Trading LLC'}
                     </p>
                   </div>
                 </div>
@@ -631,25 +483,25 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
 
               {/* Mode switcher pills */}
               <div className="flex gap-1.5 p-1 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)' }}>
-                {(['chat', 'voice'] as Mode[]).map((m) => (
+                {(['chat', 'voice'] as Mode[]).map((mo) => (
                   <button
-                    key={m}
-                    onClick={() => setMode(m)}
-                    aria-label={m === 'chat' ? 'Chat mode' : 'Voice mode'}
-                    aria-pressed={mode === m}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[0.6875rem] font-bold uppercase tracking-wider transition"
+                    key={mo}
+                    onClick={() => setMode(mo)}
+                    aria-label={mo === 'chat' ? 'Chat mode' : 'Voice mode'}
+                    aria-pressed={mode === mo}
+                    className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition"
                     style={
-                      mode === m
+                      mode === mo
                         ? {
-                            background: 'linear-gradient(135deg,#c9a84c,#a67c32)',
+                            background: 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.65))',
                             color: '#000',
-                            boxShadow: '0 2px 8px rgba(201,168,76,0.3)',
+                            boxShadow: '0 2px 8px rgba(var(--accent-gold),0.3)',
                           }
                         : { color: 'rgba(255,255,255,0.35)' }
                     }
                   >
-                    {m === 'chat' ? <MessageSquare size={11} /> : <Phone size={11} />}
-                    {m}
+                    {mo === 'chat' ? <MessageSquare size={11} /> : <Phone size={11} />}
+                    {mo === 'chat' ? t('chat.mode_chat') : t('chat.mode_voice')}
                   </button>
                 ))}
               </div>
@@ -657,181 +509,206 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
 
             {/* ── Chat Mode ── */}
             {mode === 'chat' && (
-              <>
-                {/* Session-restore banner */}
-                <AnimatePresence>
-                  {sessionRestored && (
-                    <m.div
-                      initial={{ opacity: 0, y: -8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex items-center justify-between gap-3 px-4 py-2.5 text-[0.6875rem]"
-                      style={{ background: 'rgba(201,168,76,0.08)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}
-                    >
-                      <span className="text-amber-300/70 font-medium">{t('chat.session_restored')}</span>
-                      <button
-                        onClick={handleReset}
-                        className="text-xs font-black uppercase tracking-widest text-amber-400/80 hover:text-amber-300 transition-colors shrink-0"
-                      >
-                        {t('chat.start_fresh')}
-                      </button>
-                    </m.div>
-                  )}
-                </AnimatePresence>
+            <>
+            {/* Session-restore banner */}
+            <AnimatePresence>
+              {sessionRestored && (
+                <m.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs"
+                  style={{ background: 'rgba(201,168,76,0.08)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}
+                >
+                  <span className="text-amber-300/70 font-medium">{t('chat.session_restored')}</span>
+                  <button
+                    onClick={handleReset}
+                    className="text-xs font-black uppercase tracking-widest text-amber-400/80 hover:text-amber-300 transition-colors shrink-0"
+                  >
+                    {t('chat.start_fresh')}
+                  </button>
+                </m.div>
+              )}
+            </AnimatePresence>
 
-                <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3" style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.08) transparent' }}>
-                  {messages.map((msg) => (
-                    <m.div
-                      key={msg.id}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.18 }}
-                      className={`flex items-end gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+            {/* data-lenis-prevent: Lenis (SmoothScroll) hijacks wheel events site-wide —
+                without this attribute the wheel scrolls the page, never this list. */}
+            <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 py-4 space-y-3" style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.08) transparent' }}>
+              {messages.map((msg) => (
+                <m.div
+                  key={msg.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className={`flex items-end gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  {/* Agent avatar */}
+                  {msg.role === 'agent' && (
+                    <div
+                      className="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-xs font-black text-black mb-0.5"
+                      style={{ background: 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.65))' }}
                     >
-                      {/* Agent avatar */}
-                      {msg.role === 'agent' && (
-                        <div
-                          className="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-[0.6875rem] font-black text-black mb-0.5"
-                          style={{ background: 'linear-gradient(135deg,#c9a84c,#a67c32)' }}
-                        >
-                          T
-                        </div>
-                      )}
-                      <div
-                        className="max-w-[80%] text-sm leading-relaxed px-3.5 py-2.5 whitespace-pre-wrap"
-                        style={
-                          msg.role === 'user'
-                            ? {
-                                background: 'linear-gradient(135deg,#c9a84c,#b8923c)',
-                                color: '#000',
-                                borderRadius: '16px 16px 4px 16px',
-                                fontWeight: 500,
-                              }
-                            : {
-                                background: 'rgba(255,255,255,0.05)',
-                                border: '1px solid rgba(255,255,255,0.08)',
-                                color: 'rgba(255,255,255,0.88)',
-                                borderRadius: '4px 16px 16px 16px',
-                              }
-                        }
-                      >
-                        {msg.text}
-                      </div>
-                    </m.div>
-                  ))}
-
-                  {chatLoading && (
-                    <div className="flex items-end gap-2">
-                      <div
-                        className="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-[0.6875rem] font-black text-black"
-                        style={{ background: 'linear-gradient(135deg,#c9a84c,#a67c32)' }}
-                      >
-                        T
-                      </div>
-                      <div
-                        className="flex items-center gap-1 px-4 py-3"
-                        style={{
-                          background: 'rgba(255,255,255,0.05)',
-                          border: '1px solid rgba(255,255,255,0.08)',
-                          borderRadius: '4px 16px 16px 16px',
-                        }}
-                      >
-                        {[0, 1, 2].map((d) => (
-                          <m.span
-                            key={d}
-                            className="w-1.5 h-1.5 rounded-full bg-[#c9a84c]"
-                            animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.1, 0.8] }}
-                            transition={{ duration: 1, repeat: Infinity, delay: d * 0.2 }}
-                          />
-                        ))}
-                      </div>
+                      T
                     </div>
                   )}
-
-                  {chatError && (
-                    <m.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl"
-                      style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)' }}
-                    >
-                      <p className="text-[0.6875rem] text-red-400/90 leading-snug flex-1">{chatError}</p>
-                      <button
-                        onClick={() => { const msg = lastUserMessageRef.current; setChatError(null); if (msg) handleSend(msg); }}
-                        className="shrink-0 text-xs font-black uppercase tracking-widest text-red-400 hover:text-red-300 transition-colors px-2 py-1 rounded-lg border border-red-500/20 hover:border-red-400/40"
-                      >
-                        Retry
-                      </button>
-                    </m.div>
-                  )}
-                  <div ref={bottomRef} />
-                </div>
-
-                {/* Input row */}
-                <div
-                  className="flex-shrink-0 px-3 py-3 flex items-center gap-2"
-                  style={{ borderTop: '1px solid rgba(255,255,255,0.06)', background: 'rgba(0,0,0,0.2)' }}
-                >
-                  {hasSpeech && (
-                    <button
-                      onClick={toggleMic}
-                      aria-label={listening ? 'Stop dictation' : 'Dictate message'}
-                      className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl transition"
-                      style={
-                        listening
-                          ? { background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.4)', color: '#f87171' }
-                          : { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.4)' }
-                      }
-                    >
-                      {listening
-                        ? <m.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 0.8, repeat: Infinity }}><MicOff size={15} /></m.div>
-                        : <Mic size={15} />}
-                    </button>
-                  )}
-                  <input
-                    ref={inputRef}
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder={listening ? t('chat.listening_placeholder') : t('chat.placeholder')}
-                    aria-label="Chat message"
-                    disabled={chatLoading}
-                    className="flex-1 text-sm text-white placeholder-white/25 outline-none disabled:opacity-50 bg-transparent"
-                    style={{
-                      background: 'rgba(255,255,255,0.04)',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      borderRadius: 12,
-                      padding: '9px 14px',
-                      transition: 'border-color 0.2s',
-                    }}
-                    onFocus={(e) => (e.target.style.borderColor = 'rgba(201,168,76,0.4)')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.08)')}
-                  />
-                  <button
-                    onClick={() => handleSend()}
-                    disabled={!input.trim() || chatLoading}
-                    aria-label="Send message"
-                    className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl transition disabled:opacity-30 disabled:cursor-not-allowed"
-                    style={{ background: 'linear-gradient(135deg,#c9a84c,#a67c32)', color: '#000' }}
+                  <div
+                    className="max-w-[80%] text-sm leading-relaxed px-3.5 py-2.5 whitespace-pre-wrap"
+                    style={
+                      msg.role === 'user'
+                        ? {
+                            background: 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.7))',
+                            color: '#000',
+                            borderRadius: '16px 16px 4px 16px',
+                            fontWeight: 500,
+                          }
+                        : {
+                            background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(255,255,255,0.08)',
+                            color: 'rgba(255,255,255,0.88)',
+                            borderRadius: '4px 16px 16px 16px',
+                          }
+                    }
                   >
-                    <Send size={15} />
-                  </button>
+                    {msg.text}
+                  </div>
+                </m.div>
+              ))}
+
+              {/* Quick-intent chips — shown while only the greeting is present */}
+              {messages.length === 1 && !chatLoading && (
+                <m.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: 0.15 }}
+                  className="flex flex-wrap gap-2 ps-8"
+                >
+                  {(['chip_quote', 'chip_track', 'chip_call'] as const).map((k) => (
+                    <button
+                      key={k}
+                      onClick={() => handleSend(t(`chat.${k}`))}
+                      className="text-xs font-semibold px-3.5 py-2 rounded-full border transition-transform hover:scale-[1.04] active:scale-95"
+                      style={{
+                        color: 'rgb(var(--accent-gold))',
+                        borderColor: 'rgba(var(--accent-gold),0.3)',
+                        background: 'rgba(var(--accent-gold),0.07)',
+                      }}
+                    >
+                      {t(`chat.${k}`)}
+                    </button>
+                  ))}
+                </m.div>
+              )}
+
+              {chatLoading && (
+                <div className="flex items-end gap-2">
+                  <div
+                    className="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-xs font-black text-black"
+                    style={{ background: 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.65))' }}
+                  >
+                    T
+                  </div>
+                  <div
+                    className="flex items-center gap-1 px-4 py-3"
+                    style={{
+                      background: 'rgba(255,255,255,0.05)',
+                      border: '1px solid rgba(255,255,255,0.08)',
+                      borderRadius: '4px 16px 16px 16px',
+                    }}
+                  >
+                    {[0, 1, 2].map((d) => (
+                      <m.span
+                        key={d}
+                        className="w-1.5 h-1.5 rounded-full bg-gold-400"
+                        animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.1, 0.8] }}
+                        transition={{ duration: 1, repeat: Infinity, delay: d * 0.2 }}
+                      />
+                    ))}
+                  </div>
                 </div>
-              </>
+              )}
+
+              {chatError && (
+                <m.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl"
+                  style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)' }}
+                >
+                  <p className="text-xs text-red-400/90 leading-snug flex-1">{chatError}</p>
+                  <button
+                    onClick={() => { const msg = lastUserMessageRef.current; setChatError(null); if (msg) handleSend(msg); }}
+                    className="shrink-0 text-xs font-black uppercase tracking-widest text-red-400 hover:text-red-300 transition-colors px-2 py-1 rounded-lg border border-red-500/20 hover:border-red-400/40"
+                  >
+                    Retry
+                  </button>
+                </m.div>
+              )}
+              <div ref={bottomRef} />
+            </div>
+
+            {/* Input row */}
+            <div
+              className="flex-shrink-0 px-3 py-3 flex items-center gap-2"
+              style={{ borderTop: '1px solid rgba(255,255,255,0.06)', background: 'rgba(0,0,0,0.2)' }}
+            >
+              {hasSpeech && (
+                <button
+                  onClick={toggleMic}
+                  aria-label={listening ? 'Stop dictation' : 'Dictate message'}
+                  className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl transition"
+                  style={
+                    listening
+                      ? { background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.4)', color: '#f87171' }
+                      : { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.4)' }
+                  }
+                >
+                  {listening
+                    ? <m.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 0.8, repeat: Infinity }}><MicOff size={15} /></m.div>
+                    : <Mic size={15} />}
+                </button>
+              )}
+              <input
+                ref={inputRef}
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder={listening ? t('chat.listening_placeholder') : t('chat.placeholder')}
+                aria-label="Chat message"
+                disabled={chatLoading}
+                className="flex-1 text-sm text-white placeholder-white/25 outline-none disabled:opacity-50 bg-transparent"
+                style={{
+                  background: 'rgba(255,255,255,0.04)',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: 12,
+                  padding: '9px 14px',
+                  transition: 'border-color 0.2s',
+                }}
+                onFocus={(e) => (e.target.style.borderColor = 'rgba(201,168,76,0.4)')}
+                onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.08)')}
+              />
+              <button
+                onClick={() => handleSend()}
+                disabled={!input.trim() || chatLoading}
+                aria-label="Send message"
+                className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl transition disabled:opacity-30 disabled:cursor-not-allowed"
+                style={{ background: 'linear-gradient(135deg,var(--color-gold-400),var(--color-gold-500))', color: '#000' }}
+              >
+                <Send size={15} />
+              </button>
+            </div>
+            </>
             )}
 
-            {/* ── Voice Mode ── */}
+            {/* ── Voice Mode (free browser voice — no API) ── */}
             {mode === 'voice' && (
               <div className="flex-1 flex flex-col overflow-hidden">
-                {/* Center stage */}
-                <div className="flex-1 flex flex-col items-center justify-center px-6 py-6 gap-6">
+                <div className="flex-1 flex flex-col items-center justify-center px-6 py-6 gap-5">
 
                   {/* Orb */}
                   <div className="relative flex items-center justify-center">
-                    {/* Outer rings when active */}
-                    {voiceConnected && (
+                    {voiceActive && (
                       <>
                         {[1, 2, 3].map((ring) => (
                           <m.div
@@ -848,96 +725,94 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                         ))}
                       </>
                     )}
-
-                    {/* Core orb */}
                     <m.div
-                      animate={
-                        isAiSpeaking
-                          ? { scale: [1, 1.08, 1] }
-                          : isUserSpeaking
-                          ? { scale: [1, 1.04, 1] }
-                          : { scale: 1 }
-                      }
+                      animate={aiSpeaking ? { scale: [1, 1.08, 1] } : { scale: 1 }}
                       transition={{ duration: 0.6, repeat: Infinity }}
                       className="relative w-20 h-20 rounded-full flex items-center justify-center"
                       style={{
-                        background: voiceConnected
-                          ? 'linear-gradient(135deg,#c9a84c,#a67c32)'
+                        background: voiceActive
+                          ? 'linear-gradient(135deg,var(--color-gold-400),var(--color-gold-500))'
                           : 'rgba(255,255,255,0.04)',
-                        border: voiceConnected
-                          ? '2px solid rgba(201,168,76,0.6)'
+                        border: voiceActive
+                          ? '2px solid var(--gold-30)'
                           : '2px solid rgba(255,255,255,0.1)',
-                        boxShadow: voiceConnected
-                          ? '0 0 40px rgba(201,168,76,0.25), inset 0 1px 0 rgba(255,255,255,0.2)'
+                        boxShadow: voiceActive
+                          ? '0 0 40px var(--gold-25), inset 0 1px 0 rgba(255,255,255,0.2)'
                           : 'none',
                       }}
                     >
-                      <span
-                        className="font-black text-2xl"
-                        style={{ color: voiceConnected ? '#000' : 'rgba(255,255,255,0.2)' }}
-                      >
-                        {voiceConnecting ? (
-                          <Loader2 size={28} className="animate-spin" style={{ color: '#c9a84c' }} />
+                      {voiceActive ? (
+                        aiSpeaking ? (
+                          <div className="flex items-end gap-1 h-6">
+                            {[0, 1, 2, 3, 4].map((i) => (
+                              <m.span
+                                key={i}
+                                className="w-1 rounded-full bg-black"
+                                animate={{ height: [6, 18, 8, 22, 6] }}
+                                transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.12 }}
+                              />
+                            ))}
+                          </div>
                         ) : (
-                          'T'
-                        )}
-                      </span>
+                          <Mic size={26} className="text-black" />
+                        )
+                      ) : (
+                        <Phone size={26} style={{ color: 'rgba(255,255,255,0.25)' }} />
+                      )}
                     </m.div>
                   </div>
 
                   {/* Status label */}
                   <div className="text-center space-y-1">
                     <p className="text-white font-semibold text-sm">
-                      {voiceConnecting
-                        ? t('chat.voice_connecting')
-                        : voiceConnected
-                        ? isAiSpeaking
+                      {voiceActive
+                        ? aiSpeaking
                           ? t('chat.voice_ai_speaking')
-                          : isUserSpeaking
-                          ? t('chat.voice_user_speaking')
                           : t('chat.voice_ready')
                         : t('chat.voice_title')}
                     </p>
-                    <p className="text-white/55 text-[0.6875rem]">
-                      {voiceConnected
-                        ? t('chat.voice_powered')
-                        : t('chat.voice_description')}
+                    <p className="text-white/55 text-xs">
+                      {voiceActive ? t('chat.voice_powered') : t('chat.voice_description')}
                     </p>
                   </div>
 
-                  {/* Visualizers */}
-                  {voiceConnected && (
-                    <div className="w-full space-y-3">
-                      <div className="space-y-1.5">
-                        <div className="flex justify-between text-[0.6875rem] font-bold uppercase tracking-[0.25em] text-white/50">
-                          <span>{t('chat.agent_label')}</span>
-                          <span style={{ color: isAiSpeaking ? '#c9a84c' : undefined }}>
-                            {isAiSpeaking ? t('chat.agent_speaking') : t('chat.agent_listening')}
-                          </span>
-                        </div>
-                        <AudioVisualizer isActive={voiceConnected} isSpeaking={isAiSpeaking} role="ai" />
-                      </div>
-                      <div className="space-y-1.5">
-                        <div className="flex justify-between text-[0.6875rem] font-bold uppercase tracking-[0.25em] text-white/50">
-                          <span>{t('chat.user_label')}</span>
-                          <span style={{ color: isUserSpeaking ? '#10b981' : undefined }}>
-                            {isUserSpeaking ? t('chat.user_transmitting') : t('chat.user_mic_ready')}
-                          </span>
-                        </div>
-                        <AudioVisualizer isActive={voiceConnected} isSpeaking={isUserSpeaking} role="user" />
-                      </div>
-                    </div>
-                  )}
+                  {/* Language toggle — sets the speech-recognition dialect */}
+                  <div className="flex gap-1.5 p-1 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)' }}>
+                    {(['en-US', 'ar-JO'] as VoiceLang[]).map((lng) => (
+                      <button
+                        key={lng}
+                        onClick={() => { setVoiceLang(lng); voiceLangRef.current = lng; }}
+                        aria-pressed={voiceLang === lng}
+                        className="px-4 py-1.5 rounded-lg text-xs font-bold transition"
+                        style={
+                          voiceLang === lng
+                            ? { background: 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.65))', color: '#000' }
+                            : { color: 'rgba(255,255,255,0.35)' }
+                        }
+                      >
+                        {lng === 'en-US' ? 'English' : 'العربية'}
+                      </button>
+                    ))}
+                  </div>
 
-                  {/* Log */}
-                  {voiceLogs.length > 0 && (
+                  {/* Transcript */}
+                  {voiceLines.length > 0 && (
                     <div
-                      className="w-full rounded-xl px-3 py-2.5 space-y-0.5 max-h-20 overflow-y-auto"
+                      data-lenis-prevent
+                      className="w-full rounded-xl px-3 py-2.5 space-y-0.5 max-h-24 overflow-y-auto"
                       style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}
                     >
-                      {voiceLogs.map((log, i) => (
-                        <p key={i} className="text-xs leading-snug" style={{ color: log.startsWith('You:') ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.3)' }}>
-                          {log}
+                      {voiceLines.map((line, i) => (
+                        <p
+                          key={i}
+                          className="text-xs leading-snug"
+                          style={{
+                            color: line.startsWith(t('chat.user_label'))
+                              ? 'rgba(255,255,255,0.8)'
+                              : 'rgba(201,168,76,0.75)',
+                          }}
+                        >
+                          {line}
                         </p>
                       ))}
                     </div>
@@ -945,7 +820,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
 
                   {voiceError && (
                     <div
-                      className="w-full rounded-xl px-3 py-2.5 text-[0.6875rem]"
+                      className="w-full rounded-xl px-3 py-2.5 text-xs"
                       style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', color: '#fca5a5' }}
                     >
                       {voiceError}
@@ -956,25 +831,22 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                 {/* Call button */}
                 <div className="flex-shrink-0 px-5 pb-5">
                   <AnimatePresence mode="wait">
-                    {!voiceConnected ? (
+                    {!voiceActive ? (
                       <m.button
                         key="connect"
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
-                        onClick={connectVoice}
-                        disabled={voiceConnecting}
+                        onClick={startVoice}
                         whileTap={{ scale: 0.97 }}
-                        className="w-full py-4 flex items-center justify-center gap-2.5 rounded-2xl font-bold text-sm uppercase tracking-widest disabled:opacity-50 transition-shadow"
+                        className="w-full py-4 flex items-center justify-center gap-2.5 rounded-2xl font-bold text-sm uppercase tracking-widest transition-shadow"
                         style={{
-                          background: 'linear-gradient(135deg,#c9a84c,#a67c32)',
+                          background: 'linear-gradient(135deg,var(--color-gold-400),var(--color-gold-500))',
                           color: '#000',
-                          boxShadow: '0 8px 24px rgba(201,168,76,0.3)',
+                          boxShadow: '0 8px 24px var(--gold-30)',
                         }}
                       >
-                        {voiceConnecting
-                          ? <><Loader2 size={16} className="animate-spin" /> {t('chat.voice_connecting')}</>
-                          : <><Phone size={16} /> {t('chat.voice_start')}</>}
+                        <Phone size={16} /> {t('chat.voice_start')}
                       </m.button>
                     ) : (
                       <m.button
@@ -982,10 +854,10 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
-                        onClick={disconnectVoice}
+                        onClick={endVoice}
                         whileTap={{ scale: 0.97 }}
                         className="w-full py-4 flex items-center justify-center gap-2.5 rounded-2xl font-bold text-sm uppercase tracking-widest text-white transition"
-                        style={{ background: 'linear-gradient(135deg,#dc2626,#b91c1c)', boxShadow: '0 8px 24px rgba(220,38,38,0.3)' }}
+                        style={{ background: 'linear-gradient(135deg,rgb(220 38 38),rgb(185 28 28))', boxShadow: '0 8px 24px rgba(220,38,38,0.3)' }}
                       >
                         <PhoneOff size={16} /> {t('chat.voice_end')}
                       </m.button>
@@ -997,7 +869,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
 
             {/* ── Footer ── */}
             <div
-              className="flex-shrink-0 text-center py-2 text-[0.6875rem] font-medium tracking-widest uppercase"
+              className="flex-shrink-0 text-center py-2 text-xs font-medium tracking-widest uppercase"
               style={{ color: 'rgba(255,255,255,0.1)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
             >
               {t('chat.footer')}

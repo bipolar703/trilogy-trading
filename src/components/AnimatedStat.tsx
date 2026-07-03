@@ -39,7 +39,7 @@ export function AnimatedStat({
   }, [inView, num, prefix, suffix, value, motionVal, prefersReduced])
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={`tabular-nums ${className}`.trim()}>
       {prefix}0{suffix}
     </span>
   )

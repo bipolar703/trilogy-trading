@@ -13,27 +13,45 @@ i18n
     fallbackLng: 'en',
     supportedLngs: ['en', 'ar'],
     interpolation: { escapeValue: false },
+    // Re-render components when a bundle is added at runtime. Arabic is loaded
+    // lazily (below), so without this react-i18next would keep showing the
+    // English fallback even after ar.json arrives — the language would appear
+    // "stuck" until an unrelated re-render happened.
+    react: { bindI18nStore: 'added' },
   })
 
 // Load Arabic only on demand — saves 67.9 KB from the initial parse budget
-// for the majority of English-speaking visitors.
-function loadArabic() {
-  if (!i18n.hasResourceBundle('ar', 'translation')) {
-    import('./i18n/ar.json').then((mod) => {
-      i18n.addResourceBundle('ar', 'translation', mod.default, true, true)
-    })
-  }
-}
-
-if (i18n.language?.startsWith('ar')) loadArabic()
-i18n.on('languageChanged', (lng) => { if (lng?.startsWith('ar')) loadArabic() })
-
-export async function setLanguage(lang: string): Promise<void> {
-  if (lang.startsWith('ar') && !i18n.hasResourceBundle('ar', 'translation')) {
-    const mod = await import('./i18n/ar.json')
+// for the majority of English-speaking visitors. Returns a promise so callers
+// can await the bundle BEFORE switching language (avoids an English-in-RTL flash).
+function loadArabic(): Promise<void> {
+  if (i18n.hasResourceBundle('ar', 'translation')) return Promise.resolve()
+  return import('./i18n/ar.json').then((mod) => {
     i18n.addResourceBundle('ar', 'translation', mod.default, true, true)
-  }
-  await i18n.changeLanguage(lang)
+  })
 }
+
+/**
+ * Switch language safely. For Arabic we await the lazy bundle first so the text
+ * and the RTL direction flip together — never English text inside an RTL layout.
+ */
+export async function setLanguage(lng: 'en' | 'ar'): Promise<void> {
+  if (lng.startsWith('ar')) await loadArabic()
+  await i18n.changeLanguage(lng)
+}
+
+// Keep <html dir/lang> in sync at module load so the FIRST paint is correct on
+// a refresh while Arabic is active (no LTR→RTL flash before React mounts).
+function syncDocumentDir(lng?: string) {
+  if (typeof document === 'undefined') return
+  const lang = lng || 'en'
+  document.documentElement.lang = lang
+  document.documentElement.dir = lang.startsWith('ar') ? 'rtl' : 'ltr'
+}
+syncDocumentDir(i18n.language)
+i18n.on('languageChanged', syncDocumentDir)
+
+// On initial load with a persisted Arabic preference, fetch the bundle. The
+// bindI18nStore:'added' option re-renders components once it arrives.
+if (i18n.language?.startsWith('ar')) void loadArabic()
 
 export default i18n

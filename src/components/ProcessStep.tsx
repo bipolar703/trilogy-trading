@@ -26,7 +26,7 @@ export default function ProcessStep({ step, index, isLast }: ProcessStepProps) {
     >
       {/* Text side */}
       <div className={`pb-12 ${isRight ? 'md:text-right md:pl-10 rtl:md:text-left rtl:md:pl-0 rtl:md:pr-10' : 'md:pr-10 rtl:md:pr-0 rtl:md:pl-10'}`}>
-        <span className="text-[0.6875rem] font-black font-mono uppercase tracking-[0.35em] text-gold-400/70 block mb-2">{t(`services_page.steps.${step.step}.sub`)}</span>
+        <span className="text-xs font-black font-mono uppercase tracking-[0.35em] text-gold-400/70 block mb-2">{t(`services_page.steps.${step.step}.sub`)}</span>
         <h4 className="text-2xl font-black text-white/90 mb-3 tracking-tight leading-tight">{t(`services_page.steps.${step.step}.title`)}</h4>
         <p className="text-sm text-white/65 leading-[1.75] font-light max-w-xs">{t(`services_page.steps.${step.step}.desc`)}</p>
       </div>
@@ -35,9 +35,9 @@ export default function ProcessStep({ step, index, isLast }: ProcessStepProps) {
       <div className="hidden md:flex flex-col items-center">
         <div
           className="w-14 h-14 rounded-full flex items-center justify-center shrink-0 z-10 relative"
-          style={{ background: '#060b14', border: '1px solid var(--gold-30)', boxShadow: '0 0 30px var(--gold-10)' }}
+          style={{ background: 'var(--color-navy-950)', border: '1px solid var(--gold-30)', boxShadow: '0 0 30px var(--gold-10)' }}
         >
-          <span className="text-[0.6875rem] font-black font-mono text-gold-400">{step.step}</span>
+          <span className="text-xs font-black font-mono text-gold-400">{step.step}</span>
         </div>
         {!isLast && (
           <m.div
@@ -55,7 +55,7 @@ export default function ProcessStep({ step, index, isLast }: ProcessStepProps) {
       <div className={`pb-12 flex ${isRight ? 'md:justify-end md:pr-10 rtl:md:justify-start rtl:md:pr-0 rtl:md:pl-10' : 'md:justify-start md:pl-10 rtl:md:pl-0 rtl:md:pr-10'}`}>
         <div className="flex flex-col items-center justify-center w-24 h-24 rounded-2xl border border-white/[0.06] bg-white/[0.02]">
           <span className="text-2xl font-black font-mono text-gold-400 leading-none">{step.kpi}</span>
-          <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/50 mt-1">{t(`services_page.steps.${step.step}.kpiLabel`)}</span>
+          <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50 mt-1">{t(`services_page.steps.${step.step}.kpiLabel`)}</span>
         </div>
       </div>
     </m.div>

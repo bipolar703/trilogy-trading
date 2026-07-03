@@ -91,7 +91,7 @@ function NodeCard({ node, index, isInView, isActive }: { node: typeof NODES[0]; 
           <p className="text-xs font-black uppercase tracking-[0.28em] mb-[3px] whitespace-nowrap text-white/70 group-hover:text-white/90 transition-colors duration-300">
             {node.label}
           </p>
-          <p className="text-[0.6875rem] font-mono uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-300" style={{ color: node.accent, opacity: 0.6 }}>
+          <p className="text-xs font-mono uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-300" style={{ color: node.accent, opacity: 0.6 }}>
             {node.sub}
           </p>
         </div>
@@ -142,7 +142,7 @@ function NodeCard({ node, index, isInView, isActive }: { node: typeof NODES[0]; 
 
         {/* Step badge */}
         <div
-          className="absolute -top-1.5 -right-1.5 w-[22px] h-[22px] rounded-full flex items-center justify-center text-[0.6875rem] font-black font-mono z-10"
+          className="absolute -top-1.5 -right-1.5 w-[22px] h-[22px] rounded-full flex items-center justify-center text-xs font-black font-mono z-10"
           style={{
             background: 'var(--color-navy-950)',
             border: `1px solid ${node.accentBorder}`,
@@ -163,7 +163,7 @@ function NodeCard({ node, index, isInView, isActive }: { node: typeof NODES[0]; 
           <p className="text-xs font-black uppercase tracking-[0.28em] mb-[3px] whitespace-nowrap text-white/70 group-hover:text-white/90 transition-colors duration-300">
             {node.label}
           </p>
-          <p className="text-[0.6875rem] font-mono uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-300" style={{ color: node.accent, opacity: 0.6 }}>
+          <p className="text-xs font-mono uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-300" style={{ color: node.accent, opacity: 0.6 }}>
             {node.sub}
           </p>
         </div>
@@ -216,7 +216,7 @@ export default function LogisticsPath() {
         {/* ── Header ────────────────────────────────────────────── */}
         <div className="relative flex items-center justify-between px-8 pt-7 pb-5 border-b border-white/[0.04]">
           <div>
-            <span className="block text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70 mb-1.5">
+            <span className="block text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 mb-1.5">
               Supply Chain Intelligence
             </span>
             <h3 className="text-sm font-black uppercase tracking-[0.2em] text-white/70">
@@ -229,14 +229,14 @@ export default function LogisticsPath() {
             {['FOB · CIF · CFR', 'SGS · BV', 'ISO 9001'].map((chip) => (
               <div
                 key={chip}
-                className="px-3 py-1 rounded-lg border border-white/[0.07] bg-white/[0.02] text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55"
+                className="px-3 py-1 rounded-lg border border-white/[0.07] bg-white/[0.02] text-xs font-black uppercase tracking-[0.2em] text-white/55"
               >
                 {chip}
               </div>
             ))}
             <div className="flex items-center gap-2 pl-4 border-l border-white/[0.06]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_var(--emerald-glow)] animate-pulse" />
-              <span className="text-[0.6875rem] font-black uppercase tracking-[0.25em] text-emerald-400/60">All Channels Active</span>
+              <span className="text-xs font-black uppercase tracking-[0.25em] text-emerald-400/60">All Channels Active</span>
             </div>
           </div>
         </div>
@@ -322,7 +322,7 @@ export default function LogisticsPath() {
                     transition={{ delay: 1.2 + i * 0.15, duration: 0.6 }}
                   >
                     <span
-                      className="text-[0.6875rem] font-mono whitespace-nowrap px-2 py-0.5 rounded-md"
+                      className="text-xs font-mono whitespace-nowrap px-2 py-0.5 rounded-md"
                       style={{
                         color: 'rgba(255,255,255,0.55)',
                         background: 'var(--color-navy-900)',
@@ -344,7 +344,7 @@ export default function LogisticsPath() {
             </div>
           </div>
           </div>
-          <p aria-hidden="true" className="md:hidden text-center text-[0.6875rem] font-mono uppercase tracking-[0.25em] text-white/45 pb-3">
+          <p aria-hidden="true" className="md:hidden text-center text-xs font-mono uppercase tracking-[0.25em] text-white/55 pb-3">
             Swipe to follow the route →
           </p>
         </div>
@@ -352,8 +352,8 @@ export default function LogisticsPath() {
         {/* ── Bottom progress bar ────────────────────────────────── */}
         <div className="relative px-8 pb-5 pt-2 border-t border-white/[0.03]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[0.6875rem] font-mono text-white/50 uppercase tracking-[0.25em]">Transaction Processing</span>
-            <span className="text-[0.6875rem] font-mono text-white/55 uppercase tracking-[0.2em]">Avg. Lead Time 14–45 Days</span>
+            <span className="text-xs font-mono text-white/50 uppercase tracking-[0.25em]">Transaction Processing</span>
+            <span className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">Avg. Lead Time 14–45 Days</span>
           </div>
           <div className="h-px w-full bg-white/[0.04] rounded-full overflow-hidden relative">
             <m.div

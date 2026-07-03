@@ -1,8 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { m } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { ArrowRight, CheckCircle, ChevronDown } from 'lucide-react'
-import { useState } from 'react'
 import SEO from '@/components/SEO'
 
 export interface LandingSpec {
@@ -53,9 +52,20 @@ function FAQItem({ q, a }: { q: string; a: string }) {
         <span className="text-sm font-semibold pr-4">{q}</span>
         <ChevronDown size={16} className={`shrink-0 text-gold-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
-      {open && (
-        <p className="pb-4 text-sm text-white/55 leading-relaxed">{a}</p>
-      )}
+      <AnimatePresence>
+        {open && (
+          <m.p
+            key="answer"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="pb-4 text-sm text-white/55 leading-relaxed overflow-hidden"
+          >
+            {a}
+          </m.p>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
@@ -63,6 +73,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 export default function LandingPageTemplate({
   seo, eyebrow, h1, h1Gold, subtitle, badges, specs, specsTitle, steps, stepsTitle, faqs, ctaProduct, ctaLabel,
 }: LandingPageProps) {
+  const faqsJson = JSON.stringify(faqs)
   // Inject FAQPage JSON-LD
   useEffect(() => {
     const schema = {
@@ -80,7 +91,8 @@ export default function LandingPageTemplate({
     script.textContent = JSON.stringify(schema)
     document.head.appendChild(script)
     return () => { script.remove() }
-  }, [seo.path, faqs])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seo.path, faqsJson])
 
   return (
     <>
@@ -94,7 +106,7 @@ export default function LandingPageTemplate({
       {/* Hero */}
       <section className="pt-12 pb-20 px-6 border-b border-white/[0.04] bg-navy-950">
         <div className="max-w-4xl mx-auto">
-          <m.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[0.6875rem] font-black uppercase tracking-[0.35em] text-gold-500 mb-5">
+          <m.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs font-black uppercase tracking-[0.35em] text-gold-500 mb-5">
             {eyebrow}
           </m.p>
           <m.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
@@ -152,7 +164,7 @@ export default function LandingPageTemplate({
               <div key={s.number} className="bg-navy-900 border border-white/[0.06] rounded-2xl p-5">
                 <div className="text-2xl font-black text-gold-400 font-mono mb-3">{s.number}</div>
                 <h3 className="text-sm font-bold text-white mb-2">{s.title}</h3>
-                <p className="text-xs text-white/45 leading-relaxed">{s.desc}</p>
+                <p className="text-xs text-white/55 leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -169,7 +181,7 @@ export default function LandingPageTemplate({
 
       {/* Bottom CTA */}
       <section className="py-20 px-6 bg-navy-950 border-t border-white/[0.04] text-center">
-        <p className="text-[0.6875rem] font-black uppercase tracking-[0.35em] text-gold-500 mb-4">Start a Trade</p>
+        <p className="text-xs font-black uppercase tracking-[0.35em] text-gold-500 mb-4">Start a Trade</p>
         <h2 className="text-3xl md:text-4xl font-black text-white mb-6">Ready to place an order?</h2>
         <p className="text-white/50 mb-8 max-w-md mx-auto text-sm">Our trade desk responds within 24 hours with pricing, availability, and shipping terms.</p>
         <Link
