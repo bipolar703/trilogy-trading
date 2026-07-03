@@ -44,12 +44,11 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          # The FTP account's home directory already IS public_html (confirmed
-          # in hPanel: "File Upload Path: public_html") — './public_html/' was
-          # wrong and silently wrote into a nested public_html/public_html/
-          # that nothing serves, so every "successful" deploy was invisible on
-          # the live site.
-          server-dir: ./
+          # Confirmed via hPanel File Manager: the FTP account root sits ABOVE
+          # public_html (root contains only .trash/ and public_html/, no
+          # nesting) — the live docroot is one level down. './' alone uploads
+          # as a sibling of public_html, invisible to the live site.
+          server-dir: ./public_html/
           # Server-side files that must survive deploys: the API keys config
           # and the runtime price cache live only on the server.
           exclude: |
