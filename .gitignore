@@ -65,3 +65,13 @@ vite.config.ts.timestamp-*
 .refact/
 .firebase/
 .understand-anything/
+
+.vercel
+
+# Hostinger prices endpoint — server-side secrets and runtime cache
+public/api/config.php
+public/api/prices-cache.json
+public/api/prices-cache.json.lock
+
+# Playwright MCP session artifacts
+.playwright-mcp/

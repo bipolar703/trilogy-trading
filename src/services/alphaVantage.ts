@@ -3,10 +3,12 @@
  *
  * Maps Trilogy products to live global commodity indices.
  *
- * PROD → calls `alphaVantageProxy` Cloud Function (key stays server-side).
+ * PROD → fetches /api/prices.php (Hostinger PHP endpoint, key stays server-side).
  * DEV  → calls Alpha Vantage directly if VITE_ALPHA_VANTAGE_KEY is set,
  *         otherwise returns static mock data.
  */
+
+import { getLivePrices } from './pricesApi';
 
 export type CommodityType =
   | 'WTI'
@@ -60,7 +62,7 @@ function getMockPrice(commodity: CommodityType): CommodityPrice {
 /**
  * Fetch the latest price for a given commodity.
  *
- * PROD  → calls `alphaVantageProxy` Cloud Function (key stays server-side).
+ * PROD  → fetches /api/prices.php (key stays server-side on Hostinger).
  * DEV   → calls Alpha Vantage API directly if VITE_ALPHA_VANTAGE_KEY is set;
  *          falls back to static mock values (with 1.2s artificial latency).
  */
@@ -68,28 +70,12 @@ export async function fetchCommodityPrice(commodity: CommodityType): Promise<Com
   const hit = avCache.get(commodity);
   if (hit && Date.now() < hit.expiresAt) return hit.value;
 
-  // ── Production path: Cloud Function proxy ─────────────────────────────────
-  // Firebase is dynamically imported here so it never appears on the critical
-  // path. The 535 KB chunk only downloads when a live price is actually needed.
+  // ── Production path: PHP endpoint (one shared request for all commodities) ─
   if (import.meta.env.PROD) {
-    try {
-      const [{ getFunctions, httpsCallable }, { app }] = await Promise.all([
-        import('firebase/functions'),
-        import('@/lib/firebase'),
-      ])
-      const call = httpsCallable<{ commodity: string }, CommodityPrice>(
-        getFunctions(app),
-        'alphaVantageProxy'
-      );
-      const result = await call({ commodity });
-      avCache.set(commodity, { value: result.data, expiresAt: Date.now() + CACHE_TTL_MS });
-      return result.data;
-    } catch (err) {
-      console.error(`[AlphaVantage] alphaVantageProxy error for ${commodity}:`, err);
-      const fallback = getMockPrice(commodity);
-      avCache.set(commodity, { value: fallback, expiresAt: Date.now() + CACHE_TTL_MS });
-      return fallback;
-    }
+    const live = await getLivePrices();
+    const result = live?.commodities?.[commodity] ?? getMockPrice(commodity);
+    avCache.set(commodity, { value: result, expiresAt: Date.now() + CACHE_TTL_MS });
+    return result;
   }
 
   // ── Dev path: direct fetch if key is present ───────────────────────────────

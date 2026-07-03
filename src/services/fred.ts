@@ -6,11 +6,13 @@
  *
  * CORS note: The FRED API does not send CORS headers, so direct browser
  * fetches fail in production. In production (import.meta.env.PROD) this
- * module calls the `fredProxy` Cloud Function instead. In dev it falls
- * back to a direct fetch if VITE_FRED_API_KEY is set, or returns static
- * mock data flagged with isMockData: true so the UI can label them
+ * module fetches /api/prices.php (Hostinger PHP endpoint) instead. In dev
+ * it falls back to a direct fetch if VITE_FRED_API_KEY is set, or returns
+ * static mock data flagged with isMockData: true so the UI can label them
  * "(indicative)" instead of displaying them as live data.
  */
+
+import { getLivePrices } from './pricesApi';
 
 const DEV_API_KEY = import.meta.env.VITE_FRED_API_KEY as string | undefined;
 const BASE_URL = 'https://api.stlouisfed.org/fred';
@@ -78,7 +80,7 @@ function getMockFallback(seriesId: string): FredSeriesInfo {
 /**
  * Fetch the latest values for a FRED series.
  *
- * PROD  → calls `fredProxy` Cloud Function (key stays server-side).
+ * PROD  → fetches /api/prices.php (key stays server-side on Hostinger).
  * DEV   → calls FRED API directly if VITE_FRED_API_KEY is set; falls back
  *         to static mock values flagged isMockData: true.
  */
@@ -86,27 +88,15 @@ export async function fetchFredSeries(seriesId: string): Promise<FredSeriesInfo 
   const hit = fredCache.get(seriesId);
   if (hit && Date.now() < hit.expiresAt) return hit.value;
 
-  // ── Production path: Cloud Function proxy ──────────────────────────────────
-  // Firebase is dynamically imported so it never appears on the critical path.
+  // ── Production path: PHP endpoint (one shared request for all series) ──────
   if (import.meta.env.PROD) {
-    try {
-      const [{ getFunctions, httpsCallable }, { app }] = await Promise.all([
-        import('firebase/functions'),
-        import('@/lib/firebase'),
-      ])
-      const call = httpsCallable<{ seriesId: string }, FredSeriesInfo>(
-        getFunctions(app),
-        'fredProxy'
-      );
-      const result = await call({ seriesId });
-      fredCache.set(seriesId, { value: result.data, expiresAt: Date.now() + CACHE_TTL_MS });
-      return result.data;
-    } catch (err) {
-      if (import.meta.env.DEV) console.error(`[FRED] fredProxy error for ${seriesId}:`, err);
-      const fallback = getMockFallback(seriesId);
-      fredCache.set(seriesId, { value: fallback, expiresAt: Date.now() + CACHE_TTL_MS });
-      return fallback;
-    }
+    const live = await getLivePrices();
+    const series = live?.fred?.[seriesId];
+    const result: FredSeriesInfo = series
+      ? { ...series, isMockData: false }
+      : getMockFallback(seriesId);
+    fredCache.set(seriesId, { value: result, expiresAt: Date.now() + CACHE_TTL_MS });
+    return result;
   }
 
   // ── Dev path: direct fetch if key is present ───────────────────────────────

@@ -1,14 +1,12 @@
 {
-  "functions": {
-    "source": "functions"
-  },
   "hosting": {
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "redirects": [
+      { "source": "/products/construction", "destination": "/products", "type": 301 }
+    ],
     "rewrites": [
-      { "source": "/api/geminiChat",       "function": "geminiChat" },
-      { "source": "/api/geminiExtractRFQ", "function": "geminiExtractRFQ" },
-      { "source": "**",                    "destination": "/index.html" }
+      { "source": "**", "destination": "/index.html" }
     ],
     "headers": [
       {
@@ -41,5 +39,8 @@
   "firestore": {
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
   }
 }
