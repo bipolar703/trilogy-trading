@@ -950,6 +950,33 @@ function removePrerenderedRuntimeScripts(html) {
   return html
 }
 
+/**
+ * The static index.html template ships homepage-specific <meta name="description">
+ * and <link rel="canonical"> tags (needed so crawlers that don't run JS still see
+ * something on "/"). react-helmet-async's <SEO> component then adds its own
+ * route-correct versions (marked data-rh="true") during prerender capture — but
+ * Helmet only manages tags it rendered itself, so it never removes the static
+ * template's tags. Every non-home route ends up shipping BOTH: the homepage's
+ * description/canonical from the template, and the correct per-route one right
+ * after it. A crawler reading raw HTML sequentially could easily pick the first
+ * (wrong) one. Keep only the data-rh="true" tag when both exist for a given tag type.
+ */
+function dedupeHeadTags(html) {
+  const dedupe = (regex) => {
+    const matches = [...html.matchAll(regex)]
+    if (matches.length < 2) return html
+    const rhVersion = matches.find((m) => m[0].includes('data-rh="true"'))
+    if (!rhVersion) return html
+    for (const m of matches) {
+      if (m[0] !== rhVersion[0]) html = html.replace(m[0], '')
+    }
+    return html
+  }
+  html = dedupe(/<meta name="description"[^>]*>/g)
+  html = dedupe(/<link rel="canonical"[^>]*>/g)
+  return html
+}
+
 /** Recursively collect all index.html files under a directory. */
 async function findAllHtmlFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true })
@@ -1045,6 +1072,7 @@ async function main() {
       // CSS async restore + reCAPTCHA cleanup
       html = fixRenderBlockingCss(html)
       html = removePrerenderedRuntimeScripts(html)
+      html = dedupeHeadTags(html)
 
       // The #lcp-bg placeholder + its fetchpriority=high preload exist in the
       // shared index.html shell for every route, but only Home's TrilogyHeroVideo

@@ -124,12 +124,21 @@ function buildSitemapEntries(blogEntries: BlogEntry[]): SitemapEntry[] {
     { path: '/products/energy',        changefreq: 'monthly', priority: '0.7' },
     { path: '/products/srf',           changefreq: 'monthly', priority: '0.7' },
     { path: '/products/sulphur',       changefreq: 'monthly', priority: '0.7' },
+    { path: '/products/silica',        changefreq: 'monthly', priority: '0.7' },
+    { path: '/products/pozzolana',     changefreq: 'monthly', priority: '0.7' },
     { path: '/services',               changefreq: 'monthly', priority: '0.8' },
     { path: '/projects',               changefreq: 'monthly', priority: '0.8' },
     { path: '/markets',                changefreq: 'monthly', priority: '0.7' },
+    { path: '/prices',                 changefreq: 'daily',   priority: '0.8' },
+    { path: '/track',                  changefreq: 'monthly', priority: '0.5' },
     { path: '/about',                  changefreq: 'monthly', priority: '0.7' },
     { path: '/contact',                changefreq: 'monthly', priority: '0.7' },
     { path: '/blog',                   changefreq: 'weekly',  priority: '0.9' },
+    { path: '/buy-urea-jordan',              changefreq: 'monthly', priority: '0.8' },
+    { path: '/steel-rebar-supplier-mena',    changefreq: 'monthly', priority: '0.8' },
+    { path: '/dap-fertilizer-supplier',      changefreq: 'monthly', priority: '0.8' },
+    { path: '/hdpe-supplier-mena',           changefreq: 'monthly', priority: '0.8' },
+    { path: '/commodity-broker-jordan',      changefreq: 'monthly', priority: '0.8' },
   ]
 
   const entries: SitemapEntry[] = staticDefault.map((s) => ({

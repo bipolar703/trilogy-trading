@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { m, AnimatePresence } from 'framer-motion'
-import { ArrowRight, CheckCircle, ChevronDown } from 'lucide-react'
+import { m } from 'framer-motion'
+import { ArrowRight, CheckCircle } from 'lucide-react'
 import SEO from '@/components/SEO'
 
 export interface LandingSpec {
@@ -41,32 +41,20 @@ export interface LandingPageProps {
   ctaLabel: string
 }
 
+// Native <details>/<summary> — not a React-state accordion. The answer text
+// must always be present in the DOM (just visually collapsed by the browser)
+// so crawlers reading raw prerendered HTML see it; a conditional-render
+// accordion (e.g. AnimatePresence) genuinely removes the answer from the DOM
+// until clicked, so text-only crawlers only ever see the question.
 function FAQItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false)
   return (
-    <div className="border-b border-white/[0.06]">
-      <button
-        onClick={() => setOpen(o => !o)}
-        className="w-full flex items-center justify-between py-4 text-left text-white/80 hover:text-white transition-colors"
-      >
+    <details className="border-b border-white/[0.06] py-4 group">
+      <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-white/80 hover:text-white transition-colors">
         <span className="text-sm font-semibold pr-4">{q}</span>
-        <ChevronDown size={16} className={`shrink-0 text-gold-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
-      </button>
-      <AnimatePresence>
-        {open && (
-          <m.p
-            key="answer"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="pb-4 text-sm text-white/55 leading-relaxed overflow-hidden"
-          >
-            {a}
-          </m.p>
-        )}
-      </AnimatePresence>
-    </div>
+        <span aria-hidden="true" className="shrink-0 text-gold-400 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+      </summary>
+      <p className="pt-3 text-sm text-white/55 leading-relaxed">{a}</p>
+    </details>
   )
 }
 
