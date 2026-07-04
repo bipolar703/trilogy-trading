@@ -184,7 +184,13 @@ export default function App() {
 
         <ScrollToTop />
         <Navbar />
-      <main id="main-content" className="flex-1 pt-32 lg:pt-36">
+      <main
+        id="main-content"
+        // Home hides the LiveTicker (Navbar.tsx), shrinking the fixed header by
+        // its 40px band — this padding must shrink to match or a gap opens
+        // between navbar and content.
+        className={`flex-1 ${location.pathname === '/' ? 'pt-20 lg:pt-24' : 'pt-32 lg:pt-36'}`}
+      >
         <ErrorBoundary>
           {/* AnimatePresence is the outer boundary so route exits animate while
               the new chunk downloads. Each Route wraps its own Suspense so the

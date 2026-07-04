@@ -106,13 +106,15 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-[60] pointer-events-none">
-      <div className="pointer-events-auto min-h-[40px]">
-        {tickerMounted && (
-          <Suspense fallback={null}>
-            <LiveTicker />
-          </Suspense>
-        )}
-      </div>
+      {pathname !== '/' && (
+        <div className="pointer-events-auto min-h-[40px]">
+          {tickerMounted && (
+            <Suspense fallback={null}>
+              <LiveTicker />
+            </Suspense>
+          )}
+        </div>
+      )}
 
       {/* transition would animate backdrop-filter as it appears, forcing the
           browser to recomposite every frame for 700 ms after crossing 20 px of
