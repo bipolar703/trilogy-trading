@@ -120,7 +120,7 @@ export default function Prices() {
         {/* Global market indices */}
         <section className="py-12 px-6">
           <div className="max-w-6xl mx-auto">
-            <p className="text-xs font-black uppercase tracking-[0.3em] text-white/35 mb-6">
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50 mb-6">
               {t('prices_page.section_global')}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -147,7 +147,7 @@ export default function Prices() {
         {/* Fertilizer indices */}
         <section className="py-12 px-6 border-t border-white/[0.04]">
           <div className="max-w-6xl mx-auto">
-            <p className="text-xs font-black uppercase tracking-[0.3em] text-white/35 mb-6">
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50 mb-6">
               {t('prices_page.section_fertilizer')}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

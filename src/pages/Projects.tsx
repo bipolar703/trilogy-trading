@@ -604,7 +604,7 @@ export default function Projects() {
               {valueStrip.map((label, i) => (
                 <div key={label} className="group flex flex-col items-center justify-center py-6 px-4 hover:bg-navy-950 transition-colors duration-300 text-center gap-2">
                   <span className="text-[0.5rem] font-black font-mono text-gold-400/20 group-hover:text-gold-400/45 transition-colors duration-300">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[0.5625rem] font-black uppercase tracking-[0.18em] text-white/38 group-hover:text-white/60 transition-colors duration-300 leading-snug">{label}</span>
+                  <span className="text-[0.5625rem] font-black uppercase tracking-[0.18em] text-white/55 group-hover:text-white/60 transition-colors duration-300 leading-snug">{label}</span>
                 </div>
               ))}
             </m.div>

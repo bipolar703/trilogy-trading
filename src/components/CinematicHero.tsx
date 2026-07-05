@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Globe2, ShieldCheck, Building2, Activity } from 'lucide-react'
 import MagneticButton from '@/components/MagneticButton'
 import { useTranslation } from 'react-i18next'
-import { useTouchDevice } from '@/hooks/useTouchDevice'
+import { useTouchDevice } from '@/contexts/TouchDeviceContext'
 
 // True when this page was captured by the Playwright prerenderer, OR is
 // being captured right now. Two flags because they exist at different times:
@@ -255,7 +255,7 @@ export default function CinematicHero() {
   }, [])
 
   return (
-    <section className="relative min-h-[100vh] flex flex-col justify-center overflow-hidden bg-transparent pt-24 pb-16">
+    <section className="relative min-h-[100dvh] flex flex-col justify-center overflow-hidden bg-transparent pt-24 pb-16">
       <AmbientOrbs />
       {/* BlueprintGrid (SVG path animation) and BrandWatermark (7 m letters)
           are purely decorative — skip them on touch devices to reduce the animation

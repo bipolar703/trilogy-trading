@@ -159,7 +159,7 @@ export default function AdminRFQ() {
                   <p className="text-sm font-semibold text-white truncate">
                     {lead.full_name ?? '—'}{lead.company_name ? ` · ${lead.company_name}` : ''}
                   </p>
-                  <p className="text-xs text-white/35 truncate">
+                  <p className="text-xs text-white/50 truncate">
                     {lead.product ?? '—'} · {lead.quantity ?? '—'} · {lead.destination ?? '—'}
                   </p>
                 </div>

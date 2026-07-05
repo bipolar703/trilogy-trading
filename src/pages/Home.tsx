@@ -77,7 +77,7 @@ const Home: React.FC = () => {
       <div className="relative z-10 pb-20">
 
         {/* ─── Cinematic Hero + Remotion Video Background ────── */}
-        <div className="relative min-h-screen">
+        <div className="relative min-h-[100dvh]">
           {/* Remotion video — full-bleed background */}
           <div className="absolute inset-0 z-0">
             <ErrorBoundary silent>
@@ -212,7 +212,7 @@ const Home: React.FC = () => {
               {/* ── Row 1: Fertilizers (featured 2-col) + Metals ── */}
               <Link
                 to="/products/fertilizers"
-                className="group md:col-span-2 relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-10 border border-white/[0.05] hover:border-emerald-500/20 transition-[border-color] duration-500 bg-navy-950"
+                className="group md:col-span-2 relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-10 border border-white/[0.05] hover:border-emerald-500/20 transition-[border-color] duration-500 bg-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-emerald), 0.05) 0%, rgba(var(--accent-emerald), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.09]"
@@ -242,7 +242,7 @@ const Home: React.FC = () => {
 
               <Link
                 to="/products/metals"
-                className="group relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-blue-500/20 transition-[border-color] duration-500"
+                className="group relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-blue-500/20 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-blue), 0.05) 0%, rgba(var(--accent-blue), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.06]"
@@ -267,7 +267,7 @@ const Home: React.FC = () => {
               {/* ── Row 2: Pozzolana + Energy + SRF ── */}
               <Link
                 to="/products/pozzolana"
-                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-amber-500/20 transition-[border-color] duration-500"
+                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-amber-500/20 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-gold), 0.05) 0%, rgba(var(--accent-gold), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
@@ -287,7 +287,7 @@ const Home: React.FC = () => {
 
               <Link
                 to="/products/energy"
-                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-yellow-500/20 transition-[border-color] duration-500"
+                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-yellow-500/20 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-gold), 0.05) 0%, rgba(var(--accent-gold), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
@@ -307,7 +307,7 @@ const Home: React.FC = () => {
 
               <Link
                 to="/products/srf"
-                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-teal-500/20 transition-[border-color] duration-500"
+                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-teal-500/20 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-emerald), 0.05) 0%, rgba(var(--accent-emerald), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.06]"
@@ -328,7 +328,7 @@ const Home: React.FC = () => {
               {/* ── Row 3: Sulphur — full-width editorial banner ── */}
               <Link
                 to="/products/sulphur"
-                className="group md:col-span-3 relative overflow-hidden rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 p-10 md:px-14 md:py-12 border border-gold-400/15 hover:border-gold-400/35 transition-[border-color] duration-500"
+                className="group md:col-span-3 relative overflow-hidden rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 p-10 md:px-14 md:py-12 border border-gold-400/15 hover:border-gold-400/35 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: 'linear-gradient(135deg, #0c0a02 0%, #100d03 45%, #0a0900 100%)' }}
               >
                 <div className="absolute inset-0 pointer-events-none">
@@ -595,7 +595,7 @@ const Home: React.FC = () => {
                 >
                   <Link
                     to="/projects"
-                    className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl border border-gold-400/25 bg-gold-400/[0.04] text-gold-400 text-xs font-black uppercase tracking-[0.3em] hover:bg-gold-400/[0.08] hover:border-gold-400/45 transition duration-300"
+                    className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl border border-gold-400/25 bg-gold-400/[0.04] text-gold-400 text-xs font-black uppercase tracking-[0.3em] hover:bg-gold-400/[0.08] hover:border-gold-400/45 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
                   >
                     {t('home.epcbot.cta')}
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />

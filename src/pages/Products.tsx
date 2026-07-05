@@ -174,7 +174,7 @@ export default function Products() {
                       <button
                         onClick={() => setQuery('')}
                         aria-label="Clear search"
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white/60 transition-colors flex items-center justify-center w-8 h-8"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-white/50 hover:text-white/60 transition-colors flex items-center justify-center w-11 h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 rounded-lg"
                       >
                         <X size={12} aria-hidden="true" />
                       </button>
@@ -273,7 +273,7 @@ export default function Products() {
                     <span className="text-sm font-black font-mono text-white/80 leading-none tracking-tight tabular-nums">{value}</span>
                     <span className="text-xs font-black uppercase tracking-[0.18em] text-white/50 truncate">{label}</span>
                   </div>
-                  <p className="text-xs font-mono text-white/35 mt-0.5 leading-tight truncate">{sub}</p>
+                  <p className="text-xs font-mono text-white/50 mt-0.5 leading-tight truncate">{sub}</p>
                 </div>
               </div>
             ))}
@@ -359,14 +359,14 @@ export default function Products() {
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <button
                       onClick={() => { setQuery(''); setActiveSector(null) }}
-                      className="flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-500/20 text-xs font-black uppercase tracking-[0.3em] text-white/50 hover:text-white hover:border-gold-500/40 hover:bg-gold-500/[0.04] transition cursor-pointer"
+                      className="flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-500/20 text-xs font-black uppercase tracking-[0.3em] text-white/50 hover:text-white hover:border-gold-500/40 hover:bg-gold-500/[0.04] transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
                     >
                       <X size={12} className="shrink-0" />
                       Clear Filters
                     </button>
                     <Link
                       to="/contact"
-                      className="px-8 py-4 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.3em] hover:bg-gold-300 transition shadow-[0_12px_30px_var(--gold-20)]"
+                      className="px-8 py-4 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.3em] hover:bg-gold-300 transition shadow-[0_12px_30px_var(--gold-20)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
                     >
                       {t('products_page.submit_custom_rfq')}
                     </Link>
@@ -490,7 +490,7 @@ export default function Products() {
               </MagneticButton>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.3em] transition"
+                className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.3em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
               >
                 {t('products_page.cta.our_services')}
               </Link>
