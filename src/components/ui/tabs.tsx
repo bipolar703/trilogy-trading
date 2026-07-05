@@ -98,23 +98,4 @@ function TabsTrigger({ className, value, children, ...props }: TabsTriggerProps)
   )
 }
 
-interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  value: string
-}
-
-function TabsContent({ className, value, children, ...props }: TabsContentProps) {
-  const { value: activeValue } = React.useContext(TabsContext)
-  if (value !== activeValue) return null
-  return (
-    <div
-      data-slot="tabs-content"
-      className={cn("flex-1 text-sm outline-none", className)}
-      role="tabpanel"
-      {...props}
-    >
-      {children}
-    </div>
-  )
-}
-
-export { Tabs, TabsList, TabsTrigger, TabsContent }
+export { Tabs, TabsList, TabsTrigger }

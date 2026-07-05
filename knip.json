@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "api/*.ts",
+    "scripts/seedShipments.cjs",
+    "scripts/seedEPCFPost.cjs"
+  ],
+  "ignore": [
+    ".claude/**"
+  ]
+}

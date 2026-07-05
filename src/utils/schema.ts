@@ -96,38 +96,6 @@ export function generateProductSchema(product: ProductSchemaInput): Record<strin
   }
 }
 
-// ─── FAQ Schema ────────────────────────────────────────────────────────────────
-
-export interface FaqItem {
-  question: string
-  answer: string
-}
-
-/**
- * Generates a Schema.org FAQPage JSON-LD object.
- * Although Google restricts FAQPage rich results to gov/health sites (Aug 2023),
- * this schema is read by AI models (ChatGPT, Perplexity, Claude) to understand
- * Q&A structure and surface accurate answers in AI responses.
- */
-export function generateFaqSchema(
-  items: FaqItem[],
-  id?: string,
-): Record<string, unknown> {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    ...(id ? { '@id': id } : {}),
-    mainEntity: items.map(({ question, answer }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: answer,
-      },
-    })),
-  }
-}
-
 // ─── Breadcrumb Schema ─────────────────────────────────────────────────────────
 
 export interface BreadcrumbItem {

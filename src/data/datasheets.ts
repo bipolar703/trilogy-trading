@@ -1,4 +1,4 @@
-export interface DatasheetRow {
+interface DatasheetRow {
   parameter: {
     en: string;
     ar: string;
@@ -7,17 +7,17 @@ export interface DatasheetRow {
   value: string;
 }
 
-export interface PhysicalProperty {
+interface PhysicalProperty {
   label: string;
   value: string;
 }
 
-export interface TraceElement {
+interface TraceElement {
   element: string;
   value: string;
 }
 
-export interface ScreenAnalysis {
+interface ScreenAnalysis {
   size: string;
   spec: string;
 }

@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import { m, useSpring, useMotionValue } from 'framer-motion'
-import { useTouchDevice } from '@/hooks/useTouchDevice'
+import { useTouchDevice } from '@/contexts/TouchDeviceContext'
 
 type Props = {
   children: React.ReactNode

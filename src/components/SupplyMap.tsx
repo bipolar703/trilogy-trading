@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { MapPin } from 'lucide-react'
-import { useTouchDevice } from '@/hooks/useTouchDevice'
+import { useTouchDevice } from '@/contexts/TouchDeviceContext'
 
 const REGIONS = [
   {

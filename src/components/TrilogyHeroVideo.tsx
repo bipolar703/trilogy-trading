@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { useTouchDevice } from '@/hooks/useTouchDevice';
+import { useTouchDevice } from '@/contexts/TouchDeviceContext';
 
 // True only during the prerender capture visit itself (prerender.ts sets this
 // before page JS runs). Used to suppress side effects that would corrupt the

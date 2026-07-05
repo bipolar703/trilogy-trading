@@ -13,5 +13,3 @@ export const BRAND_COLORS = {
   linkedin: '#0A66C2',
   whatsapp: '#25D366',
 } as const
-
-export type BrandColorKey = keyof typeof BRAND_COLORS

@@ -173,13 +173,6 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      // remotion and @remotion/player are offline-only rendering tools used
-      // exclusively in TrilogyHeroComposition.tsx (a Remotion composition,
-      // not a browser component). They are devDependencies and must never
-      // appear in the production bundle. Marking them external here acts as
-      // a hard build-time guardrail: if any accidental runtime import is
-      // introduced, Vite will emit a warning instead of silently bundling ~7 MB.
-      external: ['remotion', '@remotion/player'],
       output: {
         manualChunks(id) {
           // ── Vendor groups ──────────────────────────────────────────────

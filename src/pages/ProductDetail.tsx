@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useStructuredData } from '@/hooks/useStructuredData';
 import { generateProductSchema } from '@/utils/schema';
-import { getKeywords } from '@/utils/seo';
+import { getSEO } from '@/utils/seo';
 import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import SEO from '@/components/SEO';
@@ -113,7 +113,7 @@ export default function ProductDetail() {
           title={`${title} | ${t('seo.institutional_commodity', { defaultValue: 'Trilogy Strategic Supply' })}`}
           description={description}
           path={`/products/${productId}`}
-          keywords={getKeywords(`/products/${productId}`)}
+          keywords={getSEO(`/products/${productId}`).keywords.join(', ')}
           dateModified="2026-06-24"
         />
 

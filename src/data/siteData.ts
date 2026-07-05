@@ -268,5 +268,3 @@ export const MENA_MARKETS = [
     status: 'active',
   },
 ]
-
-export const siteData = { SITE, NAV_LINKS, PRODUCT_CATEGORIES, SERVICES, STATS, MENA_MARKETS };

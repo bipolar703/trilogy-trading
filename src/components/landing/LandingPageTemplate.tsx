@@ -4,17 +4,17 @@ import { m } from 'framer-motion'
 import { ArrowRight, CheckCircle } from 'lucide-react'
 import SEO from '@/components/SEO'
 
-export interface LandingSpec {
+interface LandingSpec {
   label: string
   value: string
 }
 
-export interface LandingFAQ {
+interface LandingFAQ {
   question: string
   answer: string
 }
 
-export interface LandingStep {
+interface LandingStep {
   number: string
   title: string
   desc: string

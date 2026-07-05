@@ -5,7 +5,7 @@ import {
   Globe2, FileText, TrendingUp, Handshake, Zap, ChevronRight,
 } from 'lucide-react'
 
-export interface ServiceItem {
+interface ServiceItem {
   id: string
   title: string
   description: string

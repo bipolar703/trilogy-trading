@@ -16,7 +16,7 @@ const MANIFEST = variants as Record<string, VariantEntry>
  * variants. Returns '' when the image has no variants so the caller falls
  * back to the plain `src` (no broken request).
  */
-export function responsiveSrcSet(src: string): string {
+function responsiveSrcSet(src: string): string {
   const entry = MANIFEST[src]
   if (!entry || !src.endsWith('.webp')) return ''
   const base = src.slice(0, -'.webp'.length)

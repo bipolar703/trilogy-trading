@@ -282,35 +282,3 @@ export async function saveGeneratedPost(
 
   return finalSlug
 }
-
-/**
- * Generate a post and persist it to Firestore. Ensures slug uniqueness by
- * appending `-2`, `-3`, ... suffixes when collisions exist.
- *
- * Returns the final slug (which may differ from the generated one).
- */
-export async function generateAndSave(options: GenerateOptions): Promise<string> {
-  const draft = await generateBlogPost(options)
-
-  // Resolve a unique slug.
-  let finalSlug = draft.slug
-  let suffix = 2
-  while (await fetchPostBySlug(finalSlug)) {
-    finalSlug = `${draft.slug}-${suffix}`
-    suffix += 1
-  }
-
-  await addDoc(collection(db, COLLECTION), {
-    slug: finalSlug,
-    title: draft.title,
-    excerpt: draft.excerpt,
-    body: draft.body,
-    category: options.category,
-    tags: draft.tags,
-    publishedAt: Timestamp.fromDate(new Date()),
-    readTime: draft.readTime,
-    featured: false,
-  })
-
-  return finalSlug
-}

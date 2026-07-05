@@ -13,7 +13,7 @@ import { readSession, writeSession, clearSession } from '@/lib/sessionStorageUti
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Lang = 'en' | 'ar';
 type Intent = 'rfq' | 'meeting' | 'status';
-export type Slots = Record<string, string | null>;
+type Slots = Record<string, string | null>;
 
 interface AgentState {
   lang: Lang;

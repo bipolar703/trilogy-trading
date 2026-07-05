@@ -1,19 +1,10 @@
 import { m, useTransform, useSpring } from 'framer-motion'
 import { scrollY, scrollProgress } from '@/lib/scrollMotionValues'
-import { Flame, Leaf, ShieldCheck, Zap, ChevronLeft, BarChart2, Droplets, FlameKindling, Beaker, Wind } from 'lucide-react'
+import { Leaf, ShieldCheck, Zap, ChevronLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { fadeUp, AnimatedNumber } from './srfUtils'
-
-const SPECS = [
-  { ar: 'Net Calorific Value',   en: 'NCV',       value: '17.1', unit: 'MJ/kg', icon: Flame,         highlight: true,  barMax: 25,   coalCompare: '29 MJ/kg (Coal)' },
-  { ar: 'Gross Calorific Value', en: 'GCV',       value: '18.9', unit: 'MJ/kg', icon: FlameKindling, highlight: false, barMax: 25,   coalCompare: null },
-  { ar: 'Moisture Content',      en: 'Moisture',  value: '10.9', unit: '%',     icon: Droplets,      highlight: false, barMax: 30,   coalCompare: null },
-  { ar: 'Chlorine Content',      en: 'Chlorine',  value: '0.11', unit: '%',     icon: Beaker,        highlight: true,  barMax: 0.5,  coalCompare: null },
-  { ar: 'Ash Content',           en: 'Ash',       value: '5.4',  unit: '%',     icon: Wind,          highlight: false, barMax: 20,   coalCompare: null },
-  { ar: 'Volatile Matter',       en: 'Volatiles', value: '76.4', unit: '%',     icon: BarChart2,     highlight: false, barMax: 100,  coalCompare: null },
-]
 
 const VALUE_CARDS = [
   {
@@ -330,5 +321,3 @@ export default function SRFHero() {
     </>
   )
 }
-
-export { SPECS }

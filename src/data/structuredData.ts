@@ -259,7 +259,7 @@ const makeOffer = (minOrder: string, currency = 'USD') => ({
   },
 })
 
-export const productSchemas = {
+const productSchemas = {
 
   // ── 4a. Fertilizers ───────────────────────────────────────────────────────
   fertilizers: {
@@ -527,7 +527,7 @@ const makeBreadcrumb = (productName: string, productSlug: string) => ({
   ],
 })
 
-export const breadcrumbSchemas = {
+const breadcrumbSchemas = {
   fertilizers:  makeBreadcrumb('Fertilizers', 'fertilizers'),
   metals:       makeBreadcrumb('Metals & Steel', 'metals'),
   energy:       makeBreadcrumb('Energy Products', 'energy'),
@@ -577,7 +577,7 @@ export const breadcrumbSchemas = {
 //    Claude) understand the Q&A structure and cite the answers.
 // ---------------------------------------------------------------------------
 
-export const faqSchema = {
+const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   '@id': `${BASE_URL}/contact#faq`,
@@ -705,7 +705,7 @@ export const faqSchema = {
 //     from the homepage context alone.
 // ---------------------------------------------------------------------------
 
-export const homeFaqSchema = {
+const homeFaqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   '@id': `${BASE_URL}/#faq`,
@@ -801,7 +801,7 @@ export const speakableForHomepage = {
 // 8. SERVICE SCHEMAS — each service as an OfferCatalog entry
 // ---------------------------------------------------------------------------
 
-export const serviceSchema = {
+const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${BASE_URL}/services#service`,
@@ -884,7 +884,7 @@ export const serviceSchema = {
 //    specific answers (MOQ, specs, payment, Incoterms) from the page itself.
 // ---------------------------------------------------------------------------
 
-export const productFaqSchemas = {
+const productFaqSchemas = {
 
   fertilizers: {
     '@context': 'https://schema.org',
@@ -1172,7 +1172,7 @@ function makeProductSpeakable(productPath: string, productId: string) {
   }
 }
 
-export const productSpeakableSchemas = {
+const productSpeakableSchemas = {
   fertilizers:  makeProductSpeakable('/products/fertilizers',  'fertilizers'),
   metals:       makeProductSpeakable('/products/metals',       'metals'),
   energy:       makeProductSpeakable('/products/energy',       'energy'),
@@ -1188,14 +1188,6 @@ export const productSpeakableSchemas = {
 /** Returns the raw JSON string for a given schema object. */
 export function toJsonLd(schema: object): string {
   return JSON.stringify(schema, null, 2)
-}
-
-/**
- * Returns a complete <script type="application/ld+json"> HTML string.
- * Safe to inject via dangerouslySetInnerHTML or a Helmet component.
- */
-export function toScriptTag(schema: object): string {
-  return `<script type="application/ld+json">\n${toJsonLd(schema)}\n</script>`
 }
 
 // ---------------------------------------------------------------------------

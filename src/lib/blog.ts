@@ -73,20 +73,3 @@ export async function fetchPostBySlug(slug: string): Promise<BlogPost | null> {
   if (snap.empty) return null
   return mapDoc(snap.docs[0])
 }
-
-/**
- * Fetch the first post flagged `featured: true`, ordered by publishedAt desc.
- * Returns null if none.
- */
-export async function fetchFeaturedPost(): Promise<BlogPost | null> {
-  const ref = collection(db, COLLECTION)
-  const q = query(
-    ref,
-    where('featured', '==', true),
-    orderBy('publishedAt', 'desc'),
-    firestoreLimit(1),
-  )
-  const snap = await getDocs(q)
-  if (snap.empty) return null
-  return mapDoc(snap.docs[0])
-}

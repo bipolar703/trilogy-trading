@@ -351,13 +351,3 @@ export function getSEO(pathname: string): PageSEO {
   return SEO_DATA[pathname] ?? SEO_DATA['/']
 }
 
-/**
- * Returns the keywords string for a page (comma-separated).
- * Drop-in for the `keywords` prop on the SEO component.
- */
-export function getKeywords(pathname: string): string {
-  return getSEO(pathname).keywords.join(', ')
-}
-
-/** Typed record of all registered SEO entries, keyed by pathname. */
-export const ALL_SEO = SEO_DATA
