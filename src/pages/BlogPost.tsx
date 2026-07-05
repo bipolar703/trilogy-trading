@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { m } from 'framer-motion'
+import { m, useScroll, useSpring } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react'
 import PageTransition from '@/components/PageTransition'
@@ -27,6 +27,9 @@ export default function BlogPost() {
   const [post, setPost] = useState<BlogPostType | null>(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
+
+  const { scrollYProgress } = useScroll()
+  const readProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 20 })
 
   useEffect(() => {
     let cancelled = false
@@ -103,6 +106,13 @@ export default function BlogPost() {
   return (
     <PageTransition>
       <div className="min-h-screen bg-navy-950">
+        {!loading && post && (
+          <m.div
+            className="fixed top-0 inset-x-0 h-0.5 bg-gold-400 origin-left rtl:origin-right z-50"
+            style={{ scaleX: readProgress }}
+            aria-hidden
+          />
+        )}
         <SEO
           title={post ? post.title : 'Article'}
           description={post ? post.excerpt : 'Trilogy Supplies blog article.'}
@@ -168,7 +178,7 @@ export default function BlogPost() {
                   </span>
                 </div>
 
-                <h1 className="font-display font-semibold text-white text-3xl md:text-5xl tracking-tight leading-[1.1] mb-6">
+                <h1 className="font-display font-semibold text-white text-4xl md:text-5xl tracking-tighter leading-[1.1] mb-6">
                   {(isAr && post.titleAr) ? post.titleAr : post.title}
                 </h1>
 
@@ -236,7 +246,7 @@ export default function BlogPost() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="font-body text-base [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-white [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-xl [&_h3]:text-white [&_h3]:mt-8 [&_h3]:mb-3 [&_p]:text-white/70 [&_p]:leading-relaxed [&_p]:mb-6 [&_ul]:text-white/70 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-white/70 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_strong]:text-gold-400 [&_strong]:font-semibold [&_a]:text-gold-400 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border [&_blockquote]:border-gold-400/20 [&_blockquote]:bg-gold-400/[0.03] [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-white/60 [&_blockquote]:my-6 [&_code]:font-mono [&_code]:text-sm [&_code]:text-gold-300 [&_code]:bg-white/5 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded"
+                className="font-body text-base [&>p:first-of-type]:first-letter:[float:inline-start] [&>p:first-of-type]:first-letter:font-display [&>p:first-of-type]:first-letter:font-semibold [&>p:first-of-type]:first-letter:text-gold-400 [&>p:first-of-type]:first-letter:text-5xl [&>p:first-of-type]:first-letter:leading-[0.8] [&>p:first-of-type]:first-letter:me-3 [&>p:first-of-type]:first-letter:mt-1 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-white [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-xl [&_h3]:text-white [&_h3]:mt-8 [&_h3]:mb-3 [&_p]:text-white/70 [&_p]:leading-relaxed [&_p]:mb-6 [&_ul]:text-white/70 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:text-white/70 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_strong]:text-gold-400 [&_strong]:font-semibold [&_a]:text-gold-400 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border [&_blockquote]:border-gold-400/20 [&_blockquote]:bg-gold-400/[0.03] [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-white/60 [&_blockquote]:my-6 [&_code]:font-mono [&_code]:text-sm [&_code]:text-gold-300 [&_code]:bg-white/5 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded"
                 dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml((isAr && post.bodyAr) ? post.bodyAr : post.body) }}
               />
 

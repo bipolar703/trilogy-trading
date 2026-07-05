@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom'
 import { useEffect } from 'react'
 import SEO from '@/components/SEO'
 import { useStructuredData } from '@/hooks/useStructuredData'
-import { m, useTransform } from 'framer-motion'
-import { scrollProgress } from '@/lib/scrollMotionValues'
+import { m } from 'framer-motion'
 import PageTransition from '@/components/PageTransition'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import {
@@ -21,12 +20,8 @@ const MILESTONE_YEARS = ['2014', '2016', '2019', '2022', '2026']
 
 const VALUE_ICONS = [ShieldCheck, Target, Globe, Zap]
 const VALUE_KEYS = ['integrity', 'precision', 'reach', 'speed']
-const VALUE_COLORS = [
-  { accent: 'var(--color-gold-400)',    faint: 'var(--gold-07)',              border: 'var(--gold-20)'              },
-  { accent: 'var(--color-blue-400)',    faint: 'rgba(96,165,250,0.07)',       border: 'rgba(96,165,250,0.2)'        },
-  { accent: 'var(--color-emerald-400)', faint: 'rgba(52,211,153,0.07)',       border: 'rgba(52,211,153,0.2)'        },
-  { accent: 'var(--color-pink-400)',    faint: 'rgba(244,114,182,0.07)',      border: 'rgba(244,114,182,0.2)'       },
-]
+// Single-accent rule: all decorative accents are gold (taste pass 2026-07)
+const GOLD_ACCENT = { accent: 'var(--color-gold-400)', faint: 'var(--gold-07)', border: 'var(--gold-20)' }
 
 const TEAM = [
   {
@@ -44,7 +39,7 @@ const TEAM = [
     bio: 'Oversees procurement, supplier partnerships, and trade execution across all commodity verticals. Deep network across GCC buyers and MENA distributors.',
     initials: 'ES',
     id: 'TR_CMO_04',
-    accentRgb: '96,165,250',  // blue-400 — matches --accent-blue token
+    accentRgb: '212,175,55',
     tenure: 'Co-Founder · Est. 2014',
   },
   {
@@ -62,7 +57,7 @@ const TEAM = [
     bio: "Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.",
     initials: 'EN',
     id: 'TR_MKT_05',
-    accentRgb: '167,139,250', // violet-400 — no design token, intentional per-person accent
+    accentRgb: '212,175,55',
     tenure: 'Marketing',
   },
   {
@@ -71,7 +66,7 @@ const TEAM = [
     bio: 'Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.',
     initials: 'AH',
     id: 'TR_OPS_08',
-    accentRgb: '52,211,153',  // emerald-400 — intentional per-person accent
+    accentRgb: '212,175,55',
     tenure: 'Logistics',
   },
   {
@@ -80,7 +75,7 @@ const TEAM = [
     bio: 'Leads public relations strategy, media outreach, and stakeholder communications across MENA. Builds and maintains Trilogy\'s institutional reputation with partners, press, and industry bodies.',
     initials: 'MH',
     id: 'TR_PRM_09',
-    accentRgb: '251,146,60',  // orange-400 — no design token, intentional per-person accent
+    accentRgb: '212,175,55',
     tenure: 'Public Relations',
   },
 ]
@@ -137,10 +132,8 @@ export default function About() {
   const valueCredentials = t('about.value_credentials', { returnObjects: true }) as string[]
   type EpcfSector = { label: string; sub: string }
   const epcfSectors = t('about.epcf_sectors', { returnObjects: true }) as EpcfSector[]
-  const EPCF_ACCENTS = ['234,179,8', '96,165,250', '212,175,55', '52,211,153', '251,146,60', '212,175,55']
   type FrameData = { label: string; tag: string }
   const frames = t('about.showcase_frames', { returnObjects: true }) as Record<string, FrameData>
-  const wordmarkX = useTransform(scrollProgress, [0, 1], [0, -120])
 
   return (
     <PageTransition>
@@ -173,16 +166,6 @@ export default function About() {
           {/* Ambient glow */}
           <div className="hidden md:block absolute top-0 right-1/4 w-[700px] h-[500px] rounded-full blur-[160px] pointer-events-none"
             style={{ background: 'radial-gradient(ellipse, var(--gold-05) 0%, transparent 70%)' }} />
-
-          {/* Scrolling wordmark */}
-          <m.div
-            style={{ x: wordmarkX }}
-            className="absolute bottom-12 left-0 pointer-events-none select-none opacity-0"
-          >
-            <span className="text-[22vw] font-black leading-none tracking-tighter whitespace-nowrap text-white uppercase">
-              TRILOGY TRADING LLC
-            </span>
-          </m.div>
 
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Badge */}
@@ -217,7 +200,7 @@ export default function About() {
                 <MagneticButton>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 rtl:flex-row-reverse"
+                    className="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95 rtl:flex-row-reverse"
                     style={{ background: 'var(--gradient-gold)' }}
                   >
                     {t('about.conversation_cta')}
@@ -396,7 +379,7 @@ export default function About() {
                   <MagneticButton>
                     <Link
                       to="/projects"
-                      className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105"
+                      className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95"
                       style={{ background: 'var(--gradient-gold)' }}
                     >
                       {t('about.epcf_cta')}
@@ -416,7 +399,7 @@ export default function About() {
                     transition={{ duration: 0.65, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
                     className="group flex flex-col gap-2 p-5 rounded-xl border border-white/[0.06] bg-navy-900/60 hover:border-white/[0.12] transition-[border-color] duration-500 cursor-default"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${EPCF_ACCENTS[i] ?? '212,175,55'},0.7)` }} />
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'rgba(212,175,55,0.7)' }} />
                     <span className="text-sm font-black text-white/80 tracking-tight leading-snug">{s.label}</span>
                     <span className="text-xs font-black uppercase tracking-[0.18em] text-white/55">{s.sub}</span>
                   </m.div>
@@ -522,7 +505,7 @@ export default function About() {
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
               {VALUE_KEYS.map((key, idx) => {
                 const Icon = VALUE_ICONS[idx]
-                const col = VALUE_COLORS[idx]
+                const col = GOLD_ACCENT
                 return (
                   <m.div
                     key={key}
@@ -661,7 +644,7 @@ export default function About() {
 
                   {/* Footer */}
                   <div className="mt-auto flex items-center gap-2">
-                    <Check size={11} className="text-emerald-400/60" aria-hidden="true" />
+                    <Check size={11} className="text-gold-400/60" aria-hidden="true" />
                     <span className="text-xs font-black uppercase tracking-[0.2em] text-white/60">
                       {t(`about.team_members.${member.id}.tenure`, member.tenure)}
                     </span>
@@ -676,13 +659,6 @@ export default function About() {
             TIMELINE
         ══════════════════════════════════════════════════ */}
         <section aria-label="Company history — milestones from 2009 to 2026" className="section-lazy py-28 px-6 relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none opacity-0"
-            style={{
-              backgroundImage: 'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
-              backgroundSize: '80px 80px',
-            }}
-          />
-
           <div className="max-w-4xl mx-auto relative z-10">
 
             <m.div {...fadeUp(0)} className="text-center mb-20">
@@ -835,7 +811,7 @@ export default function About() {
                 <MagneticButton>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105"
+                    className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95"
                     style={{
                       background: 'var(--gradient-gold)',
                       boxShadow: '0 12px 40px var(--gold-20)',

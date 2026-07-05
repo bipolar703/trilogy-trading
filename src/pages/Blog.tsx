@@ -7,6 +7,7 @@ import BlogCard from '@/components/blog/BlogCard'
 import BlogCategoryFilter from '@/components/blog/BlogCategoryFilter'
 import { fetchPosts } from '@/lib/blog'
 import type { BlogPost } from '@/types/blog'
+import { CATEGORY_LABELS, CATEGORY_COLORS, type BlogCategory } from '@/types/blog'
 import { generateBreadcrumbSchema } from '@/utils/schema'
 
 export default function Blog() {
@@ -79,6 +80,13 @@ export default function Blog() {
 
   const showFeatured = featuredPost && (activeCategory === 'all' || featuredPost.category === activeCategory)
 
+  const categoryCounts = useMemo(() => {
+    const counts = {} as Record<BlogCategory, number>
+    for (const cat of Object.keys(CATEGORY_LABELS) as BlogCategory[]) counts[cat] = 0
+    for (const p of posts) counts[p.category] = (counts[p.category] ?? 0) + 1
+    return counts
+  }, [posts])
+
   return (
     <PageTransition>
       <div className="min-h-screen bg-navy-950">
@@ -102,33 +110,63 @@ export default function Blog() {
             }}
           />
 
-          <div className="relative max-w-5xl mx-auto px-6 pt-24 pb-20 text-center">
-            <m.span
-              initial={{ opacity: 0, y: 8 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5 }}
-              className="inline-block text-gold-400 text-xs font-bold uppercase tracking-[0.35em] mb-6"
-            >
-              {t('blog_page.eyebrow')}
-            </m.span>
+          <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-16 grid lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-16 items-center">
+            <div>
+              <m.span
+                initial={{ opacity: 0, y: 8 }}
+                animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5 }}
+                className="inline-block text-gold-400 text-xs font-bold uppercase tracking-[0.35em] mb-6"
+              >
+                {t('blog_page.eyebrow')}
+              </m.span>
 
-            <m.h1
+              <m.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="font-display font-semibold text-white text-4xl md:text-6xl tracking-tight leading-[1.05] mb-6"
+              >
+                {t('blog_page.hero_h1')}
+              </m.h1>
+
+              <m.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.7, delay: 0.2 }}
+                className="text-white/50 max-w-xl text-base md:text-lg leading-relaxed font-light"
+              >
+                {t('blog_page.hero_desc')}
+              </m.p>
+            </div>
+
+            <m.div
               initial={{ opacity: 0, y: 16 }}
               animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-display font-semibold text-white text-4xl md:text-6xl tracking-tight leading-[1.05] mb-6"
+              transition={{ duration: 0.7, delay: 0.25 }}
+              className="hidden lg:block rounded-2xl border border-white/[0.08] bg-navy-900/60 p-6"
             >
-              {t('blog_page.hero_h1')}
-            </m.h1>
-
-            <m.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-white/50 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-light"
-            >
-              {t('blog_page.hero_desc')}
-            </m.p>
+              <p className="text-white/40 text-[11px] font-bold uppercase tracking-[0.25em] mb-4">
+                {t('blog_page.coverage')}
+              </p>
+              <ul className="space-y-3">
+                {(Object.keys(CATEGORY_LABELS) as BlogCategory[]).map((cat) => (
+                  <li key={cat} className="flex items-center justify-between text-sm">
+                    <span className="inline-flex items-center gap-2.5 text-white/70">
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: CATEGORY_COLORS[cat] }}
+                        aria-hidden
+                      />
+                      {t(`blog_page.categories.${cat}`)}
+                    </span>
+                    <span className="font-mono text-white/35 text-xs">
+                      {String(categoryCounts[cat] ?? 0).padStart(2, '0')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </m.div>
           </div>
         </div>
 
@@ -170,8 +208,10 @@ export default function Blog() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {visiblePosts.map((post) => (
-                    <BlogCard key={post.id} post={post} />
+                  {visiblePosts.map((post, i) => (
+                    <div key={post.id} className={i % 5 === 0 ? 'md:col-span-2 lg:col-span-2' : ''}>
+                      <BlogCard post={post} />
+                    </div>
                   ))}
                 </div>
               )}
