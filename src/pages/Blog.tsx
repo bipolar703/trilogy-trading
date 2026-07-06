@@ -176,8 +176,18 @@ export default function Blog() {
           </div>
 
           {loading && (
-            <div className="flex items-center justify-center py-24">
-              <div className="w-8 h-8 border-2 border-gold-500/20 border-t-gold-500 rounded-full animate-spin" />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden>
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className="rounded-2xl border border-white/5 bg-navy-800/50 overflow-hidden animate-pulse">
+                  <div className="aspect-[16/9] bg-navy-900" />
+                  <div className="p-6 space-y-3">
+                    <div className="h-3 w-24 rounded bg-white/[0.06]" />
+                    <div className="h-5 w-4/5 rounded bg-white/[0.08]" />
+                    <div className="h-4 w-full rounded bg-white/[0.05]" />
+                    <div className="h-3 w-32 rounded bg-white/[0.05]" />
+                  </div>
+                </div>
+              ))}
             </div>
           )}
 
@@ -208,9 +218,16 @@ export default function Blog() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {visiblePosts.map((post, i) => (
-                    <div key={post.id} className={i % 5 === 0 ? 'md:col-span-2 lg:col-span-2' : ''}>
+                    <m.div
+                      key={post.id}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: '-40px' }}
+                      transition={{ duration: 0.55, delay: (i % 3) * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                      className={i % 5 === 0 ? 'md:col-span-2 lg:col-span-2' : ''}
+                    >
                       <BlogCard post={post} />
-                    </div>
+                    </m.div>
                   ))}
                 </div>
               )}
