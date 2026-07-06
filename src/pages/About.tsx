@@ -30,7 +30,6 @@ const TEAM = [
     bio: '10+ years in commodity brokerage across the MENA region. Leads strategic direction and institutional trade relationships for fertilizers, metals, and energy verticals.',
     initials: 'ZS',
     id: 'TR_CEO_01',
-    accentRgb: '212,175,55',  // gold-400 — matches --accent-gold token
     tenure: 'Co-Founder · Est. 2014',
   },
   {
@@ -39,7 +38,6 @@ const TEAM = [
     bio: 'Oversees procurement, supplier partnerships, and trade execution across all commodity verticals. Deep network across GCC buyers and MENA distributors.',
     initials: 'ES',
     id: 'TR_CMO_04',
-    accentRgb: '212,175,55',
     tenure: 'Co-Founder · Est. 2014',
   },
   {
@@ -48,7 +46,6 @@ const TEAM = [
     bio: 'Visionary behind Trilogy Trading LLC. Established the company in 2014 with a mission to connect MENA buyers with verified global commodity suppliers.',
     initials: 'HS',
     id: 'TR_FND_02',
-    accentRgb: '212,175,55',  // gold-400 — matches --accent-gold token
     tenure: 'Founder · Est. 2014',
   },
   {
@@ -57,7 +54,6 @@ const TEAM = [
     bio: "Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.",
     initials: 'EN',
     id: 'TR_MKT_05',
-    accentRgb: '212,175,55',
     tenure: 'Marketing',
   },
   {
@@ -66,7 +62,6 @@ const TEAM = [
     bio: 'Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.',
     initials: 'AH',
     id: 'TR_OPS_08',
-    accentRgb: '212,175,55',
     tenure: 'Logistics',
   },
   {
@@ -75,7 +70,6 @@ const TEAM = [
     bio: 'Leads public relations strategy, media outreach, and stakeholder communications across MENA. Builds and maintains Trilogy\'s institutional reputation with partners, press, and industry bodies.',
     initials: 'MH',
     id: 'TR_PRM_09',
-    accentRgb: '212,175,55',
     tenure: 'Public Relations',
   },
 ]
@@ -505,7 +499,6 @@ export default function About() {
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
               {VALUE_KEYS.map((key, idx) => {
                 const Icon = VALUE_ICONS[idx]
-                const col = GOLD_ACCENT
                 return (
                   <m.div
                     key={key}
@@ -516,14 +509,14 @@ export default function About() {
                       borderColor: 'rgba(255,255,255,0.05)',
                     }}
                     whileHover={{
-                      borderColor: col.border,
+                      borderColor: GOLD_ACCENT.border,
                     }}
                   >
                     <div
                       className="w-11 h-11 rounded-xl flex items-center justify-center transition duration-500"
-                      style={{ background: col.faint, border: `1px solid ${col.border}` }}
+                      style={{ background: GOLD_ACCENT.faint, border: `1px solid ${GOLD_ACCENT.border}` }}
                     >
-                      <Icon size={18} style={{ color: col.accent, opacity: 0.85 }} />
+                      <Icon size={18} style={{ color: GOLD_ACCENT.accent, opacity: 0.85 }} />
                     </div>
                     <div>
                       <h3 className="text-base font-black text-white/85 mb-2 tracking-tight group-hover:text-white transition-colors duration-300">
@@ -534,7 +527,7 @@ export default function About() {
                       </p>
                     </div>
                     <div className="mt-auto pt-5 border-t border-white/[0.04]">
-                      <span className="text-xs font-black uppercase tracking-[0.28em]" style={{ color: col.accent, opacity: 0.35 }}>
+                      <span className="text-xs font-black uppercase tracking-[0.28em]" style={{ color: GOLD_ACCENT.accent, opacity: 0.35 }}>
                         {valueCredentials[idx]}
                       </span>
                     </div>
@@ -584,7 +577,7 @@ export default function About() {
                   <div
                     aria-hidden="true"
                     className="absolute top-4 right-5 rtl:right-auto rtl:left-5 text-[80px] font-black leading-none select-none pointer-events-none italic"
-                    style={{ color: `rgba(${member.accentRgb}, 0.04)` }}
+                    style={{ color: 'rgba(212,175,55,0.04)' }}
                   >
                     {member.initials}
                   </div>
@@ -594,17 +587,17 @@ export default function About() {
                     <div
                       className="relative w-[60px] h-[60px] rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:scale-105"
                       style={{
-                        background: `linear-gradient(135deg, rgba(${member.accentRgb}, 0.09), rgba(${member.accentRgb}, 0.03))`,
-                        border: `1px solid rgba(${member.accentRgb}, 0.19)`,
+                        background: 'linear-gradient(135deg, rgba(212,175,55,0.09), rgba(212,175,55,0.03))',
+                        border: '1px solid rgba(212,175,55,0.19)',
                       }}
                       aria-hidden="true"
                     >
-                      <span className="text-lg font-black" style={{ color: `rgba(${member.accentRgb}, 0.8)` }}>
+                      <span className="text-lg font-black" style={{ color: 'rgba(212,175,55,0.8)' }}>
                         {member.initials}
                       </span>
                     </div>
                     <div>
-                      <span className="text-xs font-black font-mono uppercase tracking-[0.3em] block mb-1" style={{ color: `rgba(${member.accentRgb}, 0.45)` }}>
+                      <span className="text-xs font-black font-mono uppercase tracking-[0.3em] block mb-1" style={{ color: 'rgba(212,175,55,0.45)' }}>
                         {member.id}
                       </span>
                       <h3
@@ -628,7 +621,7 @@ export default function About() {
                   <div>
                     <p
                       className="text-xs font-black uppercase tracking-[0.3em] mb-3"
-                      style={{ color: `rgba(${member.accentRgb}, 0.55)` }}
+                      style={{ color: 'rgba(212,175,55,0.55)' }}
                       itemProp="jobTitle"
                     >
                       {t(`about.team_members.${member.id}.role`, member.role)}

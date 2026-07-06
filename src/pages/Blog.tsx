@@ -6,8 +6,7 @@ import SEO from '@/components/SEO'
 import BlogCard from '@/components/blog/BlogCard'
 import BlogCategoryFilter from '@/components/blog/BlogCategoryFilter'
 import { fetchPosts } from '@/lib/blog'
-import type { BlogPost } from '@/types/blog'
-import { CATEGORY_LABELS, CATEGORY_COLORS, type BlogCategory } from '@/types/blog'
+import { CATEGORY_LABELS, CATEGORY_COLORS, type BlogPost, type BlogCategory } from '@/types/blog'
 import { generateBreadcrumbSchema } from '@/utils/schema'
 
 export default function Blog() {
