@@ -484,9 +484,9 @@ const Home: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
-                { titleKey: 'home.trade_cycle.stage1_title', descKey: 'home.trade_cycle.stage1_desc', icon: Sprout,      accent: 'emerald', credentialKey: 'home.trade_cycle.credential1' },
-                { titleKey: 'home.trade_cycle.stage2_title', descKey: 'home.trade_cycle.stage2_desc', icon: ShieldCheck, accent: 'gold',    credentialKey: 'home.trade_cycle.credential2' },
-                { titleKey: 'home.trade_cycle.stage3_title', descKey: 'home.trade_cycle.stage3_desc', icon: Anchor,      accent: 'blue',    credentialKey: 'home.trade_cycle.credential3' },
+                { titleKey: 'home.trade_cycle.stage1_title', descKey: 'home.trade_cycle.stage1_desc', icon: Sprout,      credentialKey: 'home.trade_cycle.credential1' },
+                { titleKey: 'home.trade_cycle.stage2_title', descKey: 'home.trade_cycle.stage2_desc', icon: ShieldCheck, credentialKey: 'home.trade_cycle.credential2' },
+                { titleKey: 'home.trade_cycle.stage3_title', descKey: 'home.trade_cycle.stage3_desc', icon: Anchor,      credentialKey: 'home.trade_cycle.credential3' },
               ].map((step, i) => (
                 <m.div
                   key={i}
@@ -498,7 +498,7 @@ const Home: React.FC = () => {
                 >
                   {/* Number watermark */}
                   <div className="absolute -bottom-3 -right-1 text-[88px] font-black leading-none select-none pointer-events-none"
-                    style={{ color: `rgba(var(--accent-${step.accent}),0.04)` }}>
+                    style={{ color: `rgba(var(--accent-gold),0.04)` }}>
                     0{i + 1}
                   </div>
 
@@ -506,27 +506,27 @@ const Home: React.FC = () => {
                   <div className="absolute top-0 left-8 right-8 h-px overflow-hidden">
                     <div
                       className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                      style={{ background: `linear-gradient(90deg, transparent, rgba(var(--accent-${step.accent}),0.4), transparent)` }}
+                      style={{ background: `linear-gradient(90deg, transparent, rgba(var(--accent-gold),0.4), transparent)` }}
                     />
                   </div>
 
                   {/* Stage eyebrow */}
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-black uppercase tracking-[0.4em] font-mono" style={{ color: `rgba(var(--accent-${step.accent}),0.5)` }}>
+                    <span className="text-xs font-black uppercase tracking-[0.4em] font-mono" style={{ color: `rgba(var(--accent-gold),0.5)` }}>
                       Stage 0{i + 1}
                     </span>
-                    <div className="h-px flex-1" style={{ background: `rgba(var(--accent-${step.accent}),0.12)` }} />
+                    <div className="h-px flex-1" style={{ background: `rgba(var(--accent-gold),0.12)` }} />
                   </div>
 
                   {/* Icon */}
                   <div
                     className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-[background-color,border-color] duration-500"
                     style={{
-                      background: `rgba(var(--accent-${step.accent}),0.07)`,
-                      border: `1px solid rgba(var(--accent-${step.accent}),0.2)`,
+                      background: `rgba(var(--accent-gold),0.07)`,
+                      border: `1px solid rgba(var(--accent-gold),0.2)`,
                     }}
                   >
-                    <step.icon size={20} style={{ color: `rgba(var(--accent-${step.accent}),0.8)` }} />
+                    <step.icon size={20} style={{ color: `rgba(var(--accent-gold),0.8)` }} />
                   </div>
 
                   {/* Content */}
@@ -541,7 +541,7 @@ const Home: React.FC = () => {
 
                   {/* Bottom label */}
                   <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] transition-colors duration-500"
-                    style={{ color: `rgba(var(--accent-${step.accent}),0.3)` }}>
+                    style={{ color: `rgba(var(--accent-gold),0.3)` }}>
                     <span>{t(step.credentialKey)}</span>
                   </div>
                 </m.div>
@@ -555,10 +555,6 @@ const Home: React.FC = () => {
           {/* Background radial */}
           <div className="absolute inset-0 pointer-events-none"
             style={{ backgroundImage: 'radial-gradient(circle at 10% 50%, var(--gold-04) 0%, transparent 45%), radial-gradient(circle at 90% 50%, rgba(96,165,250,0.03) 0%, transparent 45%)' }} />
-          {/* Grid texture */}
-          <div className="absolute inset-0 pointer-events-none opacity-0"
-            style={{ backgroundImage: 'linear-gradient(var(--gold-80) 1px, transparent 1px), linear-gradient(90deg, var(--gold-80) 1px, transparent 1px)', backgroundSize: '80px 80px' }} />
-
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="grid lg:grid-cols-[1fr_1fr] gap-16 items-center">
 
@@ -606,8 +602,6 @@ const Home: React.FC = () => {
               {/* Right: sector tiles */}
               <div className="grid grid-cols-2 gap-3">
                 {(t('home.epcbot.sectors', { returnObjects: true }) as Array<{ label: string; sub: string }>).map((tile, i) => {
-                  const ACCENTS = ['234,179,8', '96,165,250', '212,175,55', '52,211,153', '251,146,60', '212,175,55']
-                  const accent = ACCENTS[i] ?? '212,175,55'
                   return (
                     <m.div
                       key={i}
@@ -617,7 +611,7 @@ const Home: React.FC = () => {
                       transition={{ duration: 0.65, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
                       className="group flex flex-col gap-2 p-5 rounded-xl border border-white/[0.06] bg-navy-900/60 hover:border-white/[0.12] transition-[border-color] duration-500 cursor-default"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: `rgba(${accent},0.7)` }} />
+                      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'rgba(212,175,55,0.7)' }} />
                       <span className="text-sm font-black text-white/80 tracking-tight">{tile.label}</span>
                       <span className="text-xs font-black uppercase tracking-[0.2em] text-white/60">{tile.sub}</span>
                     </m.div>

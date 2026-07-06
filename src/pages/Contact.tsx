@@ -128,7 +128,7 @@ export default function Contact() {
         <section aria-label="RFQ submission form and contact information" className="py-16 px-6 relative">
 
 
-          <div className="max-w-7xl mx-auto grid md:grid-cols-1 lg:grid-cols-[1fr_2fr] lg:items-start gap-10 relative z-10">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_2fr] lg:items-start gap-10 relative z-10">
             <ContactSidebar />
             <ContactForm
               step={step}

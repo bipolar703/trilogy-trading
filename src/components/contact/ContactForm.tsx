@@ -20,16 +20,8 @@ const PRODUCT_ICON_MAP: Record<string, React.ReactNode> = {
   epcf:         <Building2 size={20} />,
 }
 
-// ─── Product icon color map ───────────────────────────────────────
-const PRODUCT_COLOR_MAP: Record<string, string> = {
-  fertilizers:  'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20',
-  metals:       'bg-blue-500/10 text-blue-400 border border-blue-500/20',
-  construction: 'bg-orange-500/10 text-orange-400 border border-orange-500/20',
-  energy:       'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20',
-  srf:          'bg-green-500/10 text-green-400 border border-green-500/20',
-  sulphur:      'bg-amber-500/10 text-amber-400 border border-amber-500/20',
-  epcf:         'bg-gold-400/10 text-gold-400 border border-gold-400/25',
-}
+// Single-accent rule: all product icons gold (taste pass 2026-07)
+const PRODUCT_ICON_CLS = 'bg-gold-400/10 text-gold-400 border border-gold-400/25'
 
 // ─── EPC+F synthetic product entry ───────────────────────────────
 const EPCF_ENTRY = {
@@ -59,7 +51,7 @@ const STEP_ICONS = [Package, Globe2, CalendarClock, User]
 
 // ─── Shared input class ───────────────────────────────────────────
 const inputCls = (hasError?: boolean) =>
-  `w-full bg-navy-950 border ${hasError ? 'border-red-500/50' : 'border-white/[0.08]'} focus:border-gold-400/40 focus:ring-1 focus:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/15 outline-none transition text-sm`
+  `w-full bg-navy-950 border ${hasError ? 'border-red-500/50' : 'border-white/[0.08]'} focus:border-gold-400/40 focus:ring-1 focus:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/25 outline-none transition text-sm`
 
 // ─── Step indicator ───────────────────────────────────────────────
 function StepIndicator({ step }: { step: number }) {
@@ -253,9 +245,9 @@ export default function ContactForm({
             {/* Terminal header bar */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.05] bg-navy-950/60">
               <div aria-hidden="true" className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-red-500/70" />
-                <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
-                <span className="w-3 h-3 rounded-full bg-green-500/70" />
+                <span className="w-3 h-3 rounded-full bg-gold-400/50" />
+                <span className="w-3 h-3 rounded-full bg-white/15" />
+                <span className="w-3 h-3 rounded-full bg-white/[0.07]" />
               </div>
               <p className="text-xs font-black uppercase tracking-[0.4em] text-white/50">
                 {formData.product === 'epcf' ? 'PROJECT INQUIRY' : `RFQ WIZARD — STEP ${step}/4`}
@@ -286,7 +278,6 @@ export default function ContactForm({
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         {[...PRODUCT_CATEGORIES, EPCF_ENTRY].map(cat => {
                           const selected = formData.product === cat.id
-                          const iconColorCls = PRODUCT_COLOR_MAP[cat.id] ?? 'bg-white/10 text-white/55 border border-white/10'
                           const isEpcf = cat.id === 'epcf'
                           return (
                             <m.button
@@ -312,7 +303,7 @@ export default function ContactForm({
                                   <Check size={10} className="text-black" strokeWidth={3} />
                                 </span>
                               )}
-                              <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${iconColorCls}`}>
+                              <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${PRODUCT_ICON_CLS}`}>
                                 {PRODUCT_ICON_MAP[cat.id] ?? <Package size={20} className="text-white/55" />}
                               </div>
                               <div className="min-w-0">
@@ -555,7 +546,7 @@ export default function ContactForm({
                           value={formData.message}
                           onChange={e => set('message', e.target.value)}
                           rows={4}
-                          className="w-full bg-navy-950 border border-white/[0.08] focus:border-gold-400/40 focus-visible:ring-1 focus-visible:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/15 outline-none transition resize-none text-sm"
+                          className="w-full bg-navy-950 border border-white/[0.08] focus:border-gold-400/40 focus-visible:ring-1 focus-visible:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/25 outline-none transition resize-none text-sm"
                           placeholder={formData.product === 'epcf'
                             ? 'Describe your project — sector, location, scale, EPC+F / EBC / BOT structure, and timeline…'
                             : 'Grade, specs, certifications needed…'}
@@ -573,7 +564,7 @@ export default function ContactForm({
                     type="button"
                     onClick={goBack}
                     aria-label={t('contact.back')}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/[0.08] text-white/55 hover:text-white/60 hover:border-white/[0.15] transition font-black text-xs uppercase tracking-[0.2em] rtl:flex-row-reverse"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/[0.08] text-white/55 hover:text-white hover:border-white/[0.15] transition font-black text-xs uppercase tracking-[0.2em] active:translate-y-[1px] rtl:flex-row-reverse"
                   >
                     <ChevronLeft size={14} className="rtl-flip" /> {t('contact.back')}
                   </button>
