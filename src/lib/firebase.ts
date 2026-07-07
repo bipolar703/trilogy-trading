@@ -32,9 +32,11 @@ export async function getAuthInstance(): Promise<Auth> {
 }
 
 // ─── App Check ────────────────────────────────────────────────────────────────
-// Deferred: called from App.tsx after first paint so reCAPTCHA api.js does not
-// block render. ReCaptchaV3Provider injects a <script> into <head> on init,
-// which Lighthouse counts as a render-blocking resource when called synchronously.
+// NOT initialized globally — reCAPTCHA (recaptcha__en.js) is ~750 KB and ~1.7 s
+// of mobile CPU, so pages that never touch Firestore must never load it.
+// CONTRACT: call initAppCheck() at every Firestore entry point, immediately
+// before the first read/write (see blog.ts, Track.tsx, leadsService.ts).
+// Idempotent — safe to call on every request.
 let appCheckInitialized = false;
 export function initAppCheck(): void {
   if (appCheckInitialized) return;

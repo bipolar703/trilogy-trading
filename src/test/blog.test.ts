@@ -15,7 +15,7 @@ vi.mock('firebase/firestore', () => ({
   Timestamp: class {},
 }))
 
-vi.mock('@/lib/firebase', () => ({ db: {} }))
+vi.mock('@/lib/firebase', () => ({ db: {}, initAppCheck: vi.fn() }))
 
 describe('blog.ts queries', () => {
   beforeEach(() => {

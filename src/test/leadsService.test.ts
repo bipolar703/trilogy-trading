@@ -10,7 +10,7 @@ const { mockAddDoc, mockServerTimestamp, mockCollection, mockExtractRFQ, mockEma
     mockEmailjsSend:     vi.fn().mockResolvedValue(undefined),
   }))
 
-vi.mock('@/lib/firebase', () => ({ db: {} }))
+vi.mock('@/lib/firebase', () => ({ db: {}, initAppCheck: vi.fn() }))
 vi.mock('firebase/firestore', () => ({
   collection: mockCollection,
   addDoc: mockAddDoc,

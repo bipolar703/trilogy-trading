@@ -131,18 +131,10 @@ export default function App() {
     else setTimeout(prefetch, 2000)
   }, [])
 
-  // Defer App Check / reCAPTCHA until after first paint to avoid render-blocking
-  // the recaptcha api.js script (was adding ~200ms to FCP on cold loads).
-  // Dynamic import here (not a static top-level one) so the firebase/firestore
-  // chunk itself isn't fetched on every route — only once this idle callback fires.
-  useEffect(() => {
-    const load = () => { import('@/lib/firebase').then((m) => m.initAppCheck()) }
-    if (typeof requestIdleCallback !== 'undefined') {
-      requestIdleCallback(load)
-    } else {
-      setTimeout(load, 1000)
-    }
-  }, [])
+  // App Check / reCAPTCHA is NOT initialized globally — recaptcha__en.js is
+  // ~750 KB and 1.7 s of mobile CPU. Every Firestore entry point calls
+  // initAppCheck() itself (blog.ts, Track, leadsService, blogGenerator), so
+  // pages that never touch Firestore never pay for reCAPTCHA.
 
   // Global BreadcrumbList — injected on every route change so all pages
   // (including /track, 404, etc.) carry navigation context for AI crawlers.

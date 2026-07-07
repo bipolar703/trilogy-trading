@@ -10,7 +10,7 @@ import {
   type QueryDocumentSnapshot,
   type QueryConstraint,
 } from 'firebase/firestore'
-import { db } from '@/lib/firebase'
+import { db, initAppCheck } from '@/lib/firebase'
 import type { BlogPost, BlogCategory } from '@/types/blog'
 
 const COLLECTION = 'blogPosts'
@@ -51,6 +51,7 @@ function mapDoc(snap: QueryDocumentSnapshot<DocumentData>): BlogPost {
  * intentionally only if a true "fetch all" is ever required).
  */
 export async function fetchPosts(limitN = 24): Promise<BlogPost[]> {
+  initAppCheck()
   const ref = collection(db, COLLECTION)
   const constraints: QueryConstraint[] = [orderBy('publishedAt', 'desc')]
   if (typeof limitN === 'number' && limitN > 0) {
@@ -67,6 +68,7 @@ export async function fetchPosts(limitN = 24): Promise<BlogPost[]> {
  */
 export async function fetchPostBySlug(slug: string): Promise<BlogPost | null> {
   if (!slug) return null
+  initAppCheck()
   const ref = collection(db, COLLECTION)
   const q = query(ref, where('slug', '==', slug), firestoreLimit(1))
   const snap = await getDocs(q)

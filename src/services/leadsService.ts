@@ -101,7 +101,7 @@ export async function saveLeadToFirestore(
     if (import.meta.env.DEV) console.warn('[leadsService] RFQ extraction failed, saving raw transcript only:', err);
   }
 
-  const [{ collection, addDoc, serverTimestamp }, { db }] = await Promise.all([
+  const [{ collection, addDoc, serverTimestamp }, { db, initAppCheck }] = await Promise.all([
     import('firebase/firestore'),
     import('@/lib/firebase'),
   ]);
@@ -130,6 +130,7 @@ export async function saveLeadToFirestore(
   };
 
   try {
+    initAppCheck();
     const docRef = await addDoc(collection(db, 'leads'), lead);
     recordSave(source);
     if (import.meta.env.DEV) console.log('%c[Trilogy] Lead saved to Firestore ✓', 'color: #c9a84c; font-weight: bold', docRef.id);
@@ -188,7 +189,7 @@ export async function saveContactLead(form: ContactFormData): Promise<string | n
     return null;
   }
 
-  const [{ collection, addDoc, serverTimestamp }, { db }] = await Promise.all([
+  const [{ collection, addDoc, serverTimestamp }, { db, initAppCheck }] = await Promise.all([
     import('firebase/firestore'),
     import('@/lib/firebase'),
   ]);
@@ -230,6 +231,7 @@ export async function saveContactLead(form: ContactFormData): Promise<string | n
   };
 
   try {
+    initAppCheck();
     const docRef = await addDoc(collection(db, 'leads'), lead);
     recordSave('contact_form');
     if (import.meta.env.DEV) console.log('%c[Trilogy] Contact lead saved ✓', 'color: #c9a84c; font-weight: bold', docRef.id);

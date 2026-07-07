@@ -3,7 +3,7 @@ import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Search, Package, Ship, Truck, CheckCircle2, Clock, MapPin, ArrowRight, FileText, Loader2, X, MessageCircle, Mail } from 'lucide-react'
 import { doc, getDoc } from 'firebase/firestore'
-import { db } from '@/lib/firebase'
+import { db, initAppCheck } from '@/lib/firebase'
 import { trackEvent, EVENTS } from '@/lib/analytics'
 import { useTranslation } from 'react-i18next'
 import AnimatedHeader from '@/components/AnimatedHeader'
@@ -89,6 +89,7 @@ export default function Track() {
     trackEvent(EVENTS.SHIPMENT_LOOKUP, { method: 'tracking_number' })
 
     try {
+      initAppCheck()
       const docSnap = await getDoc(doc(db, 'shipments', ref))
       if (docSnap.exists()) {
         setResult(docSnap.data() as Shipment)
