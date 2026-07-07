@@ -878,17 +878,24 @@ async function findBarlowCondensed900(distDir) {
 /**
  * Prerender captures the live DOM via Playwright after page.waitForLoadState('networkidle').
  * By that point the CSS <link>'s onload has fired, flipping rel from "preload" back to
- * "stylesheet". This undoes the async-loading pattern beasties injected.
- * Restore it so the CSS is non-blocking again.
+ * "stylesheet".
+ *
+ * Keep it that way — render-blocking. Beasties' inline critical CSS is computed from the
+ * EMPTY SPA shell (before prerender), so it contains no Tailwind layout utilities
+ * (.fixed/.pt-20/.flex-1 are all missing). Restoring the async-preload pattern on
+ * content-full prerendered pages painted the whole page unstyled for ~1 RTT, then snapped
+ * to styled when the CSS arrived: measured CLS 0.319 (#main-content y=427→0) on PSI and
+ * any real-latency connection. A single blocking stylesheet paints once, styled, CLS 0.
+ * Strip the now-dead onload/as attributes and the duplicate captured link.
  */
 function fixRenderBlockingCss(html) {
-  // Pattern captured by Playwright after onload fires:
-  //   <link rel="stylesheet" ... as="style" onload="this.rel='stylesheet'">
-  // → restore to:
-  //   <link rel="preload" ... as="style" onload="this.rel='stylesheet'">
   html = html.replace(
-    /(<link) rel="stylesheet"([^>]*onload="this\.rel='stylesheet'"[^>]*>)/g,
-    '$1 rel="preload"$2'
+    /(<link[^>]*?)\s*onload="this\.rel='stylesheet'"([^>]*>)/g,
+    '$1$2'
+  )
+  html = html.replace(
+    /(<link[^>]*rel="stylesheet"[^>]*?)\s*as="style"([^>]*>)/g,
+    '$1$2'
   )
   // Remove the duplicate plain blocking link (noscript fallback captured by prerender DOM)
   html = html.replace(
