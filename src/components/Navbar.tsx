@@ -151,7 +151,7 @@ export default function Navbar() {
                         className={`relative px-1.5 py-2 pb-3 block transition-colors duration-200 ${
                           isAr
                             ? 'text-sm font-bold'
-                            : 'text-xs font-black uppercase tracking-[0.04em]'
+                            : 'text-[11px] font-semibold uppercase tracking-[0.14em]'
                         } ${
                           isActive
                             ? 'text-gold-400'
@@ -177,7 +177,7 @@ export default function Navbar() {
                 to="/track"
                 aria-current={pathname === '/track' ? 'page' : undefined}
                 className={`relative flex items-center gap-1.5 px-1.5 py-2 pb-3 transition-colors duration-200 shrink-0 ${
-                  isAr ? 'text-sm font-bold' : 'text-xs font-black uppercase tracking-[0.04em]'
+                  isAr ? 'text-sm font-bold' : 'text-[11px] font-semibold uppercase tracking-[0.14em]'
                 } ${
                   pathname === '/track'
                     ? 'text-gold-400'
@@ -202,7 +202,7 @@ export default function Navbar() {
               <MagneticButton>
                 <button
                   onClick={toggleLang}
-                  className="text-xs font-black tracking-[0.04em] uppercase border border-white/25 px-2 py-1.5 rounded-lg text-white/75 bg-white/[0.05] hover:text-white hover:border-gold-400/60 hover:bg-white/[0.08] transition min-h-[44px] flex items-center"
+                  className="text-[11px] font-semibold tracking-[0.14em] uppercase border border-white/25 px-2 py-1.5 rounded-lg text-white/75 bg-white/[0.05] hover:text-white hover:border-gold-400/60 hover:bg-white/[0.08] transition min-h-[44px] flex items-center"
                   aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
                 >
                   {isAr ? 'EN' : 'AR'}
@@ -213,7 +213,7 @@ export default function Navbar() {
               <MagneticButton>
                 <Link
                   to="/contact"
-                  className="group relative flex items-center gap-2 text-black text-xs font-black uppercase tracking-[0.06em] px-3.5 py-2.5 rounded-full overflow-hidden transition duration-500 hover:scale-[1.05] active:scale-[0.97] rtl:flex-row-reverse"
+                  className="group relative flex items-center gap-2 text-black text-[11px] font-bold uppercase tracking-[0.14em] px-3.5 py-2.5 rounded-full overflow-hidden transition duration-500 hover:scale-[1.05] active:scale-[0.97] rtl:flex-row-reverse"
                   style={{
                     background: 'var(--gradient-gold-btn)',
                     boxShadow: '0 0 0 1px var(--gold-20), 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',
