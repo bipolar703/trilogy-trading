@@ -12,6 +12,8 @@ Two separate prerender flags — don't conflate:
 
 `src/main.tsx` uses `createRoot`, not `hydrateRoot`. Tried `hydrateRoot` — fails reliably because `Home`'s route sections are `React.lazy()`+`Suspense`, so first client render always shows fallbacks that mismatch the prerendered snapshot (React errors #418/#423). `hydrateRoot` falls back to full re-render anyway, paying a failed-hydration tax on top. `createRoot` skips straight to the same outcome without the tax.
 
+CSS on prerendered pages MUST stay render-blocking (`fixRenderBlockingCss` in `inject-schemas.mjs`). Beasties computes inline critical CSS from the EMPTY SPA shell before prerender, so it holds no Tailwind layout utilities (`.fixed`/`.pt-20`/`.flex-1` absent). Async-preload CSS on content-full pages = whole page paints unstyled for ~1 RTT then snaps → CLS 0.319 (`#main-content` y 427→0), seen on PSI, invisible on localhost. To reproduce latency-dependent bugs locally: `lighthouse --throttling-method=devtools --throttling.requestLatencyMs=150` — the default simulated throttling never delays real resource arrival, so it hides FOUC/race bugs.
+
 ## CLS (biggest lever: Desktop 72→99, Mobile 65→~78)
 
 Root cause was **not** fonts — it was `<Footer>` mounting into a `flex-1` main column before content finished loading, causing a big layout jump. Fixed in `src/App.tsx`: track `firstContentReady` via `MutationObserver` watching `#main-content` for the `[data-page-loader]` marker disappearing, then gate `{firstContentReady && <Footer />}`.
