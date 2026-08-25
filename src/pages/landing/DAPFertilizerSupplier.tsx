@@ -4,7 +4,7 @@ export default function DAPFertilizerSupplier() {
   return (
     <LandingPageTemplate
       seo={{
-        title: 'DAP 18-46-0 Fertilizer Supplier — Bulk MENA | Trilogy Trading',
+        title: 'DAP 18-46-0 Fertilizer Supplier — Bulk MENA',
         description: 'Buy DAP 18-46-0 (diammonium phosphate) in bulk. Trilogy Trading sources from JPMC Jordan and GNFC India with SGS inspection. FOB/CIF, min 500 MT, 24h quote.',
         keywords: ['DAP 18-46-0 supplier', 'diammonium phosphate bulk', 'DAP fertilizer MENA', 'buy DAP Jordan', 'JPMC DAP supplier', 'phosphate fertilizer bulk MENA'],
         path: '/dap-fertilizer-supplier',

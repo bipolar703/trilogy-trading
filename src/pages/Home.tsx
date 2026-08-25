@@ -153,7 +153,7 @@ const Home: React.FC = () => {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
               <div className="space-y-3">
-                <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
+                <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.25em] text-white/40 block mb-3">
                   {t('home.sourcing_map.eyebrow')}
                 </span>
                 <h2 className="text-4xl md:text-6xl font-black tracking-tight flex items-center gap-4 flex-wrap">
@@ -195,7 +195,7 @@ const Home: React.FC = () => {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-12">
               <div className="space-y-3">
-                <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
+                <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.25em] text-white/40 block mb-3">
                   {t('home.products_section.eyebrow')}
                 </span>
                 <h2 className="text-5xl md:text-7xl font-black tracking-tight flex items-center gap-4 flex-wrap">
@@ -361,12 +361,13 @@ const Home: React.FC = () => {
         </section>
 
         {/* ─── Testimonials ──────────────────────────────────── */}
+        {TESTIMONIALS.length > 0 && (
         <section aria-label="Client testimonials and trade outcomes" className="py-32 bg-navy-900 section-lazy">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-20">
               <div aria-hidden="true" className="flex items-center gap-3 mb-3">
                 <div className="h-px flex-1 bg-gold-400/20" />
-                <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70">{t('home.testimonials.eyebrow')}</span>
+                <span className="text-xs font-black uppercase tracking-[0.25em] text-white/40">{t('home.testimonials.eyebrow')}</span>
                 <div className="h-px flex-1 bg-gold-400/20" />
               </div>
               <h2 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-8 flex items-center justify-center gap-4 flex-wrap">
@@ -457,6 +458,7 @@ const Home: React.FC = () => {
             </div>
           </div>
         </section>
+        )}
 
         {/* ─── Institutional Process ────────── */}
         <section aria-label="How we operate — three-stage trade cycle" className="relative py-32 bg-navy-950 group/process section-lazy">
@@ -470,7 +472,7 @@ const Home: React.FC = () => {
 
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center mb-24">
-              <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">
+              <span aria-hidden="true" className="text-xs font-black uppercase tracking-[0.25em] text-white/40 block mb-3">
                 {t('home.trade_cycle.eyebrow')}
               </span>
               <h2 className="text-5xl md:text-7xl font-black tracking-tight mb-6 flex items-center justify-center gap-4 flex-wrap">
@@ -503,12 +505,10 @@ const Home: React.FC = () => {
                   </div>
 
                   {/* Top accent line on hover — CSS opacity avoids JS DOM mutation */}
-                  <div className="absolute top-0 left-8 right-8 h-px overflow-hidden">
-                    <div
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                      style={{ background: `linear-gradient(90deg, transparent, rgba(var(--accent-gold),0.4), transparent)` }}
-                    />
-                  </div>
+                  <div
+                    className="absolute top-0 left-8 right-8 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                    style={{ background: `linear-gradient(90deg, transparent, rgba(var(--accent-gold),0.4), transparent)` }}
+                  />
 
                   {/* Stage eyebrow */}
                   <div className="flex items-center gap-3">
@@ -644,7 +644,7 @@ const Home: React.FC = () => {
               <div>
                 <div aria-hidden="true" className="flex items-center justify-center gap-2 mb-6">
                   <span className="w-1 h-1 rounded-full bg-gold-400/70 inline-block flex-shrink-0" />
-                  <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70">{t('home.cta.eyebrow')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.25em] text-white/40">{t('home.cta.eyebrow')}</span>
                 </div>
                 <h2 className="text-5xl md:text-8xl font-black tracking-tight leading-none flex items-center justify-center gap-4 flex-wrap pb-4">
                   <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.cta.title')}</m.span>

@@ -110,8 +110,8 @@ export default function ProductDetail() {
     <PageTransition>
       <div className="bg-navy-850 min-h-screen overflow-x-hidden selection:bg-gold-500/30 selection:text-white">
         <SEO
-          title={`${title} | ${t('seo.institutional_commodity', { defaultValue: 'Trilogy Strategic Supply' })}`}
-          description={description}
+          title={title}
+          description={meta.seoDescription}
           path={`/products/${productId}`}
           keywords={getSEO(`/products/${productId}`).keywords.join(', ')}
           dateModified="2026-06-24"

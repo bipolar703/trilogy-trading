@@ -313,10 +313,10 @@
       "sector_energy": "Fuel & Power",
       "sector_srf": "EN 15359 Certified",
       "sector_sulphur": "Iraqi Origin · FOB Basrah",
-      "action_explore": "Explore Portfolio",
-      "action_specs": "View Specs",
-      "action_enquire": "Enquire",
-      "action_quote": "Request Quote"
+      "action_explore": "View Products",
+      "action_specs": "View Products",
+      "action_enquire": "View Products",
+      "action_quote": "View Products"
     },
     "trade_cycle": {
       "eyebrow": "How We Operate",
@@ -921,7 +921,7 @@
       "fertilizers": "Fertilizers",
       "chemicals": "Chemicals"
     },
-    "seo_title": "Product Portfolio | Trilogy Trading",
+    "seo_title": "Product Portfolio",
     "seo_desc": "Explore our institutional commodity portfolio in MENA. Tier-1 sourcing of fertilizers, metals, energy products, and construction materials.",
     "empty_title": "No Matching Commodities",
     "empty_desc": "Contact our trade desk for bespoke sourcing requirements.",

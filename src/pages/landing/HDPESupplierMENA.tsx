@@ -4,8 +4,8 @@ export default function HDPESupplierMENA() {
   return (
     <LandingPageTemplate
       seo={{
-        title: 'HDPE Pellets Supplier MENA — Film & Pipe Grade | Trilogy Trading',
-        description: 'Buy HDPE (High-Density Polyethylene) pellets in bulk for pipe, film, and injection moulding. Trilogy Trading supplies HDPE to MENA manufacturers. Min 50 MT. 24h quote.',
+        title: 'HDPE Pellets Supplier MENA — Film & Pipe Grade',
+        description: 'Buy HDPE pellets in bulk for pipe, film, and injection moulding. Supplied to MENA manufacturers. Min 50 MT. 24h quote.',
         keywords: ['HDPE supplier MENA', 'HDPE pellets Jordan', 'polyethylene supplier', 'HDPE pipe grade bulk', 'high density polyethylene MENA', 'plastic resin supplier Jordan'],
         path: '/hdpe-supplier-mena',
       }}

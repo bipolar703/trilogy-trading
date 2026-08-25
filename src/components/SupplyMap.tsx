@@ -362,15 +362,15 @@ export default function SupplyMap() {
           </AnimatePresence>
 
           <rect width="1000" height="500" fill="url(#vignette)" pointerEvents="none" />
-          <text x="14" y="16" fontSize="6" fontFamily="'JetBrains Mono', monospace"
+          <text x="14" y="18" fontSize="8" fontFamily="'JetBrains Mono', monospace"
             fill="rgba(255,255,255,0.1)">
             TRILOGY TRADING — GLOBAL SUPPLY INTELLIGENCE
           </text>
-          <text x="986" y="16" textAnchor="end" fontSize="6"
+          <text x="986" y="18" textAnchor="end" fontSize="8"
             fontFamily="'JetBrains Mono', monospace" fill="var(--gold-40)">
             ◉ LIVE
           </text>
-          <text x="14" y="492" fontSize="5" fontFamily="'JetBrains Mono', monospace"
+          <text x="14" y="490" fontSize="7" fontFamily="'JetBrains Mono', monospace"
             fill="rgba(255,255,255,0.06)">
             NASA BLACK MARBLE — EARTH AT NIGHT
           </text>

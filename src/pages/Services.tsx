@@ -108,7 +108,7 @@ export default function Services() {
       <div className="min-h-screen bg-navy-950">
         <SEO
           title="Trade Services"
-          description="End-to-end commodity trade services: global sourcing, logistics, trade finance, SGS quality assurance, market intelligence, and agency representation across MENA."
+          description="End-to-end commodity trade services: sourcing, logistics, trade finance, SGS quality assurance, and market intelligence across MENA."
           path="/services"
           keywords={getSEO('/services').keywords.join(', ')}
           dateModified="2026-06-24"

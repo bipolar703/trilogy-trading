@@ -4,7 +4,7 @@ export default function UreaJordan() {
   return (
     <LandingPageTemplate
       seo={{
-        title: 'Buy Urea 46%N in Jordan & MENA — Bulk Supplier | Trilogy Trading',
+        title: 'Buy Urea 46%N in Jordan & MENA — Bulk Supplier',
         description: 'Trilogy Trading supplies Urea 46%N (prilled and granular) to buyers across Jordan, Iraq, Egypt, and the Gulf. SGS-inspected, FOB/CIF, min 500 MT. 24h quote.',
         keywords: ['buy urea Jordan', 'urea 46N supplier MENA', 'urea prilled granular bulk', 'nitrogen fertilizer Jordan', 'urea importer Jordan', 'fertilizer supplier MENA'],
         path: '/buy-urea-jordan',

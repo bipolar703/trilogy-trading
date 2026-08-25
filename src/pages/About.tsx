@@ -133,8 +133,8 @@ export default function About() {
     <PageTransition>
       <div className="bg-navy-950 overflow-hidden">
         <SEO
-          title="About | Trilogy Trading"
-          description="Trilogy Supplies Commercial Agencies Trading LLC is a B2B commodity broker established in 2014 in Amman, Jordan — connecting verified suppliers with institutional buyers across 20 active MENA markets. ISO 9001:2015 certified. SGS and Intertek inspected."
+          title="About"
+          description="B2B commodity broker in Amman, Jordan since 2014 — connecting suppliers with buyers across 20 MENA markets. ISO 9001, SGS/Intertek certified."
           path="/about"
           dateModified="2026-06-24"
           authorUrl="https://www.trilogytradingllc.com/about"

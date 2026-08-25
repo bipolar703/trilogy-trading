@@ -292,7 +292,7 @@ export default function Projects() {
       <div className="min-h-screen bg-navy-950 overflow-hidden">
         <SEO
           title="EPC+F & BOT Strategic Projects"
-          description="Trilogy Trading LLC delivers integrated EPC+F and BOT project solutions across energy, water, infrastructure, and reconstruction in the Middle East, Africa, and global markets."
+          description="Trilogy Trading delivers integrated EPC+F and BOT project solutions across energy, water, infrastructure, and reconstruction across MENA and Africa."
           path="/projects"
           keywords="EPC+F projects, BOT infrastructure, project finance Middle East, engineering procurement construction, turnkey projects, desalination, renewable energy, reconstruction"
           dateModified="2026-05-19"

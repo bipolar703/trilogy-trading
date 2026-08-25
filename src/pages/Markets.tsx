@@ -350,7 +350,7 @@ export default function Markets() {
     <PageTransition>
       <div className="min-h-screen bg-navy-950">
         <SEO
-          title="MENA Markets | Trilogy Strategic Supply"
+          title="MENA Markets"
           description="Explore Trilogy Trading LLC's active markets across the MENA region — Jordan, Iraq, Saudi Arabia, Egypt, UAE and more."
           path="/markets"
           keywords={getSEO('/markets').keywords.join(', ')}

@@ -4,8 +4,8 @@ export default function CommodityBrokerJordan() {
   return (
     <LandingPageTemplate
       seo={{
-        title: 'Commodity Broker Jordan — B2B Trading Company Amman | Trilogy Trading',
-        description: 'Trilogy Trading LLC is a B2B commodity broker based in Amman, Jordan. We connect verified suppliers with institutional buyers across MENA for fertilizers, metals, energy products, and petrochemicals.',
+        title: 'Commodity Broker Jordan — B2B Trading Company Amman',
+        description: 'B2B commodity broker based in Amman, Jordan — connecting verified suppliers with institutional buyers across MENA for fertilizers, metals, and energy products.',
         keywords: ['commodity broker Jordan', 'B2B commodity trading Jordan', 'trading company Amman', 'commodity broker MENA', 'B2B commodity brokerage Jordan', 'commodity supplier Jordan'],
         path: '/commodity-broker-jordan',
       }}
