@@ -274,42 +274,18 @@ const productFaqSchemas = {
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What fertilizers does Trilogy Trading supply?',
+        name: 'What fertilizer grades does Trilogy Trading supply?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Trilogy Trading supplies Urea 46%N (prilled and granular), DAP 18-46-0, MAP 12-61-0, custom NPK blends, and Ammonium Sulphate 21%N. All products are sourced from certified producers in Jordan, Egypt, Russia, and Morocco, inspected by SGS or Bureau Veritas.',
+          text: 'Trilogy Trading supplies Urea 46%N (prilled and granular), DAP 18-46-0 (Diammonium Phosphate), MAP 12-61-0 (Monoammonium Phosphate), custom NPK blends, and Ammonium Sulphate 21%N. All grades are sourced from certified producers and inspected by SGS or Bureau Veritas. Minimum order: 500 metric tonnes. Incoterms: FOB, CIF, or CFR.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What is the minimum order quantity for fertilizers?',
+        name: 'What is DAP 18-46-0 fertilizer and where does Trilogy source it?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The minimum order quantity for fertilizers is 500 metric tonnes (MT). Delivery lead time is typically 15–30 days from contract confirmation. FOB, CIF, and CFR Incoterms are available.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What payment terms are available for fertilizer purchases?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Fertilizer purchases are settled via Letter of Credit (LC at sight), Standby Letter of Credit (SBLC), or Telegraphic Transfer (TT), under UCP 600 banking rules. Price is confirmed at time of contract in USD.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Which MENA countries receive fertilizer shipments from Trilogy Trading?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Trilogy Trading delivers fertilizers to Jordan, Saudi Arabia, Egypt, UAE, Iraq, Kuwait, Libya, Morocco, Algeria, Tunisia, and Lebanon. Multimodal delivery to landlocked destinations is also available on request.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is urea 46% N fertilizer?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Urea 46%N is the most concentrated solid nitrogen fertilizer, containing 46% nitrogen. It is available in prilled and granular forms. Trilogy Trading supplies urea sourced from Jordan, Russia, and Egypt, delivered CIF or FOB to MENA ports.',
+          text: 'DAP (Diammonium Phosphate) 18-46-0 is a high-phosphate fertilizer containing 18% nitrogen and 46% P₂O₅, widely used for pre-planting soil enrichment. Trilogy Trading sources DAP 18-46-0 from Jordan Phosphate Mines Company (JPMC) and GNFC with SGS or Intertek third-party inspection at origin.',
         },
       },
     ],
@@ -322,34 +298,18 @@ const productFaqSchemas = {
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What steel and metal products does Trilogy Trading supply?',
+        name: 'What steel products does Trilogy Trading supply?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Trilogy Trading supplies hot-rolled coil/plate (0.8–25 mm), cold-rolled coil (0.30–2.60 mm), galvanized and aluzinc coil, PPGI/PPGL colour coated steel, wire rod (5.5–25 mm), deformed rebar (6–50 mm), H-beam (100×100–900×300 mm), steel angle, and channel. Origin: certified Chinese mills to GB, JIS, and ASTM standards.',
+          text: 'Trilogy Trading supplies hot-rolled coil and plate (0.8–25 mm), cold-rolled coil (0.30–2.60 mm), galvanized steel (aluzinc coil, PPGI/PPGL), wire rod (5.5–25 mm), deformed rebar (6–50 mm), H-beam (100×100 to 900×300 mm), angle, and channel. All products are sourced from certified Chinese mills to GB, JIS, and ASTM standards.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What quality standards do your steel products meet?',
+        name: 'What steel standards does Trilogy Trading supply to?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'All steel products are sourced from mills certified to GB (Chinese National Standard), JIS (Japanese Industrial Standard), and ASTM (American Society for Testing and Materials) standards. Each shipment is accompanied by a Mill Test Certificate and can be independently inspected by SGS or Bureau Veritas at origin.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the minimum order quantity for steel products?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'The minimum order quantity for steel and metals is 100 metric tonnes (MT). Delivery lead time is 20–40 days. Available Incoterms: FOB, CIF, CFR, and EXW.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can Trilogy Trading supply rebar to GCC construction standards?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. Trilogy Trading supplies deformed rebar (6–50 mm diameter) to ASTM A615, BS 4449, and SASO standards, certified for use in GCC infrastructure and building projects. Mill Test Certificates and third-party inspection by SGS are included.',
+          text: 'Steel products are supplied to GB (Chinese National Standard), JIS (Japanese Industrial Standard), and ASTM (American Society for Testing and Materials) standards as specified by the buyer. Mill certificates (MTC) and pre-shipment inspection reports by SGS or Intertek are included with every shipment.',
         },
       },
     ],

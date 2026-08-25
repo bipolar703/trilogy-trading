@@ -249,9 +249,9 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Prices ───────────────────────────────────────────────────────────────────
   '/prices': {
-    title: 'Commodity Prices — Brent, Urea, Steel, Gas Oil | Trilogy Trading',
+    title: 'Commodity Prices — Brent, Urea, Steel, Gas Oil',
     description:
-      'Daily indicative commodity prices for Brent Crude, WTI, Natural Gas, Aluminium, Copper, Wheat, and fertilizer indices. Updated each trading day. Reference data for MENA commodity buyers.',
+      'Daily indicative prices for Brent Crude, WTI, Natural Gas, Aluminium, Copper, and fertilizer indices — reference data for MENA buyers.',
     keywords: [
       'commodity prices MENA',
       'brent crude price today',

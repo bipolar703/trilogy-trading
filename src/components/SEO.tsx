@@ -15,7 +15,11 @@ interface SEOProps {
   authorUrl?: string
 }
 
+// Full legal name — used for og:site_name and the untitled-default case only.
+// Title suffix uses BRAND_SHORT: appending the 49-char legal name to every page
+// title guaranteed a >60-char title (SERP/AI-snippet truncation) on 27/28 pages.
 const BASE_TITLE = 'Trilogy Supplies Commercial Agencies Trading LLC'
+const BRAND_SHORT = 'Trilogy Trading'
 const BASE_DESC = 'Trusted B2B commodity trading for MENA markets — fertilizers, metals, energy products, and construction materials.'
 const BASE_URL = 'https://www.trilogytradingllc.com'
 const BASE_IMAGE = `${BASE_URL}/hero/ship-side.webp`
@@ -32,7 +36,7 @@ export default function SEO({
   authorUrl,
 }: SEOProps) {
   const fullTitle = title
-    ? `${title} | ${BASE_TITLE}`
+    ? `${title} | ${BRAND_SHORT}`
     : `${BASE_TITLE} — Trusted B2B Commodity Trading for MENA Markets`
   const desc = description || BASE_DESC
   const url = `${BASE_URL}${path}`

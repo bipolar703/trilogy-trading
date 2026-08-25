@@ -126,3 +126,4 @@ Vite processes CSS side-effects through the CSS pipeline (separate from the JS m
 | `vite.config.ts` | Add `optimizeDeps.include` + `server.warmup` |
 | `src/main.tsx` | Remove `import("react-grab")`, replace 10 font imports with `import './styles/fonts.css'` |
 | `src/styles/fonts.css` | New file — consolidates all `@fontsource` imports |
+
