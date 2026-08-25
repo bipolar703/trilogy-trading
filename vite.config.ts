@@ -190,8 +190,6 @@ export default defineConfig({
             return 'firebase-appcheck'
           if (id.includes('/node_modules/firebase/') || id.includes('/node_modules/@firebase/'))
             return 'firebase'
-          if (id.includes('/node_modules/@google/genai'))
-            return 'gemini'
           if (id.includes('/node_modules/@emailjs/'))
             return 'emailjs'
           if (id.includes('/node_modules/i18next') || id.includes('/node_modules/react-i18next'))

@@ -12,47 +12,17 @@ import {
 import PageTransition from '@/components/PageTransition'
 import SEO from '@/components/SEO'
 import {
-  generateBlogPost, saveGeneratedPost,
-  type GeneratedPost, type Tone, type Length,
+  savePost, slugify, estimateReadTime, htmlWordCount,
+  type BlogDraft,
 } from '@/lib/blogGenerator'
 import { fetchPosts } from '@/lib/blog'
 import { CATEGORY_COLORS, CATEGORY_LABELS, type BlogCategory, type BlogPost } from '@/types/blog'
 import { sanitizeBlogHtml } from '@/utils/sanitizeHtml'
 
-type Status = 'idle' | 'generating' | 'previewing' | 'saving' | 'saved' | 'error'
+type Status = 'idle' | 'saving' | 'saved' | 'error'
 
 const CATEGORY_OPTIONS = Object.keys(CATEGORY_LABELS) as BlogCategory[]
 
-const TONE_OPTIONS: { value: Tone; label: string; desc: string }[] = [
-  { value: 'analytical', label: 'Analytical', desc: 'Data-driven, benchmarks, structured' },
-  { value: 'advisory',   label: 'Advisory',   desc: 'Expert guidance, what to act on' },
-  { value: 'news',       label: 'News Brief',  desc: 'Concise, who/what/when/why' },
-]
-
-const LENGTH_OPTIONS: { value: Length; label: string; words: string }[] = [
-  { value: 'short',    label: 'Short',    words: '~400w' },
-  { value: 'standard', label: 'Standard', words: '~700w' },
-  { value: 'long',     label: 'Long',     words: '~1000w' },
-]
-
-const SUGGESTED_TOPICS: string[] = [
-  'What is EPC+F? Engineering, Procurement, Construction + Finance explained for MENA buyers',
-  'BOT projects in the Middle East: how Build-Operate-Transfer works in practice',
-  'Steel rebar import costs into Iraq and Jordan',
-  'How to evaluate sulphur suppliers for MENA markets',
-  'DAP fertilizer demand outlook across North Africa',
-  'LPG supply chain challenges for Jordan and Lebanon',
-  'Trade finance letters of credit for commodity imports',
-  'Red Sea shipping disruptions: impact on MENA commodity prices',
-  'HDPE and polypropylene market trends in GCC 2026',
-  'How MENA buyers can reduce FX risk in commodity contracts',
-  'Desalination BOT projects: financing models and key success factors',
-  'Export Credit Agencies (ECAs): how they finance infrastructure in emerging markets',
-  'EBC model explained: Engineering, Business & Construction as a unified project delivery framework',
-  'Chinese EPC contractors in MENA: state-owned giants, conglomerates, and what to know before partnering',
-]
-
-const DEFAULT_AUDIENCE = 'B2B commodity buyers and procurement managers in MENA'
 
 export default function BlogAdmin() {
   const navigate = useNavigate()
@@ -63,30 +33,42 @@ export default function BlogAdmin() {
     let cancelled = false
     getAuthInstance().then((auth) => {
       if (cancelled) return
-      unsubscribe = onAuthStateChanged(auth, (user) => {
+      // Signed-in is not sufficient: publishing needs the `admin` custom claim
+      // (firestore.rules blogPosts create). Without this check a non-admin user
+      // could compose an entire post and only hit permission-denied on save.
+      // Mirrors the guard in AdminRFQ.tsx.
+      unsubscribe = onAuthStateChanged(auth, async (user) => {
         if (!user) {
           navigate('/login', { replace: true, state: { from: '/blog/admin' } })
-        } else {
-          setAuthChecked(true)
+          return
         }
+        const tokenResult = await user.getIdTokenResult()
+        if (!tokenResult.claims['admin']) {
+          await signOut(auth)
+          navigate('/login', { replace: true, state: { from: '/blog/admin' } })
+          return
+        }
+        setAuthChecked(true)
       })
     })
     return () => { cancelled = true; unsubscribe() }
   }, [navigate])
 
-  // ── Controls ──────────────────────────────────────────────────────────────
+  // ── Draft fields ──────────────────────────────────────────────────────────
   const [category, setCategory] = useState<BlogCategory>('market-insights')
-  const [tone, setTone] = useState<Tone>('analytical')
-  const [length, setLength] = useState<Length>('standard')
-  const [audience, setAudience] = useState(DEFAULT_AUDIENCE)
-  const [showAudience, setShowAudience] = useState(false)
-  const [topic, setTopic] = useState('')
+  const [title, setTitle] = useState('')
+  const [excerpt, setExcerpt] = useState('')
+  const [body, setBody] = useState('')
+  const [tagsInput, setTagsInput] = useState('')
+  // Arabic is optional — firestore.rules requires the *Ar fields to be strings
+  // but sets no minimum length, and BlogPost.tsx falls back to English when
+  // bodyAr is blank. Leaving these empty publishes an English-only post.
+  const [titleAr, setTitleAr] = useState('')
+  const [excerptAr, setExcerptAr] = useState('')
+  const [bodyAr, setBodyAr] = useState('')
 
-  // ── Generation state ──────────────────────────────────────────────────────
+  // ── Publish state ─────────────────────────────────────────────────────────
   const [status, setStatus] = useState<Status>('idle')
-  const [preview, setPreview] = useState<GeneratedPost | null>(null)
-  const [editTitle, setEditTitle] = useState('')
-  const [editExcerpt, setEditExcerpt] = useState('')
   const [featured, setFeatured] = useState(false)
   const [showFullBody, setShowFullBody] = useState(false)
   const [savedSlug, setSavedSlug] = useState<string | null>(null)
@@ -100,53 +82,44 @@ export default function BlogAdmin() {
     fetchPosts(6).then(setRecentPosts).catch(() => {})
   }, [authChecked, savedSlug])
 
-  const isBusy = status === 'generating' || status === 'saving'
+  const isBusy = status === 'saving'
 
-  const wordCount = useMemo(() => {
-    if (!preview) return 0
-    return preview.body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').length
-  }, [preview])
+  const slug = useMemo(() => slugify(title), [title])
+  const readTime = useMemo(() => estimateReadTime(body), [body])
+  const wordCount = useMemo(() => (body.trim() ? htmlWordCount(body) : 0), [body])
+  const tags = useMemo(
+    () => tagsInput.split(',').map(t => t.trim()).filter(Boolean).slice(0, 20),
+    [tagsInput],
+  )
+  // Mirrors the rule predicates in firestore.rules isValidBlogPost(), so the
+  // author sees the problem here instead of a permission-denied on save.
+  const canPublish = Boolean(title.trim()) && Boolean(body.trim()) && Boolean(slug) && !isBusy
+
+  // Preview object shaped like the published post, for the sanitized render below.
+  const preview = useMemo(
+    () => (title.trim() || body.trim() ? { title, slug, excerpt, body, tags, readTime } : null),
+    [title, slug, excerpt, body, tags, readTime],
+  )
 
   // ── Handlers ──────────────────────────────────────────────────────────────
-  async function handleGenerate(): Promise<void> {
-    if (!topic.trim() || isBusy) return
-    setStatus('generating')
-    setError(null)
-    setSavedSlug(null)
-    setPreview(null)
-    setShowFullBody(false)
-    try {
-      const result = await generateBlogPost({
-        topic: topic.trim(),
-        category,
-        tone,
-        length,
-        targetAudience: audience.trim() || DEFAULT_AUDIENCE,
-      })
-      setPreview(result)
-      setEditTitle(result.title)
-      setEditExcerpt(result.excerpt)
-      setFeatured(false)
-      setStatus('previewing')
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Generation failed.'
-      setError(message)
-      setStatus('error')
-    }
-  }
-
   async function handleSave(): Promise<void> {
-    if (!preview || isBusy) return
+    if (!canPublish) return
     setStatus('saving')
     setError(null)
     try {
-      const draftToSave = {
-        ...preview,
-        title: editTitle.trim() || preview.title,
-        excerpt: editExcerpt.trim() || preview.excerpt,
+      const draft: BlogDraft = {
+        title: title.trim(),
+        slug,
+        excerpt: excerpt.trim(),
+        body,
+        tags,
+        readTime,
+        titleAr: titleAr.trim(),
+        excerptAr: excerptAr.trim(),
+        bodyAr: bodyAr.trim(),
       }
-      const slug = await saveGeneratedPost(draftToSave, category, featured)
-      setSavedSlug(slug)
+      const written = await savePost(draft, category, featured)
+      setSavedSlug(written)
       setStatus('saved')
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Save failed.'
@@ -156,7 +129,9 @@ export default function BlogAdmin() {
   }
 
   function handleDiscard(): void {
-    setPreview(null)
+    setTitle(''); setExcerpt(''); setBody(''); setTagsInput('')
+    setTitleAr(''); setExcerptAr(''); setBodyAr('')
+    setFeatured(false)
     setSavedSlug(null)
     setError(null)
     setStatus('idle')
@@ -241,154 +216,158 @@ export default function BlogAdmin() {
                 </div>
               </div>
 
-              {/* Tone */}
+
+              {/* Title */}
               <div>
-                <label className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
-                  Tone
+                <label htmlFor="post-title" className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                  Title <span className="text-gold-400/70">*</span>
                 </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {TONE_OPTIONS.map((t) => (
-                    <button
-                      key={t.value}
-                      type="button"
-                      onClick={() => setTone(t.value)}
-                      disabled={isBusy}
-                      className={`p-3 rounded-xl text-left transition duration-200 disabled:opacity-40 border ${
-                        tone === t.value
-                          ? 'border-gold-400/60 bg-gold-400/8'
-                          : 'border-white/[0.07] bg-white/[0.02] hover:border-white/20'
-                      }`}
-                    >
-                      <span className={`block text-xs font-black uppercase tracking-[0.15em] mb-0.5 ${tone === t.value ? 'text-gold-300' : 'text-white/70'}`}>
-                        {t.label}
-                      </span>
-                      <span className="block text-xs text-white/55 leading-snug">{t.desc}</span>
-                    </button>
-                  ))}
-                </div>
+                <input
+                  id="post-title"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  disabled={isBusy}
+                  placeholder="e.g. DAP fertilizer demand outlook across North Africa"
+                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                />
+                {slug && <p className="text-white/40 text-xs font-mono mt-2">/blog/{slug}</p>}
               </div>
 
-              {/* Length */}
+              {/* Excerpt */}
               <div>
-                <label className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
-                  Length
-                </label>
-                <div className="flex gap-2">
-                  {LENGTH_OPTIONS.map((l) => (
-                    <button
-                      key={l.value}
-                      type="button"
-                      onClick={() => setLength(l.value)}
-                      disabled={isBusy}
-                      className={`flex-1 py-2.5 rounded-xl text-center transition duration-200 disabled:opacity-40 border ${
-                        length === l.value
-                          ? 'border-gold-400/60 bg-gold-400/8'
-                          : 'border-white/[0.07] bg-white/[0.02] hover:border-white/20'
-                      }`}
-                    >
-                      <span className={`block text-xs font-black uppercase tracking-[0.15em] ${length === l.value ? 'text-gold-300' : 'text-white/60'}`}>
-                        {l.label}
-                      </span>
-                      <span className="block text-[0.625rem] text-white/30 mt-0.5">{l.words}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Audience (collapsible) */}
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setShowAudience(!showAudience)}
-                  className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-white/55 hover:text-white/60 transition-colors mb-2"
-                >
-                  <span>Target Audience</span>
-                  <span aria-hidden="true" className="text-white/55">{showAudience ? '▲' : '▼'}</span>
-                </button>
-                <AnimatePresence>
-                  {showAudience && (
-                    <m.div
-                      initial={{ gridTemplateRows: '0fr', opacity: 0 }}
-                      animate={{ gridTemplateRows: '1fr', opacity: 1 }}
-                      exit={{ gridTemplateRows: '0fr', opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="grid overflow-hidden"
-                    >
-                      <div className="min-h-0 overflow-hidden">
-                        <input
-                          type="text"
-                          value={audience}
-                          onChange={e => setAudience(e.target.value)}
-                          disabled={isBusy}
-                          className="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-white/10 text-white/80 text-sm focus:outline-none focus:border-gold-400/50 transition-colors disabled:opacity-50"
-                        />
-                      </div>
-                    </m.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Topic */}
-              <div>
-                <label
-                  htmlFor="topic-input"
-                  className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3"
-                >
-                  Topic
+                <label htmlFor="post-excerpt" className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                  Excerpt
                 </label>
                 <textarea
-                  id="topic-input"
-                  rows={3}
-                  value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
+                  id="post-excerpt"
+                  rows={2}
+                  value={excerpt}
+                  onChange={(e) => setExcerpt(e.target.value)}
                   disabled={isBusy}
-                  placeholder="e.g. Urea price trends in MENA Q2 2026"
-                  className="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-gold-400/50 focus:ring-1 focus:ring-gold-400/20 transition-colors resize-none disabled:opacity-50"
+                  placeholder="One or two sentences shown on the blog index."
+                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-light leading-relaxed resize-none focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
                 />
               </div>
 
-              {/* Suggested topics */}
+              {/* Body */}
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
-                  Suggested Topics
+                <label htmlFor="post-body" className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                  Body (HTML) <span className="text-gold-400/70">*</span>
+                </label>
+                <textarea
+                  id="post-body"
+                  rows={16}
+                  value={body}
+                  onChange={(e) => setBody(e.target.value)}
+                  disabled={isBusy}
+                  placeholder={'<h2>Section heading</h2>\n<p>Paragraph with <strong>emphasis</strong>.</p>\n<ul><li>Point</li></ul>'}
+                  data-lenis-prevent
+                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-mono leading-relaxed resize-y focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                />
+                <p className="text-white/40 text-xs mt-2">
+                  Sanitized on render &mdash; only h2/h3/h4, p, ul/ol/li, strong, em, a, blockquote,
+                  code and pre survive. {wordCount.toLocaleString()} words &middot; {readTime} min read
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {SUGGESTED_TOPICS.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => setTopic(s)}
-                      disabled={isBusy}
-                      className="text-left px-3.5 py-2.5 rounded-xl border border-white/[0.07] bg-white/[0.015] text-xs text-white/50 hover:border-gold-400/25 hover:text-white hover:bg-white/[0.04] transition duration-200 disabled:opacity-40 leading-snug"
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
               </div>
 
-              {/* Generate button */}
+              {/* Tags */}
+              <div>
+                <label htmlFor="post-tags" className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                  Tags <span className="text-white/30 normal-case tracking-normal font-normal">(comma separated, max 20)</span>
+                </label>
+                <input
+                  id="post-tags"
+                  value={tagsInput}
+                  onChange={(e) => setTagsInput(e.target.value)}
+                  disabled={isBusy}
+                  placeholder="fertilizer, DAP, north africa"
+                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                />
+              </div>
+
+              {/* Arabic (optional) */}
+              <details className="rounded-xl border border-white/[0.07] bg-white/[0.02]">
+                <summary className="cursor-pointer select-none px-4 py-3 text-xs font-black uppercase tracking-[0.25em] text-white/55 hover:text-white/80 transition-colors">
+                  Arabic (optional)
+                </summary>
+                <div className="px-4 pb-4 space-y-4">
+                  <input
+                    dir="rtl"
+                    value={titleAr}
+                    onChange={(e) => setTitleAr(e.target.value)}
+                    disabled={isBusy}
+                    aria-label="Arabic title"
+                    className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                  />
+                  <textarea
+                    dir="rtl"
+                    rows={2}
+                    value={excerptAr}
+                    onChange={(e) => setExcerptAr(e.target.value)}
+                    disabled={isBusy}
+                    aria-label="Arabic excerpt"
+                    className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-light resize-none focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                  />
+                  <textarea
+                    dir="rtl"
+                    rows={10}
+                    value={bodyAr}
+                    onChange={(e) => setBodyAr(e.target.value)}
+                    disabled={isBusy}
+                    aria-label="Arabic body HTML"
+                    data-lenis-prevent
+                    className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-mono leading-relaxed resize-y focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                  />
+                  <p className="text-white/40 text-xs">
+                    Leave blank to publish English-only &mdash; Arabic readers fall back to the English body.
+                  </p>
+                </div>
+              </details>
+
+              {/* Featured */}
               <button
                 type="button"
-                onClick={handleGenerate}
-                disabled={!topic.trim() || isBusy}
-                className="w-full flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-black font-black text-xs uppercase tracking-[0.3em] transition shadow-[0_16px_40px_rgba(212,175,55,0.2)] disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_16px_60px_rgba(212,175,55,0.35)] active:scale-[0.98]"
-                style={{ background: status === 'generating' ? '#8a6f20' : 'var(--gradient-gold-cta)' }}
+                onClick={() => setFeatured(v => !v)}
+                disabled={isBusy}
+                aria-pressed={featured}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-black uppercase tracking-[0.18em] transition disabled:opacity-40 ${
+                  featured
+                    ? 'border-gold-400/60 bg-gold-400/10 text-gold-300'
+                    : 'border-white/[0.07] text-white/50 hover:border-white/20'
+                }`}
               >
-                {status === 'generating' ? (
+                <Star size={13} className={featured ? 'fill-gold-400 text-gold-400' : ''} />
+                {featured ? 'Featured' : 'Mark as featured'}
+              </button>
+
+              {/* Publish */}
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={!canPublish}
+                className="w-full flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-black font-black text-xs uppercase tracking-[0.3em] transition shadow-[0_16px_40px_rgba(212,175,55,0.2)] disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_16px_60px_rgba(212,175,55,0.35)] active:scale-[0.98]"
+                style={{ background: isBusy ? '#8a6f20' : 'var(--gradient-gold-cta)' }}
+              >
+                {isBusy ? (
                   <>
                     <span className="w-3.5 h-3.5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                    Generating…
+                    Publishing&hellip;
                   </>
                 ) : (
                   <>
-                    <Sparkles size={14} />
-                    Generate Article
+                    <FileText size={14} />
+                    Publish Article
                   </>
                 )}
               </button>
 
-              {error && status === 'error' && !preview && (
+              {!canPublish && !isBusy && (
+                <p className="text-white/40 text-xs -mt-2">
+                  Title and body are required before publishing.
+                </p>
+              )}
+
+              {error && status === 'error' && (
                 <div className="p-4 rounded-xl border border-red-500/20 bg-red-500/[0.04]">
                   <p className="text-sm text-red-300/90">{error}</p>
                 </div>
@@ -413,7 +392,7 @@ export default function BlogAdmin() {
                 <AnimatePresence mode="wait">
 
                   {/* Empty */}
-                  {!preview && status !== 'generating' && (
+                  {!preview && (
                     <m.div
                       key="empty"
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -422,20 +401,7 @@ export default function BlogAdmin() {
                       <div className="w-12 h-12 rounded-2xl border border-white/10 flex items-center justify-center mb-4">
                         <FileText size={18} className="text-white/20" />
                       </div>
-                      <p className="text-white/30 text-sm font-light">Configure your article above, then click Generate.</p>
-                    </m.div>
-                  )}
-
-                  {/* Generating */}
-                  {status === 'generating' && (
-                    <m.div
-                      key="generating"
-                      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                      className="flex flex-col items-center justify-center text-center py-20 px-8"
-                    >
-                      <div className="w-10 h-10 border-2 border-gold-500/20 border-t-gold-500 rounded-full animate-spin mb-5" />
-                      <p className="text-white/60 text-sm mb-1">Drafting your article…</p>
-                      <p className="text-white/30 text-xs">Usually 8–20 seconds.</p>
+                      <p className="text-white/30 text-sm font-light">Compose your article on the left. It renders here as you type.</p>
                     </m.div>
                   )}
 
@@ -443,45 +409,40 @@ export default function BlogAdmin() {
                   {status === 'saved' && savedSlug && (
                     <m.div
                       key="saved"
-                      initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className="text-center py-14 px-8"
+                      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                      className="flex flex-col items-center justify-center text-center py-20 px-8"
                     >
-                      <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-400/30 mb-5">
-                        <CheckCircle2 size={26} className="text-emerald-400" />
-                      </div>
-                      <h3 className="font-display text-white text-2xl mb-2">Published</h3>
-                      <p className="text-white/50 text-sm mb-6">
-                        Saved as{' '}
-                        <code className="text-gold-300 font-mono text-xs bg-white/5 px-1.5 py-0.5 rounded">
-                          /blog/{savedSlug}
-                        </code>
-                      </p>
+                      <CheckCircle2 size={32} className="text-green-400 mb-4" />
+                      <p className="text-white/80 text-sm mb-1">Published.</p>
+                      <p className="text-white/40 text-xs font-mono mb-6">/blog/{savedSlug}</p>
                       <div className="flex flex-wrap items-center justify-center gap-3">
                         <Link
                           to={`/blog/${savedSlug}`}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.2em] hover:bg-gold-300 transition-colors"
+                          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.2em] hover:bg-gold-300 transition-colors"
                         >
-                          View post <ExternalLink size={12} />
+                          View <ExternalLink size={12} />
                         </Link>
                         <button
                           type="button"
                           onClick={handleDiscard}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/10 text-white/60 text-xs font-black uppercase tracking-[0.2em] hover:border-white/30 hover:text-white transition-colors"
+                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-white/55 text-xs font-black uppercase tracking-[0.2em] hover:border-white/30 hover:text-white transition-colors"
                         >
-                          New article
+                          <RotateCcw size={12} />
+                          Write another
                         </button>
                       </div>
                     </m.div>
                   )}
 
-                  {/* Preview */}
-                  {preview && (status === 'previewing' || status === 'saving' || status === 'error') && (
+                  {/* Live preview — read-only. Every field is edited on the left,
+                      so nothing here is an input; this shows what readers get,
+                      through the same sanitizer BlogPost.tsx uses. */}
+                  {preview && status !== 'saved' && (
                     <m.div
                       key="preview"
                       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="p-7"
                     >
-                      {/* Category + meta row */}
                       <div className="flex items-center gap-3 mb-5">
                         <span
                           className="px-2.5 py-1 rounded-full text-[0.625rem] font-black uppercase tracking-widest border"
@@ -493,49 +454,28 @@ export default function BlogAdmin() {
                         >
                           {CATEGORY_LABELS[category]}
                         </span>
+                        {featured && (
+                          <span className="flex items-center gap-1 text-[0.625rem] font-black uppercase tracking-widest text-amber-300">
+                            <Star size={10} className="fill-amber-300" /> Featured
+                          </span>
+                        )}
                         <div className="flex items-center gap-1.5 ml-auto text-white/30">
                           <Clock size={10} />
                           <span className="text-[0.625rem] font-mono">{preview.readTime} min</span>
-                          <span className="mx-1">·</span>
+                          <span className="mx-1">&middot;</span>
                           <span className="text-[0.625rem] font-mono">{wordCount.toLocaleString()} words</span>
                         </div>
                       </div>
 
-                      {/* Editable title */}
-                      <input
-                        type="text"
-                        value={editTitle}
-                        onChange={e => setEditTitle(e.target.value)}
-                        disabled={isBusy}
-                        className="w-full bg-transparent text-white font-display font-semibold text-xl md:text-2xl tracking-tight leading-snug mb-1 focus:outline-none border-b border-transparent focus:border-white/20 transition-colors pb-1 disabled:opacity-60"
-                      />
-                      <p className="text-white/50 text-xs font-mono mb-4">/blog/{preview.slug}</p>
+                      <h2 className="text-white font-display font-semibold text-xl md:text-2xl tracking-tight leading-snug mb-1">
+                        {preview.title || <span className="text-white/25">Untitled</span>}
+                      </h2>
+                      <p className="text-white/50 text-xs font-mono mb-4">/blog/{preview.slug || '…'}</p>
 
-                      {/* Editable excerpt */}
-                      <textarea
-                        rows={3}
-                        value={editExcerpt}
-                        onChange={e => setEditExcerpt(e.target.value)}
-                        disabled={isBusy}
-                        className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white/70 text-sm font-light leading-relaxed resize-none focus:outline-none focus:border-gold-400/30 transition-colors mb-5 disabled:opacity-60"
-                      />
+                      {preview.excerpt && (
+                        <p className="text-white/70 text-sm font-light leading-relaxed mb-5">{preview.excerpt}</p>
+                      )}
 
-                      {/* Featured toggle */}
-                      <button
-                        type="button"
-                        onClick={() => setFeatured(!featured)}
-                        disabled={isBusy}
-                        className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest transition mb-5 border ${
-                          featured
-                            ? 'border-amber-400/50 bg-amber-400/10 text-amber-300'
-                            : 'border-white/10 text-white/30 hover:border-white/20 hover:text-white/50'
-                        }`}
-                      >
-                        <Star size={11} className={featured ? 'fill-amber-300' : ''} />
-                        {featured ? 'Featured' : 'Mark as featured'}
-                      </button>
-
-                      {/* Tags */}
                       {preview.tags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mb-5">
                           {preview.tags.map((tag) => (
@@ -549,14 +489,13 @@ export default function BlogAdmin() {
                         </div>
                       )}
 
-                      {/* Full body toggle */}
                       <button
                         type="button"
                         onClick={() => setShowFullBody(!showFullBody)}
                         className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-white/55 hover:text-white/60 transition-colors mb-4"
                       >
                         {showFullBody ? <EyeOff size={12} /> : <Eye size={12} />}
-                        {showFullBody ? 'Hide full body' : 'Preview full body'}
+                        {showFullBody ? 'Hide rendered body' : 'Show rendered body'}
                       </button>
 
                       <AnimatePresence>
@@ -579,41 +518,7 @@ export default function BlogAdmin() {
                         )}
                       </AnimatePresence>
 
-                      {/* Error */}
-                      {error && status === 'error' && (
-                        <div className="mb-5 p-3 rounded-lg border border-red-500/20 bg-red-500/[0.04]">
-                          <p className="text-xs text-red-300/90">{error}</p>
-                        </div>
-                      )}
-
-                      {/* Actions */}
                       <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-white/[0.05]">
-                        <button
-                          type="button"
-                          onClick={handleSave}
-                          disabled={isBusy}
-                          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.2em] hover:bg-gold-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                          {status === 'saving' ? (
-                            <>
-                              <span className="w-3 h-3 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                              Translating & Publishing…
-                            </>
-                          ) : (
-                            <>
-                              Publish <ArrowRight size={13} />
-                            </>
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleGenerate}
-                          disabled={isBusy}
-                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-white/50 text-xs font-black uppercase tracking-[0.2em] hover:border-white/30 hover:text-white transition-colors disabled:opacity-50"
-                        >
-                          <RotateCcw size={12} />
-                          Regenerate
-                        </button>
                         <button
                           type="button"
                           onClick={handleDiscard}
@@ -621,7 +526,7 @@ export default function BlogAdmin() {
                           className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-white/55 text-xs font-black uppercase tracking-[0.2em] hover:border-red-500/30 hover:text-red-400 transition-colors disabled:opacity-50"
                         >
                           <Trash2 size={12} />
-                          Discard
+                          Clear draft
                         </button>
                       </div>
                     </m.div>
