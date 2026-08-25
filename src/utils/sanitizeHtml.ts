@@ -16,6 +16,18 @@ const ALLOWED_TAGS = [
 ]
 const ALLOWED_ATTR = ['href', 'title', 'target', 'rel']
 
+// Blog HTML may come from the Gemini generator (see blogGenerator.ts) and can
+// legally contain target="_blank" links. Without a forced rel, a malicious
+// href on such a link keeps window.opener access to this tab (reverse
+// tabnabbing) — the destination page could then navigate the original tab to
+// a phishing page. Force noopener/noreferrer on every target="_blank" anchor
+// regardless of what rel the source HTML supplied.
+DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+  if (node.tagName === 'A' && node.getAttribute('target') === '_blank') {
+    node.setAttribute('rel', 'noopener noreferrer')
+  }
+})
+
 /** Sanitize untrusted blog HTML before injecting it via dangerouslySetInnerHTML. */
 export function sanitizeBlogHtml(dirty: string | undefined | null): string {
   return DOMPurify.sanitize(dirty ?? '', {

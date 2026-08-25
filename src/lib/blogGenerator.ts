@@ -46,17 +46,14 @@ const LENGTH_WORDS: Record<Length, string> = {
 }
 
 // ─── Lazy SDK client ──────────────────────────────────────────────────────────
-let genAIInstance: GoogleGenAI | null = null
-
+// Disabled: calling the Gemini SDK from browser code bakes VITE_GEMINI_API_KEY
+// into the public JS bundle on this statically-hosted site — anyone can read
+// it straight out of the shipped chunk. Re-enable only behind a server-side
+// proxy (e.g. a Cloud Function) that keeps the key server-side.
 function getClient(): GoogleGenAI {
-  if (!genAIInstance) {
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY
-    if (!apiKey) {
-      throw new Error('VITE_GEMINI_API_KEY is not set in your .env.local file.')
-    }
-    genAIInstance = new GoogleGenAI({ apiKey })
-  }
-  return genAIInstance
+  throw new Error(
+    'AI blog generation is disabled: client-side Gemini calls expose the API key in the public bundle. Move this behind a server-side proxy before re-enabling.'
+  )
 }
 
 // ─── Slug helper ──────────────────────────────────────────────────────────────

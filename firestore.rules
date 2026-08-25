@@ -18,17 +18,26 @@ service cloud.firestore {
     }
 
     // ── Shipments ─────────────────────────────────────────────────────────────
-    // Public read for the Track page; no client writes.
+    // Public read for the Track page; no client writes. Track.tsx only ever
+    // does a single getDoc(ref) — allow get, deny list, so the collection
+    // can't be enumerated via getDocs()/query() by an anonymous caller.
     match /shipments/{shipmentId} {
-      allow read: if true;
+      allow get: if true;
+      allow list: if false;
       allow write: if false;
     }
 
     // ── Blog posts ────────────────────────────────────────────────────────────
-    // Public read; write requires an admin custom claim (matches /leads model).
+    // Public read; create requires an admin custom claim + schema validation
+    // (matches /leads model). No client code ever updates or deletes a post
+    // today (blogGenerator.ts only calls addDoc) — deny both to keep the
+    // attack surface as small as the app actually uses.
     match /blogPosts/{postId} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.token.admin == true;
+      allow create: if request.auth != null &&
+                       request.auth.token.admin == true &&
+                       isValidBlogPost(request.resource.data);
+      allow update, delete: if false;
     }
 
     // ── Newsletter ────────────────────────────────────────────────────────────
@@ -96,5 +105,42 @@ service cloud.firestore {
 
   function isNullOrShortString(v) {
     return v == null || (v is string && v.size() <= 500);
+  }
+
+  // ── Blog post schema validation ────────────────────────────────────────────
+  // Mirrors isValidLead(): exact key set, typed, length-capped. publishedAt is
+  // client-computed (Timestamp.fromDate(new Date()) in blogGenerator.ts, not
+  // serverTimestamp()) so it's type-checked only, never compared to
+  // request.time — clock skew would make an equality check reject valid posts.
+  function isValidBlogPost(data) {
+    let requiredKeys = [
+      'slug', 'title', 'excerpt', 'body',
+      'titleAr', 'excerptAr', 'bodyAr',
+      'category', 'tags', 'publishedAt', 'readTime', 'featured'
+    ];
+
+    return
+      data.keys().hasAll(requiredKeys) &&
+      data.keys().hasOnly(requiredKeys) &&
+
+      data.slug is string && data.slug.size() > 0 && data.slug.size() <= 200 &&
+      data.title is string && data.title.size() > 0 && data.title.size() <= 300 &&
+      data.excerpt is string && data.excerpt.size() <= 1000 &&
+      data.body is string && data.body.size() > 0 && data.body.size() <= 50000 &&
+
+      data.titleAr is string && data.titleAr.size() <= 300 &&
+      data.excerptAr is string && data.excerptAr.size() <= 1000 &&
+      data.bodyAr is string && data.bodyAr.size() <= 50000 &&
+
+      data.category is string &&
+      data.category in ['market-insights', 'trade-finance', 'logistics', 'commodities', 'mena-markets'] &&
+
+      data.tags is list && data.tags.size() <= 20 &&
+
+      data.publishedAt is timestamp &&
+
+      data.readTime is int && data.readTime > 0 && data.readTime <= 120 &&
+
+      data.featured is bool;
   }
 }
