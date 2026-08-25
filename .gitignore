@@ -87,3 +87,9 @@ pagespeed-result.png
 silica-*.png
 trilogy-hostinger*.zip
 ts_errors.log
+
+# Local Firebase Auth / Firestore emulator exports — never commit.
+# These contain password hashes and salts for real accounts.
+/-
+auth_export*.json
+firebase-export-*/
