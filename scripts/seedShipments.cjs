@@ -5,11 +5,24 @@
  *   1. firebase login  (or set GOOGLE_APPLICATION_CREDENTIALS=/path/to/serviceAccount.json)
  *   2. node scripts/seedShipments.js
  *
- * Document ID == the tracking ref (what users type on the Track page).
+ * Document ID == the tracking ref (what users type on the Track page). Refs are
+ * sequential and the collection is world-readable by ref, so the parent document
+ * must carry nothing commercially sensitive — see PRIVATE_FIELDS below.
  */
 
-// Resolve firebase-admin from the functions sub-package to avoid a separate install.
-const admin = require('../functions/node_modules/firebase-admin')
+// functions/ was removed when Cloud Functions were retired (billing off), so the
+// old '../functions/node_modules/firebase-admin' path no longer resolves.
+// firebase-admin is not a project dependency — install it before running:
+//   pnpm add -D firebase-admin
+let admin
+try {
+  admin = require('firebase-admin')
+} catch {
+  console.error('firebase-admin is not installed. Run: pnpm add -D firebase-admin')
+  process.exit(1)
+}
+
+const { split, PRIVATE_FIELDS } = require('./shipmentPrivacy.cjs')
 
 admin.initializeApp({ projectId: 'onyx-park-464719-g2' })
 const db = admin.firestore()
@@ -86,11 +99,16 @@ const SHIPMENTS = [
 async function seed() {
   const batch = db.batch()
   for (const shipment of SHIPMENTS) {
+    const { publicDoc, privateDoc } = split(shipment)
     const ref = db.collection('shipments').doc(shipment.ref)
-    batch.set(ref, shipment)
+    batch.set(ref, publicDoc)
+    batch.set(ref.collection('private').doc('detail'), privateDoc)
   }
   await batch.commit()
   console.log(`Seeded ${SHIPMENTS.length} shipments: ${SHIPMENTS.map(s => s.ref).join(', ')}`)
+  console.log(`Private fields (${PRIVATE_FIELDS.join(', ')}, stageDetails) -> shipments/<ref>/private/detail`)
 }
 
-seed().catch(err => { console.error(err); process.exit(1) })
+if (require.main === module) {
+  seed().catch(err => { console.error(err); process.exit(1) })
+}

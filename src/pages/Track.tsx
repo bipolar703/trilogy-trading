@@ -16,17 +16,24 @@ interface ShipmentStage {
   label: string
   date: string
   done: boolean
-  detail: string
+  /** Commercially sensitive free text (names banks, LC terms). Not served publicly — see below. */
+  detail?: string
 }
 
+// Shipment documents are readable by anyone who knows the tracking ref
+// (firestore.rules: `allow get: if true`), and refs are sequential, so the
+// collection is effectively enumerable. Commercially sensitive fields — bill
+// of lading number, contracted tonnage, vessel name, and the free-text stage
+// details — therefore live in the admin-only `shipments/{ref}/private/detail`
+// subcollection, which no client rule grants read access to.
+//
+// They stay declared here, optional, because documents seeded before the
+// redaction migration still carry them inline. Nothing renders them.
 interface Shipment {
   ref: string
   product: string
-  quantity: string
   origin: string
   destination: string
-  vessel: string
-  bl: string
   incoterm: string
   status: string
   eta: string
@@ -34,6 +41,12 @@ interface Shipment {
   transportMode: 'sea' | 'land'
   lat?: number
   lng?: number
+  /** @deprecated Moved to the private subcollection. Present only on unmigrated docs. */
+  quantity?: string
+  /** @deprecated Moved to the private subcollection. Present only on unmigrated docs. */
+  vessel?: string
+  /** @deprecated Moved to the private subcollection. Present only on unmigrated docs. */
+  bl?: string
 }
 
 // ─── Component ─────────────────────────────────────────────────────────────────
@@ -267,10 +280,12 @@ export default function Track() {
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                     {[
-                      { icon: Package, label: t('track.fields.product'), value: result.product },
-                      { icon: Ship,    label: t('track.fields.vessel'),  value: result.vessel },
-                      { icon: MapPin,  label: t('track.fields.route'),   value: `${result.origin} → ${result.destination}` },
-                      { icon: Clock,   label: t('track.fields.eta'),     value: result.eta },
+                      // Vessel name is commercially sensitive and no longer served — the
+                      // incoterm takes its slot so the grid stays four columns.
+                      { icon: Package, label: t('track.fields.product'),  value: result.product },
+                      { icon: MapPin,  label: t('track.fields.route'),    value: `${result.origin} → ${result.destination}` },
+                      { icon: Clock,   label: t('track.fields.eta'),      value: result.eta },
+                      { icon: FileText, label: t('track.fields.incoterm'), value: result.incoterm },
                     ].map(({ icon: Icon, label, value }) => (
                       <div key={label}>
                         <div className="flex items-center gap-1.5 text-white/50 mb-1">
@@ -281,18 +296,9 @@ export default function Track() {
                       </div>
                     ))}
                   </div>
-                  <div className="flex flex-wrap gap-3 mt-6 pt-6 border-t border-white/[0.05]">
-                    {[
-                      { label: t('track.fields.quantity'), value: result.quantity },
-                      { label: t('track.fields.incoterm'), value: result.incoterm },
-                      { label: t('track.fields.bl'),       value: result.bl },
-                    ].map(item => (
-                      <div key={item.label} className="px-4 py-2 rounded-xl bg-white/[0.03] border border-white/[0.05]">
-                        <span className="text-xs font-black uppercase tracking-widest text-white/50">{item.label}: </span>
-                        <span className="text-sm font-bold text-white/70">{item.value}</span>
-                      </div>
-                    ))}
-                  </div>
+                  {/* Contracted tonnage and B/L number used to render here. Both are
+                      commercially sensitive and are no longer served to the client;
+                      the incoterm moved into the grid above. */}
                 </div>
 
                 {/* Timeline */}
@@ -311,7 +317,10 @@ export default function Track() {
                               <span className={`font-bold text-base ${stage.done ? 'text-white' : 'text-white/55'}`}>{stage.label}</span>
                               <span className="text-xs font-black uppercase tracking-widest text-white/50">{stage.date}</span>
                             </div>
-                            <p className={`text-sm font-light leading-relaxed ${stage.done ? 'text-white/50' : 'text-white/50'}`}>{stage.detail}</p>
+                            {/* stage.detail is deliberately not rendered — the seeded copy
+                                names counterparty banks and LC terms ("LC issued by
+                                <bank>"). It lives in the private subcollection now, and
+                                unmigrated docs still carry it, so never print it here. */}
                           </div>
                         </m.div>
                       ))}

@@ -27,6 +27,20 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Commercially sensitive shipment fields (bill of lading, contracted
+    // tonnage, vessel name, stage prose naming counterparty banks). Tracking
+    // refs are sequential — TT-2026-001, -002, … — so `allow get: if true`
+    // above means the parent document is effectively public. Anything that
+    // must not be, lives here.
+    //
+    // Rules do not cascade into subcollections, so this path is already denied
+    // by default. Stating it explicitly means a future `{document=**}` on the
+    // parent cannot silently expose it. The Admin SDK bypasses rules entirely
+    // and still reads this for internal tooling.
+    match /shipments/{shipmentId}/private/{docId} {
+      allow read, write: if false;
+    }
+
     // ── Blog posts ────────────────────────────────────────────────────────────
     // Public read; create requires an admin custom claim + schema validation
     // (matches /leads model). No client code ever updates or deletes a post
