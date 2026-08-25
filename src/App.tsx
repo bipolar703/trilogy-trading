@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, useState, lazy, Suspense } from 'react'
 import { useFooterInView } from '@/hooks/useFooterInView'
+import { useHeroCtaInView } from '@/hooks/useHeroCtaInView'
 import { generateBreadcrumbSchema, getBreadcrumbsForPath } from '@/utils/schema'
 import { AnimatePresence, m, LazyMotion, domMax } from 'framer-motion'
 
@@ -72,6 +73,10 @@ export default function App() {
   const [tradeDeskMounted, setTradeDeskMounted] = useState(false)
   const [tradeDeskDismissed, setTradeDeskDismissed] = useState(false)
   const footerInView = useFooterInView()
+  // On mobile the hero's stacked CTA buttons sit in the same fixed bottom
+  // band as the Trade Desk / WhatsApp buttons — fade the widgets out while
+  // the CTAs are in view instead of permanently covering "Request a Quote".
+  const heroCtaInView = useHeroCtaInView()
 
   // Footer sits right after <main> in the flow. On the very first cold load,
   // the routed page is still behind its per-route Suspense (PageLoader
@@ -220,7 +225,7 @@ export default function App() {
         </ErrorBoundary>
       </main>
       {firstContentReady && <Footer />}
-      <WhatsAppButton />
+      <WhatsAppButton hidden={heroCtaInView} />
       {aiChatEnabled && (tradeDeskMounted ? (
         <Suspense fallback={null}>
           <TradeDeskWidget defaultOpen />
@@ -230,7 +235,10 @@ export default function App() {
         // Mounts TradeDeskWidget (and downloads the 282 KB Gemini chunk) only on first click.
         <div
           className="fixed bottom-24 right-5 z-50 flex items-center gap-1 transition-opacity duration-300"
-          style={{ opacity: footerInView ? 0 : 1, pointerEvents: footerInView ? 'none' : 'auto' }}
+          style={{
+            opacity: footerInView || heroCtaInView ? 0 : 1,
+            pointerEvents: footerInView || heroCtaInView ? 'none' : 'auto',
+          }}
         >
           <m.button
             onClick={() => setTradeDeskMounted(true)}

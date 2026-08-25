@@ -102,13 +102,6 @@ const BlueprintGrid = memo(function BlueprintGrid({ visible }: { visible: boolea
           backgroundSize: '80px 80px',
         }}
       />
-      {/* Fine grid */}
-      <div className="absolute inset-0 opacity-0"
-        style={{
-          backgroundImage: 'linear-gradient(var(--gold-70) 1px, transparent 1px), linear-gradient(90deg, var(--gold-70) 1px, transparent 1px)',
-          backgroundSize: '20px 20px',
-        }}
-      />
       {/* Center crosshair */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[600px] w-full aspect-square pointer-events-none">
         <svg viewBox="0 0 600 600" className="w-full h-full opacity-[0.06]" style={{ color: 'var(--color-gold-400)' }}>
@@ -215,12 +208,6 @@ const AmbientOrbs = memo(function AmbientOrbs() {
         style={{ background: 'radial-gradient(circle, var(--gold-06) 0%, var(--gold-03) 40%, transparent 65%)', opacity: 0.7 }}
         animate={shouldAnimate ? { scale: [0.97, 1.03, 0.97] } : {}}
         transition={{ duration: 18, repeat: shouldAnimate ? Infinity : 0, ease: 'easeInOut', delay: 0.5 }}
-      />
-      <m.div
-        className="absolute bottom-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(30,41,80,0.35) 0%, rgba(30,41,80,0.1) 45%, transparent 65%)', opacity: 0.6 }}
-        animate={shouldAnimate ? { scale: [0.97, 1.03, 0.97] } : {}}
-        transition={{ duration: 22, repeat: shouldAnimate ? Infinity : 0, ease: 'easeInOut', delay: 3.5 }}
       />
     </div>
   )
@@ -357,6 +344,7 @@ export default function CinematicHero() {
 
         {/* CTAs */}
         <m.div
+          data-hero-ctas
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
           initial={IS_PRERENDERED ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 4 ? 1 : 0, y: phase >= 4 ? 0 : 16 }}

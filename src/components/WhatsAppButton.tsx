@@ -9,12 +9,13 @@ import { useFooterInView } from '@/hooks/useFooterInView';
 // Format phone for wa.me: strip spaces and + prefix → digits only
 const rawPhone = SITE.phone.replace(/[\s+\-()]/g, '');
 
-const WhatsAppButton: React.FC = () => {
+const WhatsAppButton: React.FC<{ hidden?: boolean }> = ({ hidden = false }) => {
   const { t } = useTranslation();
   const waHref = `https://wa.me/${rawPhone}?text=${encodeURIComponent(t('common.whatsapp_message'))}`;
   // Fades out while the footer is in view — otherwise this fixed button
   // permanently sits on top of the footer's own social icon row.
   const footerInView = useFooterInView();
+  const isHidden = footerInView || hidden;
 
   return (
     <a
@@ -23,7 +24,7 @@ const WhatsAppButton: React.FC = () => {
       rel="noopener noreferrer"
       aria-label={t('common.whatsapp_label')}
       className="fixed bottom-6 right-6 z-50 transition-opacity duration-300"
-      style={{ opacity: footerInView ? 0 : 1, pointerEvents: footerInView ? 'none' : 'auto' }}
+      style={{ opacity: isHidden ? 0 : 1, pointerEvents: isHidden ? 'none' : 'auto' }}
     >
       {/* Pulse ring */}
       <span
