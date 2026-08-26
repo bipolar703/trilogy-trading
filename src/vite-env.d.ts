@@ -10,7 +10,6 @@ interface ImportMetaEnv {
   // builds. Requires a working /api/gemini* backend (Firebase Functions or
   // Vercel). Left unset on static-only hosts (e.g. Hostinger) so the widget
   // never makes dead same-origin /api calls.
-  readonly VITE_AI_CHAT_ENABLED: string
 }
 
 interface ImportMeta {

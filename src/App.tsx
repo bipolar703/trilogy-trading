@@ -67,7 +67,7 @@ function PageLoader() {
 export default function App() {
   const { t } = useTranslation()
   const location = useLocation()
-  // Tracks whether TradeDeskWidget (and its 282 KB Gemini chunk) has been mounted.
+  // Tracks whether the real TradeDeskWidget has been mounted.
   // Starts false — the shell button is shown instead. On first click the real
   // widget mounts with the panel already open, saving Gemini from the critical path.
   const [tradeDeskMounted, setTradeDeskMounted] = useState(false)
@@ -106,10 +106,6 @@ export default function App() {
     observer.observe(mainEl, { childList: true, subtree: true })
     return () => observer.disconnect()
   }, [firstContentReady])
-  // AI Trade Desk (chat + voice) needs a server-side /api/gemini* backend.
-  // On static-only hosts it is disabled to avoid dead same-origin calls.
-  // Enabled in dev (local key) and in prod only when VITE_AI_CHAT_ENABLED=true.
-  const aiChatEnabled = import.meta.env.DEV || import.meta.env.VITE_AI_CHAT_ENABLED === 'true'
 
   // <html dir/lang> is kept in sync centrally in src/i18n.ts (at module load for
   // the first paint, and on every languageChanged event) so it stays correct on
@@ -226,13 +222,13 @@ export default function App() {
       </main>
       {firstContentReady && <Footer />}
       <WhatsAppButton hidden={heroCtaInView} />
-      {aiChatEnabled && (tradeDeskMounted ? (
+      {tradeDeskMounted ? (
         <Suspense fallback={null}>
           <TradeDeskWidget defaultOpen />
         </Suspense>
       ) : !tradeDeskDismissed && (
         // Lightweight shell button — visually identical to the real toggle.
-        // Mounts TradeDeskWidget (and downloads the 282 KB Gemini chunk) only on first click.
+        // Mounts the real widget only on first click, keeping it off the critical path.
         <div
           className="fixed bottom-24 right-5 z-50 flex items-center gap-1 transition-opacity duration-300"
           style={{
@@ -264,7 +260,7 @@ export default function App() {
             <X size={12} />
           </button>
         </div>
-      ))}
+      )}
       <Suspense fallback={null}><CookieBanner /></Suspense>
       <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
     </div>

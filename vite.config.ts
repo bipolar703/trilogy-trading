@@ -141,10 +141,6 @@ export default defineConfig({
       'lenis',
       // Icons
       'lucide-react',
-      // Forms + validation
-      'react-hook-form',
-      '@hookform/resolvers/zod',
-      'zod',
       // Utilities
       'clsx',
       'tailwind-merge',
