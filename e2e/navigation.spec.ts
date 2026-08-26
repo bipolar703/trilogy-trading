@@ -46,11 +46,6 @@ test.describe('Navbar navigation', () => {
     expect(page.url()).toContain('/blog')
   })
 
-  test('clicking Track nav link goes to /track', async ({ page }) => {
-    await page.getByRole('link', { name: /track/i }).first().click()
-    await page.waitForLoadState('load')
-    expect(page.url()).toContain('/track')
-  })
 })
 
 test.describe('Footer navigation', () => {

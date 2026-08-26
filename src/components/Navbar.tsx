@@ -39,7 +39,6 @@ export default function Navbar() {
     '/blog':      'nav.blog',
     '/about':     'nav.about',
     '/contact':   'nav.contact',
-    '/track':     'nav.track',
   }
 
   // Derive `scrolled` from the shared scrollY MotionValue (written once per frame
@@ -172,28 +171,6 @@ export default function Navbar() {
                 })}
               </ul>
 
-              {/* Track Live link — desktop only */}
-              <Link
-                to="/track"
-                aria-current={pathname === '/track' ? 'page' : undefined}
-                className={`relative flex items-center gap-1.5 px-1.5 py-2 pb-3 transition-colors duration-200 shrink-0 ${
-                  isAr ? 'text-sm font-bold' : 'text-[11px] font-semibold uppercase tracking-[0.14em]'
-                } ${
-                  pathname === '/track'
-                    ? 'text-gold-400'
-                    : 'text-emerald-400/50 hover:text-emerald-400/80'
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                <span>{t(NAV_KEYS['/track'] ?? '/track', 'Track')}</span>
-                {pathname === '/track' && (
-                  <m.div
-                    layoutId="track-indicator"
-                    className="absolute bottom-0 left-0 right-0 h-px bg-gold-400"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
-              </Link>
             </div>
 
             {/* Right-side actions */}
@@ -277,27 +254,6 @@ export default function Navbar() {
                     </li>
                   )
                 })}
-
-                {/* Track Live — mobile */}
-                <li>
-                  <Link
-                    to="/track"
-                    aria-current={pathname === '/track' ? 'page' : undefined}
-                    className={`flex items-center justify-between gap-2 min-h-[44px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rounded-lg px-2 ${
-                      isAr ? 'text-sm font-bold' : 'text-xs font-black uppercase tracking-[0.3em]'
-                    } ${
-                      pathname === '/track'
-                        ? 'text-gold-400'
-                        : 'text-emerald-400/50 hover:text-emerald-400/80'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                      {t(NAV_KEYS['/track'] ?? '/track', 'Track')}
-                    </span>
-                    {pathname === '/track' && <span className="w-1 h-1 rounded-full bg-gold-400 shrink-0" />}
-                  </Link>
-                </li>
 
                 <li className="pt-4 border-t border-white/[0.05]">
                   <button

@@ -8,7 +8,6 @@
     "blog": "Blog",
     "about": "About",
     "contact": "Contact",
-    "track": "Track",
     "prices": "Prices",
     "cta": "Get in Touch"
   },
@@ -862,39 +861,6 @@
       "name_required": "Name must be at least 2 characters",
       "email_invalid": "Please enter a valid email",
       "phone_required": "A valid phone or WhatsApp number is required."
-    }
-  },
-  "track": {
-    "loading": "Looking up shipment…",
-    "error_title": "Connection Error",
-    "error_desc": "Could not reach the tracking system. Please try again or contact our trade desk.",
-    "not_found_title": "Reference Not Found",
-    "not_found_desc": "No shipment matched {{ref}}.",
-    "not_found_hint": "Please verify your reference number or contact our trade desk for assistance.",
-    "badge": "Shipment Tracking",
-    "title1": "Track Your",
-    "title2": "Cargo",
-    "subtitle": "Enter your Trilogy reference number (e.g. TRL-2026-001) to view live shipment status.",
-    "button": "Track",
-    "helper": "Use the reference number provided by Trilogy Trade Desk",
-    "contact_cta": "Contact Trade Desk",
-    "no_gps": "GPS position not transmitted for this shipment",
-    "timeline": "Shipment Timeline",
-    "request_docs": "Request Documents",
-    "reference": "Reference",
-    "empty_hint": "Enter your reference number above to track your shipment",
-    "doc_modal_title": "Request Documents",
-    "doc_modal_desc": "Choose your preferred contact method to request shipping documents.",
-    "doc_whatsapp_sub": "Pre-filled message for {{ref}}",
-    "doc_email_sub": "Subject pre-filled with reference",
-    "fields": {
-      "product": "Product",
-      "vessel": "Vessel",
-      "route": "Route",
-      "eta": "ETA",
-      "quantity": "Quantity",
-      "incoterm": "Incoterm",
-      "bl": "B/L Number"
     }
   },
   "products_page": {

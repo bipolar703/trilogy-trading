@@ -130,7 +130,6 @@ function buildSitemapEntries(blogEntries: BlogEntry[]): SitemapEntry[] {
     { path: '/projects',               changefreq: 'monthly', priority: '0.8' },
     { path: '/markets',                changefreq: 'monthly', priority: '0.7' },
     { path: '/prices',                 changefreq: 'daily',   priority: '0.8' },
-    { path: '/track',                  changefreq: 'monthly', priority: '0.5' },
     { path: '/about',                  changefreq: 'monthly', priority: '0.7' },
     { path: '/contact',                changefreq: 'monthly', priority: '0.7' },
     { path: '/blog',                   changefreq: 'weekly',  priority: '0.9' },

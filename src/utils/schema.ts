@@ -143,7 +143,6 @@ const STATIC_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
   '/markets':   [HOME, { name: 'Markets',   url: `${BASE_URL}/markets`   }],
   '/about':     [HOME, { name: 'About',     url: `${BASE_URL}/about`     }],
   '/contact':   [HOME, { name: 'Contact',   url: `${BASE_URL}/contact`   }],
-  '/track':     [HOME, { name: 'Track',     url: `${BASE_URL}/track`     }],
   '/blog':      [HOME, { name: 'Blog',      url: `${BASE_URL}/blog`      }],
 }
 

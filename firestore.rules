@@ -17,26 +17,16 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // ── Shipments ─────────────────────────────────────────────────────────────
-    // Public read for the Track page; no client writes. Track.tsx only ever
-    // does a single getDoc(ref) — allow get, deny list, so the collection
-    // can't be enumerated via getDocs()/query() by an anonymous caller.
+    // ── Shipments ───────────────────────────────────────────────────────────
+    // The public /track page was removed, so no client reads this collection.
+    // Deny everything: the documents remain in Firestore but are unreachable
+    // from any client SDK. Previously `allow get: if true` combined with
+    // sequential refs (TT-2026-001, -002, ...) made the whole collection
+    // walkable. The Admin SDK bypasses rules and can still read it for cleanup.
     match /shipments/{shipmentId} {
-      allow get: if true;
-      allow list: if false;
-      allow write: if false;
+      allow read, write: if false;
     }
 
-    // Commercially sensitive shipment fields (bill of lading, contracted
-    // tonnage, vessel name, stage prose naming counterparty banks). Tracking
-    // refs are sequential — TT-2026-001, -002, … — so `allow get: if true`
-    // above means the parent document is effectively public. Anything that
-    // must not be, lives here.
-    //
-    // Rules do not cascade into subcollections, so this path is already denied
-    // by default. Stating it explicitly means a future `{document=**}` on the
-    // parent cannot silently expose it. The Admin SDK bypasses rules entirely
-    // and still reads this for internal tooling.
     match /shipments/{shipmentId}/private/{docId} {
       allow read, write: if false;
     }

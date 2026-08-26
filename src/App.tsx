@@ -31,7 +31,6 @@ const Services = lazy(() => import('./pages/Services'))
 const Markets  = lazy(() => import('./pages/Markets'))
 const About    = lazy(() => import('./pages/About'))
 const Contact  = lazy(() => import('./pages/Contact'))
-const Track    = lazy(() => import('./pages/Track'))
 const ProductDetail = lazy(() => import('./pages/ProductDetail'))
 const SRFProduct    = lazy(() => import('./pages/SRFProduct'))
 const Projects = lazy(() => import('./pages/Projects'))
@@ -125,7 +124,7 @@ export default function App() {
     const prefetch = () => {
       import('./pages/Products'); import('./pages/Services'); import('./pages/About')
       import('./pages/Contact');  import('./pages/Projects'); import('./pages/Markets')
-      import('./pages/Prices');   import('./pages/Track');    import('./pages/Blog')
+      import('./pages/Prices');   import('./pages/Blog')
     }
     // ponytail: rIC falls back to setTimeout for Safari
     if ('requestIdleCallback' in window) requestIdleCallback(prefetch, { timeout: 3000 })
@@ -138,7 +137,7 @@ export default function App() {
   // pages that never touch Firestore never pay for reCAPTCHA.
 
   // Global BreadcrumbList — injected on every route change so all pages
-  // (including /track, 404, etc.) carry navigation context for AI crawlers.
+  // (including the 404, etc.) carry navigation context for AI crawlers.
   useEffect(() => {
     const items = getBreadcrumbsForPath(location.pathname)
     if (!items) return
@@ -204,7 +203,6 @@ export default function App() {
               <Route path="/prices"   element={<Suspense fallback={<PageLoader />}><Prices /></Suspense>} />
               <Route path="/about"     element={<Suspense fallback={<PageLoader />}><About /></Suspense>} />
               <Route path="/contact"   element={<Suspense fallback={<PageLoader />}><Contact /></Suspense>} />
-              <Route path="/track"     element={<Suspense fallback={<PageLoader />}><Track /></Suspense>} />
               <Route path="/blog"      element={<Suspense fallback={<PageLoader />}><Blog /></Suspense>} />
               <Route path="/login"      element={<Suspense fallback={<PageLoader />}><Login /></Suspense>} />
               <Route path="/admin/rfqs" element={<Suspense fallback={<PageLoader />}><AdminRFQ /></Suspense>} />

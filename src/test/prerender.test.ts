@@ -17,7 +17,6 @@ const PRERENDERED_ROUTES = [
   '/prices',
   '/about',
   '/contact',
-  '/track',
   '/blog',
   '/buy-urea-jordan',
   '/steel-rebar-supplier-mena',

@@ -20,8 +20,8 @@ export const db = getFirestore(app);
 
 // Auth is only used by /login and /blog/admin (both lazy routes). Importing
 // firebase/auth lazily keeps the ~auth SDK out of every other firebase.ts
-// consumer — notably /track's read-only Firestore lookup, the contact form,
-// and the blog list — which previously paid for it via the eager getAuth(app).
+// consumer — notably the contact form and the blog list — which previously
+// paid for it via the eager getAuth(app).
 let authInstance: Auth | null = null;
 export async function getAuthInstance(): Promise<Auth> {
   if (!authInstance) {
@@ -35,7 +35,7 @@ export async function getAuthInstance(): Promise<Auth> {
 // NOT initialized globally — reCAPTCHA (recaptcha__en.js) is ~750 KB and ~1.7 s
 // of mobile CPU, so pages that never touch Firestore must never load it.
 // CONTRACT: call initAppCheck() at every Firestore entry point, immediately
-// before the first read/write (see blog.ts, Track.tsx, leadsService.ts).
+// before the first read/write (see blog.ts, leadsService.ts, blogGenerator.ts).
 // Idempotent — safe to call on every request.
 let appCheckInitialized = false;
 export function initAppCheck(): void {

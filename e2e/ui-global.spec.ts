@@ -158,12 +158,6 @@ test.describe('Mobile navigation', () => {
     await expect(contactLink).toBeVisible()
   })
 
-  test('mobile menu contains Track link', async ({ page }) => {
-    await page.getByRole('button', { name: /toggle menu/i }).click()
-    const trackLink = page.locator('#mobile-menu').getByRole('link', { name: /track/i })
-    await expect(trackLink).toBeVisible()
-  })
-
   test('mobile menu contains Blog link', async ({ page }) => {
     await page.getByRole('button', { name: /toggle menu/i }).click()
     const blogLink = page.locator('#mobile-menu').getByRole('link', { name: /blog/i })
@@ -216,12 +210,6 @@ test.describe('Navbar — additional desktop links', () => {
     await page.getByRole('link', { name: /blog/i }).first().click()
     await page.waitForLoadState('load')
     expect(page.url()).toContain('/blog')
-  })
-
-  test('clicking Track nav link goes to /track', async ({ page }) => {
-    await page.getByRole('link', { name: /track/i }).first().click()
-    await page.waitForLoadState('load')
-    expect(page.url()).toContain('/track')
   })
 
   test('logo link navigates back to home', async ({ page }) => {

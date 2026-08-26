@@ -104,7 +104,6 @@ const ROUTES = [
   '/markets',
   '/about',
   '/contact',
-  '/track',
   '/blog',
   '/prices',
   '/buy-urea-jordan',
