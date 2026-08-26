@@ -14,7 +14,6 @@ export default defineConfig({
     env: {
       VITE_ALPHA_VANTAGE_KEY: '',
       VITE_FRED_API_KEY: '',
-      VITE_GEMINI_API_KEY: 'test-gemini-key',
     },
     coverage: {
       provider: 'v8',

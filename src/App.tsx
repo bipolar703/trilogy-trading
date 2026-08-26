@@ -69,7 +69,7 @@ export default function App() {
   const location = useLocation()
   // Tracks whether the real TradeDeskWidget has been mounted.
   // Starts false — the shell button is shown instead. On first click the real
-  // widget mounts with the panel already open, saving Gemini from the critical path.
+  // widget mounts with the panel already open, keeping it off the critical path.
   const [tradeDeskMounted, setTradeDeskMounted] = useState(false)
   const [tradeDeskDismissed, setTradeDeskDismissed] = useState(false)
   const footerInView = useFooterInView()
