@@ -26,6 +26,15 @@ export default {
           900: '#451a03',
         },
       },
+      // Tailwind's defaults (-0.05em / -0.025em) are calibrated for normal-width
+      // faces. Barlow Condensed Black uppercase has far smaller sidebearings, so
+      // those values ate into the glyphs themselves — tracking-tighter resolved to
+      // -8px at the 160px product hero and the letters visibly collided.
+      // Re-tuned to this font: tight display feel, no collisions.
+      letterSpacing: {
+        tighter: '-0.015em',
+        tight: '-0.005em',
+      },
       fontFamily: {
         display: ['"Barlow Condensed"', '"Barlow Condensed Fallback"', 'sans-serif'],
         serif:   ['"Bodoni Moda"', '"Bodoni Moda Fallback"', 'Georgia', 'serif'],
