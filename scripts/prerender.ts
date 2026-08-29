@@ -99,6 +99,7 @@ const ROUTES = [
   '/products/sulphur',
   '/products/silica',
   '/products/pozzolana',
+  '/products/rock-phosphate',
   '/services',
   '/projects',
   '/markets',

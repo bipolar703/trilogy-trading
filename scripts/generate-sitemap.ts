@@ -126,6 +126,7 @@ function buildSitemapEntries(blogEntries: BlogEntry[]): SitemapEntry[] {
     { path: '/products/sulphur',       changefreq: 'monthly', priority: '0.7' },
     { path: '/products/silica',        changefreq: 'monthly', priority: '0.7' },
     { path: '/products/pozzolana',     changefreq: 'monthly', priority: '0.7' },
+    { path: '/products/rock-phosphate', changefreq: 'monthly', priority: '0.7' },
     { path: '/services',               changefreq: 'monthly', priority: '0.8' },
     { path: '/projects',               changefreq: 'monthly', priority: '0.8' },
     { path: '/markets',                changefreq: 'monthly', priority: '0.7' },

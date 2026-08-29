@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from 'react'
+import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import SEO from '@/components/SEO'
 import { getSEO } from '@/utils/seo'
@@ -43,7 +43,6 @@ export default function Products() {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const [activeSector, setActiveSector] = useState<string | null>(null)
-  const heroRef = useRef<HTMLElement>(null)
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase()
@@ -80,6 +79,9 @@ export default function Products() {
           <div className="animate-ticker" style={{ animationDuration: '60s' }}>
             {[0, 1].map(copy => (
               <div key={copy} className="flex items-center gap-10 shrink-0 px-10" aria-hidden={copy === 1}>
+                <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-gold-400/70 whitespace-nowrap">
+                  Indicative · Q2 2026
+                </span>
                 {TICKER_ITEMS.map(({ label, price, chg, up }) => (
                   <div key={label} className="flex items-center gap-2">
                     <span className="text-xs font-mono text-white/55 uppercase tracking-[0.15em]">{label}</span>
@@ -93,7 +95,7 @@ export default function Products() {
         </div>
 
         {/* ── Hero ──────────────────────────────────────────── */}
-        <section ref={heroRef} aria-label="Commodity portfolio overview" className="relative pt-32 pb-24 overflow-hidden">
+        <section aria-label="Commodity portfolio overview" className="relative pt-32 pb-24 overflow-hidden">
           {/* Blueprint orthogonal grid */}
           <div
             className="absolute inset-0 pointer-events-none"
@@ -106,13 +108,6 @@ export default function Products() {
 
           {/* Ambient glow — single, reduced radius */}
           <div className="hidden md:block absolute top-0 left-1/3 w-[500px] h-[350px] bg-gold-400/[0.018] rounded-full blur-[80px] pointer-events-none" />
-
-          {/* Large background wordmark */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden" aria-hidden="true">
-            <span className="font-display font-black text-[clamp(100px,20vw,280px)] leading-none select-none whitespace-nowrap uppercase opacity-0 tracking-tighter text-gold-400">
-              {t('products_page.bg_text', { defaultValue: 'COMMODITIES' })}
-            </span>
-          </div>
 
           <div className="relative max-w-7xl mx-auto px-6">
             <div className="flex flex-col lg:flex-row items-start lg:items-center gap-10 xl:gap-16">
@@ -218,11 +213,11 @@ export default function Products() {
                       <span className="w-2 h-2 rounded-full bg-white/10" />
                       <span className="w-2 h-2 rounded-full bg-white/10" />
                     </div>
-                    <span className="text-xs font-mono text-white/55 uppercase tracking-[0.3em]">trilogy.market // live</span>
+                    <span className="text-xs font-mono text-white/55 uppercase tracking-[0.3em]">trilogy.market // reference</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[0.6rem] font-mono text-emerald-500/60 uppercase tracking-widest">Active</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold-400/70" />
+                    <span className="text-xs font-mono text-gold-400/70 uppercase tracking-widest">Q2 · 2026</span>
                   </div>
                 </div>
 
@@ -248,7 +243,7 @@ export default function Products() {
                 {/* Terminal footer */}
                 <div className="flex items-center justify-between px-5 py-2.5 border-t border-white/[0.04] bg-white/[0.01]">
                   <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-wider">Node TR-09 // MENA</span>
-                  <span className="text-xs font-mono text-white/55 uppercase tracking-wider">Indicative only</span>
+                  <span className="text-xs font-mono text-white/55 uppercase tracking-wider">Indicative — not a quotation</span>
                 </div>
               </m.div>
 
@@ -302,9 +297,11 @@ export default function Products() {
             </div>
             <div>
               <h2 className="text-xs font-black uppercase tracking-[0.5em] text-white/70">
-                {activeSector ? t(`sectors.${activeSector}`) : t('products_page.institutional_portfolio')}
+                {activeSector
+                  ? t(`products_page.sectors.${activeSector.toLowerCase()}`, { defaultValue: activeSector })
+                  : t('products_page.institutional_portfolio')}
               </h2>
-              <p className="text-xs font-mono text-white/50 uppercase tracking-widest mt-0.5">
+              <p role="status" aria-live="polite" className="text-xs font-mono text-white/50 uppercase tracking-widest mt-0.5 tabular-nums">
                 {filtered.length} {filtered.length !== 1 ? t('products_page.verified_channels') : t('products_page.verified_channel')}
               </p>
             </div>
@@ -327,7 +324,7 @@ export default function Products() {
           />
           <AnimatePresence>
             {filtered.length > 0 ? (
-              <m.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <m.div key="grid" layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <AnimatePresence>
                   {filtered.map((cat, i) => (
                     <m.div
@@ -352,17 +349,26 @@ export default function Products() {
                   <div className="w-20 h-20 rounded-[1.5rem] border border-white/[0.06] bg-white/[0.02] flex items-center justify-center mx-auto mb-8 shadow-inner">
                     <Search size={28} className="text-white/55" />
                   </div>
-                  <h3 className="text-2xl font-black text-white/55 mb-3 tracking-tighter uppercase font-display">{t('products_page.empty_title')}</h3>
-                  <p className="text-base text-white/50 max-w-sm mx-auto font-light leading-relaxed mb-12 italic font-serif">
+                  <h3 className="text-2xl font-black text-white/85 mb-3 tracking-tighter uppercase font-display">{t('products_page.empty_title')}</h3>
+                  <p className="text-base text-white/50 max-w-sm mx-auto font-light leading-relaxed mb-4 italic font-serif">
                     {t('products_page.empty_desc')}
                   </p>
+                  <div className="mb-12 min-h-[1.25rem] text-xs font-mono uppercase tracking-widest text-white/50">
+                    {query && <span className="text-white/75">&ldquo;{query}&rdquo;</span>}
+                    {query && activeSector && <span className="px-2">·</span>}
+                    {activeSector && (
+                      <span className="text-white/75">
+                        {t(`products_page.sectors.${activeSector.toLowerCase()}`, { defaultValue: activeSector })}
+                      </span>
+                    )}
+                  </div>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <button
                       onClick={() => { setQuery(''); setActiveSector(null) }}
                       className="flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-500/20 text-xs font-black uppercase tracking-[0.3em] text-white/50 hover:text-white hover:border-gold-500/40 hover:bg-gold-500/[0.04] transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
                     >
                       <X size={12} className="shrink-0" />
-                      Clear Filters
+                      {t('products_page.clear_filters')}
                     </button>
                     <Link
                       to="/contact"
@@ -425,7 +431,7 @@ export default function Products() {
                   <div className="h-px bg-white/[0.07] mb-6" />
 
                   <h4 className="text-xs font-black uppercase tracking-[0.32em] text-white/75 group-hover:text-white/95 transition-colors duration-300 mb-3 leading-snug">{title}</h4>
-                  <p className="text-[0.8125rem] text-white/55 group-hover:text-white/55 leading-relaxed font-light transition-colors duration-300">{desc}</p>
+                  <p className="text-[0.8125rem] text-white/55 group-hover:text-white/75 leading-relaxed font-light transition-colors duration-300">{desc}</p>
                 </m.div>
               ))}
             </div>

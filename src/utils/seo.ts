@@ -230,6 +230,25 @@ const SEO_DATA: Record<string, PageSEO> = {
     canonical: `${BASE_URL}/products/pozzolana`,
   },
 
+  // ── Rock Phosphate ───────────────────────────────────────────────────────────
+  '/products/rock-phosphate': {
+    title: 'Rock Phosphate — 54-60 TCP & 64-66 BPL Grades',
+    description:
+      'Rock phosphate on TCP and BPL bases. Grade 54-60: P2O5 24.7-27.46%. Grade 64-66: P2O5 29.29-30.20%, CaO 47-49%. Full chemical assay and Tyler-mesh sizing.',
+    keywords: [
+      'rock phosphate supplier',
+      'phosphate rock 64-66 BPL',
+      'rock phosphate 54-60 TCP',
+      'P2O5 30 percent phosphate rock',
+      'bone phosphate of lime BPL 64',
+      'phosphate rock fertilizer feedstock',
+      'rock phosphate Tyler mesh grading',
+      'phosphate rock bulk exporter MENA',
+    ],
+    ogImage: `${BASE_URL}/product-agriculture.webp`,
+    canonical: `${BASE_URL}/products/rock-phosphate`,
+  },
+
   // ── Blog index ───────────────────────────────────────────────────────────────
   '/blog': {
     title: 'Market Intelligence — MENA Commodities',

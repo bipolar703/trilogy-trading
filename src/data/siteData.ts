@@ -80,6 +80,14 @@ export const PRODUCT_CATEGORIES = [
     items: ['SiO₂ 43.80%', 'Al₂O₃ 16.70%', 'Fe₂O₃ 12.30%', 'SGS BS EN 15309:2007'],
     application: 'Construction' as const,
   },
+  {
+    id: 'rock-phosphate',
+    icon: '⛏️',
+    title: 'Rock Phosphate',
+    subtitle: 'Grades 54-60 TCP & 64-66 BPL',
+    items: ['TCP 54-60', 'BPL 64/66', 'P₂O₅ 24.7–30.20%', 'Tyler-mesh graded'],
+    application: 'Agriculture' as const,
+  },
 ]
 
 // ─── Services data ────────────────────────────────────────

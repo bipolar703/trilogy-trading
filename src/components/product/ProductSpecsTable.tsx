@@ -42,9 +42,9 @@ export default function ProductSpecsTable({
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   const LOGISTICS_STEPS = [
-    { id: 0, key: 'origin', icon: <MapPin size={24} />, pos: { top: '20%', left: '15%' } },
-    { id: 1, key: 'transit', icon: <Anchor size={24} />, pos: { top: '50%', left: '45%' } },
-    { id: 2, key: 'entry', icon: <Waves size={24} />, pos: { top: '80%', left: '85%' } },
+    { id: 0, key: 'origin', icon: <MapPin size={24} />, pos: { top: '30%', left: '15%' } },
+    { id: 1, key: 'transit', icon: <Anchor size={24} />, pos: { top: '52%', left: '45%' } },
+    { id: 2, key: 'entry', icon: <Waves size={24} />, pos: { top: '78%', left: '85%' } },
   ];
 
   return (
@@ -255,8 +255,13 @@ export default function ProductSpecsTable({
                            ))}
 
                            {!marketPulse && !economicPulse && !loadingPulse && (
-                             <div className="p-8 bg-white/[0.01] border border-dashed border-white/[0.08] text-center w-full">
-                                <p className="text-xs font-black text-white/50 uppercase tracking-[0.4em]">Syncing Terminal Protocols...</p>
+                             <div role="status" className="p-8 bg-white/[0.01] border border-dashed border-white/[0.08] text-center w-full space-y-2">
+                                <p className="text-xs font-black text-white/70 uppercase tracking-[0.3em]">
+                                  {t('product_detail.intelligence.unavailable_title', { defaultValue: 'Market feed unavailable' })}
+                                </p>
+                                <p className="text-xs text-white/55 font-light leading-relaxed max-w-sm mx-auto">
+                                  {t('product_detail.intelligence.unavailable_desc', { defaultValue: 'Pricing indicators could not be loaded. The specifications above are unaffected — contact the trade desk for a current quotation.' })}
+                                </p>
                              </div>
                            )}
                          </>
@@ -264,15 +269,16 @@ export default function ProductSpecsTable({
                     </div>
                   </div>
 
-                  {/* Demand Indicator */}
+                  {/* Demand Indicator — omitted when no figure is on file */}
+                  {meta.demand != null && (
                   <div className={`w-full xl:w-56 border border-white/[0.06] shrink-0 ${isAr ? 'text-right' : ''}`}>
                     <div className={`px-6 py-3 border-b border-white/[0.06] flex items-center justify-between ${isAr ? 'flex-row-reverse' : ''}`}>
                       <span className="text-xs font-black uppercase tracking-[0.45em] text-white/60">{t('product_detail.labels.market_engagement')}</span>
-                      <span aria-hidden="true" className="text-xs font-mono text-gold-500/40 uppercase">LIVE</span>
+                      <span aria-hidden="true" className="text-xs font-mono text-gold-500/40 uppercase">Indicative</span>
                     </div>
                     <div className="px-6 py-8">
                       <div className={`flex items-end gap-1 mb-6 ${isAr ? 'flex-row-reverse' : ''}`}>
-                        <span className="text-[4.5rem] font-black text-white leading-none tracking-tighter tabular-nums">{meta.demand || 50}</span>
+                        <span className="text-[4.5rem] font-black text-white leading-none tracking-tighter tabular-nums">{meta.demand}</span>
                         <span className="text-gold-500 text-xl font-light mb-2">%</span>
                       </div>
                       <div className="space-y-2">
@@ -280,7 +286,7 @@ export default function ProductSpecsTable({
                           <m.div
                             className="h-full bg-gold-400"
                             initial={{ width: '0%' }}
-                            whileInView={{ width: `${meta.demand || 50}%` }}
+                            whileInView={{ width: `${meta.demand}%` }}
                             viewport={{ once: true }}
                             transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
                           />
@@ -289,6 +295,7 @@ export default function ProductSpecsTable({
                       </div>
                     </div>
                   </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -308,7 +315,24 @@ export default function ProductSpecsTable({
              </p>
           </div>
 
-          <div className="relative h-[380px] bg-white/[0.02] border border-white/[0.05] overflow-hidden group">
+          <ol className="lg:hidden space-y-3">
+             {LOGISTICS_STEPS.map((step) => (
+               <li key={step.id} className="flex gap-5 p-6 bg-white/[0.02] border border-white/[0.05]">
+                 <span className="w-12 h-12 shrink-0 rounded-full bg-navy-850 border border-white/10 flex items-center justify-center text-gold-500">
+                   {step.icon}
+                 </span>
+                 <div className="min-w-0">
+                   <span className="text-xs font-black uppercase tracking-widest text-gold-500 block mb-1.5">
+                     {t('product_detail.logistics.phase', { n: step.id + 1, defaultValue: 'Phase 0{{n}}' })}
+                   </span>
+                   <h5 className="text-white font-bold text-lg mb-2">{t(`product_detail.logistics.steps.${step.key}.title`)}</h5>
+                   <p className="text-xs text-white/55 font-light leading-relaxed">{t(`product_detail.logistics.steps.${step.key}.desc`)}</p>
+                 </div>
+               </li>
+             ))}
+          </ol>
+
+          <div className="relative hidden lg:block h-[460px] bg-white/[0.02] border border-white/[0.05] overflow-hidden group">
              {/* Panel header */}
              <div className={`absolute top-0 left-0 right-0 z-20 border-b border-white/[0.05] px-10 py-4 flex items-center justify-between ${isAr ? 'flex-row-reverse' : ''}`}>
                 <span aria-hidden="true" className="text-xs font-mono text-white/60 uppercase tracking-widest">TR_LOG / GLOBAL OPS</span>
@@ -343,7 +367,7 @@ export default function ProductSpecsTable({
                         }
                       }}
                       tabIndex={0}
-                      aria-label={`Logistics phase ${step.id + 1}`}
+                      aria-label={t(`product_detail.logistics.steps.${step.key}.title`)}
                       aria-expanded={activeStep === step.id}
                       className={`relative w-20 h-20 rounded-full flex items-center justify-center transition duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 ${
                          activeStep === step.id ? 'bg-gold-500 border-[10px] border-navy-850' : 'bg-navy-850 border border-white/10'
@@ -365,9 +389,9 @@ export default function ProductSpecsTable({
                              initial={{ opacity: 0, scale: 0.9, y: 10 }}
                              animate={{ opacity: 1, scale: 1, y: 0 }}
                              exit={{ opacity: 0, scale: 0.9, y: 10 }}
-                             className="absolute bottom-full mb-6 w-64 p-6 bg-navy-900/95 backdrop-blur-sm border border-white/15 z-30"
+                             className={`absolute left-1/2 -translate-x-1/2 w-64 p-6 bg-navy-900/95 backdrop-blur-sm border border-white/15 z-30 ${step.id === 2 ? 'bottom-full mb-6' : 'top-full mt-6'}`}
                            >
-                              <span className="text-xs font-black uppercase tracking-widest text-gold-500 block mb-2">Phase 0{step.id + 1}</span>
+                              <span className="text-xs font-black uppercase tracking-widest text-gold-500 block mb-2">{t('product_detail.logistics.phase', { n: step.id + 1, defaultValue: 'Phase 0{{n}}' })}</span>
                               <h5 className="text-white font-bold text-lg mb-3">{t(`product_detail.logistics.steps.${step.key}.title`)}</h5>
                               <p className="text-xs text-white/55 font-light leading-relaxed">{t(`product_detail.logistics.steps.${step.key}.desc`)}</p>
                            </m.div>
@@ -379,7 +403,7 @@ export default function ProductSpecsTable({
              </div>
 
              {/* Animated Path Overlay */}
-             <svg className="absolute inset-0 w-full h-full pointer-events-none z-5 opacity-40" viewBox="0 0 100 100" preserveAspectRatio="none">
+             <svg className="absolute inset-0 w-full h-full pointer-events-none z-[5] opacity-40" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <m.path
                   d="M 15 20 Q 45 40, 45 50 T 85 80"
                   fill="transparent"
