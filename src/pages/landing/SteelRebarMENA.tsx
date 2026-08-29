@@ -4,7 +4,6 @@ export default function SteelRebarMENA() {
   return (
     <LandingPageTemplate
       seo={{
-        title: 'Steel Rebar Supplier MENA — Deformed Bar, Wire Rod',
         description: 'Buy deformed steel rebar, wire rod, and H-beam from certified Chinese mills. GB/JIS/ASTM, SGS inspected. FOB/CIF to any MENA port. Min 100 MT.',
         keywords: ['steel rebar supplier MENA', 'deformed bar Iraq', 'rebar supplier Jordan', 'steel wire rod MENA', 'H-beam steel Jordan', 'construction steel MENA bulk'],
         path: '/steel-rebar-supplier-mena',

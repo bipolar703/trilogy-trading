@@ -110,7 +110,7 @@ export default function ProductDetail() {
     <PageTransition>
       <div className="bg-navy-850 min-h-screen overflow-x-hidden selection:bg-gold-500/30 selection:text-white">
         <SEO
-          title={title}
+          title={getSEO(`/products/${productId}`).title}
           description={meta.seoDescription}
           path={`/products/${productId}`}
           keywords={getSEO(`/products/${productId}`).keywords.join(', ')}

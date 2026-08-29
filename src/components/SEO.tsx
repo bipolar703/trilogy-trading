@@ -25,6 +25,31 @@ const BASE_URL = 'https://www.trilogytradingllc.com'
 const BASE_IMAGE = `${BASE_URL}/hero/ship-side.webp`
 const BASE_KEYWORDS = 'commodity trading, MENA, fertilizers, urea, DAP, metals, steel, construction materials, energy products, SRF, sulphur, Jordan, B2B trading, Incoterms 2020, letter of credit, trade finance'
 
+/** Google renders ~155-160 chars of a description. Blog excerpts were running 280-380. */
+const DESC_MAX = 158
+
+/**
+ * Clamp on a word boundary so a truncated description never ends mid-word.
+ * Applied here rather than at each caller: BlogPost passes a free-form Firestore
+ * excerpt whose length nobody controls at the call site.
+ */
+export function clampDescription(text: string): string {
+  if (text.length <= DESC_MAX) return text
+  const cut = text.slice(0, DESC_MAX - 1)
+  const lastSpace = cut.lastIndexOf(' ')
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.\s]+$/, '')}…`
+}
+
+/**
+ * Append the brand only when the title does not already carry it. Titles now come
+ * from utils/seo.ts, where several already end in "| Trilogy Trading"; without this
+ * check those pages would render the brand twice.
+ */
+export function buildTitle(title?: string): string {
+  if (!title) return `${BASE_TITLE} — Trusted B2B Commodity Trading for MENA Markets`
+  return title.includes(BRAND_SHORT) ? title : `${title} | ${BRAND_SHORT}`
+}
+
 export default function SEO({
   title,
   description,
@@ -35,10 +60,8 @@ export default function SEO({
   dateModified,
   authorUrl,
 }: SEOProps) {
-  const fullTitle = title
-    ? `${title} | ${BRAND_SHORT}`
-    : `${BASE_TITLE} — Trusted B2B Commodity Trading for MENA Markets`
-  const desc = description || BASE_DESC
+  const fullTitle = buildTitle(title)
+  const desc = clampDescription(description || BASE_DESC)
   const url = `${BASE_URL}${path}`
   const ogImage = image || BASE_IMAGE
   const metaKeywords = keywords || BASE_KEYWORDS

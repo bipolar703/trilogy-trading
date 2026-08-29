@@ -40,17 +40,28 @@ export interface BlogDraft {
   bodyAr: string
 }
 
-/** URL-safe slug derived from a title. Capped at 60 chars, well under the 200 the rules allow. */
+/**
+ * URL-safe slug derived from a title. Capped at 60 chars, well under the 200 the rules allow.
+ * The cap lands on a word boundary — a blind .slice(0, 60) produced live URLs ending
+ * mid-word (…north-africas-agric, …a-data-dr), which read as broken, drop the trailing
+ * keyword, and let two titles sharing a 60-char prefix collide on one slug.
+ */
 export function slugify(input: string): string {
-  return input
+  const full = input
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9\s-]/g, '')
     .replace(/[\s_]+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-+|-+$/g, '')
-    .slice(0, 60)
-    .replace(/-+$/g, '')
+
+  if (full.length <= 60) return full
+
+  // Take 61 chars: if char 60 is the separator, chars 0-59 are already a whole word.
+  const cut = full.slice(0, 61)
+  const lastSep = cut.lastIndexOf('-')
+  // No separator in the first 61 chars means one very long word — hard-cut it.
+  return lastSep > 0 ? cut.slice(0, lastSep) : full.slice(0, 60)
 }
 
 /** Word count of HTML prose, tags stripped. */

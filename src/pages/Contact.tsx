@@ -116,7 +116,7 @@ export default function Contact() {
     <PageTransition>
       <div className="bg-navy-950">
         <SEO
-          title="Request a Quote"
+          title={getSEO('/contact').title}
           description="Submit an RFQ to Trilogy Trading LLC. Our trade desk responds within 24 hours with competitive pricing and supply terms."
           path="/contact"
           keywords={getSEO('/contact').keywords.join(', ')}

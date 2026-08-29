@@ -3,6 +3,7 @@ import { m, useInView } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import PageTransition from '@/components/PageTransition'
 import SEO from '@/components/SEO'
+import { getSEO } from '@/utils/seo'
 import BlogCard from '@/components/blog/BlogCard'
 import BlogCategoryFilter from '@/components/blog/BlogCategoryFilter'
 import { fetchPosts } from '@/lib/blog'
@@ -90,8 +91,8 @@ export default function Blog() {
     <PageTransition>
       <div className="min-h-screen bg-navy-950">
         <SEO
-          title="Blog"
-          description="Market insights, trade finance, and logistics intelligence for MENA commodity buyers."
+          title={getSEO('/blog').title}
+          description={getSEO('/blog').description}
           path="/blog"
         />
 

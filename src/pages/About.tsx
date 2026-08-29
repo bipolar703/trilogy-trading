@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useEffect } from 'react'
 import SEO from '@/components/SEO'
+import { getSEO } from '@/utils/seo'
 import { useStructuredData } from '@/hooks/useStructuredData'
 import { m } from 'framer-motion'
 import PageTransition from '@/components/PageTransition'
@@ -133,7 +134,7 @@ export default function About() {
     <PageTransition>
       <div className="bg-navy-950 overflow-hidden">
         <SEO
-          title="About"
+          title={getSEO('/about').title}
           description="B2B commodity broker in Amman, Jordan since 2014 — connecting suppliers with buyers across 20 MENA markets. ISO 9001, SGS/Intertek certified."
           path="/about"
           dateModified="2026-06-24"

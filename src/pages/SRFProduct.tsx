@@ -18,7 +18,7 @@ export default function SRFProduct() {
         className="min-h-screen bg-navy-950 selection:bg-emerald-500/25 selection:text-white"
       >
         <SEO
-          title="Solid Recovered Fuel (SRF/RDF)"
+          title={getSEO('/products/srf').title}
           description="EN 15359-certified Solid Recovered Fuel — NCV 17.1 MJ/kg, chlorine 0.11%. Coal substitute for cement kilns, ~40% lower CO2 vs coal."
           path="/products/srf"
           keywords={getSEO('/products/srf').keywords.join(', ')}

@@ -3,6 +3,7 @@ import { m, useReducedMotion, useTransform } from 'framer-motion'
 import { scrollProgress } from '@/lib/scrollMotionValues'
 import { useTranslation } from 'react-i18next'
 import SEO from '@/components/SEO'
+import { getSEO } from '@/utils/seo'
 import PageTransition from '@/components/PageTransition'
 import MagneticButton from '@/components/MagneticButton'
 import { useStructuredData } from '@/hooks/useStructuredData'
@@ -291,7 +292,7 @@ export default function Projects() {
     <PageTransition>
       <div className="min-h-screen bg-navy-950 overflow-hidden">
         <SEO
-          title="EPC+F & BOT Strategic Projects"
+          title={getSEO('/projects').title}
           description="Trilogy Trading delivers integrated EPC+F and BOT project solutions across energy, water, infrastructure, and reconstruction across MENA and Africa."
           path="/projects"
           keywords="EPC+F projects, BOT infrastructure, project finance Middle East, engineering procurement construction, turnkey projects, desalination, renewable energy, reconstruction"

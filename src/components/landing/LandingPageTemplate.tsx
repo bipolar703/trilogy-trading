@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { m } from 'framer-motion'
 import { ArrowRight, CheckCircle } from 'lucide-react'
 import SEO from '@/components/SEO'
+import { getSEO } from '@/utils/seo'
 
 interface LandingSpec {
   label: string
@@ -22,7 +23,6 @@ interface LandingStep {
 
 export interface LandingPageProps {
   seo: {
-    title: string
     description: string
     keywords: string[]
     path: string
@@ -85,7 +85,7 @@ export default function LandingPageTemplate({
   return (
     <>
       <SEO
-        title={seo.title}
+        title={getSEO(seo.path).title}
         description={seo.description}
         keywords={seo.keywords.join(', ')}
         path={seo.path}

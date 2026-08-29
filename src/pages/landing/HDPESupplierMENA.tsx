@@ -4,7 +4,6 @@ export default function HDPESupplierMENA() {
   return (
     <LandingPageTemplate
       seo={{
-        title: 'HDPE Pellets Supplier MENA — Film & Pipe Grade',
         description: 'Buy HDPE pellets in bulk for pipe, film, and injection moulding. Supplied to MENA manufacturers. Min 50 MT. 24h quote.',
         keywords: ['HDPE supplier MENA', 'HDPE pellets Jordan', 'polyethylene supplier', 'HDPE pipe grade bulk', 'high density polyethylene MENA', 'plastic resin supplier Jordan'],
         path: '/hdpe-supplier-mena',

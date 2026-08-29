@@ -33,7 +33,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Home ─────────────────────────────────────────────────────────────────────
   '/': {
-    title: 'Trilogy Trading LLC — B2B Commodity Trading | Phosphates, Fertilizers, Metals',
+    title: 'Trilogy Trading — Fertilizer, Steel & Energy Supplier MENA',
     description:
       'Jordan-based B2B commodity broker connecting verified suppliers with institutional buyers of phosphates, DAP 18-46-0 fertilizers, metals, and agricultural goods across 20 active MENA markets. Established 2014.',
     keywords: [
@@ -54,7 +54,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── EPC+F & BOT Projects ──────────────────────────────────────────────────────
   '/projects': {
-    title: 'EPC+F & BOT Strategic Projects | Trilogy Trading LLC',
+    title: 'EPC+F & BOT Projects — MENA & Africa',
     description:
       'Trilogy Trading LLC delivers integrated EPC+F (Engineering, Procurement, Construction + Finance) and BOT project solutions across energy, water, infrastructure, telecom, and reconstruction in the Middle East, Africa, and global markets.',
     keywords: [
@@ -75,7 +75,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Products listing ─────────────────────────────────────────────────────────
   '/products': {
-    title: 'Products — Phosphates, Fertilizers, Metals | Trilogy Trading',
+    title: 'Commodity Products — Fertilizers, Metals',
     description:
       "Browse Trilogy Trading's commodity portfolio: DAP 18-46-0, Rock Phosphate 73/75 BPL, 70–72% BPL, 64–62% BPL, Pozzolana volcanic tuff, structural steel, energy products, and elemental sulphur.",
     keywords: [
@@ -94,7 +94,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Fertilizers ──────────────────────────────────────────────────────────────
   '/products/fertilizers': {
-    title: 'Fertilizers — DAP 18-46-0, Urea 46%, Rock Phosphate | Trilogy Trading',
+    title: 'Fertilizers — DAP 18-46-0, Urea 46%N Bulk',
     description:
       'Buy DAP 18-46-0, Urea 46%N, MAP 12-61-0, and NPK blends in bulk. Trilogy Trading sources from JPMC (Jordan) and GNFC (India) with SGS inspection and full COA. Min 500 MT, FOB/CIF/CFR available.',
     keywords: [
@@ -115,7 +115,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Metals ───────────────────────────────────────────────────────────────────
   '/products/metals': {
-    title: 'Metals & Steel — HR Coil, Rebar, Wire Rod, H-Beam | Trilogy Trading',
+    title: 'Metals & Steel — Rebar, HR Coil, Wire Rod',
     description:
       'Structural and flat steel products: hot-rolled coil/plate, cold-rolled coil, galvanized sheet, PPGI, wire rod 5.5–25 mm, deformed rebar 6–50 mm, H-beam. GB/JIS/ASTM certified Chinese mills. Min 100 MT.',
     keywords: [
@@ -135,7 +135,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Energy ───────────────────────────────────────────────────────────────────
   '/products/energy': {
-    title: 'Energy Products — Gas Oil EN590, Diesel, Fuel Oil, LPG | Trilogy Trading',
+    title: 'Energy Products — Gas Oil EN590, Diesel',
     description:
       'Refined petroleum products for MENA markets: Gas Oil 0.1% low sulphur, Diesel EN590, Fuel Oil 180/380 CST, LPG propane/butane, Bitumen 60/70. UAE, Iraq, Oman, Kazakhstan origin. Saybolt/SGS inspection.',
     keywords: [
@@ -154,7 +154,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── SRF ──────────────────────────────────────────────────────────────────────
   '/products/srf': {
-    title: 'Solid Recovered Fuel (SRF/RDF) — EN 15359, NCV 17.1 MJ/kg | Trilogy Trading',
+    title: 'Solid Recovered Fuel (SRF/RDF) — EN 15359',
     description:
       'EN 15359-certified Solid Recovered Fuel (SRF/RDF). NCV 17.1 MJ/kg, 64.4% biomass, chlorine 0.11%. Coal substitute for cement kilns — 40% lower CO₂ vs coal. UK and European origin. UKAS/ISO 17025 inspection.',
     keywords: [
@@ -173,7 +173,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Sulphur ──────────────────────────────────────────────────────────────────
   '/products/sulphur': {
-    title: 'Elemental Sulphur 99.5% — Iraqi Origin, FOB Basrah | Trilogy Trading',
+    title: 'Elemental Sulphur 99.5% — Iraqi Origin',
     description:
       'Elemental sulphur 99.5%+ purity from Iraq (Mishraq and Kirkuk fields). Granular 2–6 mm, lump/crushed, powder 200 mesh. Moisture <0.5%, ash <0.03%. FOB Basrah. Min 1,000 MT. SGS/Intertek inspection.',
     keywords: [
@@ -192,7 +192,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Silica Sand ──────────────────────────────────────────────────────────────
   '/products/silica': {
-    title: 'Silica Sand — SiO₂ 99.5%+, Glass, Foundry & Frac Sand | Trilogy Trading',
+    title: 'Silica Sand — SiO2 99.5%+, Glass & Foundry',
     description:
       'High-purity silica sand (silicon dioxide) from Trilogy Trading. Special Grade to Grade-3 (SiO₂ 99.5%+, Fe₂O₃ ≤0.05%), particle sizes 30–12,000 µm for glass, water filtration, foundry casting, frac sand, ceramics, and construction. FOB Aqaba.',
     keywords: [
@@ -212,8 +212,43 @@ const SEO_DATA: Record<string, PageSEO> = {
   },
 
   // ── Services ─────────────────────────────────────────────────────────────────
+  // ── Pozzolana ────────────────────────────────────────────────────────────────
+  '/products/pozzolana': {
+    title: 'Natural Pozzolana — ASTM C618 Class N Tuff',
+    description:
+      'Natural pozzolana (volcanic tuff) from Azraq, Jordan. ASTM C618 Class N, SGS-certified. Replaces 15-35% of cement clinker and cuts CO2 per tonne.',
+    keywords: [
+      'natural pozzolana supplier',
+      'volcanic tuff Jordan',
+      'ASTM C618 Class N pozzolan',
+      'supplementary cementitious material',
+      'cement clinker replacement',
+      'pozzolana Azraq Jordan',
+      'low carbon cement additive MENA',
+    ],
+    ogImage: `${BASE_URL}/product-construction.webp`,
+    canonical: `${BASE_URL}/products/pozzolana`,
+  },
+
+  // ── Blog index ───────────────────────────────────────────────────────────────
+  '/blog': {
+    title: 'Market Intelligence — MENA Commodities',
+    description:
+      'Market insights, trade finance, and logistics intelligence for MENA commodity buyers. Pricing outlooks, freight analysis, and supplier due diligence.',
+    keywords: [
+      'MENA commodity market analysis',
+      'fertilizer price outlook',
+      'steel rebar import costs',
+      'trade finance MENA',
+      'commodity logistics Red Sea',
+      'commodity market intelligence',
+    ],
+    ogImage: `${BASE_URL}/hero/ship-side.webp`,
+    canonical: `${BASE_URL}/blog`,
+  },
+
   '/services': {
-    title: 'Services — Trade Finance, Logistics, Quality Assurance | Trilogy Trading',
+    title: 'Trade Services — Finance, Logistics, SGS',
     description:
       'Trilogy Trading offers end-to-end commodity trade services: global sourcing, LC/SBLC trade finance (UCP 600), FCL/LCL logistics to any MENA port, SGS/Intertek quality inspection, and market intelligence.',
     keywords: [
@@ -231,7 +266,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Markets ──────────────────────────────────────────────────────────────────
   '/markets': {
-    title: 'Markets — MENA Commodity Import Markets | Trilogy Trading',
+    title: 'MENA Markets — Jordan, Iraq, Saudi, Egypt',
     description:
       'Trilogy Trading serves commodity buyers across the MENA region: Jordan, Saudi Arabia, Egypt, UAE, Iraq, Kuwait, Libya, Morocco, Algeria, Tunisia, and Lebanon. Key ports: Aqaba, Jeddah, Port Said, Jebel Ali.',
     keywords: [
@@ -249,7 +284,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Prices ───────────────────────────────────────────────────────────────────
   '/prices': {
-    title: 'Commodity Prices — Brent, Urea, Steel, Gas Oil',
+    title: 'Commodity Prices — Brent, Urea, Steel',
     description:
       'Daily indicative prices for Brent Crude, WTI, Natural Gas, Aluminium, Copper, and fertilizer indices — reference data for MENA buyers.',
     keywords: [
@@ -267,7 +302,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── About ────────────────────────────────────────────────────────────────────
   '/about': {
-    title: 'About Trilogy Trading LLC — Established 2014, Amman Jordan | B2B Commodity Broker',
+    title: 'About — B2B Commodity Broker Since 2014',
     description:
       'Trilogy Supplies Commercial Agencies Trading LLC is a B2B commodity broker established in Amman, Jordan in 2014. ISO 9001:2015 certified, connecting verified suppliers with institutional buyers across 20 active MENA markets. SGS and Intertek inspected.',
     keywords: [
@@ -284,7 +319,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Contact ──────────────────────────────────────────────────────────────────
   '/contact': {
-    title: 'Request a Quote — Trilogy Trading LLC | RFQ for Phosphates, Fertilizers, Metals',
+    title: 'Request a Quote — 24h RFQ Response',
     description:
       'Submit an RFQ for phosphates, fertilizers, metals, or agricultural commodities. Trilogy Trading responds within 24 hours with pricing, availability, and shipping terms. Email: info@trilogytradingllc.com.',
     keywords: [
@@ -301,7 +336,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Landing Pages ────────────────────────────────────────────────────────────
   '/buy-urea-jordan': {
-    title: 'Buy Urea 46%N in Jordan & MENA — Bulk Supplier | Trilogy Trading',
+    title: 'Buy Urea 46%N Bulk — Jordan & MENA',
     description: 'Trilogy Trading supplies Urea 46%N (prilled and granular) to buyers across Jordan, Iraq, Egypt, and the Gulf. SGS-inspected, FOB/CIF, min 500 MT. 24h quote.',
     keywords: ['buy urea Jordan', 'urea 46N supplier MENA', 'urea prilled granular bulk', 'nitrogen fertilizer Jordan', 'urea importer Jordan', 'fertilizer supplier MENA'],
     ogImage: `${BASE_URL}/hero/ship-side.webp`,
@@ -309,7 +344,7 @@ const SEO_DATA: Record<string, PageSEO> = {
   },
 
   '/steel-rebar-supplier-mena': {
-    title: 'Steel Rebar Supplier MENA — Deformed Bar, Wire Rod | Trilogy Trading',
+    title: 'Steel Rebar Supplier MENA — Deformed Bar',
     description: 'Buy deformed steel rebar (6–50mm), wire rod (5.5–25mm), and H-beam from certified Chinese mills. GB/JIS/ASTM. SGS inspected. FOB/CIF to any MENA port. Min 100 MT.',
     keywords: ['steel rebar supplier MENA', 'deformed bar Iraq', 'rebar supplier Jordan', 'steel wire rod MENA', 'H-beam steel Jordan', 'construction steel MENA bulk'],
     ogImage: `${BASE_URL}/product-metals.webp`,
@@ -317,7 +352,7 @@ const SEO_DATA: Record<string, PageSEO> = {
   },
 
   '/dap-fertilizer-supplier': {
-    title: 'DAP 18-46-0 Fertilizer Supplier — Bulk MENA | Trilogy Trading',
+    title: 'DAP 18-46-0 Fertilizer Supplier, MENA',
     description: 'Buy DAP 18-46-0 (diammonium phosphate) in bulk. Trilogy Trading sources from JPMC Jordan and GNFC India with SGS inspection. FOB/CIF, min 500 MT, 24h quote.',
     keywords: ['DAP 18-46-0 supplier', 'diammonium phosphate bulk', 'DAP fertilizer MENA', 'buy DAP Jordan', 'JPMC DAP supplier', 'phosphate fertilizer bulk MENA'],
     ogImage: `${BASE_URL}/product-fertilizers.webp`,
@@ -325,7 +360,7 @@ const SEO_DATA: Record<string, PageSEO> = {
   },
 
   '/hdpe-supplier-mena': {
-    title: 'HDPE Pellets Supplier MENA — Film & Pipe Grade | Trilogy Trading',
+    title: 'HDPE Pellets Supplier MENA — Pipe & Film',
     description: 'Buy HDPE (High-Density Polyethylene) pellets in bulk for pipe, film, and injection moulding. Trilogy Trading supplies HDPE to MENA manufacturers. Min 50 MT. 24h quote.',
     keywords: ['HDPE supplier MENA', 'HDPE pellets Jordan', 'polyethylene supplier', 'HDPE pipe grade bulk', 'high density polyethylene MENA', 'plastic resin supplier Jordan'],
     ogImage: `${BASE_URL}/hero/ship-side.webp`,
@@ -333,7 +368,7 @@ const SEO_DATA: Record<string, PageSEO> = {
   },
 
   '/commodity-broker-jordan': {
-    title: 'Commodity Broker Jordan — B2B Trading Company Amman | Trilogy Trading',
+    title: 'Commodity Broker Jordan — B2B Trading Desk',
     description: 'Trilogy Trading LLC is a B2B commodity broker based in Amman, Jordan. We connect verified suppliers with institutional buyers across MENA for fertilizers, metals, energy products, and petrochemicals.',
     keywords: ['commodity broker Jordan', 'B2B commodity trading Jordan', 'trading company Amman', 'commodity broker MENA', 'B2B commodity brokerage Jordan', 'commodity supplier Jordan'],
     ogImage: `${BASE_URL}/hero/ship-side.webp`,

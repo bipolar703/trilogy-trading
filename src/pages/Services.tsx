@@ -107,7 +107,7 @@ export default function Services() {
     <PageTransition>
       <div className="min-h-screen bg-navy-950">
         <SEO
-          title="Trade Services"
+          title={getSEO('/services').title}
           description="End-to-end commodity trade services: sourcing, logistics, trade finance, SGS quality assurance, and market intelligence across MENA."
           path="/services"
           keywords={getSEO('/services').keywords.join(', ')}

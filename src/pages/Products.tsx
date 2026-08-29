@@ -63,7 +63,7 @@ export default function Products() {
     <PageTransition>
       <div className="min-h-screen bg-navy-950 selection:bg-gold-400/25 selection:text-white">
         <SEO
-          title={t('products_page.seo_title', { defaultValue: 'Institutional Portfolio' })}
+          title={getSEO('/products').title}
           description={t('products_page.seo_desc', { defaultValue: 'Institutional commodity portfolio — fertilizers, metals, construction materials, energy products, and petrochemicals for MENA markets.' })}
           path="/products"
           keywords={getSEO('/products').keywords.join(', ')}

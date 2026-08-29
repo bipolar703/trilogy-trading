@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '@/components/SEO';
+import { getSEO } from '@/utils/seo';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { m, useTransform } from 'framer-motion';
 import PageTransition from '@/components/PageTransition';
@@ -51,7 +52,8 @@ const Home: React.FC = () => {
     <PageTransition>
     <div className="relative overflow-hidden font-sans">
       <SEO
-        description="Trilogy Supplies Commercial Agencies Trading LLC is a Jordanian B2B commodity broker established in 2014 — connecting verified suppliers with institutional buyers of phosphates, fertilizers, metals, and energy products across 20 active MENA markets. SGS and Intertek certified."
+        title={getSEO('/').title}
+        description="Jordan-based B2B commodity broker since 2014 — bulk phosphates, fertilizers, metals and energy products for institutional buyers across 20 MENA markets."
         path="/"
         dateModified="2026-06-24"
       />
