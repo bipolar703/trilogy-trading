@@ -44,11 +44,9 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          # Confirmed via hPanel File Manager: the FTP account root sits ABOVE
-          # public_html (root contains only .trash/ and public_html/, no
-          # nesting) — the live docroot is one level down. './' alone uploads
-          # as a sibling of public_html, invisible to the live site.
-          server-dir: ./public_html/
+          # This FTP account is scoped directly to the domain's public_html
+          # directory, so deploy into the account root (the live docroot).
+          server-dir: ./
           # Server-side files that must survive deploys: the API keys config
           # and the runtime price cache live only on the server.
           exclude: |
