@@ -1479,7 +1479,30 @@
       "logistics": "Logistics",
       "commodities": "Commodities",
       "mena-markets": "MENA Markets"
-    }
+    },
+    "search_placeholder": "Search insights",
+    "search_label": "Search articles",
+    "clear_search": "Clear search",
+    "empty_search": "No articles match your search.",
+    "featured": "Featured",
+    "loading": "Loading articles",
+    "results": "Results"
+  },
+  "blog_post": {
+    "back": "All insights",
+    "not_found_title": "Article not found",
+    "not_found_desc": "This article may have been moved or unpublished.",
+    "not_found_cta": "View all articles",
+    "contents": "Contents",
+    "faq_title": "Common questions",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied",
+    "related_title": "Related insights",
+    "disclaimer": "Market data and statistics in this article are drawn from publicly available commodity market reports, trade databases, and industry publications. Figures are indicative and subject to market conditions at the time of writing.",
+    "cta_title": "Ready to trade?",
+    "cta_desc": "Get a tailored quote from our MENA trading desk. We'll match your spec, route, and Incoterms.",
+    "cta_button": "Request a quote"
   },
   "prices_page": {
     "eyebrow": "Market Intelligence",

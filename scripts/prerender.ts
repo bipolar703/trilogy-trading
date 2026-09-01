@@ -8,8 +8,9 @@
  * `dist/<route>/index.html`. Firebase Hosting serves directory index files before
  * falling through to the SPA rewrite, so prerendered files are served directly.
  *
- * Dynamic routes (/blog/:slug, /blog/admin) are intentionally skipped — they
- * depend on runtime Firestore data or auth state.
+ * /blog and every /blog/<slug> are prerendered from a Firestore REST fetch injected
+ * as window.__PRERENDER_BLOG_POSTS__ (the client SDK is App-Check gated and unusable
+ * in headless Chrome). /blog/admin is skipped — it depends on runtime auth state.
  */
 
 import { chromium } from '@playwright/test'
@@ -22,12 +23,26 @@ const BASE = `http://localhost:${PORT}`
 const DIST = path.resolve(process.cwd(), 'dist')
 const ENV_FILE = path.join(DIST, '..', '.env.local')
 
+interface FaqPair { q: string; a: string }
+
 interface PrerenderPost {
   id: string
   slug: string
   title: string
   excerpt: string
   body: string
+  titleAr?: string
+  excerptAr?: string
+  bodyAr?: string
+  // AEO fields. These are the passages answer engines quote, so they must reach
+  // the static HTML — a client-only render leaves them invisible to crawlers.
+  metaDescription?: string
+  answer?: string
+  answerAr?: string
+  faq?: FaqPair[]
+  faqAr?: FaqPair[]
+  author?: string
+  authorTitle?: string
   category: string
   tags: string[]
   publishedAt: string // ISO — Date not JSON-serializable
@@ -54,6 +69,22 @@ async function readEnvFile(filePath: string): Promise<Record<string, string>> {
   return out
 }
 
+/**
+ * Unwrap Firestore REST's arrayValue -> mapValue -> fields nesting into {q,a} pairs.
+ * Returns undefined rather than [] so the field is omitted from the injected JSON.
+ */
+function faqPairs(field: unknown): FaqPair[] | undefined {
+  const values = (field as { arrayValue?: { values?: unknown[] } })?.arrayValue?.values
+  if (!Array.isArray(values)) return undefined
+  const pairs = values.flatMap((v) => {
+    const fields = (v as { mapValue?: { fields?: Record<string, { stringValue?: string }> } })?.mapValue?.fields
+    const q = fields?.q?.stringValue
+    const a = fields?.a?.stringValue
+    return typeof q === 'string' && typeof a === 'string' ? [{ q, a }] : []
+  })
+  return pairs.length > 0 ? pairs : undefined
+}
+
 async function fetchBlogPosts(projectId: string, apiKey: string): Promise<PrerenderPost[]> {
   const url =
     `https://firestore.googleapis.com/v1/projects/${projectId}` +
@@ -66,6 +97,7 @@ async function fetchBlogPosts(projectId: string, apiKey: string): Promise<Preren
       .map((doc) => {
         const f = doc.fields ?? {}
         const str = (k: string) => (f[k] as { stringValue?: string })?.stringValue ?? ''
+        const opt = (k: string) => str(k) || undefined
         const id = doc.name.split('/').pop() ?? ''
         return {
           id,
@@ -73,6 +105,16 @@ async function fetchBlogPosts(projectId: string, apiKey: string): Promise<Preren
           title: str('title'),
           excerpt: str('excerpt'),
           body: str('body'),
+          titleAr: opt('titleAr'),
+          excerptAr: opt('excerptAr'),
+          bodyAr: opt('bodyAr'),
+          metaDescription: opt('metaDescription'),
+          answer: opt('answer'),
+          answerAr: opt('answerAr'),
+          faq: faqPairs(f.faq),
+          faqAr: faqPairs(f.faqAr),
+          author: opt('author'),
+          authorTitle: opt('authorTitle'),
           category: str('category') || 'market-insights',
           tags: ((f.tags as { arrayValue?: { values?: Array<{ stringValue?: string }> } })?.arrayValue?.values ?? [])
             .map((v) => v.stringValue ?? ''),
@@ -204,7 +246,7 @@ async function main(): Promise<void> {
         // Wait for React to mount at least one child inside #root
         await page.waitForSelector('#root > *', { timeout: 8_000 }).catch(() => {})
 
-        if (route === '/blog') {
+        if (route.startsWith('/blog')) {
           // Wait for loading spinner to disappear — signals posts (or error) rendered
           await page.waitForSelector('.animate-spin', { state: 'detached', timeout: 12_000 }).catch(() => {})
         }

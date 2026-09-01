@@ -13,8 +13,12 @@ const ALLOWED_TAGS = [
   'h2', 'h3', 'h4', 'p', 'ul', 'ol', 'li',
   'strong', 'em', 'b', 'i', 'a', 'blockquote',
   'code', 'pre', 'br', 'hr', 'span',
+  // Tables carry no script vector, and generate.php instructs the model to use
+  // one for any comparison. Without them here a generated table is flattened
+  // into a run-on paragraph of cell text.
+  'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption',
 ]
-const ALLOWED_ATTR = ['href', 'title', 'target', 'rel']
+const ALLOWED_ATTR = ['href', 'title', 'target', 'rel', 'colspan', 'rowspan', 'scope']
 
 // Blog HTML may come from the Gemini generator (see blogGenerator.ts) and can
 // legally contain target="_blank" links. Without a forced rel, a malicious

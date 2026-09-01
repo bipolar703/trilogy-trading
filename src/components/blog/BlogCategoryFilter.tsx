@@ -6,18 +6,24 @@ import { CATEGORY_LABELS } from '@/types/blog'
 interface BlogCategoryFilterProps {
   active: string
   onChange: (cat: string) => void
+  /** Post count per category. Categories with zero posts are not rendered. */
+  counts: Record<BlogCategory, number>
+  total: number
 }
 
 const CATEGORY_VALUES = Object.keys(CATEGORY_LABELS) as BlogCategory[]
 
-export default function BlogCategoryFilter({ active, onChange }: BlogCategoryFilterProps) {
+export default function BlogCategoryFilter({ active, onChange, counts, total }: BlogCategoryFilterProps) {
   const { t } = useTranslation()
 
+  // An empty category is a dead end — the reader taps it and gets "no articles".
+  // Hiding it keeps every filter a promise the page can keep.
   const allCategories = [
-    { value: 'all', label: t('blog_page.all') },
-    ...CATEGORY_VALUES.map((value) => ({
+    { value: 'all', label: t('blog_page.all'), count: total },
+    ...CATEGORY_VALUES.filter((value) => (counts[value] ?? 0) > 0).map((value) => ({
       value,
       label: t(`blog_page.categories.${value}`),
+      count: counts[value] ?? 0,
     })),
   ]
 
@@ -34,10 +40,11 @@ export default function BlogCategoryFilter({ active, onChange }: BlogCategoryFil
               key={cat.value}
               type="button"
               onClick={() => onChange(cat.value)}
-              className={`relative px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.18em] transition duration-300 whitespace-nowrap ${
+              aria-pressed={isActive}
+              className={`relative px-5 py-2 rounded-full text-xs font-bold uppercase tracking-[0.16em] transition-colors duration-300 whitespace-nowrap ${
                 isActive
                   ? 'text-black'
-                  : 'border border-white/10 text-white/50 hover:border-gold-400/30 hover:text-white/80'
+                  : 'border border-white/10 text-white/55 hover:border-gold-400/30 hover:text-white/85'
               }`}
             >
               {isActive && (
@@ -47,7 +54,16 @@ export default function BlogCategoryFilter({ active, onChange }: BlogCategoryFil
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 />
               )}
-              <span className="relative z-10">{cat.label}</span>
+              <span className="relative z-10 inline-flex items-center gap-2">
+                {cat.label}
+                <span
+                  className={`font-mono text-[0.625rem] tabular-nums ${
+                    isActive ? 'text-black/55' : 'text-white/35'
+                  }`}
+                >
+                  {String(cat.count).padStart(2, '0')}
+                </span>
+              </span>
             </button>
           )
         })}
