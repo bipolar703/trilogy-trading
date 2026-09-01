@@ -12,8 +12,8 @@ import {
 import PageTransition from '@/components/PageTransition'
 import SEO from '@/components/SEO'
 import {
-  savePost, slugify, estimateReadTime, htmlWordCount,
-  type BlogDraft,
+  savePost, slugify, estimateReadTime, htmlWordCount, generateDraft,
+  type BlogDraft, type FaqPair,
 } from '@/lib/blogGenerator'
 import { fetchPosts } from '@/lib/blog'
 import { CATEGORY_COLORS, CATEGORY_LABELS, type BlogCategory, type BlogPost } from '@/types/blog'
@@ -67,6 +67,22 @@ export default function BlogAdmin() {
   const [excerptAr, setExcerptAr] = useState('')
   const [bodyAr, setBodyAr] = useState('')
 
+  // ── Answer-engine fields ──────────────────────────────────────────────────
+  // metaDescription is the <meta> tag, distinct from excerpt (the index card).
+  // `answer` is the standalone paragraph answer engines quote; `faq` becomes
+  // both a rendered section and FAQPage JSON-LD.
+  const [metaDescription, setMetaDescription] = useState('')
+  const [answer, setAnswer] = useState('')
+  const [answerAr, setAnswerAr] = useState('')
+  const [faq, setFaq] = useState<FaqPair[]>([])
+  const [faqAr, setFaqAr] = useState<FaqPair[]>([])
+
+  // ── AI drafting ───────────────────────────────────────────────────────────
+  const [topic, setTopic] = useState('')
+  const [generating, setGenerating] = useState(false)
+  const [genError, setGenError] = useState<string | null>(null)
+  const [usage, setUsage] = useState<{ callsToday: number; dailyCap: number } | null>(null)
+
   // ── Publish state ─────────────────────────────────────────────────────────
   const [status, setStatus] = useState<Status>('idle')
   const [featured, setFeatured] = useState(false)
@@ -102,6 +118,34 @@ export default function BlogAdmin() {
   )
 
   // ── Handlers ──────────────────────────────────────────────────────────────
+  async function handleGenerate(): Promise<void> {
+    if (!topic.trim() || generating) return
+    setGenerating(true)
+    setGenError(null)
+    try {
+      const d = await generateDraft({ topic, category })
+      setTitle(d.title)
+      setExcerpt(d.excerpt)
+      setBody(d.body)
+      setMetaDescription(d.metaDescription)
+      setAnswer(d.answer)
+      setFaq(d.faq)
+      setTagsInput(d.tags.join(', '))
+      setTitleAr(d.titleAr)
+      setExcerptAr(d.excerptAr)
+      setBodyAr(d.bodyAr)
+      setAnswerAr(d.answerAr)
+      setFaqAr(d.faqAr)
+      if (d.usage) setUsage({ callsToday: d.usage.callsToday, dailyCap: d.usage.dailyCap })
+      setStatus('idle')
+      setSavedSlug(null)
+    } catch (err) {
+      setGenError(err instanceof Error ? err.message : 'Generation failed.')
+    } finally {
+      setGenerating(false)
+    }
+  }
+
   async function handleSave(): Promise<void> {
     if (!canPublish) return
     setStatus('saving')
@@ -117,6 +161,11 @@ export default function BlogAdmin() {
         titleAr: titleAr.trim(),
         excerptAr: excerptAr.trim(),
         bodyAr: bodyAr.trim(),
+        metaDescription: metaDescription.trim(),
+        answer: answer.trim(),
+        answerAr: answerAr.trim(),
+        faq,
+        faqAr,
       }
       const written = await savePost(draft, category, featured)
       setSavedSlug(written)
@@ -131,6 +180,9 @@ export default function BlogAdmin() {
   function handleDiscard(): void {
     setTitle(''); setExcerpt(''); setBody(''); setTagsInput('')
     setTitleAr(''); setExcerptAr(''); setBodyAr('')
+    setMetaDescription(''); setAnswer(''); setAnswerAr('')
+    setFaq([]); setFaqAr([])
+    setTopic(''); setGenError(null)
     setFeatured(false)
     setSavedSlug(null)
     setError(null)
@@ -192,6 +244,55 @@ export default function BlogAdmin() {
             {/* ── Left: Controls ───────────────────────────────── */}
             <div className="space-y-7">
 
+              {/* AI drafting — the key never touches this bundle; generate.php holds it */}
+              <div className="rounded-2xl border border-gold-400/20 bg-gold-400/[0.03] p-5">
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <label htmlFor="gen-topic" className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-gold-400">
+                    <Sparkles size={13} /> Draft with AI
+                  </label>
+                  {usage && (
+                    <span className="text-xs font-mono text-white/55 tabular-nums">
+                      {usage.callsToday}/{usage.dailyCap} today
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="gen-topic"
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void handleGenerate() } }}
+                    disabled={generating || isBusy}
+                    placeholder="e.g. How DAP pricing responds to sulphur costs"
+                    className="flex-1 px-4 py-3 rounded-xl bg-navy-900 border border-white/[0.08] text-sm text-white placeholder:text-white/40 focus:border-gold-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/20 disabled:opacity-50"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => void handleGenerate()}
+                    disabled={!topic.trim() || generating || isBusy}
+                    className="shrink-0 px-5 py-3 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.2em] transition disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+                  >
+                    {generating ? 'Drafting…' : 'Generate'}
+                  </button>
+                </div>
+
+                <p className="mt-3 text-xs text-white/50 leading-relaxed">
+                  Writes the article, meta description, direct answer, FAQ, tags, and the Arabic
+                  translation into the fields below. Review every claim before publishing — the
+                  model is instructed never to invent figures, but you are the last check.
+                </p>
+
+                {generating && (
+                  <p role="status" className="mt-2 text-xs font-mono text-gold-400/80">
+                    Generating. This takes 30–90 seconds.
+                  </p>
+                )}
+                {genError && (
+                  <p role="alert" className="mt-2 text-xs text-red-400 leading-relaxed">{genError}</p>
+                )}
+              </div>
+
               {/* Category */}
               <div>
                 <label className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
@@ -232,6 +333,76 @@ export default function BlogAdmin() {
                 />
                 {slug && <p className="text-white/40 text-xs font-mono mt-2">/blog/{slug}</p>}
               </div>
+
+              {/* Meta description — the <meta> tag, not the index-card excerpt */}
+              <div>
+                <label htmlFor="post-meta" className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                  Meta description
+                </label>
+                <textarea
+                  id="post-meta"
+                  rows={2}
+                  value={metaDescription}
+                  onChange={(e) => setMetaDescription(e.target.value)}
+                  disabled={isBusy}
+                  placeholder="140–155 characters. States the takeaway, not a teaser."
+                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60 resize-y"
+                />
+                <p className={`text-xs font-mono mt-2 tabular-nums ${
+                  metaDescription.length > 155 ? 'text-red-400' : 'text-white/50'
+                }`}>
+                  {metaDescription.length}/155
+                </p>
+              </div>
+
+              {/* Direct answer — the passage answer engines quote verbatim */}
+              <div>
+                <label htmlFor="post-answer" className="block text-xs font-black uppercase tracking-[0.25em] text-white/55 mb-3">
+                  Direct answer
+                </label>
+                <textarea
+                  id="post-answer"
+                  rows={3}
+                  value={answer}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  disabled={isBusy}
+                  placeholder="40–60 words that answer the title on their own, with no pronoun depending on earlier text."
+                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60 resize-y"
+                />
+                <p className="text-white/50 text-xs mt-2">
+                  Rendered above the article and quoted by ChatGPT, Perplexity, and AI Overviews.
+                </p>
+              </div>
+
+              {/* FAQ — rendered as a section and emitted as FAQPage JSON-LD */}
+              {faq.length > 0 && (
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-black uppercase tracking-[0.25em] text-white/55">
+                      FAQ ({faq.length})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => { setFaq([]); setFaqAr([]) }}
+                      disabled={isBusy}
+                      className="text-xs text-white/50 hover:text-red-400 transition-colors disabled:opacity-40"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  <ul className="space-y-2">
+                    {faq.map((pair, i) => (
+                      <li key={i} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                        <p className="text-sm font-semibold text-white/85 mb-1">{pair.q}</p>
+                        <p className="text-xs text-white/60 leading-relaxed">{pair.a}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-white/50 text-xs mt-2">
+                    Published as a FAQ section plus FAQPage structured data.
+                  </p>
+                </div>
+              )}
 
               {/* Excerpt */}
               <div>

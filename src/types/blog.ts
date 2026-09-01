@@ -7,6 +7,14 @@ export interface BlogPost {
   titleAr?: string
   excerptAr?: string
   bodyAr?: string
+  /** <meta name="description">; falls back to excerpt when absent. */
+  metaDescription?: string
+  /** Standalone 40-60 word answer rendered above the body. Optional: pre-AEO posts have none. */
+  answer?: string
+  answerAr?: string
+  /** Rendered as a FAQ section and emitted as FAQPage JSON-LD. */
+  faq?: { q: string; a: string }[]
+  faqAr?: { q: string; a: string }[]
   category: BlogCategory
   tags: string[]
   publishedAt: Date
