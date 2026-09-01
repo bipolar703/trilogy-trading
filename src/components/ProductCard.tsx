@@ -9,12 +9,10 @@ import { Separator } from '@/components/ui/separator'
 import { PRODUCT_META } from '@/data/productData'
 import { responsiveImg, IMG_SIZES } from '@/utils/responsiveImage'
 
-const HIGH_FETCH_PRIORITY = { fetchPriority: 'high' as const }
-
 const iconMap: Record<string, React.ElementType> = {
   '🌱': Sprout, '🧪': Beaker, '⚙️': Cog, '🏗️': HardHat,
   '⚡': Zap, '🛢️': Droplets, '🌍': Globe2, '🚢': Factory, '📋': ShieldCheck,
-  '⏳': Mountain,
+  '⏳': Mountain, '⛏️': Mountain,
 }
 
 const sectorColor: Record<string, string> = {
@@ -195,10 +193,12 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
 
 // ─── Auto-rotating carousel ─────────────────────────────────
 function PhotoCarousel({
-  images, title, onOpenGallery,
+  images, title, photoCountLabel, viewAllLabel, onOpenGallery,
 }: {
   images: string[]
   title: string
+  photoCountLabel: string
+  viewAllLabel: string
   onOpenGallery: (idx: number) => void
 }) {
   const prefersReducedMotion = useReducedMotion() ?? false
@@ -236,6 +236,7 @@ function PhotoCarousel({
       className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden rounded-t-[2rem] shrink-0 cursor-pointer focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset focus-visible:outline-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => { if (!prefersReducedMotion) setPaused(false) }}
+      onFocus={() => setPaused(true)}
       onClick={() => onOpenGallery(current)}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenGallery(current) } }}
     >
@@ -260,18 +261,18 @@ function PhotoCarousel({
       <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-navy-800 pointer-events-none" />
 
       {/* Top-left: photo count badge */}
-      <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5">
+      <div className="absolute top-3 end-3 flex items-center gap-1.5 bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5">
         <Images size={11} className="text-gold-400" />
-        <span className="text-xs font-mono font-bold text-white/70">{images.length} photos</span>
+        <span className="text-xs font-mono font-bold text-white/70">{photoCountLabel}</span>
       </div>
 
       {/* Top-right: "click to expand" hint — only on hover */}
       <m.div
-        className="absolute top-3 right-3 bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5"
+        className="absolute bottom-3 end-3 bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5"
         initial={{ opacity: 0 }}
         whileHover={{ opacity: 1 }}
       >
-        <span className="text-xs font-mono text-white/50 uppercase tracking-widest">View all</span>
+        <span className="text-xs font-mono text-white/50 uppercase tracking-widest">{viewAllLabel}</span>
       </m.div>
 
       {/* Manual prev/next for reduced-motion users (auto-rotation disabled) — 44px touch targets */}
@@ -300,7 +301,7 @@ function PhotoCarousel({
           {images.map((_, i) => (
             <button
               key={i}
-              onClick={(e) => { e.stopPropagation(); setCurrent(i) }}
+              onClick={(e) => { e.stopPropagation(); setPaused(true); setCurrent(i) }}
               aria-label={`Go to photo ${i + 1}`}
               className="w-11 h-11 flex items-center justify-center"
             >
@@ -332,7 +333,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
 
   const ref = useRef<HTMLDivElement>(null)
   const Icon = iconMap[cat.icon] || Globe2
-  const demandVal = meta?.demand ?? 70
+  const demandVal = meta?.demand
   const sectorCls = sectorColor[meta?.sector] ?? 'text-gold-400 bg-gold-400/10 border-gold-400/20'
   const accentToken = meta?.sector === 'Agriculture' ? 'emerald' : meta?.sector === 'Energy' ? 'blue' : 'gold'
 
@@ -400,7 +401,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
 
         {/* Sector accent strip */}
         <div
-          className="absolute left-0 top-8 bottom-8 w-[3px] rounded-full z-20 pointer-events-none"
+          className="absolute start-0 inset-y-8 w-[3px] rounded-full z-20 pointer-events-none"
           style={{ background: `rgba(var(--accent-${accentToken}), 0.55)`, boxShadow: `0 0 18px rgba(var(--accent-${accentToken}), 0.35)` }}
         />
 
@@ -409,6 +410,8 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
           <PhotoCarousel
             images={photos}
             title={title}
+            photoCountLabel={t('product_card.photo_count', { n: photos.length, defaultValue: '{{n}} photos' })}
+            viewAllLabel={t('product_card.view_all', { defaultValue: 'View all' })}
             onOpenGallery={(i) => openGallery(i)}
           />
         ) : photos.length === 1 ? (
@@ -422,29 +425,31 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
               alt={title}
               loading="lazy"
               decoding="async"
-              {...HIGH_FETCH_PRIORITY}
               className="w-full h-full object-cover brightness-75 group-hover:brightness-90 scale-105 group-hover:scale-100 transition duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-navy-800" />
-            <div className={`absolute top-3 left-3 text-xs font-black uppercase tracking-[0.22em] border px-2 py-1 rounded-lg ${sectorCls}`}>
-              {meta?.sector}
-            </div>
           </div>
         ) : null}
 
+        {photos.length > 0 && meta?.sector && (
+          <div className={`absolute top-3 start-3 z-30 text-xs font-black uppercase tracking-[0.22em] border px-2 py-1 rounded-lg ${sectorCls}`}>
+            {t(`products_page.sectors.${meta.sector.toLowerCase()}`, { defaultValue: meta.sector })}
+          </div>
+        )}
+
         {/* Trade data strip */}
         <div className="flex items-stretch divide-x divide-white/[0.06] bg-navy-950/80 shrink-0 border-b border-white/[0.05]">
-          <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
-            <span className="text-xs font-black uppercase tracking-[0.25em] text-white/60">Min Order</span>
-            <span className="text-xs font-mono font-bold text-white/65">{meta?.minOrder}</span>
+          <div className="flex-1 min-w-0 flex flex-col gap-0.5 px-2.5 py-2.5">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.06em] text-white/60 truncate">{t('product_card.min_order', { defaultValue: 'Min Order' })}</span>
+            <span className="text-xs font-mono font-bold text-white/65 truncate">{meta?.minOrder}</span>
           </div>
-          <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
-            <span className="text-xs font-black uppercase tracking-[0.25em] text-white/60">Lead Time</span>
-            <span className="text-xs font-mono font-bold text-white/65">{meta?.leadTime}</span>
+          <div className="flex-1 min-w-0 flex flex-col gap-0.5 px-2.5 py-2.5">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.06em] text-white/60 truncate">{t('product_card.lead_time', { defaultValue: 'Lead Time' })}</span>
+            <span className="text-xs font-mono font-bold text-white/65 truncate">{meta?.leadTime}</span>
           </div>
-          <div className="flex-1 flex flex-col gap-0.5 px-4 py-2.5">
-            <span className="text-xs font-black uppercase tracking-[0.25em] text-white/60">Inspection</span>
-            <span className="text-xs font-mono font-bold text-emerald-400/70 truncate">{meta?.inspection?.split(' / ')[0]}</span>
+          <div className="flex-1 min-w-0 flex flex-col gap-0.5 px-2.5 py-2.5">
+            <span className="text-[0.6875rem] font-black uppercase tracking-[0.06em] text-white/60 truncate">{t('product_card.inspection', { defaultValue: 'Inspection' })}</span>
+            <span title={meta?.inspection} className="text-xs font-mono font-bold text-emerald-400/70 truncate">{meta?.inspection?.split(' / ')[0]}</span>
           </div>
         </div>
 
@@ -461,10 +466,11 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
             <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-400/15 to-gold-400/5 border border-gold-400/20 flex items-center justify-center text-gold-400 shadow-[0_0_20px_var(--gold-08)] group-hover:border-gold-400/40 transition-colors duration-500 shrink-0">
               <Icon size={22} />
             </div>
+            {demandVal != null && (
             <div className="flex flex-col items-end gap-1.5 shrink-0">
               <div className="flex items-center gap-1.5">
                 <TrendingUp size={10} className="text-gold-400/60" />
-                <span className="text-xs font-black uppercase tracking-widest text-white/50">Demand</span>
+                <span className="text-xs font-black uppercase tracking-widest text-white/50">{t('products_page.market_demand')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-20">
@@ -473,6 +479,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
                 <span className="text-xs font-mono font-bold text-gold-400/80 tabular-nums">{demandVal}%</span>
               </div>
             </div>
+            )}
           </div>
 
           {/* Title + subtitle */}
@@ -480,7 +487,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
             <h3 className="text-xl font-black tracking-tight text-white group-hover:text-gold-400 transition-colors duration-500 uppercase font-display leading-tight mb-1.5">
               {title}
             </h3>
-            <p className="text-white/60 text-xs leading-relaxed font-light line-clamp-2 group-hover:text-white/50 transition-colors duration-500">
+            <p className="text-white/60 text-xs leading-relaxed font-light line-clamp-2 group-hover:text-white/80 transition-colors duration-500">
               {subtitle}
             </p>
           </div>
@@ -489,7 +496,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
           {Array.isArray(items) && items.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mb-5">
               {items.slice(0, 4).map((item, i) => (
-                <span key={i} className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs font-mono text-white/60 group-hover:border-gold-400/15 group-hover:text-white/55 transition duration-500">
+                <span key={i} className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs font-mono text-white/60 group-hover:border-gold-400/15 group-hover:text-white/80 transition duration-500">
                   {item}
                 </span>
               ))}
@@ -524,14 +531,14 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
             <div>
               <div className="flex items-center gap-1.5 mb-1">
                 <MapPin size={9} className="text-white/50 shrink-0" />
-                <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50">Sourcing</span>
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50">{t('product_card.sourcing', { defaultValue: 'Sourcing' })}</span>
               </div>
               <p className="text-xs font-mono text-white/60 truncate">{meta?.origin?.slice(0, 2).join(' · ')}</p>
             </div>
             <div>
               <div className="flex items-center gap-1.5 mb-1">
                 <Anchor size={9} className="text-white/50 shrink-0" />
-                <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50">Incoterms</span>
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50">{t('products_page.modal.incoterms')}</span>
               </div>
               <p className="text-xs font-mono text-white/60">{meta?.incoterms?.slice(0, 3).join(' · ')}</p>
             </div>
@@ -543,10 +550,10 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
               to={cat.id === 'srf' ? '/products/srf' : `/products/${cat.id}`}
               className="group/btn flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/[0.07] hover:border-white/20 bg-transparent transition duration-300"
             >
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/60 group-hover/btn:text-white/60 transition-colors">
-                Specs
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/60 group-hover/btn:text-white/95 transition-colors">
+                {t('products_page.full_spec')}
               </span>
-              <ArrowUpRight size={11} className="text-white/60 group-hover/btn:text-white/50 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition duration-300" />
+              <ArrowUpRight size={11} className="text-white/60 group-hover/btn:text-white/95 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition duration-300 rtl:-scale-x-100" />
             </Link>
             <Link
               to={`/contact?product=${cat.id}`}
@@ -560,7 +567,7 @@ export default React.memo(function ProductCard({ cat, index }: ProductCardProps)
                 className="text-xs font-black uppercase tracking-[0.2em] opacity-70 group-hover/rfq:opacity-100 transition-opacity duration-300"
                 style={{ color: `rgb(var(--accent-${accentToken}))` }}
               >
-                Request RFQ
+                {t('products_page.request_quote')}
               </span>
             </Link>
           </div>

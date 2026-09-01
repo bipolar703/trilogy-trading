@@ -120,6 +120,7 @@ service cloud.firestore {
     let requiredKeys = [
       'slug', 'title', 'excerpt', 'body',
       'titleAr', 'excerptAr', 'bodyAr',
+      'metaDescription', 'answer', 'faq', 'answerAr', 'faqAr',
       'category', 'tags', 'publishedAt', 'readTime', 'featured'
     ];
 
@@ -135,6 +136,14 @@ service cloud.firestore {
       data.titleAr is string && data.titleAr.size() <= 300 &&
       data.excerptAr is string && data.excerptAr.size() <= 1000 &&
       data.bodyAr is string && data.bodyAr.size() <= 50000 &&
+
+      // AEO fields. Written by the DeepSeek generator or left empty by a hand-authored
+      // post; both are valid, so only the type and an upper bound are enforced.
+      data.metaDescription is string && data.metaDescription.size() <= 300 &&
+      data.answer is string && data.answer.size() <= 2000 &&
+      data.answerAr is string && data.answerAr.size() <= 2000 &&
+      data.faq is list && data.faq.size() <= 10 &&
+      data.faqAr is list && data.faqAr.size() <= 10 &&
 
       data.category is string &&
       data.category in ['market-insights', 'trade-finance', 'logistics', 'commodities', 'mena-markets'] &&

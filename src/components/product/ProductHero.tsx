@@ -19,7 +19,11 @@ import { scrollY } from '@/lib/scrollMotionValues';
 type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
 /* ─── Pozzolana Photo Gallery ────────────────────────────── */
-function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: string[]; title?: string }) {
+function ProductGallery({ images, title }: { images: string[]; title: string }) {
+  const { t } = useTranslation();
+  // The bento layout needs exactly 5 tiles to fill; below that it left holes
+  // (metals ships 3 photos). Fall back to an even grid that always fills.
+  const bento = images.length >= 5;
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
   const hintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -104,7 +108,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
         transition={{ duration: 0.7 }}
         className="text-center mb-10"
       >
-        <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">Real Product Photos</span>
+        <span className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 block mb-3">{t('product_detail.gallery_eyebrow', { defaultValue: 'Real Product Photos' })}</span>
         <h2 className="text-3xl md:text-4xl font-black text-white/80 uppercase tracking-tight flex items-center justify-center gap-3">
           <Images size={28} className="text-gold-400/60" />
           {title}
@@ -117,11 +121,17 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7, delay: 0.1 }}
-        className="grid grid-cols-3 grid-rows-2 gap-2 h-[280px] sm:h-[380px] md:h-[480px]"
+        className={
+          bento
+            ? 'grid grid-cols-3 grid-rows-2 gap-2 h-[280px] sm:h-[380px] md:h-[480px]'
+            : 'grid grid-cols-2 gap-2 auto-rows-[140px] sm:auto-rows-[190px] md:auto-rows-[240px]'
+        }
       >
-        {/* Hero — spans 1 col × 2 rows (left third, full height) */}
+        {/* Hero — left column in the bento, a full-width band when the count is odd */}
         <button
-          className="col-span-1 row-span-2 relative overflow-hidden rounded-2xl group"
+          className={`relative overflow-hidden rounded-2xl group ${
+            bento ? 'col-span-1 row-span-2' : images.length % 2 === 1 ? 'col-span-2' : 'col-span-1'
+          }`}
           onClick={() => openLightbox(0)}
           aria-label={`View ${title} — image 1 of ${images.length}`}
         >
@@ -129,12 +139,12 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5">
             <Images size={11} className="text-gold-400" />
-            <span className="text-xs font-mono font-bold text-white/70">{images.length} photos</span>
+            <span className="text-xs font-mono font-bold text-white/70">{t('product_card.photo_count', { n: images.length, defaultValue: '{{n}} photos' })}</span>
           </div>
         </button>
 
         {/* 4 tiles filling right 2 cols × 2 rows */}
-        {images.slice(1, 5).map((src, i) => (
+        {images.slice(1, bento ? 5 : undefined).map((src, i) => (
           <button
             key={i}
             className="relative overflow-hidden rounded-2xl group"
@@ -142,7 +152,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
             aria-label={`View ${title} — image ${i + 2} of ${images.length}`}
           >
             <img src={src} {...responsiveImg(src, IMG_SIZES.gridTile)} alt={`${title} — image ${i + 2}`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-65 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
-            {i === 3 && images.length > 5 && (
+            {bento && i === 3 && images.length > 5 && (
               <div className="absolute inset-0 bg-black/60 flex items-center justify-center rounded-2xl">
                 <span className="text-white font-black text-2xl">+{images.length - 5}</span>
               </div>
@@ -181,7 +191,7 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
                       exit={{ opacity: 0 }}
                       className="text-xs font-mono text-white/50 tracking-widest pointer-events-none"
                     >
-                      ← → navigate · Esc close
+                      {t('product_detail.gallery_hint', { defaultValue: '← → navigate · Esc close' })}
                     </m.span>
                   )}
                 </AnimatePresence>
@@ -201,7 +211,6 @@ function PozzolanaGallery({ images, title = 'Pozzolana Gallery' }: { images: str
                   src={images[lightbox]}
                   {...responsiveImg(images[lightbox], IMG_SIZES.full)}
                   alt={`${title} — photo ${lightbox + 1} of ${images.length}`}
-                  loading="lazy"
                   className="max-w-full max-h-full rounded-2xl object-contain shadow-[0_30px_80px_rgba(0,0,0,0.8)]"
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -267,7 +276,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
   return (
     <>
       {/* ─── Luxury Hero Section ────────────────────────────── */}
-      <section className="relative h-screen flex items-center justify-center overflow-visible">
+      <section className="relative min-h-[100svh] flex items-center justify-center overflow-visible">
         {/* Parallax Background */}
         <div className="absolute inset-0 z-0 overflow-hidden">
         <m.div
@@ -280,7 +289,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
               <img
                 src={meta.image}
                 {...responsiveImg(meta.image, IMG_SIZES.full)}
-                alt={title}
+                alt=""
                 {...{ fetchpriority: 'high' }}
                 decoding="async"
                 className="w-full h-full object-cover saturate-[0.7] brightness-[0.35] contrast-[1.1]"
@@ -336,7 +345,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                     <div className={`flex items-center justify-between px-8 py-4 border-b border-white/[0.06] ${isAr ? 'flex-row-reverse' : ''}`}>
                        <div className={`flex items-center gap-3 ${isAr ? 'flex-row-reverse' : ''}`}>
                           <Globe size={13} className="text-gold-500" />
-                          <span className="text-[0.625rem] font-black uppercase tracking-[0.45em] text-gold-500">{t(`products_page.sectors.${meta.sector.toLowerCase()}`, { defaultValue: meta.sector })}</span>
+                          <span className="text-[0.6875rem] font-black uppercase tracking-[0.45em] text-gold-500">{t(`products_page.sectors.${meta.sector.toLowerCase()}`, { defaultValue: meta.sector })}</span>
                        </div>
                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
                     </div>
@@ -353,14 +362,14 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                         { label: t('product_detail.labels.classification'), value: subtitle },
                         { label: t('product_detail.labels.market_status'), value: t('product_detail.values.dynamic_allocation') },
                         { label: t('product_detail.labels.base_origin'), value: meta.origin[0] },
-                        { label: 'Security', value: 'SGS / UCP 600' },
+                        { label: t('product_detail.labels.security', { defaultValue: 'Security' }), value: 'SGS / UCP 600' },
                       ].map((item, i) => (
                         <div
                           key={item.label}
-                          className={`px-8 py-5 ${i % 2 === 0 ? (isAr ? 'border-l border-white/[0.04]' : 'border-r border-white/[0.04]') : ''} ${i >= 2 ? 'border-t border-white/[0.04]' : ''} ${isAr ? 'text-right' : ''}`}
+                          className={`min-w-0 px-8 py-5 ${i % 2 === 0 ? (isAr ? 'border-l border-white/[0.04]' : 'border-r border-white/[0.04]') : ''} ${i >= 2 ? 'border-t border-white/[0.04]' : ''} ${isAr ? 'text-right' : ''}`}
                         >
-                          <span className="text-[0.5875rem] font-black uppercase tracking-[0.35em] text-white/55 block mb-2">{item.label}</span>
-                          <p className="text-[0.8125rem] font-bold text-white/70 uppercase tracking-wide leading-tight">{item.value}</p>
+                          <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55 block mb-2">{item.label}</span>
+                          <p className="text-[0.8125rem] font-bold text-white/70 uppercase tracking-wide leading-tight break-words">{item.value}</p>
                         </div>
                       ))}
                     </div>
@@ -374,9 +383,9 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
         <m.div
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className={`absolute bottom-12 hidden lg:flex flex-col items-center gap-4 opacity-30 group ${isAr ? 'left-12' : 'right-12'}`}
+          className={`absolute bottom-12 hidden lg:flex flex-col items-center gap-4 opacity-30 ${isAr ? 'left-12' : 'right-12'}`}
         >
-           <span className="text-xs font-black uppercase tracking-[0.4em] text-white vertical-text">{t('product_detail.scroll_down', { defaultValue: 'Scroll to Explore' })}</span>
+           <span className="text-xs font-black uppercase tracking-[0.4em] text-white [writing-mode:vertical-rl]">{t('product_detail.scroll_down', { defaultValue: 'Scroll to Explore' })}</span>
            <MousePointer2 size={16} className="text-white" />
         </m.div>
       </section>
@@ -390,8 +399,8 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
           <div className="max-w-[1400px] mx-auto">
             {/* Section identifier */}
             <div className={`flex items-baseline justify-between px-6 py-4 border-b border-white/[0.04] ${isAr ? 'flex-row-reverse' : ''}`}>
-              <span className="text-[0.6125rem] font-black uppercase tracking-[0.5em] text-gold-400/70">Product Overview</span>
-              <span aria-hidden="true" className="text-[0.5875rem] font-mono text-white/55 uppercase tracking-widest hidden md:block">{productId?.toUpperCase()} / SPEC-SHEET</span>
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70">{t('product_detail.product_overview', { defaultValue: 'Product Overview' })}</span>
+              <span aria-hidden="true" className="text-[0.6875rem] font-mono text-white/55 uppercase tracking-widest hidden md:block">{productId?.toUpperCase()} / SPEC-SHEET</span>
             </div>
 
             {/* Two-column: description + spec rows */}
@@ -404,18 +413,18 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
 
               <dl className={`lg:col-span-3 ${isAr ? 'lg:order-1' : ''}`}>
                 {[
-                  { label: 'Origin', abbr: undefined as string | undefined, value: meta.origin.join(', ') },
-                  { label: 'Minimum Order', abbr: undefined, value: meta.minOrder },
-                  { label: 'Lead Time', abbr: undefined, value: meta.leadTime },
-                  { label: 'Incoterms', abbr: 'International Commercial Terms', value: meta.incoterms.join(', ') },
-                  { label: 'Inspection', abbr: undefined, value: meta.inspection },
-                  { label: 'Sector', abbr: undefined, value: meta.sector },
+                  { label: t('products_page.modal.origin'), abbr: undefined as string | undefined, value: meta.origin.join(', ') },
+                  { label: t('products_page.modal.min_order'), abbr: undefined, value: meta.minOrder },
+                  { label: t('products_page.modal.lead_time'), abbr: undefined, value: meta.leadTime },
+                  { label: t('products_page.modal.incoterms'), abbr: 'International Commercial Terms', value: meta.incoterms.join(', ') },
+                  { label: t('products_page.modal.inspection'), abbr: undefined, value: meta.inspection },
+                  { label: t('product_detail.labels.sector', { defaultValue: 'Sector' }), abbr: undefined, value: t(`products_page.sectors.${meta.sector.toLowerCase()}`, { defaultValue: meta.sector }) },
                 ].map(({ label, abbr: abbrTitle, value }) => (
                   <div
                     key={label}
                     className={`flex items-baseline justify-between gap-8 px-6 py-4 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.012] transition-colors group cursor-default ${isAr ? 'flex-row-reverse' : ''}`}
                   >
-                    <dt className="text-[0.5875rem] font-black uppercase tracking-[0.4em] text-white/55 group-hover:text-white/65 transition-colors shrink-0">
+                    <dt className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/55 group-hover:text-white/65 transition-colors shrink-0">
                       {abbrTitle ? <abbr title={abbrTitle} className="no-underline">{label}</abbr> : label}
                     </dt>
                     <dd className={`text-[0.8125rem] font-semibold text-white/60 uppercase tracking-wide leading-tight group-hover:text-white/80 transition-colors ${isAr ? 'text-left' : 'text-right'}`}>
@@ -429,34 +438,12 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
         </article>
       </section>
 
-      {/* ─── Fertilizers Photo Gallery ────── */}
-      {productId === 'fertilizers' && meta?.images && meta.images.length > 0 && (
-        <PozzolanaGallery images={meta.images} title="Fertilizers Gallery" />
-      )}
-
-      {/* ─── Pozzolana Photo Gallery ────── */}
-      {productId === 'pozzolana' && meta?.images && meta.images.length > 0 && (
-        <PozzolanaGallery images={meta.images} title="Pozzolana Gallery" />
-      )}
-
-      {/* ─── SRF Photo Gallery ────── */}
-      {productId === 'srf' && meta?.images && meta.images.length > 0 && (
-        <PozzolanaGallery images={meta.images} title="SRF / RDF Gallery" />
-      )}
-
-      {/* ─── Metals Photo Gallery ────── */}
-      {productId === 'metals' && meta?.images && meta.images.length > 0 && (
-        <PozzolanaGallery images={meta.images} title="Metals Gallery" />
-      )}
-
-      {/* ─── Sulphur Photo Gallery ────── */}
-      {productId === 'sulphur' && meta?.images && meta.images.length > 0 && (
-        <PozzolanaGallery images={meta.images} title="Sulphur Gallery" />
-      )}
-
-      {/* ─── Silica Photo Gallery ────── */}
-      {productId === 'silica' && meta?.images && meta.images.length > 0 && (
-        <PozzolanaGallery images={meta.images} title="Silica Sand Gallery" />
+      {/* ─── Photo Gallery — every product that ships images ────── */}
+      {meta?.images && meta.images.length > 0 && (
+        <ProductGallery
+          images={meta.images}
+          title={t('product_detail.gallery_title', { name: title, defaultValue: '{{name}} Gallery' })}
+        />
       )}
     </>
   );

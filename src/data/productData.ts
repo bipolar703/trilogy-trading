@@ -8,7 +8,8 @@ export interface ProductMeta {
   inspection: string;
   minOrder: string;
   leadTime: string;
-  demand: number;
+  /** Omit when no figure is on file — the UI hides the indicator rather than showing an invented one. */
+  demand?: number;
   accentRgb: string;
   sector: string;
   image?: string;
@@ -196,11 +197,31 @@ export const PRODUCT_META: Record<string, ProductMeta> = {
       '/pozzolana/pozzolana-7.webp',
     ],
   },
+  'rock-phosphate': {
+    description:
+      'Phosphate rock supplied on two commercial bases — Grade 54-60 quoted on tricalcium phosphate (TCP) and Grade 64-66 quoted on bone phosphate of lime (BPL). Full chemical assays and Tyler-mesh particle-size distributions are published for preliminary buyer evaluation, ahead of a written offer.',
+    seoDescription:
+      'Rock phosphate grades 54-60 TCP and 64-66 BPL — P₂O₅ 24.7–30.20%, CaO 38.0–49.0%. Full chemical and Tyler-mesh specifications for buyer evaluation.',
+    specs: [
+      'Grade 54-60 (TCP basis) — P₂O₅ 24.7–27.46%',
+      'Grade 64-66 (BPL basis) — P₂O₅ 29.29–30.20%',
+      'CaO 38.0–49.0% across both grades',
+      'Tyler-mesh graded, +4 through +270',
+      'Moisture 5–6% max depending on grade',
+    ],
+    origin: ['On request'],
+    incoterms: ['On request'],
+    inspection: 'On request',
+    minOrder: 'On request',
+    leadTime: 'On request',
+    accentRgb: '16,185,129',
+    sector: 'Agriculture',
+  },
 };
 
 export const SECTORS = [
-  { id: null,           labelKey: 'products_page.sectors.all',         count: 7 },
-  { id: 'Agriculture',  labelKey: 'products_page.sectors.agriculture',  count: 1 },
+  { id: null,           labelKey: 'products_page.sectors.all',         count: 8 },
+  { id: 'Agriculture',  labelKey: 'products_page.sectors.agriculture',  count: 2 },
   { id: 'Construction', labelKey: 'products_page.sectors.construction', count: 3 },
   { id: 'Energy',       labelKey: 'products_page.sectors.energy',       count: 2 },
   { id: 'Chemicals',    labelKey: 'products_page.sectors.chemicals',    count: 1 },

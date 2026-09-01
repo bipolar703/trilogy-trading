@@ -9,17 +9,19 @@
  * all — `getClient()` was reached from BOTH the generate path and the save
  * path, the latter via the Arabic translation step.
  *
- * Posts are now authored by hand in the studio, Arabic included. If AI drafting
- * returns, it belongs behind a server-side proxy that keeps the key off the client.
+ * AI drafting is back, on those terms: generateDraft() posts to public/api/generate.php,
+ * which holds DEEPSEEK_API_KEY server-side and refuses any caller whose Firebase ID
+ * token lacks the admin claim. Nothing secret reaches this bundle.
  *
  * The filename is kept so this module's history stays contiguous.
  */
 import { addDoc, collection, Timestamp } from 'firebase/firestore'
-import { db, initAppCheck } from '@/lib/firebase'
+import { db, initAppCheck, getAuthInstance } from '@/lib/firebase'
 import { fetchPostBySlug } from '@/lib/blog'
 import type { BlogCategory } from '@/types/blog'
 
 const COLLECTION = 'blogPosts'
+const GENERATE_ENDPOINT = '/api/generate.php'
 
 /**
  * A post as composed in the studio, before it gets a unique slug.
@@ -28,6 +30,11 @@ const COLLECTION = 'blogPosts'
  * strings but sets no minimum length, and BlogPost.tsx falls back to the English
  * body when `bodyAr` is blank. So an English-only post publishes fine.
  */
+export interface FaqPair {
+  q: string
+  a: string
+}
+
 export interface BlogDraft {
   title: string
   slug: string
@@ -38,6 +45,108 @@ export interface BlogDraft {
   titleAr: string
   excerptAr: string
   bodyAr: string
+  /** <meta name="description">. Distinct from `excerpt`, which is the index-card blurb. */
+  metaDescription: string
+  /** 40-60 word standalone paragraph. This is the passage answer engines quote. */
+  answer: string
+  /** Rendered as a FAQ section and emitted as FAQPage JSON-LD. */
+  faq: FaqPair[]
+  answerAr: string
+  faqAr: FaqPair[]
+}
+
+/** What the studio asks the model for. */
+export interface GenerationBrief {
+  topic: string
+  category: BlogCategory
+  audience?: string
+  arabic?: boolean
+}
+
+/** Everything generate.php returns, before a slug is derived. */
+export type GeneratedDraft = Omit<BlogDraft, 'slug'> & {
+  usage?: { callsToday: number; dailyCap: number; tokens: number | null }
+}
+
+/**
+ * Draft a post with DeepSeek.
+ *
+ * The key is NOT here — the request carries the caller's Firebase ID token and
+ * generate.php verifies it (RS256 against Google's certs, admin claim required)
+ * before spending anything.
+ *
+ * Only works against a PHP host. `vite dev` serves no PHP, so this throws
+ * locally; test it on the deployed Hostinger site.
+ */
+export async function generateDraft(brief: GenerationBrief): Promise<GeneratedDraft> {
+  if (!brief.topic.trim()) throw new Error('A topic is required.')
+
+  const auth = await getAuthInstance()
+  const user = auth.currentUser
+  if (!user) throw new Error('Sign in before generating.')
+
+  const token = await user.getIdToken()
+
+  let res: Response
+  try {
+    res = await fetch(GENERATE_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        topic: brief.topic.trim(),
+        category: brief.category,
+        audience: brief.audience,
+        arabic: brief.arabic ?? true,
+      }),
+    })
+  } catch {
+    throw new Error('Could not reach the generator. Is the site running on a PHP host?')
+  }
+
+  const payload = await res.json().catch(() => null)
+
+  if (!res.ok) {
+    const message = (payload as { error?: string } | null)?.error ?? `Generator failed (HTTP ${res.status}).`
+    const detail = (payload as { detail?: string } | null)?.detail
+    throw new Error(detail ? `${message} ${detail}` : message)
+  }
+  if (!payload || typeof payload !== 'object') {
+    throw new Error('Generator returned an unreadable response.')
+  }
+
+  const d = payload as Record<string, unknown>
+  const str = (k: string) => (typeof d[k] === 'string' ? (d[k] as string) : '')
+  const list = (k: string): FaqPair[] =>
+    Array.isArray(d[k])
+      ? (d[k] as unknown[])
+          .filter((x): x is FaqPair =>
+            typeof x === 'object' && x !== null &&
+            typeof (x as FaqPair).q === 'string' && typeof (x as FaqPair).a === 'string')
+          .map(({ q, a }) => ({ q, a }))
+      : []
+
+  const body = str('body')
+  if (!body) throw new Error('Generator returned an empty body.')
+
+  return {
+    title: str('title'),
+    excerpt: str('excerpt'),
+    body,
+    metaDescription: str('metaDescription'),
+    answer: str('answer'),
+    faq: list('faq'),
+    tags: Array.isArray(d.tags) ? (d.tags as unknown[]).filter((t): t is string => typeof t === 'string') : [],
+    readTime: typeof d.readTime === 'number' && d.readTime > 0 ? d.readTime : estimateReadTime(body),
+    titleAr: str('titleAr'),
+    excerptAr: str('excerptAr'),
+    bodyAr: str('bodyAr'),
+    answerAr: str('answerAr'),
+    faqAr: list('faqAr'),
+    usage: (d.usage as GeneratedDraft['usage']) ?? undefined,
+  }
 }
 
 /**
@@ -108,6 +217,13 @@ export async function savePost(
     titleAr: draft.titleAr,
     excerptAr: draft.excerptAr,
     bodyAr: draft.bodyAr,
+    // AEO fields. firestore.rules uses hasOnly(), so these must be listed there
+    // too or the whole write is rejected.
+    metaDescription: draft.metaDescription ?? '',
+    answer: draft.answer ?? '',
+    faq: draft.faq ?? [],
+    answerAr: draft.answerAr ?? '',
+    faqAr: draft.faqAr ?? [],
     category,
     tags: draft.tags,
     publishedAt: Timestamp.fromDate(new Date()),

@@ -28,9 +28,9 @@ export default function ProductCTASection({ productId, title }: ProductCTASectio
                 <span className="text-xs font-black uppercase tracking-[0.45em] text-white/55">{t('product_detail.cta.badge')}</span>
               </div>
 
-              <h2 className="text-6xl md:text-[clamp(80px,10vw,140px)] font-black text-white tracking-tighter uppercase leading-[0.8] font-cta-display">
+              <h2 className="text-6xl md:text-[clamp(80px,10vw,140px)] font-black text-white tracking-tighter uppercase leading-[0.8] font-display">
                 {t('product_detail.cta.title_part1')} <br />
-                <span className="text-gold-400 italic font-cta-serif lowercase font-light">{t('product_detail.cta.title_part2')}</span>
+                <span className="text-gold-400 italic font-serif lowercase font-light">{t('product_detail.cta.title_part2')}</span>
               </h2>
 
               <p className="text-[0.9375rem] text-white/55 font-light max-w-lg mx-auto leading-relaxed font-body">
