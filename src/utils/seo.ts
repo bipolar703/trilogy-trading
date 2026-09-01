@@ -232,7 +232,7 @@ const SEO_DATA: Record<string, PageSEO> = {
 
   // ── Rock Phosphate ───────────────────────────────────────────────────────────
   '/products/rock-phosphate': {
-    title: 'Rock Phosphate — 54-60 TCP & 64-66 BPL Grades',
+    title: 'Rock Phosphate — 54-60 TCP & 64-66 BPL',
     description:
       'Rock phosphate on TCP and BPL bases. Grade 54-60: P2O5 24.7-27.46%. Grade 64-66: P2O5 29.29-30.20%, CaO 47-49%. Full chemical assay and Tyler-mesh sizing.',
     keywords: [
