@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { m } from 'framer-motion'
 import {
   Mail, Phone, MapPin, Linkedin, MessageCircle,
-  ArrowUpRight, Globe2, ShieldCheck, CheckCircle2,
+  ArrowUpRight, Globe2, CheckCircle2,
   ChevronRight, Zap,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -25,7 +25,12 @@ const NAV_KEYS: Record<string, string> = {
   '/contact':   'nav.contact',
 }
 
-const PRODUCT_KEYS = ['fertilizers', 'metals', 'pozzolana', 'energy', 'srf', 'sulphur']
+// Must stay in step with the /products/* routes in scripts/prerender.ts — a
+// commodity missing here is a page with no internal link pointing at it.
+const PRODUCT_KEYS = [
+  'fertilizers', 'metals', 'pozzolana', 'rock-phosphate',
+  'silica', 'energy', 'srf', 'sulphur',
+]
 const SERVICE_KEYS = ['sourcing', 'logistics', 'finance', 'quality', 'intelligence', 'agency']
 
 
@@ -39,8 +44,12 @@ export default function Footer() {
   const [emailError, setEmailError] = useState('')
 
   useEffect(() => {
-    const saved = localStorage.getItem('trilogy_newsletter_email')
-    if (saved) setSubscribed(true)
+    try {
+      if (localStorage.getItem('trilogy_newsletter_email')) setSubscribed(true)
+    } catch {
+      // Private windows and blocked site data make this throw rather than
+      // return null. Not remembering the visitor is harmless; crashing is not.
+    }
   }, [])
 
   const handleSubscribe = async (e: React.FormEvent) => {
@@ -61,10 +70,15 @@ export default function Footer() {
         email: email.toLowerCase().trim(),
         subscribedAt: serverTimestamp(),
       })
-      localStorage.setItem('trilogy_newsletter_email', email)
+      try {
+        localStorage.setItem('trilogy_newsletter_email', email)
+      } catch {
+        // Remembering the address is a convenience, not the subscription.
+      }
       setSubscribed(true)
     } catch (err) {
       console.error('[Footer] newsletter subscribe failed', err)
+      setEmailError(t('footer.newsletter_error'))
     } finally {
       setSubmitting(false)
     }
@@ -87,7 +101,7 @@ export default function Footer() {
   return (
     <footer
       className="relative overflow-hidden bg-navy-950 border-t border-white/[0.05]"
-      aria-label="Site footer"
+      aria-label={t('footer.nav_site')}
     >
       {/* Dot grid background */}
       <div
@@ -116,7 +130,7 @@ export default function Footer() {
               {t('footer.description')}
             </p>
             {/* Live status dot */}
-            <div className="flex items-center gap-2 mt-4 rtl:flex-row-reverse">
+            <div className="flex items-center gap-2 mt-4">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_var(--emerald-glow)]" />
               <span className="text-xs font-black uppercase tracking-[0.4em] text-emerald-400/70 rtl:tracking-normal">{t('footer.trade_desk_online')}</span>
             </div>
@@ -128,7 +142,7 @@ export default function Footer() {
             <MagneticButton>
               <Link
                 to="/contact"
-                className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-full overflow-hidden text-black text-xs font-black uppercase tracking-[0.35em] transition duration-500 hover:scale-[1.05] active:scale-[0.97] whitespace-nowrap rtl:flex-row-reverse rtl:tracking-normal"
+                className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-full overflow-hidden text-black text-xs font-black uppercase tracking-[0.35em] transition duration-500 hover:scale-[1.05] active:scale-[0.97] whitespace-nowrap rtl:tracking-normal"
                 style={{
                   background: 'var(--gradient-gold-btn)',
                   boxShadow: '0 0 0 1px var(--gold-25), 0 8px 40px rgba(201,168,76,0.45), inset 0 1px 0 rgba(255,255,255,0.28)',
@@ -139,9 +153,9 @@ export default function Footer() {
                 <ArrowUpRight size={14} className="rtl-flip transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
             </MagneticButton>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rtl:flex-row-reverse">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               {compliance.map(c => (
-                <div key={c} className="flex items-center gap-1 rtl:flex-row-reverse">
+                <div key={c} className="flex items-center gap-1">
                   <CheckCircle2 size={9} className="text-gold-400/40 shrink-0" />
                   <span className="text-xs font-black uppercase tracking-[0.15em] text-white/50 rtl:tracking-normal whitespace-nowrap">{c}</span>
                 </div>
@@ -167,7 +181,7 @@ export default function Footer() {
                 ...SITE.phones.map(p => ({ Icon: Phone, value: p, href: `tel:${p}` })),
                 { Icon: MapPin,value: SITE.address,  href: undefined },
               ].map(item => (
-                <div key={item.value} className="group flex items-start gap-3 rtl:flex-row-reverse">
+                <div key={item.value} className="group flex items-start gap-3">
                   <div className="mt-0.5 w-6 h-6 rounded-md bg-gold-400/[0.06] border border-gold-400/[0.12] flex items-center justify-center flex-shrink-0 group-hover:border-gold-400/25 transition-colors">
                     <item.Icon size={10} className="text-gold-400/50" />
                   </div>
@@ -181,16 +195,6 @@ export default function Footer() {
                 </div>
               ))}
             </div>
-
-            {/* Cert badges */}
-            <div className="flex flex-wrap gap-1.5 pt-2">
-              {['SGS', 'ISO 9001', 'UCP 600'].map(cert => (
-                <span key={cert} className="flex items-center gap-1 px-2 py-1 rounded-md border border-white/[0.06] bg-white/[0.02] text-[10px] font-black uppercase tracking-wide text-white/50">
-                  <ShieldCheck size={8} className="text-gold-500/40 shrink-0" />
-                  {cert}
-                </span>
-              ))}
-            </div>
           </m.div>
 
           {/* Column 2 — Commodities */}
@@ -198,7 +202,7 @@ export default function Footer() {
             <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.commodities_title')}
             </span>
-            <nav aria-label="Products">
+            <nav aria-label={t('footer.nav_products')}>
               <ul className="space-y-2.5">
                 {PRODUCT_KEYS.map(key => (
                   <li key={key}>
@@ -220,7 +224,7 @@ export default function Footer() {
             <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.services_title')}
             </span>
-            <nav aria-label="Services">
+            <nav aria-label={t('footer.nav_services')}>
               <ul className="space-y-2.5">
                 {SERVICE_KEYS.map(key => (
                   <li key={key}>
@@ -242,7 +246,7 @@ export default function Footer() {
             <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
               {t('footer.nav_title')}
             </span>
-            <nav aria-label="Site navigation">
+            <nav aria-label={t('footer.nav_site')}>
               <ul className="space-y-2.5">
                 {NAV_LINKS.map(link => (
                   <li key={link.href}>
@@ -260,7 +264,7 @@ export default function Footer() {
 
             {/* Newsletter form */}
             <div className="mt-6 pt-5 border-t border-white/[0.05]">
-              <div className="flex items-center gap-2 mb-3 rtl:flex-row-reverse">
+              <div className="flex items-center gap-2 mb-3">
                 <Zap size={10} className="text-gold-400/50 shrink-0" />
                 <span className="text-xs font-black uppercase tracking-[0.2em] text-gold-400/70 rtl:tracking-normal whitespace-nowrap">
                   {t('footer.newsletter_title')}
@@ -269,14 +273,17 @@ export default function Footer() {
               <p className="text-xs text-white/50 leading-relaxed mb-4 rtl:text-right">
                 {t('footer.newsletter_subtitle')}
               </p>
+              <p className="text-[0.6875rem] text-white/40 leading-relaxed mb-3">
+                {t('footer.privacy_note')}
+              </p>
               {subscribed ? (
-                <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 rtl:flex-row-reverse">
+                <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                   <CheckCircle2 size={12} className="text-emerald-400 shrink-0" />
                   <span className="text-xs font-black uppercase tracking-[0.2em] text-emerald-400/80 rtl:tracking-normal">{t('footer.subscribed')}</span>
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} noValidate>
-                  <div className="flex gap-2 rtl:flex-row-reverse">
+                  <div className="flex gap-2">
                     <div className="flex-1">
                       <label htmlFor="footer-newsletter-email" className="sr-only">Email address</label>
                       <input
@@ -312,15 +319,20 @@ export default function Footer() {
 
       {/* ── Bottom bar ────────────────────────────────────────── */}
       <div className="border-t border-white/[0.05]">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4 rtl:flex-row-reverse">
+        {/* Grid, not flex-row: globals.css forces `flex-direction: row-reverse`
+            on .md\:flex-row under [dir=rtl], which double-flips a row that RTL
+            had already mirrored and put the copyright on the wrong side. Grid
+            tracks follow the document direction natively and no rule overrides
+            them. Remove this note if that CSS block is ever corrected. */}
+        <div className="max-w-7xl mx-auto px-6 py-5 grid gap-4 items-center text-center md:grid-cols-[1fr_auto_1fr]">
 
           {/* Copyright */}
-          <p className="text-xs font-black uppercase tracking-wide text-white/60 ltr-keep text-center md:text-left whitespace-nowrap" dir="ltr">
+          <p className="text-xs font-black uppercase tracking-wide text-white/60 ltr-keep md:justify-self-start md:text-start leading-relaxed" dir="ltr">
             © {CURRENT_YEAR} Trilogy Supplies Commercial Agencies Trading LLC
           </p>
 
           {/* Center */}
-          <div className="flex items-center gap-3 text-xs font-black uppercase text-white/55 ltr-keep" dir="ltr">
+          <div className="flex items-center justify-center gap-3 text-xs font-black uppercase text-white/55 ltr-keep md:justify-self-center" dir="ltr">
             <Globe2 size={10} className="text-white/55" />
             <span>{t('footer.indicative')}</span>
           </div>
@@ -329,7 +341,7 @@ export default function Footer() {
           {/* Brand hex below are the canonical values from @/constants/brandColors
               (linkedin / whatsapp). They must stay as literal Tailwind arbitrary
               classes here so the JIT compiler emits them — keep in sync with that file. */}
-          <div className="flex items-center gap-2 rtl:flex-row-reverse">
+          <div className="flex items-center justify-center gap-2 md:justify-self-end" role="list" aria-label={t('footer.social')}>
             {[
               { icon: <Linkedin size={13} />,      href: SITE.linkedin,              label: 'LinkedIn',  color: 'hover:text-[#0A66C2] hover:border-[#0A66C2]/30' },
               { icon: <Mail size={13} />,           href: `mailto:${SITE.email}`,     label: 'Email',     color: 'hover:text-gold-400 hover:border-gold-500/30' },

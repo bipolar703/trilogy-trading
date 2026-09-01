@@ -389,7 +389,13 @@
     "email_error": "Enter a valid email address",
     "email_placeholder": "you@company.com",
     "response": "24h Response Guaranteed",
-    "contact_title": "Contact"
+    "contact_title": "Contact",
+    "newsletter_error": "Could not subscribe just now. Please try again.",
+    "privacy_note": "Market updates only. Unsubscribe any time.",
+    "nav_products": "Commodities",
+    "nav_services": "Services",
+    "nav_site": "Site navigation",
+    "social": "Social links"
   },
   "products": {
     "fertilizers": {

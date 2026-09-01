@@ -364,7 +364,7 @@
     "newsletter_subtitle": "أسعار السلع الأسبوعية، بيانات تدفق التجارة، وتنبيهات المشتريات.",
     "subscribe": "اشتراك",
     "subscribed": "تم الاشتراك",
-    "nav_title": "الملاحة",
+    "nav_title": "روابط سريعة",
     "commodities_title": "السلع",
     "services_title": "الخدمات",
     "legal_title": "القانونية",
@@ -387,9 +387,15 @@
       "UCP 600"
     ],
     "email_error": "يرجى إدخال بريد إلكتروني صحيح",
-    "email_placeholder": "أنت@شركتك.com",
+    "email_placeholder": "you@company.com",
     "response": "ضمان الرد خلال 24 ساعة",
-    "contact_title": "تواصل معنا"
+    "contact_title": "تواصل معنا",
+    "newsletter_error": "تعذّر الاشتراك الآن. يرجى المحاولة مرة أخرى.",
+    "privacy_note": "تحديثات السوق فقط. يمكنك إلغاء الاشتراك في أي وقت.",
+    "nav_products": "السلع",
+    "nav_services": "الخدمات",
+    "nav_site": "روابط الموقع",
+    "social": "روابط التواصل"
   },
   "products": {
     "fertilizers": {
