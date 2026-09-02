@@ -3,14 +3,17 @@ import { useEffect, useState, lazy, Suspense } from 'react'
 import { useFooterInView } from '@/hooks/useFooterInView'
 import { useHeroCtaInView } from '@/hooks/useHeroCtaInView'
 import { generateBreadcrumbSchema, getBreadcrumbsForPath } from '@/utils/schema'
-import { AnimatePresence, m, LazyMotion, domMax } from 'framer-motion'
+import { AnimatePresence, m, LazyMotion, domAnimation } from 'framer-motion'
 
 // Load the animation features EAGERLY (bundled), not via a deferred dynamic
 // import. Deferring them created a load-timing race: on a slower connection the
 // feature chunk arrived after the user had already scrolled, so `whileInView`
 // reveals never fired and below-the-fold sections (footer, product pages, etc.)
 // stayed stuck at their `initial: opacity 0` state — i.e. invisible. Bundling
-// domMax guarantees whileInView + layout animations work from the first paint.
+// domAnimation guarantees whileInView + layout/layoutId animations work from
+// the first paint. domMax adds only drag and pan gesture support on top of
+// domAnimation — grepping the codebase for drag/pan usage turns up nothing,
+// so it was pure dead weight in a bundle every page pays to parse and eval.
 import { useTranslation } from 'react-i18next'
 import { reportWebVitals } from '@/lib/analytics'
 import Navbar from '@/components/Navbar'
@@ -154,7 +157,7 @@ export default function App() {
   }, [location.pathname])
 
   return (
-    <LazyMotion features={domMax}>
+    <LazyMotion features={domAnimation}>
     <SmoothScroll>
       <div className="flex flex-col min-h-screen bg-navy-850">
         {/* Grain texture — mix-blend-overlay removed: it forced GPU compositing on every
