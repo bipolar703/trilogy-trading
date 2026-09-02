@@ -90,6 +90,19 @@ export default defineConfig({
         // that would waste service-worker storage and slow installation.
         globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
 
+        // The service worker installs and precaches every globPatterns match
+        // immediately on first visit — competing for the same throttled
+        // connection as the hero image during the LCP-critical window.
+        // PageSpeed Insights (2026-09-02, live homepage, mobile) flagged the
+        // firebase chunk as downloaded and 100% unused on that very load: the
+        // modulePreload fix above stopped the eager <link> hint, but the SW's
+        // precache install doesn't consult modulePreload at all. Firebase is
+        // only ever needed from an explicit lazy import at an actual
+        // Firestore/Auth call site (see manualChunks comment above) — it
+        // gains nothing from being precached ahead of that first real call,
+        // so it shouldn't be racing the hero image for bandwidth.
+        globIgnores: ['**/firebase*.js'],
+
         runtimeCaching: [
           // Fonts are self-hosted via @fontsource (precached by globPatterns
           // above) — no Google Fonts runtime routes needed.
