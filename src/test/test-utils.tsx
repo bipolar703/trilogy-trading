@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import { render, act, type RenderOptions } from '@testing-library/react'
 import { I18nextProvider } from 'react-i18next'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import i18n, { setLanguage } from '@/i18n'
 
@@ -29,6 +29,32 @@ function Providers({ children }: { children: ReactNode }) {
 // you wrapped by hand — keeps the Router/i18n context on every subsequent call.
 export function renderWithProviders(ui: ReactElement, options?: RenderOptions) {
   return render(ui, { wrapper: Providers, ...options })
+}
+
+/**
+ * For a component that reads a route param via useParams — a bare
+ * MemoryRouter (renderWithProviders) never matches a path, so useParams()
+ * always returns undefined. Mounts `ui` at `path` (e.g. "/blog/:slug"),
+ * navigated to `route` (e.g. "/blog/my-post").
+ */
+export function renderWithRoute(
+  ui: ReactElement,
+  path: string,
+  route: string,
+  options?: RenderOptions
+) {
+  return render(
+    <HelmetProvider>
+      <MemoryRouter initialEntries={[route]}>
+        <I18nextProvider i18n={i18n}>
+          <Routes>
+            <Route path={path} element={ui} />
+          </Routes>
+        </I18nextProvider>
+      </MemoryRouter>
+    </HelmetProvider>,
+    options
+  )
 }
 
 /**
