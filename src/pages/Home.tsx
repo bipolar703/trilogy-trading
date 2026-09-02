@@ -99,7 +99,7 @@ const Home: React.FC = () => {
         </div>
 
         {/* ─── Editorial Callout ───────────────────────────────── */}
-        <section aria-label="Client reach and market presence" className="relative z-20 bg-navy-900 border-t border-b border-white/[0.04] py-16">
+        <section aria-label="Client reach and market presence" className="section-lazy relative z-20 bg-navy-900 border-t border-b border-white/[0.04] py-16">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <m.blockquote
               initial={{ opacity: 0, y: 16 }}
