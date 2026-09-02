@@ -51,11 +51,14 @@ if (!is_file(__DIR__ . '/config.php')) {
 }
 // A ParseError/Error in config.php is a Throwable, not an Exception — an
 // uncaught one aborts the script before any fail() call runs, which is what
-// produced a blank body with no JSON at all instead of a diagnosable error.
+// once produced a blank body with no JSON at all. The exception detail goes
+// to the server log only: an anonymous caller has no business learning why
+// the server's own config file is broken.
 try {
     require __DIR__ . '/config.php';
 } catch (\Throwable $e) {
-    fail(500, 'config.php failed to load.', get_class($e) . ': ' . $e->getMessage());
+    error_log('generate.php: config.php failed to load — ' . get_class($e) . ': ' . $e->getMessage());
+    fail(500, 'config.php failed to load.');
 }
 
 if (!defined('DEEPSEEK_API_KEY') || DEEPSEEK_API_KEY === '' || str_starts_with(DEEPSEEK_API_KEY, 'YOUR_')) {
