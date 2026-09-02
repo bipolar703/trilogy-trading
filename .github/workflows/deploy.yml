@@ -35,6 +35,24 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # config.php can't be committed (it would put DEEPSEEK_API_KEY in git
+      # history) and manual FTP placement proved unreliable — a marker-file
+      # test showed the FTP account reachable from a local client resolves to
+      # a different filesystem than the one this very deploy step writes to.
+      # Generating it from a GitHub secret, in the same job that performs the
+      # verified-working deploy, sidesteps that mismatch entirely.
+      - name: Write server config
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          cat > dist/api/config.php <<EOF
+          <?php
+          define('ALPHA_VANTAGE_KEY', 'YOUR_ALPHA_VANTAGE_KEY');
+          define('FRED_API_KEY', 'YOUR_FRED_API_KEY');
+          define('DEEPSEEK_API_KEY', '${DEEPSEEK_API_KEY}');
+          define('FIREBASE_PROJECT_ID', 'onyx-park-464719-g2');
+          EOF
+
       - name: Deploy dist/ via FTP
         # Pinned to the v4.3.5 commit SHA — tags are mutable and this action
         # receives the production FTP credentials.
@@ -47,9 +65,9 @@ jobs:
           # This FTP account is scoped directly to the domain's public_html
           # directory, so deploy into the account root (the live docroot).
           server-dir: ./
-          # Server-side files that must survive deploys: the API keys config
-          # and the runtime price cache live only on the server.
+          # config.php is no longer excluded — the step above regenerates it
+          # from secrets every run, so it belongs in the sync now. Only the
+          # runtime price cache is left untouched between deploys.
           exclude: |
-            **/api/config.php
             **/api/prices-cache.json
             **/api/prices-cache.json.lock
