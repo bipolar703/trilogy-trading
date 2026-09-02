@@ -208,5 +208,20 @@ export default defineConfig({
       },
     },
     chunkSizeWarningLimit: 500,
+    modulePreload: {
+      // Vite's default resolveDependencies walks every import() reachable from
+      // the entry graph — including the ones inside App.tsx's requestIdleCallback
+      // prefetch — and injects a <link rel="modulepreload"> for the whole
+      // transitive closure into every page's initial HTML. That defeats the
+      // manualChunks split above: firebase/firebase-auth/firebase-appcheck are
+      // meant to load only on first actual Firebase call (see comment there),
+      // but were shipping as eager preloads on every page, including the home
+      // page's LCP-critical path. PageSpeed Insights flagged the firebase chunk
+      // (111.9 KiB, 77.8 KiB unused) as LCP/FCP-relevant on 2026-09-02 — this is
+      // the fix, not a runtime code change, since the loading code was already
+      // correctly lazy.
+      resolveDependencies: (_filename, deps) =>
+        deps.filter((dep) => !dep.includes('firebase')),
+    },
   },
 })
