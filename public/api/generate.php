@@ -49,7 +49,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 if (!is_file(__DIR__ . '/config.php')) {
     fail(500, 'Server is not configured.', 'Copy config.sample.php to config.php and fill in the keys.');
 }
-require __DIR__ . '/config.php';
+// A ParseError/Error in config.php is a Throwable, not an Exception — an
+// uncaught one aborts the script before any fail() call runs, which is what
+// produced a blank body with no JSON at all instead of a diagnosable error.
+try {
+    require __DIR__ . '/config.php';
+} catch (\Throwable $e) {
+    fail(500, 'config.php failed to load.', get_class($e) . ': ' . $e->getMessage());
+}
 
 if (!defined('DEEPSEEK_API_KEY') || DEEPSEEK_API_KEY === '' || str_starts_with(DEEPSEEK_API_KEY, 'YOUR_')) {
     fail(500, 'DEEPSEEK_API_KEY is missing from config.php.');
