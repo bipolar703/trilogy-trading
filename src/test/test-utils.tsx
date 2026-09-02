@@ -2,20 +2,25 @@ import type { ReactElement, ReactNode } from 'react'
 import { render, act, type RenderOptions } from '@testing-library/react'
 import { I18nextProvider } from 'react-i18next'
 import { MemoryRouter } from 'react-router-dom'
+import { HelmetProvider } from 'react-helmet-async'
 import i18n, { setLanguage } from '@/i18n'
 
 /**
  * Wraps a component the same way it's wrapped in production: real i18n
- * instance (not a mock — src/i18n.ts already loads both locale bundles) and
- * a router, since Link/useLocation-consuming components crash without one.
+ * instance (not a mock — src/i18n.ts already loads both locale bundles), a
+ * router (Link/useLocation crash without one), and HelmetProvider (any page
+ * rendering <SEO> crashes without one — react-helmet-async reads
+ * context.helmetInstances unconditionally).
  * children: ReactNode (not ReactElement) — RTL's `wrapper` option always
  * passes exactly this shape, and the narrower type doesn't unify with it.
  */
 function Providers({ children }: { children: ReactNode }) {
   return (
-    <MemoryRouter>
-      <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
-    </MemoryRouter>
+    <HelmetProvider>
+      <MemoryRouter>
+        <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
+      </MemoryRouter>
+    </HelmetProvider>
   )
 }
 
