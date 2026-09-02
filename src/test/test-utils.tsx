@@ -1,0 +1,50 @@
+import type { ReactElement, ReactNode } from 'react'
+import { render, act, type RenderOptions } from '@testing-library/react'
+import { I18nextProvider } from 'react-i18next'
+import { MemoryRouter } from 'react-router-dom'
+import i18n, { setLanguage } from '@/i18n'
+
+/**
+ * Wraps a component the same way it's wrapped in production: real i18n
+ * instance (not a mock — src/i18n.ts already loads both locale bundles) and
+ * a router, since Link/useLocation-consuming components crash without one.
+ * children: ReactNode (not ReactElement) — RTL's `wrapper` option always
+ * passes exactly this shape, and the narrower type doesn't unify with it.
+ */
+function Providers({ children }: { children: ReactNode }) {
+  return (
+    <MemoryRouter>
+      <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
+    </MemoryRouter>
+  )
+}
+
+// Passed as RTL's `wrapper` option (not applied manually to `ui`) so that
+// `rerender()` — which only re-renders the element you hand it, not a tree
+// you wrapped by hand — keeps the Router/i18n context on every subsequent call.
+export function renderWithProviders(ui: ReactElement, options?: RenderOptions) {
+  return render(ui, { wrapper: Providers, ...options })
+}
+
+/**
+ * Switch the real i18n instance to Arabic for an RTL-behavior test, and back
+ * after. Wrapped in act() on both sides: setLanguage fires i18next's
+ * languageChanged event, which re-renders any already-mounted component
+ * subscribed via useTranslation — React warns if that update happens outside
+ * an act() boundary, and the warning is real (it means an assertion could run
+ * before the update settles).
+ */
+export async function withArabic(fn: () => void | Promise<void>) {
+  await act(async () => {
+    await setLanguage('ar')
+  })
+  try {
+    await fn()
+  } finally {
+    await act(async () => {
+      await setLanguage('en')
+    })
+  }
+}
+
+export * from '@testing-library/react'
