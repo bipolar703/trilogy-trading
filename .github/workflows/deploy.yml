@@ -44,18 +44,22 @@ jobs:
       - name: Write server config
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          ALPHA_VANTAGE_KEY: ${{ secrets.ALPHA_VANTAGE_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           # A raw secret dropped into a single-quoted PHP literal breaks the
           # syntax (or worse, injects code) if it ever contains a ' or \ — a
-          # stray two-byte corruption in this exact secret already produced a
-          # ParseError once. Escape both before interpolating.
-          ESCAPED_KEY=${DEEPSEEK_API_KEY//\\/\\\\}
-          ESCAPED_KEY=${ESCAPED_KEY//\'/\\\'}
+          # stray two-byte corruption in DEEPSEEK_API_KEY already produced a
+          # ParseError once. Escape every secret the same way before writing it.
+          esc() { local v=${1//\\/\\\\}; printf '%s' "${v//\'/\\\'}"; }
+          ESCAPED_DEEPSEEK=$(esc "$DEEPSEEK_API_KEY")
+          ESCAPED_ALPHA_VANTAGE=$(esc "$ALPHA_VANTAGE_KEY")
+          ESCAPED_FRED=$(esc "$FRED_API_KEY")
           cat > dist/api/config.php <<EOF
           <?php
-          define('ALPHA_VANTAGE_KEY', 'YOUR_ALPHA_VANTAGE_KEY');
-          define('FRED_API_KEY', 'YOUR_FRED_API_KEY');
-          define('DEEPSEEK_API_KEY', '${ESCAPED_KEY}');
+          define('ALPHA_VANTAGE_KEY', '${ESCAPED_ALPHA_VANTAGE}');
+          define('FRED_API_KEY', '${ESCAPED_FRED}');
+          define('DEEPSEEK_API_KEY', '${ESCAPED_DEEPSEEK}');
           define('FIREBASE_PROJECT_ID', 'onyx-park-464719-g2');
           EOF
 
