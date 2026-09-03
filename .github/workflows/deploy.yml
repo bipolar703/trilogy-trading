@@ -15,6 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history required: scripts/generate-sitemap.ts runs `git log`
+          # per route file to compute real lastmod dates. Default depth-1
+          # checkout only has the tip commit, so every route falls back to
+          # today() — silently defeating that fix.
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
         with:
