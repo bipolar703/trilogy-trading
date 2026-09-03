@@ -10,6 +10,10 @@
 
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+
+const execFileAsync = promisify(execFile)
 
 const BASE_URL = 'https://www.trilogytradingllc.com'
 const PROJECT_ROOT = path.resolve(process.cwd())
@@ -114,8 +118,53 @@ function todayIso(): string {
   return new Date().toISOString().slice(0, 10)
 }
 
-function buildSitemapEntries(blogEntries: BlogEntry[]): SitemapEntry[] {
-  const today = todayIso()
+/**
+ * Real last-modified date for a route, taken from its source file's last git commit.
+ * Stamping every route with today() on every build is a known freshness-signal
+ * anti-pattern (dates change, content doesn't) — search/AI crawlers discount it.
+ * Falls back to today() when git is unavailable (e.g. shallow clone, no .git dir)
+ * so the build never breaks.
+ */
+async function getFileLastMod(relativeFilePath: string): Promise<string> {
+  try {
+    const { stdout } = await execFileAsync('git', [
+      'log', '-1', '--format=%cd', '--date=short', '--', relativeFilePath,
+    ])
+    const date = stdout.trim()
+    return date || todayIso()
+  } catch {
+    return todayIso()
+  }
+}
+
+// Maps each static route to the source file whose commit history reflects real
+// content changes to that route. /prices is intentionally excluded — its content
+// is live commodity price data, not source-controlled, so today() is accurate there.
+const ROUTE_SOURCE_FILE: Record<string, string> = {
+  '/':                        'src/pages/Home.tsx',
+  '/products':                'src/pages/Products.tsx',
+  '/products/fertilizers':    'src/pages/ProductDetail.tsx',
+  '/products/metals':         'src/pages/ProductDetail.tsx',
+  '/products/energy':         'src/pages/ProductDetail.tsx',
+  '/products/srf':            'src/pages/SRFProduct.tsx',
+  '/products/sulphur':        'src/pages/ProductDetail.tsx',
+  '/products/silica':         'src/pages/ProductDetail.tsx',
+  '/products/pozzolana':      'src/pages/ProductDetail.tsx',
+  '/products/rock-phosphate': 'src/pages/ProductDetail.tsx',
+  '/services':                'src/pages/Services.tsx',
+  '/projects':                'src/pages/Projects.tsx',
+  '/markets':                 'src/pages/Markets.tsx',
+  '/about':                   'src/pages/About.tsx',
+  '/contact':                 'src/pages/Contact.tsx',
+  '/blog':                    'src/pages/Blog.tsx',
+  '/buy-urea-jordan':              'src/pages/landing/UreaJordan.tsx',
+  '/steel-rebar-supplier-mena':    'src/pages/landing/SteelRebarMENA.tsx',
+  '/dap-fertilizer-supplier':      'src/pages/landing/DAPFertilizerSupplier.tsx',
+  '/hdpe-supplier-mena':           'src/pages/landing/HDPESupplierMENA.tsx',
+  '/commodity-broker-jordan':      'src/pages/landing/CommodityBrokerJordan.tsx',
+}
+
+async function buildSitemapEntries(blogEntries: BlogEntry[]): Promise<SitemapEntry[]> {
   const staticDefault: { path: string; changefreq: string; priority: string }[] = [
     { path: '/',                       changefreq: 'daily',   priority: '1.0' },
     { path: '/products',               changefreq: 'monthly', priority: '0.8' },
@@ -141,12 +190,16 @@ function buildSitemapEntries(blogEntries: BlogEntry[]): SitemapEntry[] {
     { path: '/commodity-broker-jordan',      changefreq: 'monthly', priority: '0.8' },
   ]
 
-  const entries: SitemapEntry[] = staticDefault.map((s) => ({
-    loc: `${BASE_URL}${s.path}`,
-    lastmod: today,
-    changefreq: s.changefreq,
-    priority: s.priority,
-  }))
+  const entries: SitemapEntry[] = await Promise.all(
+    staticDefault.map(async (s) => ({
+      loc: `${BASE_URL}${s.path}`,
+      lastmod: s.path === '/prices'
+        ? todayIso()
+        : await getFileLastMod(ROUTE_SOURCE_FILE[s.path]),
+      changefreq: s.changefreq,
+      priority: s.priority,
+    })),
+  )
 
   for (const post of blogEntries) {
     entries.push({
@@ -191,7 +244,7 @@ async function main(): Promise<void> {
     blogEntries = await fetchBlogEntries(projectId, apiKey)
   }
 
-  const entries = buildSitemapEntries(blogEntries)
+  const entries = await buildSitemapEntries(blogEntries)
   const xml = renderSitemap(entries)
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true })

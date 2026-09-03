@@ -23,7 +23,6 @@ const BRAND_SHORT = 'Trilogy Trading'
 const BASE_DESC = 'Trusted B2B commodity trading for MENA markets — fertilizers, metals, energy products, and construction materials.'
 const BASE_URL = 'https://www.trilogytradingllc.com'
 const BASE_IMAGE = `${BASE_URL}/hero/ship-side.webp`
-const BASE_KEYWORDS = 'commodity trading, MENA, fertilizers, urea, DAP, metals, steel, construction materials, energy products, SRF, sulphur, Jordan, B2B trading, Incoterms 2020, letter of credit, trade finance'
 
 /** Google renders ~155-160 chars of a description. Blog excerpts were running 280-380. */
 const DESC_MAX = 158
@@ -53,7 +52,6 @@ export function buildTitle(title?: string): string {
 export default function SEO({
   title,
   description,
-  keywords,
   path = '',
   image,
   ogType = 'website',
@@ -64,13 +62,11 @@ export default function SEO({
   const desc = clampDescription(description || BASE_DESC)
   const url = `${BASE_URL}${path}`
   const ogImage = image || BASE_IMAGE
-  const metaKeywords = keywords || BASE_KEYWORDS
 
   return (
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
-      <meta name="keywords" content={metaKeywords} />
       <link rel="canonical" href={url} />
 
       {/* ── GEO / Geographic meta ─────────────────────────────── */}
