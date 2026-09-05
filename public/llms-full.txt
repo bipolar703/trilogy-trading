@@ -6,7 +6,7 @@
 
 ## Company Overview
 
-Trilogy Supplies Commercial Agencies Trading LLC (trading as Trilogy Trading LLC) is a specialist B2B commodity trader headquartered in Amman, Jordan. Founded in 2009, the company connects MENA-region buyers with verified global suppliers of fertilizers, metals, energy products, petrochemicals, solid recovered fuel, natural pozzolana, silica sand, and elemental sulphur.
+Trilogy Supplies Commercial Agencies Trading LLC (trading as Trilogy Trading LLC) is a specialist B2B commodity trader headquartered in Amman, Jordan. Founded in 2014, the company connects MENA-region buyers with verified global suppliers of fertilizers, metals, energy products, petrochemicals, solid recovered fuel, natural pozzolana, silica sand, and elemental sulphur.
 
 The company manages the complete commodity trade cycle from origin sourcing to final-mile delivery: supplier vetting, quality inspection at load port, freight management, trade finance structuring (LC, SBLC, TT), documentation, and port-to-port tracking.
 
@@ -136,15 +136,17 @@ KPI: 98% on-time delivery.
 
 ### Product Portfolio Overview
 
-Trilogy maintains an institutional commodity portfolio across six verticals:
+Trilogy maintains an institutional commodity portfolio across eight verticals:
 1. Agricultural Fertilizers
 2. Metals & Steel
 3. Energy Products
 4. Petrochemicals
 5. Solid Recovered Fuel (SRF/RDF)
 6. Elemental Sulphur
+7. Natural Pozzolana
+8. Silica Sand
 
-**Statistics:** 6 commodity verticals | 50+ product grades | 40+ sourcing countries | SGS/Intertek certified inspection
+**Statistics:** 8 commodity verticals | 50+ product grades | 40+ sourcing countries | SGS/Intertek certified inspection
 
 ### Agricultural Fertilizers
 
@@ -183,9 +185,9 @@ MOQ: 100 MT | Lead time: 20–40 days | Incoterms: FOB, CIF, CFR, EXW | Inspecti
 
 ### Natural Pozzolana
 
-Natural Pozzolana Volcanic Tuff from Mafraq, Jordan — 14 certified parameters per NARC Certificate of Analysis, reference F18/12/12. Used in blended cements to improve durability and reduce permeability.
+Natural Pozzolana Volcanic Tuff from Azraq, Jordan — SGS-certified by X-Ray Spectrometric analysis (BS EN 15309:2007) at the Ministry of Energy & Mineral Resources laboratory. Active oxides (SiO₂+Al₂O₃+Fe₂O₃) 72.80%, meeting the ASTM C618 Class N chemical threshold (≥70%). Used in blended cements to improve durability and reduce permeability.
 
-Origins: Jordan | MOQ: 500 MT | Lead time: 7–15 days | Incoterms: FOB, CIF, CFR, DAP
+Origins: Jordan | MOQ: 500 MT | Lead time: 7–21 days | Incoterms: FOB, CIF, CFR, DAP
 
 ### Energy Products
 
@@ -234,6 +236,12 @@ Origins: UK, Europe, Turkey | MOQ: 500 MT | Lead time: 14–30 days | Incoterms:
 - Loading port: FOB Basrah, Iraq
 
 MOQ: 1,000 MT | Lead time: 20–35 days | Incoterms: FOB, CIF, CFR, DAP | Inspection: SGS / Intertek
+
+### Silica Sand
+
+High-purity silica sand (SiO₂), graded from Special Grade (SiO₂ 99.5%+, Fe₂O₃ ≤0.05%) to Grade-3. Particle sizes 30–12,000 µm. Applications: glass manufacturing, foundry casting, water filtration, ceramics and refractories, frac sand (oil & gas), construction.
+
+Origin: Jordan (Aqaba) | MOQ: 1,000 MT | Lead time: 15–30 days | Incoterms: FOB, CIF, CFR | Inspection: SGS / Intertek
 
 ---
 

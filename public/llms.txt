@@ -1,7 +1,7 @@
 # Trilogy Trading LLC — AI Content Discovery File
 # https://www.trilogytradingllc.com/llms.txt
 # Standard: https://llmstxt.org
-# Last updated: 2026-06-24
+# Last updated: 2026-09-06
 
 > Trilogy Supplies Commercial Agencies Trading LLC (trading as Trilogy Trading LLC) is a Jordan-based B2B commodity trading and infrastructure project company established in 2014. We connect global commodity markets with institutional buyers across MENA, Africa, and Asia through integrated trading, logistics, and project delivery.
 
@@ -42,6 +42,15 @@ EU-compliant Solid Recovered Fuel, net calorific value 14-22 MJ/kg, chlorine con
 
 ### Sulphur
 Granular sulphur (99.5% purity), crushed lump sulphur. Origin: Middle East, Kazakhstan, Russia. Applications: fertilizer production (sulphuric acid), petrochemical, rubber vulcanization, pharmaceuticals.
+
+### Natural Pozzolana
+Natural pozzolana (volcanic tuff) from Azraq, Jordan. SGS-certified by X-Ray Spectrometric analysis (BS EN 15309:2007). Active oxides (SiO2+Al2O3+Fe2O3) 72.80%, meeting the ASTM C618 Class N chemical threshold. Used as a supplementary cementitious material in cement and concrete production. MOQ 500 MT, lead time 7-21 days, FOB/CIF/CFR/DAP.
+
+### Rock Phosphate
+Phosphate rock in two commercial grades: 54-60 (TCP basis, P2O5 24.7-27.46%) and 64-66 (BPL basis, P2O5 29.29-30.20%). Sourced from Jordan Phosphate Mines Company (JPMC).
+
+### Silica Sand
+High-purity silica sand (SiO2 99.5%+), Special Grade to Grade-3, particle sizes 30-12,000 µm. Origin: Jordan (Aqaba). Applications: glass, foundry, water filtration, ceramics, frac sand, construction.
 
 ## Services
 
@@ -110,6 +119,10 @@ MENA (Middle East and North Africa), Sub-Saharan Africa, Central Asia, South and
 - [Energy Products](https://www.trilogytradingllc.com/products/energy): ULSD diesel, fuel oil, jet fuel, crude oil, LPG
 - [Solid Recovered Fuel](https://www.trilogytradingllc.com/products/srf): EN 15359 SRF/RDF, NCV 17.1 MJ/kg, chlorine 0.11%
 - [Elemental Sulphur](https://www.trilogytradingllc.com/products/sulphur): Granular sulphur 99.5%+ purity, Iraqi/Middle Eastern origin
+- [Natural Pozzolana](https://www.trilogytradingllc.com/products/pozzolana): Jordanian volcanic tuff, ASTM C618 Class N, SGS-certified XRF analysis
+- [Rock Phosphate](https://www.trilogytradingllc.com/products/rock-phosphate): Grades 54-60 TCP and 64-66 BPL, JPMC Jordan
+- [Silica Sand](https://www.trilogytradingllc.com/products/silica): High-purity SiO2 for glass, foundry, and frac sand applications
+- [Jordanian Natural Pozzolana Supply to Egypt](https://www.trilogytradingllc.com/jordan-pozzolana-egypt): Bulk pozzolana supply coordination for Egyptian cement producers
 - [Services](https://www.trilogytradingllc.com/services): Trade finance, logistics, market intelligence, regulatory compliance
 - [Infrastructure Projects](https://www.trilogytradingllc.com/projects): EPC+F, BOT, and EBC project structuring and delivery
 - [Markets](https://www.trilogytradingllc.com/markets): Regional commodity market intelligence and pricing
