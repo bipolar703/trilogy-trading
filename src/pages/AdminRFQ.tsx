@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { m } from 'framer-motion'
 import { LogOut, RefreshCw, Search, X, Clock } from 'lucide-react'
-import { subscribeToLeads, type RFQRecord, type RFQStatus } from '@/services/rfqService'
+import { subscribeToLeads, loadMoreLeads, type RFQRecord, type RFQStatus, type LeadCursor } from '@/services/rfqService'
 import StatusBadge from '@/components/admin/StatusBadge'
 import LeadDetailPanel from '@/components/admin/LeadDetailPanel'
 
@@ -66,6 +66,10 @@ export default function AdminRFQ() {
   const [selected, setSelected] = useState<RFQRecord | null>(null)
   const [loading, setLoading] = useState(true)
   const [authChecked, setAuthChecked] = useState(false)
+  const [olderLeads, setOlderLeads] = useState<RFQRecord[]>([])
+  const [cursor, setCursor] = useState<LeadCursor | null>(null)
+  const [hasMore, setHasMore] = useState(false)
+  const [loadingMore, setLoadingMore] = useState(false)
 
   // Re-render every minute so "2 hours ago" does not go stale on a desk that
   // leaves this page open all day.
@@ -111,14 +115,16 @@ export default function AdminRFQ() {
     }
   }, [navigate])
 
-  // Real-time leads subscription
+  // Real-time leads subscription — top 100, newest first (see rfqService.ts)
   useEffect(() => {
     if (!authChecked) return
     let cancelled = false
     let unsubLeads: (() => void) | undefined
-    subscribeToLeads((data) => {
+    subscribeToLeads((data, lastDoc) => {
       if (cancelled) return
       setLeads(data)
+      setCursor(lastDoc)
+      setHasMore(data.length === 100)
       setLoading(false)
     }).then(fn => {
       if (cancelled) fn()
@@ -130,6 +136,19 @@ export default function AdminRFQ() {
     }
   }, [authChecked])
 
+  async function handleLoadMore() {
+    if (!cursor || loadingMore) return
+    setLoadingMore(true)
+    try {
+      const page = await loadMoreLeads(cursor)
+      setOlderLeads(prev => [...prev, ...page.leads])
+      setCursor(page.lastDoc)
+      setHasMore(page.hasMore)
+    } finally {
+      setLoadingMore(false)
+    }
+  }
+
   async function handleSignOut() {
     const [{ signOut }, { getAuthInstance }] = await Promise.all([
       import('firebase/auth'),
@@ -139,20 +158,22 @@ export default function AdminRFQ() {
     navigate('/login', { replace: true })
   }
 
+  const allLeads = useMemo(() => [...leads, ...olderLeads], [leads, olderLeads])
+
   const filtered = useMemo(() => {
     const q = queryText.trim().toLowerCase()
-    return leads.filter(lead => {
+    return allLeads.filter(lead => {
       if (filter !== 'all' && lead.status !== filter) return false
       if (!q) return true
       return [lead.full_name, lead.company_name, lead.product, lead.destination, lead.country, lead.email]
         .some(v => typeof v === 'string' && v.toLowerCase().includes(q))
     })
-  }, [leads, filter, queryText])
+  }, [allLeads, filter, queryText])
 
   const counts: Record<string, number> = {}
-  leads.forEach(l => { counts[l.status] = (counts[l.status] ?? 0) + 1 })
+  allLeads.forEach(l => { counts[l.status] = (counts[l.status] ?? 0) + 1 })
 
-  const newestDate = toDate(leads[0]?.saved_at)
+  const newestDate = toDate(allLeads[0]?.saved_at)
 
   if (!authChecked) return null
 
@@ -192,7 +213,7 @@ export default function AdminRFQ() {
           </div>
         ))}
         <div className="text-center ml-auto">
-          <p className="text-lg font-black text-gold-400 font-mono tabular-nums">{leads.length}</p>
+          <p className="text-lg font-black text-gold-400 font-mono tabular-nums">{allLeads.length}</p>
           <p className="text-[0.6875rem] text-white/55 uppercase tracking-wider">Total</p>
         </div>
       </div>
@@ -242,7 +263,7 @@ export default function AdminRFQ() {
       {/* Lead list */}
       <div className="px-6 py-4">
         <p role="status" aria-live="polite" className="text-xs font-mono text-white/55 mb-3 tabular-nums">
-          {filtered.length} of {leads.length} {leads.length === 1 ? 'lead' : 'leads'}
+          {filtered.length} of {allLeads.length} {allLeads.length === 1 ? 'lead' : 'leads'}
         </p>
 
         {loading ? (
@@ -318,6 +339,18 @@ export default function AdminRFQ() {
                 </m.button>
               )
             })}
+          </div>
+        )}
+
+        {!loading && hasMore && (
+          <div className="pt-4 flex justify-center">
+            <button
+              onClick={() => void handleLoadMore()}
+              disabled={loadingMore}
+              className="px-5 py-2.5 rounded-lg text-xs font-bold bg-white/5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+            >
+              {loadingMore ? 'Loading…' : 'Load 100 more'}
+            </button>
           </div>
         )}
       </div>
