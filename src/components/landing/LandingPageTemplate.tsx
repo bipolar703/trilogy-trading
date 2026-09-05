@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { m } from 'framer-motion'
 import { ArrowRight, CheckCircle } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import SEO from '@/components/SEO'
 import { getSEO } from '@/utils/seo'
 
@@ -61,6 +62,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 export default function LandingPageTemplate({
   seo, eyebrow, h1, h1Gold, subtitle, badges, specs, specsTitle, steps, stepsTitle, faqs, ctaProduct, ctaLabel,
 }: LandingPageProps) {
+  const { t } = useTranslation()
   const faqsJson = JSON.stringify(faqs)
   // Inject FAQPage JSON-LD
   useEffect(() => {
@@ -162,16 +164,16 @@ export default function LandingPageTemplate({
       {/* FAQ */}
       <section className="py-16 px-6 bg-navy-900 border-t border-white/[0.04]">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-xs font-black uppercase tracking-[0.3em] text-white/35 mb-6">Frequently Asked Questions</h2>
+          <h2 className="text-xs font-black uppercase tracking-[0.3em] text-white/35 mb-6">{t('landing.common.faq_title')}</h2>
           {faqs.map(f => <FAQItem key={f.question} q={f.question} a={f.answer} />)}
         </div>
       </section>
 
       {/* Bottom CTA */}
       <section className="py-20 px-6 bg-navy-950 border-t border-white/[0.04] text-center">
-        <p className="text-xs font-black uppercase tracking-[0.35em] text-gold-500 mb-4">Start a Trade</p>
-        <h2 className="text-3xl md:text-4xl font-black text-white mb-6">Ready to place an order?</h2>
-        <p className="text-white/50 mb-8 max-w-md mx-auto text-sm">Our trade desk responds within 24 hours with pricing, availability, and shipping terms.</p>
+        <p className="text-xs font-black uppercase tracking-[0.35em] text-gold-500 mb-4">{t('landing.common.cta_eyebrow')}</p>
+        <h2 className="text-3xl md:text-4xl font-black text-white mb-6">{t('landing.common.cta_title')}</h2>
+        <p className="text-white/50 mb-8 max-w-md mx-auto text-sm">{t('landing.common.cta_desc')}</p>
         <Link
           to={`/contact?product=${encodeURIComponent(ctaProduct)}`}
           className="inline-flex items-center gap-2 px-7 py-4 rounded-xl font-bold text-black"

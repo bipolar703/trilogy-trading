@@ -44,4 +44,15 @@ describe('i18n language switching', () => {
     const missingInAR = enKeys.filter((k) => !arKeys.has(k))
     expect(missingInAR).toEqual([])
   })
+
+  it('every translated landing page namespace exists in both locales', async () => {
+    await setLanguage('ar')
+    const en = i18n.getResourceBundle('en', 'translation') as { landing?: Record<string, unknown> }
+    const ar = i18n.getResourceBundle('ar', 'translation') as { landing?: Record<string, unknown> }
+    const pages = ['common', 'urea_jordan']
+    for (const p of pages) {
+      expect(en.landing?.[p], `en.landing.${p}`).toBeDefined()
+      expect(ar.landing?.[p], `ar.landing.${p}`).toBeDefined()
+    }
+  })
 })
