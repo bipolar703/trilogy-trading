@@ -173,7 +173,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .font-arabic {
-  font-family: 'Noto Sans Arabic', sans-serif;
+  font-family: 'Tajawal', sans-serif;
 }
 
 .font-chinese {
@@ -541,7 +541,7 @@ h1, h2, h3, h4, h5, h6,
 [dir='rtl'],
 [dir='rtl'] body,
 [dir='rtl'] * {
-  font-family: 'Cairo', 'Segoe UI', sans-serif;
+  font-family: 'Tajawal', 'Segoe UI', sans-serif;
 }
 
 /* Preserve monospace/latin blocks */
@@ -682,17 +682,17 @@ h1, h2, h3, h4, h5, h6,
   direction: ltr;
 }
 
-/* ── 15. Remove italic from Arabic (looks odd with Cairo) ────── */
+/* ── 15. Remove italic from Arabic (looks odd with Tajawal) ──── */
 [dir='rtl'] .italic,
 [dir='rtl'] .font-serif {
   font-style: normal;
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Tajawal', sans-serif;
 }
 
-/* ── 16. Serif display font — use Cairo bold for Arabic ─────── */
+/* ── 16. Serif display font — use Tajawal bold for Arabic ────── */
 [dir='rtl'] .font-display {
-  font-family: 'Cairo', sans-serif;
-  font-weight: 800;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
 }
 
 /* ── 17. Scrollbar gutter ────────────────────────────────────── */

@@ -6,9 +6,8 @@
 @import '@fontsource/bodoni-moda/latin-400.css';
 @import '@fontsource/bodoni-moda/latin-400-italic.css';
 @import '@fontsource/bodoni-moda/latin-700-italic.css';
-@import '@fontsource/noto-sans-arabic/arabic-400.css';
-@import '@fontsource/noto-sans-arabic/arabic-700.css';
-@import '@fontsource-variable/cairo/index.css';
+@import '@fontsource/tajawal/arabic-400.css';
+@import '@fontsource/tajawal/arabic-700.css';
 
 /* Metric-matched fallbacks for the two heaviest CLS contributors (Lighthouse
    attributed ~0.85 CLS to these two web fonts loading late and reflowing
