@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { m, useInView, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { Pause, Play } from 'lucide-react'
 
 const OFFICES = [
   { city: 'AMMAN',   code: 'AMM', statusKey: 'online',  color: 'var(--color-emerald-400)' },
@@ -16,14 +17,24 @@ export default function OfficeTicker() {
   const tickerRef = useRef<HTMLDivElement>(null)
   const inView = useInView(tickerRef, { once: false })
   const prefersReducedMotion = useReducedMotion()
+  const [paused, setPaused] = useState(false)
 
   return (
     <div ref={tickerRef} className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
       <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
+      <button
+        type="button"
+        onClick={() => setPaused(p => !p)}
+        aria-pressed={paused}
+        aria-label={paused ? t('common.ticker_resume') : t('common.ticker_pause')}
+        className="absolute right-1 top-1/2 -translate-y-1/2 z-20 w-7 h-7 flex items-center justify-center rounded-full text-white/40 hover:text-white/80 focus-visible:text-white/80 transition-colors"
+      >
+        {paused ? <Play size={12} /> : <Pause size={12} />}
+      </button>
       <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
       <m.div
         className="flex items-center gap-16 whitespace-nowrap px-8"
-        animate={(!prefersReducedMotion && inView) ? { x: ['0%', '-33.33%'] } : {}}
+        animate={(!prefersReducedMotion && inView && !paused) ? { x: ['0%', '-33.33%'] } : {}}
         transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
       >
         {items.map((o, i) => (

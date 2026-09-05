@@ -227,9 +227,9 @@ export default function About() {
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center gap-3 mb-6 rtl:flex-row-reverse">
               <div className="h-px w-8 bg-gold-400/30" />
-              <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">
-                COMPANY AT A GLANCE
-              </span>
+              <h2 className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">
+                {t('about.company_glance_eyebrow')}
+              </h2>
             </div>
             <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.06]">
               {COMPANY_FACTS.map(({ label, value }) => (
@@ -259,7 +259,7 @@ export default function About() {
             <div>
               <div className="flex items-center gap-3 mb-6 rtl:flex-row-reverse">
                 <div className="h-px w-8 bg-gold-400/30" />
-                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">MANDATE — 01</span>
+                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('about.mandate_badge')} — 01</span>
               </div>
               <h2
                 className="font-black text-white tracking-tight leading-[0.9] mb-10"
@@ -358,7 +358,7 @@ export default function About() {
                 <m.div {...fadeUp(0)}>
                   <div className="flex items-center gap-3 mb-8 rtl:flex-row-reverse">
                     <div className="h-px w-8 bg-gold-400/30" />
-                    <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('about.epcf_eyebrow')} — 03</span>
+                    <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('about.epcf_eyebrow')} — 02</span>
                   </div>
                   <h2
                     className="font-black text-white tracking-tight leading-[0.9] mb-8"
@@ -426,7 +426,7 @@ export default function About() {
               <div>
                 <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
                   <div className="h-px w-8 bg-gold-400/30" />
-                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">IN THE FIELD — 02</span>
+                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('about.operations_eyebrow')} — 03</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-[0.92]"
@@ -481,7 +481,7 @@ export default function About() {
 
             <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
               <div>
-                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70 block mb-3">ETHOS — 02</span>
+                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('about.values_badge')} — 04</span>
                 <h2
                   className="font-black text-white uppercase tracking-tight leading-none"
                   style={{ fontSize: 'clamp(36px, 5vw, 68px)' }}
@@ -528,7 +528,7 @@ export default function About() {
                       </p>
                     </div>
                     <div className="mt-auto pt-5 border-t border-white/[0.04]">
-                      <span className="text-xs font-black uppercase tracking-[0.28em]" style={{ color: GOLD_ACCENT.accent, opacity: 0.35 }}>
+                      <span className="text-xs font-black uppercase tracking-[0.28em]" style={{ color: GOLD_ACCENT.accent, opacity: 0.7 }}>
                         {valueCredentials[idx]}
                       </span>
                     </div>
@@ -548,7 +548,7 @@ export default function About() {
             <m.div {...fadeUp(0)} className="text-center mb-16">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04] mb-6">
                 <Users size={12} className="text-gold-400/70" />
-                <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70">{t('about.team_badge')}</span>
+                <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70">{t('about.team_badge')} — 05</span>
               </div>
               <h2
                 className="font-black text-white tracking-tight leading-none mb-4"
@@ -598,7 +598,7 @@ export default function About() {
                       </span>
                     </div>
                     <div>
-                      <span className="text-xs font-black font-mono uppercase tracking-[0.3em] block mb-1" style={{ color: 'rgba(212,175,55,0.45)' }}>
+                      <span className="text-xs font-black font-mono uppercase tracking-[0.3em] block mb-1" style={{ color: 'rgba(212,175,55,0.7)' }}>
                         {member.id}
                       </span>
                       <h3
@@ -608,7 +608,7 @@ export default function About() {
                         <a
                           rel="author"
                           href={`/about#${member.id.toLowerCase()}`}
-                          className="hover:text-gold-400 transition-colors duration-300"
+                          className="inline-block py-2.5 -my-2.5 hover:text-gold-400 transition-colors duration-300"
                           aria-label={`${member.name} — ${t(`about.team_members.${member.id}.role`, member.role)} at Trilogy Trading LLC`}
                         >
                           {member.name}
@@ -622,7 +622,7 @@ export default function About() {
                   <div>
                     <p
                       className="text-xs font-black uppercase tracking-[0.3em] mb-3"
-                      style={{ color: 'rgba(212,175,55,0.55)' }}
+                      style={{ color: 'rgba(212,175,55,0.75)' }}
                       itemProp="jobTitle"
                     >
                       {t(`about.team_members.${member.id}.role`, member.role)}
@@ -658,7 +658,7 @@ export default function About() {
             <m.div {...fadeUp(0)} className="text-center mb-20">
               <div className="flex items-center justify-center gap-3 mb-5">
                 <Landmark size={16} className="text-gold-400/40" />
-                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">RECORD LOG — 03</span>
+                <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('about.history_badge')} — 06</span>
               </div>
               <h2
                 className="font-black text-white tracking-tight leading-none"
@@ -738,7 +738,7 @@ export default function About() {
               <div>
                 <div className="flex items-center gap-3 mb-4 rtl:flex-row-reverse">
                   <Globe size={14} className="text-gold-400/40" />
-                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">FOOTPRINT MAP — 04</span>
+                  <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70">{t('about.footprint_eyebrow')} — 07</span>
                 </div>
                 <h2
                   className="font-black text-white tracking-tight leading-none"
