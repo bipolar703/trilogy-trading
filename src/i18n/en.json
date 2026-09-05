@@ -599,6 +599,7 @@
   },
   "about": {
     "badge": "Who We Are",
+    "company_glance_eyebrow": "Company at a Glance",
     "title1": "About",
     "title2": "Trilogy Trading",
     "subtitle": "Founded in Amman. Built for the region. Connected to the world.",
@@ -640,6 +641,7 @@
     "history_title1": "Our",
     "history_title2": "Journey",
     "history_subtitle": "A decade of measured, deliberate growth — expanding verticals and geographies without compromising on service quality.",
+    "footprint_eyebrow": "Footprint Map",
     "footprint_title1": "Strategic",
     "footprint_title2": "Footprint",
     "footprint_subtitle": "We leverage active logistical corridors between the Levant, the Gulf, and North Africa.",
@@ -682,6 +684,7 @@
       "Tunisia",
       "Algeria"
     ],
+    "operations_eyebrow": "In the Field",
     "operations_heading": "Operations",
     "operations_subheading": "Across Borders",
     "operations_desc": "From origin to destination — our brokerage operations span ports, warehouses, farmlands, and mineral sites across 20 active markets.",
@@ -1230,6 +1233,8 @@
     "get_quote": "Get a Quote",
     "chat_greeting": "Hello! Welcome to Trilogy Trading LLC. I'm Trilogy Trade Desk, your virtual assistant. How can I help you today?",
     "whatsapp_label": "Chat on WhatsApp",
+    "ticker_pause": "Pause ticker",
+    "ticker_resume": "Resume ticker",
     "whatsapp_message": "Hi, I'm interested in your products",
     "datasheets": {
       "title": "Technical Protocols",
@@ -1390,6 +1395,29 @@
       "button": "Contact Trade Desk",
       "other_verticals": "Other Verticals"
     },
+    "quick_quote": {
+      "title": "Request a Quick Quote",
+      "subtitle": "Quantity, terms, and one contact method — trade desk responds within 24h.",
+      "quantity_label": "Quantity (MT)",
+      "quantity_placeholder": "e.g. 500",
+      "incoterm_label": "Incoterm",
+      "incoterm_placeholder": "Select Incoterm",
+      "contact_label": "WhatsApp or Email",
+      "contact_placeholder": "you@company.com or +1 555 0100",
+      "submit_button": "Request Quote",
+      "submitting": "Sending…",
+      "success_title": "Request received",
+      "success_desc": "Our trade desk will respond within 24 hours.",
+      "whatsapp_fallback": "Or message us directly on WhatsApp",
+      "error_title": "Couldn't send — please retry",
+      "retry_button": "Retry",
+      "errors": {
+        "quantity_required": "Quantity is required",
+        "incoterm_required": "Incoterm is required",
+        "contact_required": "WhatsApp or email is required",
+        "contact_invalid": "Enter a valid phone or email"
+      }
+    },
     "gallery_eyebrow": "Real Product Photos",
     "gallery_title": "{{name}} Gallery",
     "gallery_hint": "← → navigate · Esc close",
@@ -1520,5 +1548,49 @@
     "section_global": "Global Market Indices",
     "section_fertilizer": "Fertilizer Price Indices (FRED)",
     "disclaimer": "All prices are indicative reference indices sourced from Alpha Vantage and the Federal Reserve Economic Database (FRED). They reflect global benchmarks, not Trilogy's transaction prices. Actual trade prices depend on origin, volume, Incoterms, and timing. Contact our trade desk for a firm offer."
+  },
+  "landing": {
+    "common": {
+      "faq_title": "Frequently Asked Questions",
+      "cta_eyebrow": "Start a Trade",
+      "cta_title": "Ready to place an order?",
+      "cta_desc": "Our trade desk responds within 24 hours with pricing, availability, and shipping terms."
+    },
+    "urea_jordan": {
+      "eyebrow": "Fertilizers · Jordan & MENA",
+      "h1": "Buy Urea 46%N —",
+      "h1_gold": "Bulk Supplier, MENA",
+      "subtitle": "SGS-inspected Urea 46%N (prilled and granular) sourced from verified producers. Delivered FOB, CFR, or CIF to any MENA port. Minimum 500 MT. 24-hour quote.",
+      "badges": ["SGS / Intertek Inspected", "LC / SBLC Accepted", "FOB · CIF · CFR", "Min 500 MT", "COA Issued Per Lot"],
+      "specs_title": "Urea 46%N — Standard Specifications",
+      "specs": [
+        { "label": "Nitrogen (N) Content", "value": "46% min" },
+        { "label": "Moisture", "value": "0.5% max" },
+        { "label": "Biuret", "value": "1.0% max" },
+        { "label": "Form", "value": "Prilled or Granular" },
+        { "label": "Colour", "value": "White" },
+        { "label": "Inspection", "value": "SGS / Intertek at load port" },
+        { "label": "Documentation", "value": "COA, BL, Phytosanitary Certificate" },
+        { "label": "Packaging", "value": "Bulk or 50 kg PP bags" },
+        { "label": "Minimum Order", "value": "500 Metric Tons" },
+        { "label": "Incoterms", "value": "FOB, CFR, CIF, DAP available" },
+        { "label": "Payment", "value": "LC (UCP 600), SBLC, TT" },
+        { "label": "Lead Time", "value": "14–35 days from LC receipt" }
+      ],
+      "steps_title": "How to Order Urea from Trilogy",
+      "steps": [
+        { "number": "01", "title": "Submit RFQ", "desc": "Tell us your volume, destination port, required Incoterms, and preferred delivery window." },
+        { "number": "02", "title": "Receive Quote", "desc": "We respond within 24 hours with pricing, origin, and shipping terms from our verified supplier network." },
+        { "number": "03", "title": "Confirm & Ship", "desc": "Open an LC or arrange SBLC. We arrange inspection, issue COA, and ship with full documentation." }
+      ],
+      "faqs": [
+        { "question": "What is the minimum order quantity for Urea?", "answer": "Our standard minimum is 500 Metric Tons for bulk orders. Smaller quantities in 50 kg PP bags may be available — contact our trade desk for current availability." },
+        { "question": "Which origins do you source Urea from?", "answer": "We source Urea 46%N from producers in Russia, Egypt, Qatar, and Southeast Asia depending on market availability and pricing. Each lot comes with a Certificate of Analysis (COA) from the producing facility." },
+        { "question": "Do you accept Letter of Credit (LC) payment?", "answer": "Yes. We accept irrevocable LCs issued under UCP 600, Standby Letters of Credit (SBLC), and Telegraphic Transfer (TT) for established counterparties. All trade finance is handled in-house." },
+        { "question": "What inspection standards do you use?", "answer": "All Urea shipments are inspected by SGS or Intertek at the load port before the Bill of Lading is signed. A Certificate of Analysis and Certificate of Weight are issued per shipment." },
+        { "question": "Can you deliver CIF to Aqaba, Jordan?", "answer": "Yes. We regularly deliver CIF to Port of Aqaba and can arrange delivery to any MENA port including Jeddah, Port Said, Jebel Ali, Umm Qasr, and Tripoli." }
+      ],
+      "cta_label": "Request Urea Quote"
+    }
   }
 }
