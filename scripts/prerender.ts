@@ -154,6 +154,7 @@ const ROUTES = [
   '/dap-fertilizer-supplier',
   '/hdpe-supplier-mena',
   '/commodity-broker-jordan',
+  '/jordan-pozzolana-egypt',
 ]
 
 async function waitForServer(url: string, retries = 30): Promise<void> {

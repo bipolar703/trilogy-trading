@@ -684,7 +684,7 @@ const faqSchema = {
       name: 'What is pozzolana volcanic tuff used for?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pozzolana volcanic tuff is a natural cement additive used in construction. Trilogy Trading sources natural pozzolana from Mafraq, Jordan with 14 certified parameters per NARC COA reference F18/12/12.',
+        text: 'Pozzolana volcanic tuff is a natural cement additive used in construction. Trilogy Trading sources natural pozzolana from Azraq, Jordan, SGS-certified by X-Ray Spectrometric analysis (BS EN 15309:2007) at the Ministry of Energy & Mineral Resources laboratory in Jordan.',
       },
     },
     {
@@ -1149,6 +1149,30 @@ const productFaqSchemas = {
       },
     ],
   },
+
+  pozzolana: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${BASE_URL}/products/pozzolana#faq`,
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is natural pozzolana and what standard does it meet?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Natural pozzolana is a volcanic material that reacts with calcium hydroxide in the presence of water to form additional cementitious compounds. Trilogy Trading supplies natural pozzolana from Azraq, Jordan, classified as ASTM C618 Class N, with active oxides (SiO₂ + Al₂O₃ + Fe₂O₃) of 72.80% against the ≥70% requirement, SO₃ of 0.066%, and loss on ignition of 1.94%. Analysis is SGS-certified by X-Ray Spectrometry (BS EN 15309:2007) at the Ministry of Energy & Mineral Resources laboratory in Jordan.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How much clinker can natural pozzolana replace in cement production?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Natural pozzolana can replace 15–40% of clinker in cement production (CEM II/A-P and CEM II/B-P blends) with no capital expenditure or production-line changes. Because it requires no calcination, every percentage point of replacement directly cuts CO₂ emissions and cost per tonne, while the pozzolanic reaction improves late strength, sulfate resistance, and durability. Minimum order: 500 MT. Incoterms: FOB, CIF, CFR, or DAP.',
+        },
+      },
+    ],
+  },
 }
 
 // ---------------------------------------------------------------------------
@@ -1179,6 +1203,8 @@ const productSpeakableSchemas = {
   srf:          makeProductSpeakable('/products/srf',          'srf'),
   sulphur:      makeProductSpeakable('/products/sulphur',      'sulphur'),
   silica:       makeProductSpeakable('/products/silica',       'silica'),
+  pozzolana:    makeProductSpeakable('/products/pozzolana',    'pozzolana'),
+  'rock-phosphate': makeProductSpeakable('/products/rock-phosphate', 'rock-phosphate'),
 }
 
 // ---------------------------------------------------------------------------
@@ -1220,6 +1246,8 @@ export const pageSchemas: Record<string, object[]> = {
   '/products/srf':          [productSchemas.srf,           breadcrumbSchemas.srf,           productFaqSchemas.srf,           productSpeakableSchemas.srf],
   '/products/sulphur':      [productSchemas.sulphur,       breadcrumbSchemas.sulphur,       productFaqSchemas.sulphur,       productSpeakableSchemas.sulphur],
   '/products/silica':       [productSchemas.silica,        breadcrumbSchemas.silica,        productFaqSchemas.silica,        productSpeakableSchemas.silica],
+  '/products/pozzolana':       [productFaqSchemas.pozzolana, productSpeakableSchemas.pozzolana],
+  '/products/rock-phosphate':  [productSpeakableSchemas['rock-phosphate']],
   '/projects': [
     {
       '@context': 'https://schema.org',

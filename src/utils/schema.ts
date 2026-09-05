@@ -134,6 +134,9 @@ const PRODUCT_LABEL_MAP: Record<string, string> = {
   energy:       'Energy Products',
   srf:          'Solid Recovered Fuel (SRF)',
   sulphur:      'Sulphur',
+  silica:       'Silica Sand',
+  pozzolana:    'Natural Pozzolana',
+  'rock-phosphate': 'Rock Phosphate',
 }
 
 const STATIC_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {

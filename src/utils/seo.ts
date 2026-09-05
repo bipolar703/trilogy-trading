@@ -386,6 +386,14 @@ const SEO_DATA: Record<string, PageSEO> = {
     canonical: `${BASE_URL}/hdpe-supplier-mena`,
   },
 
+  '/jordan-pozzolana-egypt': {
+    title: 'Jordanian Natural Pozzolana Supply to Egypt',
+    description: 'Jordanian natural pozzolana (volcanic tuff) supply to Egyptian cement producers. SGS-certified XRF analysis, ASTM C618 Class N chemistry. FOB/CFR/CIF/DAP, min 500 MT.',
+    keywords: ['pozzolana supplier Egypt', 'Jordan pozzolana Egypt', 'natural pozzolana Egypt', 'Jordan natural pozzolana supplier Egypt', 'pozzolana for Egyptian cement plants', 'volcanic tuff Egypt supplier'],
+    ogImage: `${BASE_URL}/product-construction.webp`,
+    canonical: `${BASE_URL}/jordan-pozzolana-egypt`,
+  },
+
   '/commodity-broker-jordan': {
     title: 'Commodity Broker Jordan — B2B Trading Desk',
     description: 'Trilogy Trading LLC is a B2B commodity broker based in Amman, Jordan. We connect verified suppliers with institutional buyers across MENA for fertilizers, metals, energy products, and petrochemicals.',

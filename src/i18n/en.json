@@ -1591,6 +1591,40 @@
         { "question": "Can you deliver CIF to Aqaba, Jordan?", "answer": "Yes. We regularly deliver CIF to Port of Aqaba and can arrange delivery to any MENA port including Jeddah, Port Said, Jebel Ali, Umm Qasr, and Tripoli." }
       ],
       "cta_label": "Request Urea Quote"
+    },
+    "jordan_pozzolana_egypt": {
+      "eyebrow": "Natural Pozzolana · Egypt Supply",
+      "h1": "Jordanian Natural Pozzolana Supply",
+      "h1_gold": "for Egyptian Cement Producers",
+      "subtitle": "Volcanic tuff sourced from Azraq, Jordan, SGS-certified by X-Ray Spectrometry (BS EN 15309:2007) at the Ministry of Energy & Mineral Resources laboratory. Reported active oxides of 72.80% meet the ASTM C618 Class N chemical threshold. Bulk supply coordination to Egyptian ports, subject to quotation.",
+      "badges": ["SGS-Certified XRF Analysis", "ASTM C618 Class N Chemistry", "FOB · CFR · CIF · DAP", "Min 500 MT", "COA on Request"],
+      "specs_title": "Natural Pozzolana — Technical & Commercial Specifications",
+      "specs": [
+        { "label": "Active Oxides (SiO₂+Al₂O₃+Fe₂O₃)", "value": "72.80% (≥70.0% threshold)" },
+        { "label": "SO₃", "value": "0.066% (≤4.0% threshold)" },
+        { "label": "Loss on Ignition (LOI)", "value": "1.94% (≤10.0% threshold)" },
+        { "label": "Moisture", "value": "0.70% (≤3.0% threshold)" },
+        { "label": "Origin", "value": "Azraq, Jordan" },
+        { "label": "Analysis", "value": "SGS — XRF, BS EN 15309:2007" },
+        { "label": "Laboratory", "value": "Ministry of Energy & Mineral Resources, Jordan" },
+        { "label": "Minimum Order", "value": "500 Metric Tons" },
+        { "label": "Incoterms", "value": "FOB, CIF, CFR, DAP" },
+        { "label": "Lead Time", "value": "7–21 days from contract confirmation" }
+      ],
+      "steps_title": "How to Source Pozzolana for Egypt",
+      "steps": [
+        { "number": "01", "title": "Submit RFQ", "desc": "Tell us destination port, required quantity, and specification. Include your preferred Incoterm." },
+        { "number": "02", "title": "Receive Quotation", "desc": "We respond with CFR/CIF pricing to your Egyptian port and a Certificate of Analysis reference on request." },
+        { "number": "03", "title": "Confirm & Ship", "desc": "Terms confirmed at contract stage; shipment coordinated with full documentation and COA per lot." }
+      ],
+      "faqs": [
+        { "question": "Does Trilogy Trading supply natural pozzolana to Egyptian cement producers?", "answer": "Yes. Trilogy Trading coordinates bulk supply of Jordanian natural pozzolana to Egyptian buyers. Commercial terms are confirmed at RFQ stage and shipment is subject to availability." },
+        { "question": "Does the material meet ASTM C618 Class N?", "answer": "The available SGS XRF analysis reports active oxides (SiO₂+Al₂O₃+Fe₂O₃) of 72.80%, SO₃ of 0.066%, and loss on ignition of 1.94% — meeting the chemical thresholds cited under ASTM C618 Class N for these parameters. Buyers should confirm shipment-specific results via COA." },
+        { "question": "What Incoterms are available for shipments to Egypt?", "answer": "FOB, CFR, CIF, and DAP terms can be arranged to Egyptian ports, subject to final quotation and vessel availability." },
+        { "question": "Can Trilogy Trading provide a Certificate of Analysis (COA)?", "answer": "Yes. A Certificate of Analysis referencing SGS XRF testing (BS EN 15309:2007) is available on request, with shipment-specific COAs issued per lot." },
+        { "question": "What is the minimum order quantity?", "answer": "500 metric tons, with a typical lead time of 7–21 days from contract confirmation." }
+      ],
+      "cta_label": "Request Egypt Quotation"
     }
   }
 }

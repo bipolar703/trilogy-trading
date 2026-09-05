@@ -162,6 +162,7 @@ const ROUTE_SOURCE_FILE: Record<string, string> = {
   '/dap-fertilizer-supplier':      'src/pages/landing/DAPFertilizerSupplier.tsx',
   '/hdpe-supplier-mena':           'src/pages/landing/HDPESupplierMENA.tsx',
   '/commodity-broker-jordan':      'src/pages/landing/CommodityBrokerJordan.tsx',
+  '/jordan-pozzolana-egypt':       'src/pages/landing/JordanPozzolanaEgypt.tsx',
 }
 
 async function buildSitemapEntries(blogEntries: BlogEntry[]): Promise<SitemapEntry[]> {
@@ -188,6 +189,7 @@ async function buildSitemapEntries(blogEntries: BlogEntry[]): Promise<SitemapEnt
     { path: '/dap-fertilizer-supplier',      changefreq: 'monthly', priority: '0.8' },
     { path: '/hdpe-supplier-mena',           changefreq: 'monthly', priority: '0.8' },
     { path: '/commodity-broker-jordan',      changefreq: 'monthly', priority: '0.8' },
+    { path: '/jordan-pozzolana-egypt',       changefreq: 'monthly', priority: '0.8' },
   ]
 
   const entries: SitemapEntry[] = await Promise.all(

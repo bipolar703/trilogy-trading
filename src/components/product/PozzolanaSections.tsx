@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { m } from 'framer-motion';
 import {
   Factory, Building2, Landmark, Leaf, Percent, SlidersHorizontal,
@@ -105,6 +106,10 @@ export default function PozzolanaSections() {
                 forming additional cementitious compounds. Classified under ASTM C618 as a Class N
                 supplementary cementitious material (SCM), it is used to produce pozzolanic cement and
                 high-durability concrete — lowering clinker content and emissions while raising durability.
+                Bulk export coordination is available to regional cement producers, including{' '}
+                <Link to="/jordan-pozzolana-egypt" className="text-gold-400 hover:text-gold-300 underline underline-offset-4">
+                  natural pozzolana supply to Egypt
+                </Link>.
               </p>
               <div className="space-y-px bg-white/[0.05] border border-white/[0.05]">
                 {[
