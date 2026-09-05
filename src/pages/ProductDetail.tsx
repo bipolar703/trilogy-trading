@@ -22,6 +22,7 @@ import { getEconomicPulse, FredSeriesInfo } from '@/services/fred';
 import ProductHero from '@/components/product/ProductHero';
 import ProductSpecsTable from '@/components/product/ProductSpecsTable';
 import ProductCTASection from '@/components/product/ProductCTASection';
+import QuickQuoteWidget from '@/components/product/QuickQuoteWidget';
 import SilicaSections from '@/components/product/SilicaSections';
 import PozzolanaSections from '@/components/product/PozzolanaSections';
 import RockPhosphateSections from '@/components/product/RockPhosphateSections';
@@ -175,6 +176,16 @@ export default function ProductDetail() {
 
         {/* ─── Rock phosphate grades 54-60 TCP and 64-66 BPL ─── */}
         {productId === 'rock-phosphate' && <RockPhosphateSections />}
+
+        <section className="py-16 px-6 border-t border-white/[0.04]">
+          <div className="max-w-lg mx-auto">
+            <QuickQuoteWidget
+              productId={productId!}
+              title={title}
+              incoterms={meta.incoterms}
+            />
+          </div>
+        </section>
 
         <ProductCTASection
           productId={productId!}
