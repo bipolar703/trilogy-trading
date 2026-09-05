@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { PRODUCT_CATEGORIES } from '../data/siteData';
 import MagneticButton from '@/components/MagneticButton';
+import LazyMount from '@/components/LazyMount';
 import { scrollProgress } from '@/lib/scrollMotionValues';
 const SupplyMap = React.lazy(() => import('@/components/SupplyMap'));
 const CinematicHero = React.lazy(() => import('@/components/CinematicHero'));
@@ -177,11 +178,13 @@ const Home: React.FC = () => {
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               style={{ minHeight: 340 }}
             >
-              <React.Suspense fallback={<div className="min-h-[340px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-gold-500/20 border-t-gold-500 rounded-full animate-spin" /></div>}>
-                <div className="min-h-[340px]">
-                  <SupplyMap />
-                </div>
-              </React.Suspense>
+              <LazyMount minHeight={340}>
+                <React.Suspense fallback={<div className="min-h-[340px] flex items-center justify-center"><div className="w-6 h-6 border-2 border-gold-500/20 border-t-gold-500 rounded-full animate-spin" /></div>}>
+                  <div className="min-h-[340px]">
+                    <SupplyMap />
+                  </div>
+                </React.Suspense>
+              </LazyMount>
             </m.div>
           </div>
         </section>
@@ -190,7 +193,7 @@ const Home: React.FC = () => {
         {/* min-height reserves real content's rendered space — fallback={null} left
             zero height reserved, so mounting the resolved section permanently shifted
             everything below it (measured CLS culprit: 0.713 on the live site). */}
-        <div className="section-lazy"><React.Suspense fallback={<div className="min-h-[640px]" />}><PartnersCarousel /></React.Suspense></div>
+        <div className="section-lazy"><LazyMount minHeight={640}><React.Suspense fallback={<div className="min-h-[640px]" />}><PartnersCarousel /></React.Suspense></LazyMount></div>
 
         {/* ─── Product Portfolio ────────── */}
         <section aria-label="Commodity product portfolio — fertilizers, metals, construction, energy, SRF, sulphur" className="bg-navy-950 pt-32 pb-32 relative section-lazy">
@@ -626,7 +629,7 @@ const Home: React.FC = () => {
 
         {/* ─── Market Intelligence Feed ──────────────────────── */}
         {/* min-height reserves real content's rendered space — see PartnersCarousel above. */}
-        <div className="section-lazy"><React.Suspense fallback={<div className="min-h-[480px]" />}><MarketNews /></React.Suspense></div>
+        <div className="section-lazy"><LazyMount minHeight={480}><React.Suspense fallback={<div className="min-h-[480px]" />}><MarketNews /></React.Suspense></LazyMount></div>
 
         {/* ─── Final CTA Section ──────────────────────────────── */}
         <section aria-label="Request a commodity quote — contact Trilogy Trading" className="relative py-48 overflow-hidden bg-navy-950 border-t border-white/[0.04] section-lazy">
