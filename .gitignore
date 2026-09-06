@@ -93,3 +93,15 @@ ts_errors.log
 /-
 auth_export*.json
 firebase-export-*/
+
+# Agent tooling — local state and machine-absolute symlinks, not project code.
+# The two Trilogy-specific skills are project knowledge and stay tracked.
+.agents/skills/*
+!.agents/skills/trilogy-hostinger-deploy/
+!.agents/skills/seo-aeo-best-practices/
+.claude/skills/
+.claude/agents/
+.claude/proven-config.json
+.claude/.proven-config-version
+.claude-flow/
+.impeccable/
