@@ -387,7 +387,7 @@ const SEO_DATA: Record<string, PageSEO> = {
   },
 
   '/jordan-pozzolana-egypt': {
-    title: 'Jordanian Natural Pozzolana Supply to Egypt',
+    title: 'Jordan Natural Pozzolana Supply to Egypt',
     description: 'Jordanian natural pozzolana (volcanic tuff) supply to Egyptian cement producers. SGS-certified XRF analysis, ASTM C618 Class N chemistry. FOB/CFR/CIF/DAP, min 500 MT.',
     keywords: ['pozzolana supplier Egypt', 'Jordan pozzolana Egypt', 'natural pozzolana Egypt', 'Jordan natural pozzolana supplier Egypt', 'pozzolana for Egyptian cement plants', 'volcanic tuff Egypt supplier'],
     ogImage: `${BASE_URL}/product-construction.webp`,
