@@ -13,6 +13,28 @@ test.describe('Trade Desk Widget', () => {
     })
     await page.goto('/')
     await page.waitForLoadState('load')
+
+    // Two separate things block this button right after load, in sequence: the full-screen
+    // page-loader overlay (z-9998), and then App.tsx hiding the shell (opacity:0 /
+    // pointer-events:none) whenever the hero CTA or the footer is in view. Rather than
+    // encode both rules, wait for the condition that actually matters — the button is the
+    // topmost element at its own centre — while parking the viewport between hero and footer.
+    // Scroll is recomputed each poll because the home page's sections are React.lazy, so the
+    // document keeps growing and a fixed offset can land on the footer.
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const btn = document.querySelector('button[aria-label="Trade Desk"]')
+            if (!btn) return 'no-button'
+            window.scrollTo(0, Math.round(document.body.scrollHeight * 0.35))
+            const r = btn.getBoundingClientRect()
+            const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+            return btn.contains(top) ? 'clickable' : 'blocked'
+          }),
+        { timeout: 20_000 },
+      )
+      .toBe('clickable')
   })
 
   // The shell button's aria-label = t('chat.open_button') = "Trade Desk"

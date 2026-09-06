@@ -7,7 +7,8 @@ test.describe('Products page', () => {
   })
 
   test('renders product grid with at least 4 cards', async ({ page }) => {
-    const cards = page.getByRole('link', { name: /view portfolio/i })
+    // Each product card links out via a "Full Spec Sheet" CTA
+    const cards = page.getByRole('link', { name: /full spec sheet/i })
     await expect(cards.first()).toBeVisible()
     expect(await cards.count()).toBeGreaterThanOrEqual(4)
   })

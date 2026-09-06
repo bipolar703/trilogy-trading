@@ -21,8 +21,8 @@ test.describe('About page', () => {
     await expect(page.locator('#main-content')).toBeVisible()
   })
 
-  test('founding year 2009 is mentioned', async ({ page }) => {
-    const year = page.getByText(/2009/).first()
+  test('founding year 2014 is mentioned', async ({ page }) => {
+    const year = page.getByText(/2014/).first()
     await year.scrollIntoViewIfNeeded()
     await expect(year).toBeVisible()
   })
@@ -45,9 +45,9 @@ test.describe('About page', () => {
     await expect(cofounder).toBeVisible()
   })
 
-  test('milestone year 2009 is in timeline', async ({ page }) => {
-    // The milestone timeline has years 2009, 2013, 2016, 2019, 2022, 2026
-    const milestones = page.getByText('2009')
+  test('milestone year 2014 is in timeline', async ({ page }) => {
+    // The milestone timeline has years 2014, 2016, 2019, 2022, 2026 (MILESTONE_YEARS in About.tsx)
+    const milestones = page.getByText('2014')
     await milestones.first().scrollIntoViewIfNeeded()
     await expect(milestones.first()).toBeVisible()
   })

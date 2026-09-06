@@ -12,8 +12,8 @@ test.describe('Home page', () => {
   })
 
   test('product cards are rendered', async ({ page }) => {
-    // Product cards on home page use action labels from translation: Explore Portfolio, View Specs, Enquire, Request Quote
-    const cards = page.getByRole('link', { name: /explore portfolio|view specs|enquire|request quote/i })
+    // Product cards on the home page end with the "View Products" CTA label
+    const cards = page.getByRole('link', { name: /view products/i })
     await expect(cards.first()).toBeVisible()
     expect(await cards.count()).toBeGreaterThanOrEqual(3)
   })
