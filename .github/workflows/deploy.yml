@@ -87,3 +87,10 @@ jobs:
           exclude: |
             **/api/prices-cache.json
             **/api/prices-cache.json.lock
+
+      # Must run after the FTP sync: IndexNow fetches the key file from the
+      # live host to validate the request, so the key has to be published
+      # before we submit. Exits 0 on any failure — a search ping is not worth
+      # failing a deploy over.
+      - name: Ping IndexNow with changed URLs
+        run: node scripts/indexnow.mjs
