@@ -1626,5 +1626,160 @@
       ],
       "cta_label": "Request Egypt Quotation"
     }
+  },
+  "pozzolana_page": {
+    "overview": {
+      "aria": "What is natural pozzolana",
+      "kicker": "Overview · ASTM C618 Class N",
+      "title": "Natural Pozzolana",
+      "body": "A natural volcanic material that reacts with calcium hydroxide in the presence of water, forming additional cementitious compounds. Classified under ASTM C618 as a Class N supplementary cementitious material (SCM), it is used to produce pozzolanic cement and high-durability concrete — lowering clinker content and emissions while raising durability. Bulk export coordination is available to regional cement producers, including ",
+      "link_text": "natural pozzolana supply to Egypt",
+      "features": [
+        {
+          "title": "100% Natural",
+          "desc": "Extracted and processed with low energy — no calcination or thermal treatment required."
+        },
+        {
+          "title": "Replaces 15–40% of Clinker",
+          "desc": "Direct savings on cost and carbon footprint per tonne of cement produced."
+        },
+        {
+          "title": "7 Gradings + Custom",
+          "desc": "Flexible grinding and screening to match exact client specifications."
+        }
+      ],
+      "oxides": [
+        "SiO₂ — Silicon Dioxide",
+        "Al₂O₃ — Aluminium Oxide",
+        "Fe₂O₃ — Iron Oxide",
+        "CaO — Calcium Oxide"
+      ]
+    },
+    "benefits": {
+      "aria": "Benefits of natural pozzolana for cement plants",
+      "kicker": "Benefits · Performance & Cost",
+      "title": "Why Plants Choose It",
+      "items": [
+        {
+          "title": "Replace up to 40% Clinker",
+          "desc": "A direct drop-in substitute for the costliest component of cement — no capital expenditure, no production-line changes."
+        },
+        {
+          "title": "Higher Late Strength",
+          "desc": "The pozzolanic reaction continues adding compressive strength well beyond 28 days."
+        },
+        {
+          "title": "Lower Permeability",
+          "desc": "A denser microstructure blocks chloride ingress, protecting reinforcement steel from corrosion."
+        },
+        {
+          "title": "Sulfate Resistance",
+          "desc": "Ideal for marine works and chemically aggressive environments where OPC alone degrades."
+        },
+        {
+          "title": "Low Heat of Hydration",
+          "desc": "Reduced thermal cracking risk makes it the right choice for mass concrete pours and dams."
+        },
+        {
+          "title": "Batch Consistency",
+          "desc": "Low loss on ignition (1.94%) means a predictable, stable mix design shipment after shipment."
+        }
+      ]
+    },
+    "compliance": {
+      "aria": "ASTM C618 Class N compliance results",
+      "kicker": "Laboratory · Accredited XRF Analysis",
+      "title": "ASTM C618 Compliance",
+      "th_parameter": "Parameter",
+      "th_result": "Sample Result",
+      "th_limit": "C618 Class N Limit",
+      "th_status": "Status",
+      "status_pass": "Compliant",
+      "status_progress": "In Progress",
+      "testing": "Under testing",
+      "labels": [
+        "Active Oxides",
+        "Sulfur Trioxide",
+        "Loss on Ignition",
+        "Moisture Content",
+        "Strength Activity Index"
+      ],
+      "footnote": "SGS X-Ray Spectrometric analysis · BS EN 15309:2007 · Ministry of Energy & Mineral Resources, Jordan (ISO/IEC 17025)"
+    },
+    "gradings": {
+      "aria": "Pozzolana particle grading options",
+      "kicker": "Granulometry · Ground & Screened to Spec",
+      "title": "Grading Options",
+      "custom_range": "Custom",
+      "grades": [
+        "Fine",
+        "Small",
+        "Medium",
+        "Med-Large",
+        "Large",
+        "Very Large",
+        "To Spec"
+      ],
+      "footnote": "Grinding and screening tailored per client specification · Custom gradings on request"
+    },
+    "applications": {
+      "aria": "Applications of natural pozzolana",
+      "kicker": "Applications · 3 Markets",
+      "title": "Where It's Used",
+      "items": [
+        {
+          "tag": "01 — Cement",
+          "title": "Cement Plants",
+          "desc": "Pozzolanic cement production (CEM II/A-P, CEM II/B-P) with 15–40% clinker reduction, plus sulfate-resisting and low-heat cement formulations.",
+          "tags": [
+            "CEM II/A-P",
+            "CEM II/B-P",
+            "Low-Heat"
+          ]
+        },
+        {
+          "tag": "02 — Concrete",
+          "title": "Ready-Mix Concrete",
+          "desc": "High-performance and marine concrete resisting chloride and sulfate attack, mass concrete pours, and self-levelling repair mortars.",
+          "tags": [
+            "Marine",
+            "Mass Concrete",
+            "HPC"
+          ]
+        },
+        {
+          "tag": "03 — Infrastructure",
+          "title": "Infrastructure",
+          "desc": "Bridges, tunnels and pavements, dam construction, soil stabilization, oil-well cementing, and refractory material production.",
+          "tags": [
+            "Bridges",
+            "Dams",
+            "Oil-Well"
+          ]
+        }
+      ]
+    },
+    "sustainability": {
+      "aria": "Sustainability benefits of natural pozzolana",
+      "kicker": "Sustainability · ESG & LEED Aligned",
+      "title": "Greener by Nature",
+      "stat_label": "Potential Clinker Replacement",
+      "points": [
+        "Replaces clinker with a natural material requiring no calcination — directly cutting CO₂ per tonne of cement.",
+        "Aligns with green-building standards, LEED credit requirements, and corporate ESG targets.",
+        "Every percentage point of clinker reduction translates to direct savings in both carbon and cost."
+      ]
+    },
+    "sample": {
+      "aria": "Pozzolana sample request contact",
+      "kicker": "Next Step",
+      "title": "Request a Sample",
+      "body": "We support your technical evaluation program with samples for industrial testing, accredited analysis certificates, and full trial documentation.",
+      "assurance": "SGS-certified · ISO/IEC 17025 laboratory analysis · LC / SBLC secured",
+      "label_email": "Email",
+      "label_phone": "Phone",
+      "label_address": "Address",
+      "address_value": "Amman — Jordan"
+    }
   }
 }
