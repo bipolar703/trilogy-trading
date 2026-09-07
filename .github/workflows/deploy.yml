@@ -14,7 +14,7 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Full history required: scripts/generate-sitemap.ts runs `git log`
           # per route file to compute real lastmod dates. Default depth-1
@@ -22,11 +22,11 @@ jobs:
           # today() — silently defeating that fix.
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 10
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: pnpm
@@ -70,9 +70,13 @@ jobs:
           EOF
 
       - name: Deploy dist/ via FTP
-        # Pinned to the v4.3.5 commit SHA — tags are mutable and this action
-        # receives the production FTP credentials.
-        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65
+        # Pinned to the v4.4.0 commit SHA — tags are mutable and this action
+        # receives the production FTP credentials. That caution is not
+        # theoretical here: the upstream repo also publishes a mutable *branch*
+        # named v4.4.0 pointing at a different commit (3a9c65a) than the v4.4.0
+        # tag, so `@v4.4.0` is genuinely ambiguous. 110f918 is the tag's commit.
+        # Bumped from v4.3.5 (8e83cea), which ran on the deprecated node20.
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
