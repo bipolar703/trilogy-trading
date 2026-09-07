@@ -652,7 +652,7 @@ export default function About() {
         {/* ══════════════════════════════════════════════════
             TIMELINE
         ══════════════════════════════════════════════════ */}
-        <section aria-label="Company history — milestones from 2009 to 2026" className="section-lazy py-28 px-6 relative overflow-hidden">
+        <section aria-label="Company history — milestones from 2014 to 2026" className="section-lazy py-28 px-6 relative overflow-hidden">
           <div className="max-w-4xl mx-auto relative z-10">
 
             <m.div {...fadeUp(0)} className="text-center mb-20">
