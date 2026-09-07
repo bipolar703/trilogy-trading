@@ -1,8 +1,17 @@
 <!--
 HOW TO PUBLISH: open /blog/admin (signed in as admin), and copy each field
 below into the matching form input. BODY goes into the body/HTML editor as-is.
-Leave the *Ar fields blank to publish English-only (the site falls back to
-the English body when bodyAr is empty).
+
+Arabic is now supplied (see the ARABIC section at the bottom). Paste those
+into titleAr / excerptAr / answerAr / faqAr / bodyAr. If you leave them blank
+the post still publishes, but Arabic readers silently get the English body —
+BlogPost.tsx only renders Arabic when bodyAr is non-empty. There is no
+Arabic meta description field; metaDescription stays English.
+
+Terminology follows what the site already ships in src/i18n/ar.json
+(البوزولانا الطبيعية، التف البركاني، الأكاسيد الفعّالة، شهادة تحليل) so the
+blog reads consistently with the product pages. Standards, lab names and
+Incoterms are deliberately left in Latin script, as on those pages.
 
 Written to avoid overlapping the existing published post
 "Natural Pozzolana Benefits for Cement Makers" (already covers clinker
@@ -73,3 +82,60 @@ BODY (HTML):
 
 <h2>Applications</h2>
 <p>Natural pozzolana is used in pozzolanic cement production (CEM II/A-P, CEM II/B-P blends), high-durability and marine concrete, mass concrete pours, and infrastructure work including bridges, tunnels, and dam construction. Full technical specifications are published on the <a href="/products/pozzolana">Natural Pozzolana product page</a>.</p>
+
+---
+
+## ARABIC
+
+TITLE AR: البوزولانا الطبيعية في الأردن: التوريد والمواصفات والتصدير
+
+EXCERPT AR: ما يحتاج المشترون إلى معرفته عن البوزولانا الطبيعية الأردنية قبل إرسال طلب عرض السعر — المنشأ، والكيمياء المعتمدة، والمستندات، وكيف يجري تنسيق التصدير عملياً.
+
+ANSWER AR: البوزولانا الطبيعية الأردنية هي تف بركاني يُستخرج ويُعالَج في الأزرق بالأردن، ويُورَّد كمادة سمنتية تكميلية لإنتاج الأسمنت والخرسانة. تنسّق Trilogy Trading التصدير بالجملة مع تحليل XRF معتمد من SGS (BS EN 15309:2007)، وحد أدنى للطلب يبلغ 500 طن متري، وشروط FOB وCIF وCFR وDAP تُثبَّت عند مرحلة عرض السعر.
+
+FAQ AR:
+Q: من أين تأتي البوزولانا الطبيعية التي توردها Trilogy Trading؟
+A: المادة مصدرها الأزرق في الأردن. ويُجرى التحليل الكيميائي من قبل SGS بطريقة التحليل الطيفي بالأشعة السينية بموجب BS EN 15309:2007 في مختبر وزارة الطاقة والثروة المعدنية في الأردن.
+
+Q: ما المستندات المتاحة مع الشحنة؟
+A: تتوفر شهادة تحليل تستند إلى فحص XRF المعتمد من SGS عند الطلب، مع إصدار شهادة تحليل خاصة بكل دفعة. وننصح المشترين الذين يقيّمون أول طلب بطلب شهادة التحليل مع طلب عرض السعر لا بعده.
+
+Q: هل كل شحنة مطابقة تماماً لنتائج XRF المنشورة؟
+A: أرقام XRF المنشورة تخص العينة التي جرى فحصها. ويجب دائماً تأكيد النتائج الخاصة بكل شحنة عبر شهادة التحليل، لأن المواد الطبيعية تحمل تبايناً معتاداً بين دفعة وأخرى.
+
+Q: ما الحد الأدنى لكمية الطلب ومدة التجهيز؟
+A: الحد الأدنى 500 طن متري، ومدة التجهيز المعتادة من 7 إلى 21 يوماً من تاريخ تأكيد العقد.
+
+Q: ما شروط التسليم وأسواق التصدير المدعومة؟
+A: يمكن ترتيب شروط FOB وCIF وCFR وDAP، وفقاً لعرض السعر النهائي وتوفر السفن. وتنسّق Trilogy Trading التوريد بالجملة لمنتجي الأسمنت في المنطقة، بمن فيهم المشترون في مصر.
+
+BODY AR (HTML):
+<h2>ما هي البوزولانا الطبيعية الأردنية؟</h2>
+<p>البوزولانا الطبيعية مادة بركانية تتكوّن طبيعياً — تف بركاني — تتفاعل مع هيدروكسيد الكالسيوم بوجود الماء لتكوين مركبات إسمنتية إضافية. ومصدر المادة التي توردها Trilogy Trading هو الأزرق في الأردن، وتُورَّد لمصانع الأسمنت ومنتجي الخرسانة ومقاولي البنية التحتية بوصفها مادة سمنتية تكميلية (SCM).</p>
+
+<h2>الكيمياء المعتمدة</h2>
+<p>أُجري التحليل المخبري المتاح من قبل SGS بطريقة التحليل الطيفي بالأشعة السينية بموجب BS EN 15309:2007، في مختبر وزارة الطاقة والثروة المعدنية في الأردن. وتبلغ نسبة الأكاسيد الفعّالة المُبلّغ عنها (SiO&#8322; + Al&#8322;O&#8323; + Fe&#8322;O&#8323;) 72.80%، مقابل الحد المرجعي &ge;70% المذكور ضمن ASTM C618 الفئة N.</p>
+<table>
+<thead><tr><th>المعيار</th><th>النتيجة</th><th>الوحدة / ملاحظات</th></tr></thead>
+<tbody>
+<tr><td>SiO&#8322; + Al&#8322;O&#8323; + Fe&#8322;O&#8323;</td><td>72.80%</td><td>الحد المرجعي لـ ASTM C618 الفئة N &ge;70.0%</td></tr>
+<tr><td>SO&#8323;</td><td>0.066%</td><td>الحد &le;4.0%</td></tr>
+<tr><td>الفقد بالحرق (LOI)</td><td>1.94%</td><td>الحد &le;10.0%</td></tr>
+<tr><td>الرطوبة</td><td>0.70%</td><td>الحد &le;3.0%</td></tr>
+</tbody>
+</table>
+<p>ينبغي للمشترين اعتبار هذه الأرقام نتائج للعينة التي جرى فحصها، وتأكيد المواصفات الخاصة بكل شحنة عبر شهادة التحليل (COA) قبل إبرام العقد.</p>
+
+<h2>اعتبارات الشراء قبل طلب عرض السعر</h2>
+<ul>
+<li>اطلب شهادة التحليل المستندة إلى تقرير XRF المعتمد من SGS مع طلب عرض السعر، لا بعده.</li>
+<li>حدّد ميناء الوصول والكمية المطلوبة وشرط التسليم (FOB أو CIF أو CFR أو DAP) منذ البداية — فالشروط التجارية تُثبَّت في مرحلة عرض السعر.</li>
+<li>اسأل عن توفر عينة قبل الشحن لإجراء تجربة في مصنعك قبل الالتزام بطلب كامل.</li>
+<li>يعتمد أداء المادة في خلطتك على كيمياء الأسمنت لديك ونسبة الإضافة ونعومة الطحن — وتبقى التجارب المصنعية مسؤولية المشتري.</li>
+</ul>
+
+<h2>تنسيق التصدير والخدمات اللوجستية</h2>
+<p>تنسّق Trilogy Trading تصدير البوزولانا الطبيعية الأردنية بالجملة وفق شروط FOB وCIF وCFR وDAP، وفقاً لعرض السعر النهائي وتوفر السفن. الحد الأدنى للطلب 500 طن متري، ومدة التجهيز المعتادة من 7 إلى 21 يوماً من تأكيد العقد. ويمكن لمنتجي الأسمنت في المنطقة — بمن فيهم المشترون في مصر — طلب عروض أسعار خاصة بوجهتهم؛ انظر <a href="/jordan-pozzolana-egypt">توريد البوزولانا الطبيعية الأردنية إلى مصر</a> لهذا المسار تحديداً.</p>
+
+<h2>الاستخدامات</h2>
+<p>تُستخدم البوزولانا الطبيعية في إنتاج الأسمنت البوزولاني (خلطات CEM II/A-P وCEM II/B-P)، والخرسانة عالية المتانة والبحرية، والصبّات الخرسانية الضخمة، وأعمال البنية التحتية بما فيها الجسور والأنفاق وإنشاء السدود. وتُنشر المواصفات الفنية الكاملة على <a href="/products/pozzolana">صفحة منتج البوزولانا الطبيعية</a>.</p>
