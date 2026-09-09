@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs'
 import { getSEO } from '@/utils/seo'
 import { buildTitle, clampDescription } from '@/components/SEO'
 import { slugify } from '@/lib/blogGenerator'
+import { getBreadcrumbsForPath } from '@/utils/schema'
 
 // Read the route list out of the prerender script rather than importing it —
 // prerender.ts launches a browser at module load.
@@ -88,7 +89,31 @@ describe('slugify', () => {
     expect(slugify('Red Sea Freight Update')).toBe('red-sea-freight-update')
   })
 
+  it('turns underscores into separators instead of deleting them', () => {
+    expect(slugify('Steel_Rebar_Specs')).toBe('steel-rebar-specs')
+  })
+
   it('hard-cuts a single unbroken word', () => {
     expect(slugify('a'.repeat(80))).toBe('a'.repeat(60))
+  })
+})
+
+describe('getBreadcrumbsForPath', () => {
+  it('never emits a breadcrumb with an empty name', () => {
+    for (const path of ['/products/', '/blog/', '/products//', '/about/']) {
+      const items = getBreadcrumbsForPath(path)
+      expect(items, path).not.toBeNull()
+      for (const item of items!) expect(item.name, path).not.toBe('')
+    }
+  })
+
+  it('treats a trailing slash as the same route', () => {
+    expect(getBreadcrumbsForPath('/products/')).toEqual(getBreadcrumbsForPath('/products'))
+    expect(getBreadcrumbsForPath('/products/pozzolana/'))
+      .toEqual(getBreadcrumbsForPath('/products/pozzolana'))
+  })
+
+  it('still maps the bare home path', () => {
+    expect(getBreadcrumbsForPath('/')).not.toBeNull()
   })
 })
