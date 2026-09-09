@@ -747,8 +747,8 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                             {[0, 1, 2, 3, 4].map((i) => (
                               <m.span
                                 key={i}
-                                className="w-1 rounded-full bg-black"
-                                animate={{ height: [6, 18, 8, 22, 6] }}
+                                className="w-1 h-[22px] rounded-full bg-black origin-bottom"
+                                animate={{ scaleY: [0.27, 0.82, 0.36, 1, 0.27] }}
                                 transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.12 }}
                               />
                             ))}
