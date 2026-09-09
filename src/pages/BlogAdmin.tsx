@@ -331,7 +331,14 @@ export default function BlogAdmin() {
                   placeholder="e.g. DAP fertilizer demand outlook across North Africa"
                   className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
                 />
-                {slug && <p className="text-white/40 text-xs font-mono mt-2">/blog/{slug}</p>}
+                {slug ? (
+                  <p className="text-white/40 text-xs font-mono mt-2">/blog/{slug}</p>
+                ) : title.trim() ? (
+                  <p role="alert" className="text-amber-400/80 text-xs mt-2">
+                    This title has no Latin characters to build a URL from, so publishing stays
+                    disabled. Put the Arabic headline in the Arabic title field below.
+                  </p>
+                ) : null}
               </div>
 
               {/* Meta description — the <meta> tag, not the index-card excerpt */}
