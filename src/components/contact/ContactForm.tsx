@@ -49,6 +49,14 @@ const PAYMENTS = [
 const STEP_LABEL_KEYS = ['contact.step1', 'contact.step2', 'contact.step3', 'contact.step4']
 const STEP_ICONS = [Package, Globe2, CalendarClock, User]
 
+// Gold particle positions — 8 dots at 45° intervals. Fixed geometry, so it is
+// built once at module load rather than rebuilt on every render.
+const PARTICLES = [0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => {
+  const rad = (deg * Math.PI) / 180
+  const dist = 56 + (i % 2) * 16
+  return { x: Math.cos(rad) * dist, y: Math.sin(rad) * dist, size: i % 3 === 0 ? 5 : 3 }
+})
+
 // ─── Shared input class ───────────────────────────────────────────
 const inputCls = (hasError?: boolean) =>
   `w-full bg-navy-950 border ${hasError ? 'border-red-500/50' : 'border-white/[0.08]'} focus:border-gold-400/40 focus:ring-1 focus:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/25 outline-none transition text-sm`
@@ -163,13 +171,6 @@ export default function ContactForm({
   const { t, i18n } = useTranslation()
   const isAr = i18n.language === 'ar'
   const prefersReducedMotion = useReducedMotion()
-
-  // Gold particle positions — 8 dots at 45° intervals
-  const PARTICLES = [0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => {
-    const rad = (deg * Math.PI) / 180
-    const dist = 56 + (i % 2) * 16
-    return { x: Math.cos(rad) * dist, y: Math.sin(rad) * dist, size: i % 3 === 0 ? 5 : 3 }
-  })
 
   // ── Slide variants ──
   const variants = {
