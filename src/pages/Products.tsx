@@ -80,11 +80,11 @@ export default function Products() {
             {[0, 1].map(copy => (
               <div key={copy} className="flex items-center gap-10 shrink-0 px-10" aria-hidden={copy === 1}>
                 <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-gold-400/70 whitespace-nowrap">
-                  Indicative · Q2 2026
+                  Q2 2026 quarter averages · indicative
                 </span>
                 {TICKER_ITEMS.map(({ label, price, chg, up }) => (
                   <div key={label} className="flex items-center gap-2">
-                    <span className="text-xs font-mono text-white/55 uppercase tracking-[0.15em]">{label}</span>
+                    <span className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">{label}</span>
                     <span className="text-xs font-mono font-bold text-gold-400/90">{price}</span>
                     <span className={`text-xs font-mono font-bold ${up ? 'text-emerald-500/80' : 'text-red-500/80'}`}>{chg}</span>
                   </div>
@@ -122,9 +122,9 @@ export default function Products() {
                   className="animate-fade-slide inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-gold-400/15 bg-navy-800/70 shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-gold-400/80" />
-                  <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">{t('products_page.portfolio_badge')}</span>
+                  <span className="text-xs font-black uppercase tracking-[0.35em] text-gold-400/80">{t('products_page.portfolio_badge')}</span>
                   <div className="w-px h-3 bg-white/10" />
-                  <span className="text-xs font-mono text-white/55 tracking-widest">Q2 · 2026</span>
+                  <span className="text-xs font-mono text-white/55 tracking-[0.2em]">Q2 · 2026</span>
                 </div>
 
                 {/* Headline */}
@@ -139,7 +139,7 @@ export default function Products() {
                       </span>
                     </h1>
                   </div>
-                  <p className="animate-fade-slide text-base md:text-lg text-white/50 max-w-2xl leading-relaxed font-light italic font-serif lg:mx-0 mx-auto">
+                  <p className="animate-fade-slide text-base md:text-lg text-white/55 max-w-2xl leading-relaxed font-light italic font-serif lg:mx-0 mx-auto">
                     {t('products_page.subtitle')}
                   </p>
                 </div>
@@ -156,20 +156,20 @@ export default function Products() {
                     <label htmlFor="products-search" className="sr-only">Search commodities by grade, origin, or specification</label>
                     <Search
                       size={16}
-                      className="absolute left-5 top-1/2 -translate-y-1/2 text-white/50 group-focus-within:text-gold-400 transition-colors duration-300 z-10"
+                      className="absolute left-5 top-1/2 -translate-y-1/2 text-white/55 group-focus-within:text-gold-400 transition-colors duration-300 z-10"
                     />
                     <Input
                       id="products-search"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder={t('products_page.search_placeholder', { defaultValue: 'Search by grade, origin, specification…' })}
-                      className="w-full pl-12 pr-5 py-6 text-sm bg-navy-800/90 border-white/[0.08] focus:border-gold-400/40 rounded-2xl text-white placeholder:text-white/50 tracking-wide font-light uppercase focus-visible:ring-gold-400/20 h-14"
+                      className="w-full pl-12 pr-5 py-6 text-sm bg-navy-800/90 border-white/[0.08] focus:border-gold-400/40 rounded-2xl text-white placeholder:text-white/55 tracking-[0.2em] font-light uppercase focus-visible:ring-gold-400/20 h-14"
                     />
                     {query && (
                       <button
                         onClick={() => setQuery('')}
                         aria-label="Clear search"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-white/50 hover:text-white/60 transition-colors flex items-center justify-center w-11 h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 rounded-lg"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-white/55 hover:text-white/55 transition-colors flex items-center justify-center w-11 h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 rounded-xl"
                       >
                         <X size={12} aria-hidden="true" />
                       </button>
@@ -185,10 +185,10 @@ export default function Products() {
                         <TabsTrigger
                           key={String(id)}
                           value={id ?? 'all'}
-                          className="relative rounded-xl px-5 py-3 text-xs font-black uppercase tracking-[0.25em] text-white/55 transition duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-400/90 data-[state=active]:to-gold-500 data-[state=active]:text-black data-[state=active]:shadow-[0_4px_20px_var(--gold-25)] hover:text-white/70 border-0"
+                          className="relative rounded-xl px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-white/55 transition duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-400/90 data-[state=active]:to-gold-500 data-[state=active]:text-black data-[state=active]:shadow-[0_4px_20px_var(--gold-25)] hover:text-white/75 border-0"
                         >
                           {t(labelKey)}
-                          <span className={`ml-2 px-1.5 py-0.5 rounded-md text-xs font-mono font-black ${(id ?? 'all') === (activeSector ?? 'all') ? 'bg-black/15 text-black/60' : 'bg-white/5 text-white/50'}`}>
+                          <span className={`ml-2 px-1.5 py-0.5 rounded-xl text-xs font-mono font-black ${(id ?? 'all') === (activeSector ?? 'all') ? 'bg-black/15 text-black/60' : 'bg-white/5 text-white/55'}`}>
                             {count}
                           </span>
                         </TabsTrigger>
@@ -200,10 +200,11 @@ export default function Products() {
 
               {/* ── Right column: live market terminal ── */}
               <m.div
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="hidden lg:flex flex-col w-[320px] xl:w-[360px] shrink-0 bg-navy-950/95 border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col w-full lg:w-[320px] xl:w-[360px] lg:shrink-0 bg-navy-950/95 border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
               >
                 {/* Terminal header */}
                 <div className="flex items-center justify-between px-5 py-3 border-b border-white/[0.05] bg-white/[0.015]">
@@ -213,11 +214,11 @@ export default function Products() {
                       <span className="w-2 h-2 rounded-full bg-white/10" />
                       <span className="w-2 h-2 rounded-full bg-white/10" />
                     </div>
-                    <span className="text-xs font-mono text-white/55 uppercase tracking-[0.3em]">trilogy.market // reference</span>
+                    <span className="text-xs font-mono text-white/55 uppercase tracking-[0.35em]">trilogy.market // q2 reference</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-gold-400/70" />
-                    <span className="text-xs font-mono text-gold-400/70 uppercase tracking-widest">Q2 · 2026</span>
+                    <span className="text-xs font-mono text-gold-400/70 uppercase tracking-[0.2em]">Q2 · 2026</span>
                   </div>
                 </div>
 
@@ -232,18 +233,18 @@ export default function Products() {
                     { sym: 'SULPHUR_99',  usd: '127.50', chg: '+1.1%', up: true,  tag: 'CHEM'  },
                   ].map(({ sym, usd, chg, up, tag }) => (
                     <div key={sym} className="flex items-center py-2.5 gap-2.5">
-                      <span className="text-xs font-black uppercase tracking-[0.05em] text-white/55 w-9 shrink-0 tabular-nums">{tag}</span>
-                      <span className="flex-1 text-xs font-mono font-bold text-white/55 truncate">{sym}</span>
-                      <span className="text-xs font-mono font-bold text-white/75 tabular-nums">${usd}</span>
-                      <span className={`text-xs font-mono font-black w-9 text-right tabular-nums shrink-0 ${up ? 'text-emerald-400' : 'text-red-400'}`}>{chg}</span>
+                      <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55 w-9 shrink-0 tabular-nums">{tag}</span>
+                      <span className="flex-1 text-sm font-mono font-bold text-white/75 truncate">{sym}</span>
+                      <span className="text-sm font-mono font-bold text-white/90 tabular-nums">${usd}</span>
+                      <span className={`text-sm font-mono font-black w-12 text-right tabular-nums shrink-0 ${up ? 'text-emerald-400' : 'text-red-400'}`}>{chg}</span>
                     </div>
                   ))}
                 </div>
 
                 {/* Terminal footer */}
                 <div className="flex items-center justify-between px-5 py-2.5 border-t border-white/[0.04] bg-white/[0.01]">
-                  <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-wider">Node TR-09 // MENA</span>
-                  <span className="text-xs font-mono text-white/55 uppercase tracking-wider">Indicative — not a quotation</span>
+                  <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">MENA · ASIA · EU</span>
+                  <span className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">Static Q2 reference — not a quotation</span>
                 </div>
               </m.div>
 
@@ -265,10 +266,10 @@ export default function Products() {
                 <Icon size={13} className="text-gold-400/50 shrink-0" />
                 <div className="min-w-0">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-sm font-black font-mono text-white/80 leading-none tracking-tight tabular-nums">{value}</span>
-                    <span className="text-xs font-black uppercase tracking-[0.18em] text-white/50 truncate">{label}</span>
+                    <span className="text-base font-black font-mono text-white/90 leading-none tracking-tight tabular-nums">{value}</span>
+                    <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55 truncate">{label}</span>
                   </div>
-                  <p className="text-xs font-mono text-white/50 mt-0.5 leading-tight truncate">{sub}</p>
+                  <p className="text-xs font-mono text-white/55 mt-0.5 leading-tight truncate">{sub}</p>
                 </div>
               </div>
             ))}
@@ -281,7 +282,7 @@ export default function Products() {
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.5, ease: 'circOut' }}
+            transition={{ duration: 0.6, ease: 'circOut' }}
             className="h-px bg-gradient-to-r from-transparent via-gold-400/30 to-transparent origin-center"
           />
           <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full border border-gold-400/20 bg-navy-950 flex items-center justify-center">
@@ -293,35 +294,28 @@ export default function Products() {
         <div className="max-w-7xl mx-auto px-6 pb-10 flex items-center justify-between">
           <div className="flex items-center gap-5">
             <div className="w-12 h-12 rounded-2xl bg-white/[0.02] border border-white/[0.07] flex items-center justify-center shadow-xl group hover:border-gold-400/20 transition-colors">
-              <Globe size={20} className="text-white/50 group-hover:text-gold-400/60 transition-colors" />
+              <Globe size={20} className="text-white/55 group-hover:text-gold-400/60 transition-colors" />
             </div>
             <div>
-              <h2 className="text-xs font-black uppercase tracking-[0.5em] text-white/70">
+              <h2 className="text-xs font-black uppercase tracking-[0.35em] text-white/75">
                 {activeSector
                   ? t(`products_page.sectors.${activeSector.toLowerCase()}`, { defaultValue: activeSector })
                   : t('products_page.institutional_portfolio')}
               </h2>
-              <p role="status" aria-live="polite" className="text-xs font-mono text-white/50 uppercase tracking-widest mt-0.5 tabular-nums">
+              <p role="status" aria-live="polite" className="text-sm font-mono text-white/75 uppercase tracking-[0.2em] mt-1 tabular-nums">
                 {filtered.length} {filtered.length !== 1 ? t('products_page.verified_channels') : t('products_page.verified_channel')}
               </p>
             </div>
           </div>
           <div className="hidden lg:flex items-center gap-4">
-            <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-[0.3em]">Indicative · Q2 2026</span>
+            <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-[0.35em]">Indicative · Q2 2026</span>
             <div className="w-px h-3 bg-white/10" />
-            <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-widest">MENA · ASIA · EU</span>
+            <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">MENA · ASIA · EU</span>
           </div>
         </div>
 
         {/* ── Product Grid ───────────────────────────────────── */}
         <section aria-label="Commodity product catalog" className="max-w-7xl mx-auto px-6 pb-20 relative">
-          <div
-            className="absolute inset-0 pointer-events-none rounded-3xl"
-            style={{
-              backgroundImage: 'radial-gradient(circle, var(--gold-04) 1px, transparent 1px)',
-              backgroundSize: '28px 28px',
-            }}
-          />
           <AnimatePresence>
             {filtered.length > 0 ? (
               <m.div key="grid" layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -343,17 +337,17 @@ export default function Products() {
                 key="empty"
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="py-40 bg-navy-800/30 border border-dashed border-white/[0.05] rounded-[3rem] text-center relative overflow-hidden"
+                className="py-40 bg-navy-800/30 border border-dashed border-white/[0.05] rounded-2xl text-center relative overflow-hidden"
               >
                 <div className="relative z-10">
-                  <div className="w-20 h-20 rounded-[1.5rem] border border-white/[0.06] bg-white/[0.02] flex items-center justify-center mx-auto mb-8 shadow-inner">
+                  <div className="w-20 h-20 rounded-2xl border border-white/[0.06] bg-white/[0.02] flex items-center justify-center mx-auto mb-8 shadow-inner">
                     <Search size={28} className="text-white/55" />
                   </div>
-                  <h3 className="text-2xl font-black text-white/85 mb-3 tracking-tighter uppercase font-display">{t('products_page.empty_title')}</h3>
-                  <p className="text-base text-white/50 max-w-sm mx-auto font-light leading-relaxed mb-4 italic font-serif">
+                  <h3 className="text-2xl font-black text-white/90 mb-3 tracking-tighter uppercase font-display">{t('products_page.empty_title')}</h3>
+                  <p className="text-base text-white/55 max-w-sm mx-auto font-light leading-relaxed mb-4 italic font-serif">
                     {t('products_page.empty_desc')}
                   </p>
-                  <div className="mb-12 min-h-[1.25rem] text-xs font-mono uppercase tracking-widest text-white/50">
+                  <div className="mb-12 min-h-[1.25rem] text-xs font-mono uppercase tracking-[0.2em] text-white/55">
                     {query && <span className="text-white/75">&ldquo;{query}&rdquo;</span>}
                     {query && activeSector && <span className="px-2">·</span>}
                     {activeSector && (
@@ -365,14 +359,14 @@ export default function Products() {
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <button
                       onClick={() => { setQuery(''); setActiveSector(null) }}
-                      className="flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-500/20 text-xs font-black uppercase tracking-[0.3em] text-white/50 hover:text-white hover:border-gold-500/40 hover:bg-gold-500/[0.04] transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+                      className="flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-500/20 text-xs font-black uppercase tracking-[0.35em] text-white/55 hover:text-white hover:border-gold-500/40 hover:bg-gold-500/[0.04] transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
                     >
                       <X size={12} className="shrink-0" />
                       {t('products_page.clear_filters')}
                     </button>
                     <Link
                       to="/contact"
-                      className="px-8 py-4 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.3em] hover:bg-gold-300 transition shadow-[0_12px_30px_var(--gold-20)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
+                      className="px-8 py-4 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.35em] hover:bg-gold-300 transition shadow-[0_12px_30px_var(--gold-20)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
                     >
                       {t('products_page.submit_custom_rfq')}
                     </Link>
@@ -393,8 +387,8 @@ export default function Products() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <span className="block text-xs font-mono font-bold uppercase tracking-[0.55em] text-gold-400/70 mb-3">{t('products_page.trade_infrastructure')}</span>
-              <h3 className="text-3xl font-bold text-white/90 uppercase tracking-[0.08em] font-display">
+              <span className="block text-xs font-mono font-bold uppercase tracking-[0.35em] text-gold-400/70 mb-3">{t('products_page.trade_infrastructure')}</span>
+              <h3 className="text-3xl font-bold text-white/90 uppercase tracking-[0.2em] font-display">
                 {t('products_page.institutional_standards')}
               </h3>
             </m.div>
@@ -411,7 +405,7 @@ export default function Products() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   viewport={{ once: true }}
-                  className="group relative flex flex-col p-8 rounded bg-white/[0.03] border border-white/[0.09] hover:border-white/[0.16] hover:bg-navy-900/70 transition-[border-color,background-color] duration-200 ease-out overflow-hidden"
+                  className="group relative flex flex-col p-8 rounded-2xl bg-white/[0.03] border border-white/[0.09] hover:border-white/[0.16] hover:bg-navy-900/70 transition-[border-color,background-color] duration-200 ease-out overflow-hidden"
                 >
                   {/* Animated top accent — scaleX on hover */}
                   <span
@@ -430,7 +424,7 @@ export default function Products() {
                   {/* Hairline rule */}
                   <div className="h-px bg-white/[0.07] mb-6" />
 
-                  <h4 className="text-xs font-black uppercase tracking-[0.32em] text-white/75 group-hover:text-white/95 transition-colors duration-300 mb-3 leading-snug">{title}</h4>
+                  <h4 className="text-sm font-black uppercase tracking-[0.2em] text-white/90 group-hover:text-white transition-colors duration-300 mb-3 leading-snug">{title}</h4>
                   <p className="text-[0.8125rem] text-white/55 group-hover:text-white/75 leading-relaxed font-light transition-colors duration-300">{desc}</p>
                 </m.div>
               ))}
@@ -441,14 +435,6 @@ export default function Products() {
         {/* ── CTA ────────────────────────────────────────────── */}
         <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-400/20 to-transparent" />
         <section aria-label="Request a commodity quote" className="relative py-40 px-6 overflow-hidden">
-          {/* Crosshair grid background */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-[0.025]"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 16v8M16 20h8' stroke='%23d4af37' stroke-width='0.5'/%3E%3C/svg%3E")`,
-              backgroundSize: '40px 40px',
-            }}
-          />
           <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
             <div
               className="hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] rounded-full blur-[180px]"
@@ -458,7 +444,7 @@ export default function Products() {
           <div className="relative max-w-4xl mx-auto text-center space-y-10">
             <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-gold-400/20 bg-gold-400/5">
               <TrendingUp size={12} className="text-gold-400" />
-              <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400">{t('products_page.cta.badge')}</span>
+              <span className="text-xs font-black uppercase tracking-[0.35em] text-gold-400">{t('products_page.cta.badge')}</span>
             </div>
             <h2 className="font-display font-black text-[clamp(36px,6.5vw,90px)] leading-[1.05] tracking-tighter text-white uppercase">
               <m.span
@@ -480,14 +466,14 @@ export default function Products() {
                 {t('products_page.cta.title2')}
               </m.span>
             </h2>
-            <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed font-light italic font-serif">
+            <p className="text-lg text-white/55 max-w-2xl mx-auto leading-relaxed font-light italic font-serif">
               {t('products_page.cta.desc')}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-6">
               <MagneticButton>
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95 shadow-[0_16px_50px_var(--gold-22)] focus:ring-4 focus:ring-gold-400/30"
+                  className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-black text-xs font-black uppercase tracking-[0.35em] transition hover:scale-105 active:scale-95 shadow-[0_16px_50px_var(--gold-22)] focus:ring-4 focus:ring-gold-400/30"
                   style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e, #a67e33)' }}
                 >
                   {t('products_page.cta.submit_rfq')}
@@ -496,7 +482,7 @@ export default function Products() {
               </MagneticButton>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.3em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+                className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.35em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
               >
                 {t('products_page.cta.our_services')}
               </Link>
