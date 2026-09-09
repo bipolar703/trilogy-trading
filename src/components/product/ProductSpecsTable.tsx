@@ -78,7 +78,7 @@ export default function ProductSpecsTable({
                                 <Lock size={20} className="text-gold-500/60" />
                                 <span className="text-xs font-black uppercase tracking-[0.4em] text-white/60">{t('product_detail.labels.verification')}</span>
                              </div>
-                             <span className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-black text-emerald-400 uppercase tracking-widest">SGS COMPLIANT</span>
+                             <span className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-black text-emerald-400 uppercase tracking-widest">{t('product_detail.labels.sgs_compliant')}</span>
                           </div>
                           <div>
                              <h4 className="text-3xl font-black text-white mb-4 uppercase tracking-tight">{t('product_detail.compliance.title')}</h4>
@@ -88,11 +88,11 @@ export default function ProductSpecsTable({
                           </div>
                           <div className={`grid grid-cols-2 gap-10 pt-6 border-t border-white/[0.03] ${isAr ? 'flex-row-reverse' : ''}`}>
                              <div className="space-y-1">
-                                <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 block">Standard</span>
+                                <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 block">{t('product_detail.labels.standard')}</span>
                                 <p className="text-sm font-bold text-white/70 uppercase">ASTM / ISO 9001:2015</p>
                              </div>
                              <div className="space-y-1">
-                                <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 block">Analysis Hub</span>
+                                <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 block">{t('product_detail.labels.analysis_hub')}</span>
                                 <p className="text-sm font-bold text-white/70 uppercase">Saybolt / Intertek</p>
                              </div>
                           </div>
