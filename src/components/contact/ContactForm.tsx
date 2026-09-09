@@ -191,7 +191,7 @@ export default function ContactForm({
             className="flex flex-col items-center justify-center text-center bg-navy-900 rounded-2xl border border-white/[0.06] p-16 gap-8 min-h-[400px] md:min-h-[500px]"
           >
             <m.div
-              initial={{ scale: 0, opacity: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.1 }}
               className="relative"

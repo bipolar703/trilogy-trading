@@ -107,7 +107,7 @@ function CapabilityCard({ cap, index }: { cap: CapItem; index: number }) {
     >
       {/* Top shimmer */}
       <div
-        className="absolute top-0 left-8 right-8 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+        className="absolute top-0 left-8 right-8 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out"
         style={{ background: `linear-gradient(90deg, transparent, rgba(${cap.accent},0.55), transparent)` }}
       />
       {/* Watermark number */}
@@ -120,7 +120,7 @@ function CapabilityCard({ cap, index }: { cap: CapItem; index: number }) {
       </div>
       {/* Corner radial glow */}
       <div
-        className="absolute top-0 right-0 w-48 h-48 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+        className="absolute top-0 right-0 w-48 h-48 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out pointer-events-none"
         style={{ background: `radial-gradient(circle at 100% 0%, rgba(${cap.accent},0.07) 0%, transparent 70%)` }}
       />
 
@@ -160,7 +160,7 @@ function CapabilityCard({ cap, index }: { cap: CapItem; index: number }) {
 
       {/* Inset glow */}
       <div
-        className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+        className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out pointer-events-none"
         style={{ boxShadow: `inset 0 0 80px rgba(${cap.accent},0.03)` }}
       />
     </m.div>
@@ -198,13 +198,13 @@ function BotCard({ sector, index }: { sector: BotItem; index: number }) {
 
       {/* Background radial glow */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.06] group-hover:opacity-[0.14] transition-opacity duration-700"
+        className="absolute inset-0 pointer-events-none opacity-[0.06] group-hover:opacity-[0.14] transition-opacity duration-200 ease-out"
         style={{ background: `radial-gradient(ellipse at 25% 75%, rgba(${sector.glow},1) 0%, transparent 60%)` }}
       />
 
       {/* Top shimmer */}
       <div
-        className="absolute top-0 left-4 right-4 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+        className="absolute top-0 left-4 right-4 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out"
         style={{ background: `linear-gradient(90deg, transparent, rgba(${sector.glow},0.45), transparent)` }}
       />
 
@@ -684,12 +684,12 @@ export default function Projects() {
                     </div>
                     {/* Top shimmer */}
                     <div
-                      className="absolute top-0 left-6 right-6 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                      className="absolute top-0 left-6 right-6 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out"
                       style={{ background: `linear-gradient(90deg, transparent, rgba(${pillar.accent},0.5), transparent)` }}
                     />
                     {/* Corner glow */}
                     <div
-                      className="absolute top-0 right-0 w-32 h-32 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                      className="absolute top-0 right-0 w-32 h-32 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out pointer-events-none"
                       style={{ background: `radial-gradient(circle at 100% 0%, rgba(${pillar.accent},0.08) 0%, transparent 70%)` }}
                     />
 
@@ -713,7 +713,7 @@ export default function Projects() {
 
                     {/* Inset glow */}
                     <div
-                      className="absolute inset-0 rounded-[1.25rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                      className="absolute inset-0 rounded-[1.25rem] opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out pointer-events-none"
                       style={{ boxShadow: `inset 0 0 60px rgba(${pillar.accent},0.025)` }}
                     />
                   </m.div>
@@ -773,7 +773,7 @@ export default function Projects() {
                       <span className="text-[0.5625rem] font-black uppercase tracking-[0.25em] text-gold-400/35">{pillar.stat}</span>
                     </div>
                     <div
-                      className="absolute inset-0 rounded-[1.25rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                      className="absolute inset-0 rounded-[1.25rem] opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out pointer-events-none"
                       style={{ boxShadow: 'inset 0 0 50px var(--gold-04)' }}
                     />
                   </m.div>

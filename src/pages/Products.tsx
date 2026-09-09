@@ -409,9 +409,9 @@ export default function Products() {
                   key={title}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08, duration: 0.6 }}
+                  transition={{ delay: i * 0.08, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   viewport={{ once: true }}
-                  className="group relative flex flex-col p-8 rounded bg-white/[0.03] border border-white/[0.09] hover:border-white/[0.16] hover:bg-navy-900/70 transition-all duration-500 overflow-hidden"
+                  className="group relative flex flex-col p-8 rounded bg-white/[0.03] border border-white/[0.09] hover:border-white/[0.16] hover:bg-navy-900/70 transition-[border-color,background-color] duration-200 ease-out overflow-hidden"
                 >
                   {/* Animated top accent — scaleX on hover */}
                   <span

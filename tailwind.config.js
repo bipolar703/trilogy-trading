@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  // Emit hover: variants inside @media (hover: hover) so hover motion does not
+  // stick after a tap on touch devices.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
