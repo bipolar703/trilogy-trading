@@ -894,8 +894,8 @@
     "badge": "Institutional Commodity Portfolio",
     "portfolio_badge": "Institutional Commodity Portfolio",
     "bg_text": "COMMODITIES",
-    "title1": "Six Verticals.",
-    "title2": "One Source.",
+    "title1": "Global commodities.",
+    "title2": "One source.",
     "subtitle": "Tier-1 procurement across agriculture, construction, energy, and industrial sectors. Certified sourcing. Trade-finance ready. MENA delivery.",
     "search_placeholder": "Search by grade, specification, origin...",
     "stats": {
@@ -955,7 +955,26 @@
     "live_sync": "Live Sync",
     "submit_custom_rfq": "Submit Custom RFQ",
     "institutional_standards": "Institutional Standards",
-    "trade_infrastructure": "Trade Infrastructure"
+    "trade_infrastructure": "Trade Infrastructure",
+    "catalog": {
+      "intro": "Find the right material for your next shipment. Explore product grades, sourcing origins and delivery terms across our commodity portfolio.",
+      "categories": "product categories",
+      "sectors": "sectors",
+      "port_alt": "Container terminal and cargo shipping operations",
+      "image_label": "From origin to destination",
+      "image_caption": "Commodity sourcing for MENA and global markets.",
+      "heading": "Explore the portfolio",
+      "hint": "Compare specifications. Plan your supply.",
+      "search_label": "Search products, grades or origins",
+      "filter_label": "Filter by sector",
+      "clear_search": "Clear search",
+      "result_count": "Showing {{count}} of {{total}} product categories",
+      "empty_help": "Try a product name, grade or origin, or clear your filters to see the full portfolio.",
+      "gallery_open": "Open {{title}} photo gallery",
+      "gallery_close": "Close gallery",
+      "photo_previous": "Previous photo",
+      "photo_next": "Next photo"
+    }
   },
   "services_page": {
     "badge": "What We Do",
@@ -1494,6 +1513,7 @@
   "product_card": {
     "gallery_label": "Product Gallery",
     "photo_count": "{{n}} photos",
+    "photo_count_one": "1 photo",
     "view_all": "View all",
     "min_order": "Min Order",
     "lead_time": "Lead Time",

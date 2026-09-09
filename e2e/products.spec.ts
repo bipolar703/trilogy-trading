@@ -22,6 +22,84 @@ test.describe('Products page', () => {
   })
 })
 
+test.describe('Product catalog browsing', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('trilogy-cookie-consent', 'declined')
+      localStorage.setItem('i18nextLng', 'en')
+    })
+    await page.goto('/products')
+    await expect(page.getByRole('article')).toHaveCount(8)
+  })
+
+  test('combines sector filters with trimmed, multi-word search and resets', async ({ page }) => {
+    const sectors = page.getByRole('group', { name: 'Filter by sector' })
+    await sectors.getByRole('button', { name: /construction/i }).click()
+    await expect(page.getByRole('article')).toHaveCount(3)
+    await page.getByRole('searchbox').fill('  rebar China  ')
+    await expect(page.getByRole('article')).toHaveCount(1)
+    await expect(page.getByRole('article').getByRole('heading')).toHaveText('Metals & Steel')
+    await expect(page.getByRole('status').filter({ hasText: 'Showing' })).toHaveText('Showing 1 of 8 product categories')
+    await page.getByRole('button', { name: 'Clear Filters', exact: true }).click()
+    await expect(page.getByRole('article')).toHaveCount(8)
+    await expect(page.getByRole('searchbox')).toHaveValue('')
+    await expect(sectors.getByRole('button', { name: /all commodities/i })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('offers recovery from an empty search', async ({ page }) => {
+    await page.getByRole('searchbox').fill('no-such-commodity')
+    await expect(page.getByRole('article')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'No Matching Commodities' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Submit Custom RFQ' })).toHaveAttribute('href', '/contact')
+    await page.getByRole('button', { name: 'Clear search', exact: true }).click()
+    await expect(page.getByRole('article')).toHaveCount(8)
+    await expect(page.getByRole('searchbox')).toBeFocused()
+  })
+
+  test('photo buttons work by keyboard and gallery returns focus', async ({ page }) => {
+    const card = page.getByRole('article', { name: 'Fertilizers', exact: true })
+    const image = card.getByRole('img')
+    const initialSource = await image.getAttribute('src')
+    await card.getByRole('button', { name: 'Next photo', exact: true }).focus()
+    await page.keyboard.press('Enter')
+    await expect(image).not.toHaveAttribute('src', initialSource!)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    const trigger = card.getByRole('button', { name: 'Open Fertilizers photo gallery' })
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole('button', { name: 'Close gallery' })).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+  })
+
+  test('single-photo products have an accessible gallery and retain quote destinations', async ({ page }) => {
+    const card = page.getByRole('article', { name: 'Energy Products', exact: true })
+    await expect(card.getByRole('link', { name: 'Request Quote' })).toHaveAttribute('href', '/contact?product=energy')
+    await card.getByRole('button', { name: /photo gallery/ }).click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(card.getByRole('button', { name: /photo gallery/ })).toBeFocused()
+  })
+
+  test('mobile Arabic search finds translated products without horizontal overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.getByRole('button', { name: 'Toggle menu' }).click()
+    await page.getByRole('button', { name: 'التبديل إلى العربية' }).click()
+    await page.getByRole('button', { name: 'Toggle menu' }).click()
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+    const heading = await page.locator('#catalog-heading').boundingBox()
+    const search = await page.getByRole('searchbox').boundingBox()
+    expect(search!.y).toBeGreaterThan(heading!.y + heading!.height)
+    await page.getByRole('searchbox').fill('الأسمدة')
+    await expect(page.getByRole('article')).toHaveCount(1)
+    await expect(page.getByRole('article').getByRole('heading')).toContainText('الأسمدة')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  })
+})
+
 test.describe('Product detail pages', () => {
   const products = [
     { id: 'fertilizers', label: /fertilizer/i },

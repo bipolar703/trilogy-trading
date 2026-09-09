@@ -3,389 +3,143 @@ import { useTranslation } from 'react-i18next'
 import SEO from '@/components/SEO'
 import { getSEO } from '@/utils/seo'
 import { useStructuredData } from '@/hooks/useStructuredData'
-import { m, AnimatePresence } from 'framer-motion'
+import { m } from 'framer-motion'
 import PageTransition from '@/components/PageTransition'
-import {
-  Search, X, ArrowRight, Shield, TrendingUp, BarChart3, FileText, Globe,
-  Package, MapPin, Clock, Layers
-} from 'lucide-react'
+import { Search, X, ArrowRight, Shield, TrendingUp, BarChart3, FileText, Globe } from 'lucide-react'
 import { PRODUCT_CATEGORIES } from '@/data/siteData'
 import { Link } from 'react-router-dom'
 import MagneticButton from '@/components/MagneticButton'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Input } from '@/components/ui/input'
-
 import { PRODUCT_META, SECTORS } from '@/data/productData'
 import ProductCard from '@/components/ProductCard'
+import { responsiveImg } from '@/utils/responsiveImage'
 
-const TICKER_ITEMS = [
-  { label: 'UREA·46N',      price: '$342.00', chg: '+0.4%', up: true  },
-  { label: 'DAP/MAP',       price: '$580.00', chg: '+1.2%', up: true  },
-  { label: 'REBAR·S500',    price: '$612.50', chg: '-0.2%', up: false },
-  { label: 'HRC·MENA',      price: '$567.00', chg: '+0.3%', up: true  },
-  { label: 'BRENT·CRUDE',   price: '$84.12',  chg: '+0.8%', up: true  },
-  { label: 'NAT·GAS·MMBtu', price: '$2.85',   chg: '+3.4%', up: true  },
-  { label: 'SULPHUR·99',    price: '$127.50', chg: '+1.1%', up: true  },
-  { label: 'ALUMINIUM·LME', price: '$2,450',  chg: '-1.1%', up: false },
-  { label: 'COPPER·LME',    price: '$9,180',  chg: '+0.5%', up: true  },
-]
-
-const SUPPLY_METRICS = [
-  { icon: Package,   value: '6',      label: 'Commodity Sectors',    sub: 'Agriculture · Metals · Energy' },
-  { icon: MapPin,    value: '12+',    label: 'Sourcing Countries',   sub: 'MENA · Asia · Europe'          },
-  { icon: Globe,     value: '$2.4B',  label: 'Annual Volume',        sub: 'Institutional-grade supply'    },
-  { icon: Layers,    value: '40+',    label: 'Product Grades',       sub: 'SGS · BV · Lloyd\'s certified' },
-  { icon: Clock,     value: '14–45d', label: 'Lead Time',            sub: 'FOB · CIF · CFR · DAP'         },
-]
+const normalizeSearch = (value: string) => value.normalize('NFKC').toLocaleLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').trim()
 
 export default function Products() {
   useStructuredData('/products')
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [query, setQuery] = useState('')
   const [activeSector, setActiveSector] = useState<string | null>(null)
+  const resetFilters = () => { setQuery(''); setActiveSector(null) }
 
-  const filtered = useMemo(() => {
-    const q = query.toLowerCase()
+  const searchMatches = useMemo(() => {
+    const terms = normalizeSearch(query).split(/\s+/).filter(Boolean)
     return PRODUCT_CATEGORIES.filter((cat) => {
-      const m = PRODUCT_META[cat.id]
-      const matchSearch =
-        !q ||
-        cat.title.toLowerCase().includes(q) ||
-        m.specs.some((s: string) => s.toLowerCase().includes(q)) ||
-        m.origin.some((o: string) => o.toLowerCase().includes(q))
-      const matchSector = !activeSector || m.sector === activeSector
-      return matchSearch && matchSector
+      const meta = PRODUCT_META[cat.id]
+      const translatedItems = t(`products.${cat.id}.items`, { returnObjects: true, defaultValue: cat.items })
+      const searchable = normalizeSearch([
+        cat.title, cat.subtitle, ...cat.items, meta.description, ...meta.specs, ...meta.origin,
+        t(`products.${cat.id}.title`, cat.title), t(`products.${cat.id}.subtitle`, cat.subtitle),
+        ...(Array.isArray(translatedItems) ? translatedItems : []),
+        t(`products_page.sectors.${meta.sector.toLowerCase()}`),
+      ].join(' '))
+      return terms.every(term => searchable.includes(term))
     })
-  }, [query, activeSector])
+  }, [query, t])
+  const filtered = searchMatches.filter(cat => !activeSector || PRODUCT_META[cat.id].sector === activeSector)
 
   return (
     <PageTransition>
       <div className="min-h-screen bg-navy-950 selection:bg-gold-400/25 selection:text-white">
-        <SEO
-          title={getSEO('/products').title}
-          description={t('products_page.seo_desc', { defaultValue: 'Institutional commodity portfolio — fertilizers, metals, construction materials, energy products, and petrochemicals for MENA markets.' })}
-          path="/products"
-          keywords={getSEO('/products').keywords.join(', ')}
-          dateModified="2026-06-24"
-        />
+        <SEO title={getSEO('/products').title} description={t('products_page.seo_desc')}
+          path="/products" keywords={getSEO('/products').keywords.join(', ')} dateModified="2026-09-10" />
 
-        {/* ── Market Data Ticker ─────────────────────────────── */}
-        <div
-          className="h-10 bg-navy-950 border-b border-white/[0.06] overflow-hidden flex items-center relative z-40"
-          aria-hidden="true"
-        >
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
-          <div className="animate-ticker" style={{ animationDuration: '60s' }}>
-            {[0, 1].map(copy => (
-              <div key={copy} className="flex items-center gap-10 shrink-0 px-10" aria-hidden={copy === 1}>
-                <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-gold-400/70 whitespace-nowrap">
-                  Q2 2026 quarter averages · indicative
-                </span>
-                {TICKER_ITEMS.map(({ label, price, chg, up }) => (
-                  <div key={label} className="flex items-center gap-2">
-                    <span className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">{label}</span>
-                    <span className="text-xs font-mono font-bold text-gold-400/90">{price}</span>
-                    <span className={`text-xs font-mono font-bold ${up ? 'text-emerald-500/80' : 'text-red-500/80'}`}>{chg}</span>
-                  </div>
-                ))}
+        <section aria-labelledby="portfolio-title" className="max-w-7xl mx-auto px-6 pt-8 pb-8 lg:pt-16 lg:pb-12">
+          <div className="grid lg:grid-cols-[1.3fr_0.7fr] gap-10 lg:gap-16 items-center">
+            <div>
+              <p className="text-xs font-mono tracking-[0.16em] uppercase text-gold-400 mb-5">{t('products_page.portfolio_badge')}</p>
+              <h1 id="portfolio-title" className="font-display font-bold text-[clamp(2.5rem,5.6vw,5.5rem)] leading-[0.98] tracking-tight text-white">
+                <span className="block">{t('products_page.title1')}</span>
+                <span className="block mt-2 font-serif italic text-gold-400 text-[0.76em]">{t('products_page.title2')}</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70">{t('products_page.catalog.intro')}</p>
+              <div className="flex flex-wrap gap-x-6 gap-y-3 mt-6 text-sm text-white/70">
+                <span><strong className="font-mono font-medium text-white tabular-nums">{PRODUCT_CATEGORIES.length.toLocaleString(i18n.resolvedLanguage)}</strong> {t('products_page.catalog.categories')}</span>
+                <span><strong className="font-mono font-medium text-white tabular-nums">{(SECTORS.length - 1).toLocaleString(i18n.resolvedLanguage)}</strong> {t('products_page.catalog.sectors')}</span>
+                <Link to="/contact" className="inline-flex items-center gap-2 text-gold-400 hover:text-gold-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 rounded-sm">
+                  {t('products_page.request_quote')}<ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
+                </Link>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Hero ──────────────────────────────────────────── */}
-        <section aria-label="Commodity portfolio overview" className="relative pt-32 pb-24 overflow-hidden">
-          {/* Blueprint orthogonal grid */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage: `linear-gradient(var(--gold-50) 1px, transparent 1px), linear-gradient(90deg, var(--gold-50) 1px, transparent 1px)`,
-              backgroundSize: '40px 40px',
-              opacity: 0.03,
-            }}
-          />
-
-          {/* Ambient glow — single, reduced radius */}
-          <div className="hidden md:block absolute top-0 left-1/3 w-[500px] h-[350px] bg-gold-400/[0.018] rounded-full blur-[80px] pointer-events-none" />
-
-          <div className="relative max-w-7xl mx-auto px-6">
-            <div className="flex flex-col lg:flex-row items-start lg:items-center gap-10 xl:gap-16">
-
-              {/* ── Left column: badge + headline + filters ── */}
-              <div className="flex-1 min-w-0 space-y-8 text-center lg:text-left">
-
-                {/* Live badge — above the fold on load, so a viewport-gated
-                    framer-motion animation only delays first paint for free;
-                    native CSS keyframe gives the same reveal with no JS gate. */}
-                <div
-                  className="animate-fade-slide inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-gold-400/15 bg-navy-800/70 shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold-400/80" />
-                  <span className="text-xs font-black uppercase tracking-[0.35em] text-gold-400/80">{t('products_page.portfolio_badge')}</span>
-                  <div className="w-px h-3 bg-white/10" />
-                  <span className="text-xs font-mono text-white/55 tracking-[0.2em]">Q2 · 2026</span>
-                </div>
-
-                {/* Headline */}
-                <div className="space-y-5">
-                  <div className="border-b border-gold-400/[0.12] pb-5">
-                    <h1 className="font-display font-black text-[clamp(44px,7vw,100px)] leading-[0.85] tracking-tighter text-white uppercase">
-                      <span className="animate-fade-slide block">
-                        {t('products_page.title1')}
-                      </span>
-                      <span className="animate-fade-slide block text-gold-400 italic font-serif mt-3 lowercase text-[0.8em]">
-                        {t('products_page.title2')}
-                      </span>
-                    </h1>
-                  </div>
-                  <p className="animate-fade-slide text-base md:text-lg text-white/55 max-w-2xl leading-relaxed font-light italic font-serif lg:mx-0 mx-auto">
-                    {t('products_page.subtitle')}
-                  </p>
-                </div>
-
-                {/* Filter Console */}
-                <m.div
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: 0.3 }}
-                  className="space-y-3"
-                >
-                  <div className="relative group">
-                    <label htmlFor="products-search" className="sr-only">Search commodities by grade, origin, or specification</label>
-                    <Search
-                      size={16}
-                      className="absolute left-5 top-1/2 -translate-y-1/2 text-white/55 group-focus-within:text-gold-400 transition-colors duration-300 z-10"
-                    />
-                    <Input
-                      id="products-search"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      placeholder={t('products_page.search_placeholder', { defaultValue: 'Search by grade, origin, specification…' })}
-                      className="w-full pl-12 pr-5 py-6 text-sm bg-navy-800/90 border-white/[0.08] focus:border-gold-400/40 rounded-2xl text-white placeholder:text-white/55 tracking-[0.2em] font-light uppercase focus-visible:ring-gold-400/20 h-14"
-                    />
-                    {query && (
-                      <button
-                        onClick={() => setQuery('')}
-                        aria-label="Clear search"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-white/55 hover:text-white/55 transition-colors flex items-center justify-center w-11 h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 rounded-xl"
-                      >
-                        <X size={12} aria-hidden="true" />
-                      </button>
-                    )}
-                  </div>
-
-                  <Tabs
-                    value={activeSector ?? 'all'}
-                    onValueChange={(v) => setActiveSector(v === 'all' ? null : v)}
-                  >
-                    <TabsList className="bg-navy-800/90 border border-white/[0.07] rounded-2xl p-1.5 h-auto flex flex-wrap gap-1 w-full justify-start">
-                      {SECTORS.map(({ id, labelKey, count }) => (
-                        <TabsTrigger
-                          key={String(id)}
-                          value={id ?? 'all'}
-                          className="relative rounded-xl px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-white/55 transition duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold-400/90 data-[state=active]:to-gold-500 data-[state=active]:text-black data-[state=active]:shadow-[0_4px_20px_var(--gold-25)] hover:text-white/75 border-0"
-                        >
-                          {t(labelKey)}
-                          <span className={`ml-2 px-1.5 py-0.5 rounded-xl text-xs font-mono font-black ${(id ?? 'all') === (activeSector ?? 'all') ? 'bg-black/15 text-black/60' : 'bg-white/5 text-white/55'}`}>
-                            {count}
-                          </span>
-                        </TabsTrigger>
-                      ))}
-                    </TabsList>
-                  </Tabs>
-                </m.div>
-              </div>
-
-              {/* ── Right column: live market terminal ── */}
-              <m.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col w-full lg:w-[320px] xl:w-[360px] lg:shrink-0 bg-navy-950/95 border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
-              >
-                {/* Terminal header */}
-                <div className="flex items-center justify-between px-5 py-3 border-b border-white/[0.05] bg-white/[0.015]">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-white/10" />
-                      <span className="w-2 h-2 rounded-full bg-white/10" />
-                      <span className="w-2 h-2 rounded-full bg-white/10" />
-                    </div>
-                    <span className="text-xs font-mono text-white/55 uppercase tracking-[0.35em]">trilogy.market // q2 reference</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-400/70" />
-                    <span className="text-xs font-mono text-gold-400/70 uppercase tracking-[0.2em]">Q2 · 2026</span>
-                  </div>
-                </div>
-
-                {/* Market rows */}
-                <div className="px-5 py-1 divide-y divide-white/[0.04] flex-1">
-                  {[
-                    { sym: 'UREA_46N',    usd: '342.00', chg: '+0.4%', up: true,  tag: 'AGRI'  },
-                    { sym: 'DAP / MAP',   usd: '580.00', chg: '+1.2%', up: true,  tag: 'AGRI'  },
-                    { sym: 'REBAR_S500',  usd: '612.50', chg: '-0.2%', up: false, tag: 'STL'   },
-                    { sym: 'HRC_MENA',    usd: '567.00', chg: '+0.3%', up: true,  tag: 'STL'   },
-                    { sym: 'BRENT_CRUDE', usd: '84.12',  chg: '+0.8%', up: true,  tag: 'ENRG'  },
-                    { sym: 'SULPHUR_99',  usd: '127.50', chg: '+1.1%', up: true,  tag: 'CHEM'  },
-                  ].map(({ sym, usd, chg, up, tag }) => (
-                    <div key={sym} className="flex items-center py-2.5 gap-2.5">
-                      <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55 w-9 shrink-0 tabular-nums">{tag}</span>
-                      <span className="flex-1 text-sm font-mono font-bold text-white/75 truncate">{sym}</span>
-                      <span className="text-sm font-mono font-bold text-white/90 tabular-nums">${usd}</span>
-                      <span className={`text-sm font-mono font-black w-12 text-right tabular-nums shrink-0 ${up ? 'text-emerald-400' : 'text-red-400'}`}>{chg}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Terminal footer */}
-                <div className="flex items-center justify-between px-5 py-2.5 border-t border-white/[0.04] bg-white/[0.01]">
-                  <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">MENA · ASIA · EU</span>
-                  <span className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">Static Q2 reference — not a quotation</span>
-                </div>
-              </m.div>
-
             </div>
+            <figure className="hidden lg:block relative overflow-hidden rounded-xl border border-white/10">
+              <img src="/hero/port.webp" {...responsiveImg('/hero/port.webp', '420px')} alt={t('products_page.catalog.port_alt')}
+                width={640} height={480} fetchPriority="high" className="w-full aspect-[4/3] object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950 via-navy-950/80 to-transparent px-6 pt-16 pb-5">
+                <p className="text-xs font-mono tracking-[0.12em] text-gold-400 uppercase">{t('products_page.catalog.image_label')}</p>
+                <p className="mt-2 text-sm text-white/90">{t('products_page.catalog.image_caption')}</p>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* ── Supply Metrics Strip ───────────────────────────── */}
-        <m.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true }}
-          className="max-w-7xl mx-auto px-6 mb-4"
-        >
-          <div className="flex flex-wrap items-center gap-x-0 border border-white/[0.06] rounded-2xl overflow-hidden divide-x divide-white/[0.06]">
-            {SUPPLY_METRICS.map(({ icon: Icon, value, label, sub }) => (
-              <div key={label} className="flex items-center gap-3 px-5 py-3 flex-1 min-w-[160px]">
-                <Icon size={13} className="text-gold-400/50 shrink-0" />
-                <div className="min-w-0">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-base font-black font-mono text-white/90 leading-none tracking-tight tabular-nums">{value}</span>
-                    <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55 truncate">{label}</span>
-                  </div>
-                  <p className="text-xs font-mono text-white/55 mt-0.5 leading-tight truncate">{sub}</p>
-                </div>
+        <section aria-labelledby="catalog-heading" className="max-w-7xl mx-auto px-6 pb-16">
+          <div data-hero-ctas className="border-t border-white/15 pt-8">
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_24rem] md:items-center gap-5 mb-6">
+              <div>
+                <h2 id="catalog-heading" className="font-display text-3xl font-semibold text-white">{t('products_page.catalog.heading')}</h2>
+                <p className="mt-1 text-sm text-white/60">{t('products_page.catalog.hint')}</p>
               </div>
-            ))}
-          </div>
-        </m.div>
-
-        {/* ── Premium Divider ────────────────────────────────── */}
-        <div className="relative max-w-7xl mx-auto px-6 py-8 overflow-hidden">
-          <m.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: 'circOut' }}
-            className="h-px bg-gradient-to-r from-transparent via-gold-400/30 to-transparent origin-center"
-          />
-          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full border border-gold-400/20 bg-navy-950 flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-gold-400/60 shadow-[0_0_8px_rgba(212,175,55,0.35)]" />
-          </div>
-        </div>
-
-        {/* ── Result Header ──────────────────────────────────── */}
-        <div className="max-w-7xl mx-auto px-6 pb-10 flex items-center justify-between">
-          <div className="flex items-center gap-5">
-            <div className="w-12 h-12 rounded-2xl bg-white/[0.02] border border-white/[0.07] flex items-center justify-center shadow-xl group hover:border-gold-400/20 transition-colors">
-              <Globe size={20} className="text-white/55 group-hover:text-gold-400/60 transition-colors" />
+              <div className="relative w-full md:w-96">
+                <label htmlFor="products-search" className="sr-only">{t('products_page.catalog.search_label')}</label>
+                <Search size={18} aria-hidden="true" className="absolute start-4 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none" />
+                <Input id="products-search" type="search" value={query} onChange={e => setQuery(e.target.value)}
+                  placeholder={t('products_page.search_placeholder')} aria-controls="product-results"
+                  className="h-12 ps-11 pe-12 rounded-lg bg-white/[0.04] border-white/20 text-sm text-white placeholder:text-white/55 focus-visible:ring-gold-400/60 [&::-webkit-search-cancel-button]:appearance-none" />
+                {query && <button type="button" onClick={() => { setQuery(''); document.getElementById('products-search')?.focus() }} aria-label={t('products_page.catalog.clear_search')}
+                  className="absolute end-1 top-1 h-10 w-10 flex items-center justify-center text-white/70 hover:text-white rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+                  <X size={16} aria-hidden="true" />
+                </button>}
+              </div>
             </div>
-            <div>
-              <h2 className="text-xs font-black uppercase tracking-[0.35em] text-white/75">
-                {activeSector
-                  ? t(`products_page.sectors.${activeSector.toLowerCase()}`, { defaultValue: activeSector })
-                  : t('products_page.institutional_portfolio')}
-              </h2>
-              <p role="status" aria-live="polite" className="text-sm font-mono text-white/75 uppercase tracking-[0.2em] mt-1 tabular-nums">
-                {filtered.length} {filtered.length !== 1 ? t('products_page.verified_channels') : t('products_page.verified_channel')}
+            <div role="group" aria-label={t('products_page.catalog.filter_label')} className="flex flex-wrap gap-2">
+              {SECTORS.map(({ id, labelKey }) => {
+                const count = searchMatches.filter(cat => !id || PRODUCT_META[cat.id].sector === id).length
+                const selected = activeSector === id
+                return <button type="button" key={id ?? 'all'} aria-pressed={selected} aria-controls="product-results" onClick={() => setActiveSector(id)}
+                  className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md border text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-px ${selected ? 'bg-gold-400 border-gold-400 text-navy-950' : 'bg-transparent border-white/15 text-white/70 hover:border-white/35 hover:text-white'}`}>
+                  {t(labelKey)}<span className={`font-mono text-xs tabular-nums ${selected ? 'text-navy-950/75' : 'text-white/55'}`}>{count}</span>
+                </button>
+              })}
+            </div>
+            <div className="flex items-center justify-between gap-4 min-h-16 py-3">
+              <p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-white/60">
+                {t('products_page.catalog.result_count', { count: filtered.length, total: PRODUCT_CATEGORIES.length })}
               </p>
+              {(query || activeSector) && <button type="button" onClick={resetFilters}
+                className="inline-flex items-center gap-2 min-h-11 text-sm text-gold-400 hover:text-gold-200 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+                <X size={14} aria-hidden="true" />{t('products_page.clear_filters')}
+              </button>}
             </div>
           </div>
-          <div className="hidden lg:flex items-center gap-4">
-            <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-[0.35em]">Indicative · Q2 2026</span>
-            <div className="w-px h-3 bg-white/10" />
-            <span aria-hidden="true" className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">MENA · ASIA · EU</span>
-          </div>
-        </div>
-
-        {/* ── Product Grid ───────────────────────────────────── */}
-        <section aria-label="Commodity product catalog" className="max-w-7xl mx-auto px-6 pb-20 relative">
-          <AnimatePresence>
+          <div id="product-results">
             {filtered.length > 0 ? (
-              <m.div key="grid" layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <AnimatePresence>
-                  {filtered.map((cat, i) => (
-                    <m.div
-                      key={cat.id}
-                      layout
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      <ProductCard cat={cat} index={i} />
-                    </m.div>
-                  ))}
-                </AnimatePresence>
-              </m.div>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {filtered.map(cat => <ProductCard key={cat.id} cat={cat} />)}
+              </div>
             ) : (
-              <m.div
-                key="empty"
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="py-40 bg-navy-800/30 border border-dashed border-white/[0.05] rounded-2xl text-center relative overflow-hidden"
-              >
-                <div className="relative z-10">
-                  <div className="w-20 h-20 rounded-2xl border border-white/[0.06] bg-white/[0.02] flex items-center justify-center mx-auto mb-8 shadow-inner">
-                    <Search size={28} className="text-white/55" />
-                  </div>
-                  <h3 className="text-2xl font-black text-white/90 mb-3 tracking-tighter uppercase font-display">{t('products_page.empty_title')}</h3>
-                  <p className="text-base text-white/55 max-w-sm mx-auto font-light leading-relaxed mb-4 italic font-serif">
-                    {t('products_page.empty_desc')}
-                  </p>
-                  <div className="mb-12 min-h-[1.25rem] text-xs font-mono uppercase tracking-[0.2em] text-white/55">
-                    {query && <span className="text-white/75">&ldquo;{query}&rdquo;</span>}
-                    {query && activeSector && <span className="px-2">·</span>}
-                    {activeSector && (
-                      <span className="text-white/75">
-                        {t(`products_page.sectors.${activeSector.toLowerCase()}`, { defaultValue: activeSector })}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <button
-                      onClick={() => { setQuery(''); setActiveSector(null) }}
-                      className="flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-500/20 text-xs font-black uppercase tracking-[0.35em] text-white/55 hover:text-white hover:border-gold-500/40 hover:bg-gold-500/[0.04] transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
-                    >
-                      <X size={12} className="shrink-0" />
-                      {t('products_page.clear_filters')}
-                    </button>
-                    <Link
-                      to="/contact"
-                      className="px-8 py-4 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.35em] hover:bg-gold-300 transition shadow-[0_12px_30px_var(--gold-20)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
-                    >
-                      {t('products_page.submit_custom_rfq')}
-                    </Link>
-                  </div>
-                </div>
-              </m.div>
+              <div className="px-6 py-16 text-center rounded-xl border border-dashed border-white/20 bg-white/[0.02]">
+                <Search size={28} aria-hidden="true" className="mx-auto mb-5 text-gold-400" />
+                <h3 className="font-display text-3xl font-semibold text-white">{t('products_page.empty_title')}</h3>
+                <p className="mt-3 mx-auto max-w-md text-white/65 leading-relaxed">{t('products_page.catalog.empty_help')}</p>
+                {query && <p className="mt-3 text-sm text-white/80 break-words">“{query}”</p>}
+                <Link to="/contact" className="inline-flex items-center gap-2 mt-6 min-h-11 text-gold-400 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 rounded-sm">
+                  {t('products_page.submit_custom_rfq')}<ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
+                </Link>
+              </div>
             )}
-          </AnimatePresence>
+          </div>
         </section>
 
         {/* ── Trade Standards Strip ──────────────────────────── */}
-        <section aria-label="Trade certifications and standards" className="border-t border-white/[0.04] py-24 bg-navy-900/60 mt-8">
+        <section aria-label="Trade certifications and standards" className="border-t border-white/[0.04] py-16 bg-navy-900/60">
           <div className="max-w-7xl mx-auto px-6">
             <m.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="text-center mb-16"
+              className="text-start mb-8"
             >
               <span className="block text-xs font-mono font-bold uppercase tracking-[0.35em] text-gold-400/70 mb-3">{t('products_page.trade_infrastructure')}</span>
               <h3 className="text-3xl font-bold text-white/90 uppercase tracking-[0.2em] font-display">
@@ -434,7 +188,7 @@ export default function Products() {
 
         {/* ── CTA ────────────────────────────────────────────── */}
         <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-400/20 to-transparent" />
-        <section aria-label="Request a commodity quote" className="relative py-40 px-6 overflow-hidden">
+        <section aria-label="Request a commodity quote" className="relative py-24 px-6 overflow-hidden">
           <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
             <div
               className="hidden md:block absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] rounded-full blur-[180px]"
@@ -466,14 +220,14 @@ export default function Products() {
                 {t('products_page.cta.title2')}
               </m.span>
             </h2>
-            <p className="text-lg text-white/55 max-w-2xl mx-auto leading-relaxed font-light italic font-serif">
+            <p className="text-lg text-white/55 max-w-2xl mx-auto leading-relaxed font-normal">
               {t('products_page.cta.desc')}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-6">
               <MagneticButton>
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-black text-xs font-black uppercase tracking-[0.35em] transition hover:scale-105 active:scale-95 shadow-[0_16px_50px_var(--gold-22)] focus:ring-4 focus:ring-gold-400/30"
+                  className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-black text-sm font-semibold transition hover:brightness-110 active:scale-[0.98] shadow-[0_16px_50px_var(--gold-22)] focus:ring-4 focus:ring-gold-400/30"
                   style={{ background: 'linear-gradient(135deg, #f2ea79, #d9981e, #a67e33)' }}
                 >
                   {t('products_page.cta.submit_rfq')}
