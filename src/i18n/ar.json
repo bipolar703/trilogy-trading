@@ -1347,6 +1347,9 @@
       "terminal_id": "معرف العقدة",
       "market_engagement": "مستوى المشاركة",
       "sector": "القطاع",
+      "standard": "المعيار",
+      "analysis_hub": "مختبرات التحليل",
+      "sgs_compliant": "مطابق لـ SGS",
       "security": "الضمان"
     },
     "values": {

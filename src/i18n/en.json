@@ -1347,6 +1347,9 @@
       "terminal_id": "Terminal Node ID",
       "market_engagement": "Market Engagement",
       "sector": "Sector",
+      "standard": "Standard",
+      "analysis_hub": "Analysis Hub",
+      "sgs_compliant": "SGS COMPLIANT",
       "security": "Security"
     },
     "values": {
