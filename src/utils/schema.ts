@@ -153,7 +153,10 @@ const STATIC_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
  * Returns breadcrumb items for any route, including dynamic /products/:id paths.
  * Returns null for routes that cannot be mapped (e.g. 404).
  */
-export function getBreadcrumbsForPath(pathname: string): BreadcrumbItem[] | null {
+export function getBreadcrumbsForPath(rawPathname: string): BreadcrumbItem[] | null {
+  // A trailing slash used to leave an empty slug, emitting a nameless breadcrumb into JSON-LD.
+  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : rawPathname
+
   if (STATIC_BREADCRUMBS[pathname]) return STATIC_BREADCRUMBS[pathname]
 
   if (pathname.startsWith('/products/')) {
