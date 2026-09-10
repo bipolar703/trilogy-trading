@@ -17,6 +17,7 @@ import { chromium } from '@playwright/test'
 import { spawn } from 'node:child_process'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { hasArabicVersion } from '../src/utils/localePath'
 
 const PORT = 4173
 const BASE = `http://localhost:${PORT}`
@@ -228,10 +229,20 @@ async function main(): Promise<void> {
     }
 
     // Expand ROUTES with individual blog post slugs fetched from Firestore
-    const allRoutes = [...ROUTES]
+    const englishRoutes = [...ROUTES]
     for (const post of blogPosts) {
-      if (post.slug) allRoutes.push(`/blog/${post.slug}`)
+      if (post.slug) englishRoutes.push(`/blog/${post.slug}`)
     }
+
+    // Capture an Arabic snapshot of every public route as well. Without these the
+    // /ar URLs that hreflang advertises would serve the empty SPA shell to a
+    // crawler, which is the same as not having an Arabic site at all.
+    const allRoutes = [
+      ...englishRoutes,
+      ...englishRoutes
+        .filter(hasArabicVersion)
+        .map((r) => (r === '/' ? '/ar' : `/ar${r}`)),
+    ]
 
     const page = await context.newPage()
 

@@ -1,4 +1,7 @@
 import { Helmet } from 'react-helmet-async'
+import { useTranslation } from 'react-i18next'
+import { hasArabicVersion, localizedPath, stripLocale } from '@/utils/localePath'
+import { getSEOEntry } from '@/utils/seo'
 
 interface SEOProps {
   title?: string
@@ -20,6 +23,8 @@ interface SEOProps {
 // title guaranteed a >60-char title (SERP/AI-snippet truncation) on 27/28 pages.
 const BASE_TITLE = 'Trilogy Supplies Commercial Agencies Trading LLC'
 const BRAND_SHORT = 'Trilogy Trading'
+// Arabic brand, matching how the site already refers to itself in ar.json.
+const BRAND_SHORT_AR = 'ترايلوجي'
 const BASE_DESC = 'Trusted B2B commodity trading for MENA markets — fertilizers, metals, energy products, and construction materials.'
 const BASE_URL = 'https://www.trilogytradingllc.com'
 const BASE_IMAGE = `${BASE_URL}/hero/ship-side.webp`
@@ -44,9 +49,14 @@ export function clampDescription(text: string): string {
  * from utils/seo.ts, where several already end in "| Trilogy Trading"; without this
  * check those pages would render the brand twice.
  */
-export function buildTitle(title?: string): string {
-  if (!title) return `${BASE_TITLE} — Trusted B2B Commodity Trading for MENA Markets`
-  return title.includes(BRAND_SHORT) ? title : `${title} | ${BRAND_SHORT}`
+export function buildTitle(title?: string, isAr = false): string {
+  const brand = isAr ? BRAND_SHORT_AR : BRAND_SHORT
+  if (!title) {
+    return isAr
+      ? `${BRAND_SHORT_AR} — تجارة سلع B2B موثوقة لأسواق الشرق الأوسط`
+      : `${BASE_TITLE} — Trusted B2B Commodity Trading for MENA Markets`
+  }
+  return title.includes(brand) ? title : `${title} | ${brand}`
 }
 
 export default function SEO({
@@ -58,9 +68,29 @@ export default function SEO({
   dateModified,
   authorUrl,
 }: SEOProps) {
-  const fullTitle = buildTitle(title)
-  const desc = clampDescription(description || BASE_DESC)
-  const url = `${BASE_URL}${path}`
+  const { i18n } = useTranslation()
+  const isAr = i18n.language?.startsWith('ar')
+
+  // Pages pass their canonical English path. Both language URLs are derived from
+  // it so hreflang always points at addresses that actually resolve.
+  const basePath = stripLocale(path)
+
+  // Callers pass English title/description (they read them from utils/seo.ts, or
+  // build them from Firestore content). On an /ar URL the Arabic variants from the
+  // same table win, so the SERP entry matches the language of the page body. Routes
+  // with no Arabic copy yet — blog posts, whose articles are English — keep theirs.
+  const arSeo = isAr ? getSEOEntry(basePath) : undefined
+
+  const fullTitle = buildTitle(arSeo?.titleAr ?? title, isAr)
+  const desc = clampDescription(arSeo?.descriptionAr ?? description ?? BASE_DESC)
+  const enUrl = `${BASE_URL}${localizedPath(basePath, 'en')}`
+  const arUrl = `${BASE_URL}${localizedPath(basePath, 'ar')}`
+
+  // An English-only route reached under /ar (a blog post, via the language toggle)
+  // points its canonical back at the English URL and advertises no alternates, so
+  // the /ar address is never offered to search as an Arabic version of anything.
+  const translated = hasArabicVersion(basePath)
+  const url = isAr && translated ? arUrl : enUrl
   const ogImage = image || BASE_IMAGE
 
   return (
@@ -85,14 +115,16 @@ export default function SEO({
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="Trilogy Trading LLC — B2B Commodity Trading MENA" />
       <meta property="og:site_name" content={BASE_TITLE} />
-      <meta property="og:locale" content="en_US" />
-      <meta property="og:locale:alternate" content="ar_JO" />
+      <meta property="og:locale" content={isAr ? 'ar_JO' : 'en_US'} />
+      <meta property="og:locale:alternate" content={isAr ? 'en_US' : 'ar_JO'} />
 
-      {/* ── hreflang — EN / AR / ZH served at same URL via JS toggle ─ */}
-      <link rel="alternate" hrefLang="en" href={url} />
-      <link rel="alternate" hrefLang="ar" href={url} />
-      <link rel="alternate" hrefLang="zh" href={url} />
-      <link rel="alternate" hrefLang="x-default" href={url} />
+      {/* ── hreflang — each language has its own crawlable URL ──────
+          English is unprefixed and is x-default; Arabic lives under /ar.
+          A previous version pointed en/ar/zh at one URL, which is invalid
+          (and zh was never a supported locale — only en and ar ship). */}
+      {translated && <link rel="alternate" hrefLang="en" href={enUrl} />}
+      {translated && <link rel="alternate" hrefLang="ar" href={arUrl} />}
+      {translated && <link rel="alternate" hrefLang="x-default" href={enUrl} />}
 
       {/* ── Freshness & authorship signals ───────────────────── */}
       {dateModified && <meta property="article:modified_time" content={dateModified} />}

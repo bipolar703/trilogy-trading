@@ -926,22 +926,60 @@ function removePrerenderedRuntimeScripts(html) {
  * template's tags. Every non-home route ends up shipping BOTH: the homepage's
  * description/canonical from the template, and the correct per-route one right
  * after it. A crawler reading raw HTML sequentially could easily pick the first
- * (wrong) one. Keep only the data-rh="true" tag when both exist for a given tag type.
+ * (wrong) one. This affects every Helmet-managed tag, not just those two: og:*,
+ * twitter:*, geo.*, and all three <link rel="alternate" hreflang> siblings ship
+ * twice. Duplicate hreflang pairs are the worst of them — a page advertising both
+ * hreflang="en" -> / and hreflang="en" -> /products is self-contradictory and can
+ * make Google drop the annotations entirely. Keep only the data-rh="true" tag
+ * whenever a static twin with the same identity exists.
  */
 function dedupeHeadTags(html) {
-  const dedupe = (regex) => {
-    const matches = [...html.matchAll(regex)]
-    if (matches.length < 2) return html
-    const rhVersion = matches.find((m) => m[0].includes('data-rh="true"'))
-    if (!rhVersion) return html
-    for (const m of matches) {
-      if (m[0] !== rhVersion[0]) html = html.replace(m[0], '')
-    }
-    return html
+  const head = html.slice(0, html.indexOf('</head>'))
+  const tags = head.match(/<(?:meta|link)\s[^>]*>/g) || []
+
+  // Identity of a head tag = its name/property/rel (+ hreflang, which distinguishes
+  // the three <link rel="alternate"> siblings from each other).
+  const identity = (tag) =>
+    ['name', 'property', 'rel', 'hreflang']
+      .map((attr) => {
+        const m = tag.match(new RegExp(`${attr}="([^"]+)"`))
+        return m ? `${attr}=${m[1]}` : ''
+      })
+      .filter(Boolean)
+      .join('|')
+
+  const byIdentity = new Map()
+  for (const tag of tags) {
+    const key = identity(tag)
+    if (!key) continue // charset/viewport and friends carry no identity — leave them
+    if (!byIdentity.has(key)) byIdentity.set(key, [])
+    byIdentity.get(key).push(tag)
   }
-  html = dedupe(/<meta name="description"[^>]*>/g)
-  html = dedupe(/<link rel="canonical"[^>]*>/g)
+
+  for (const group of byIdentity.values()) {
+    if (group.length < 2) continue
+    const rhVersion = group.find((t) => t.includes('data-rh="true"'))
+    if (!rhVersion) continue // no Helmet twin (modulepreload, dns-prefetch) — keep all
+    for (const tag of group) {
+      if (tag !== rhVersion) html = html.replace(tag, '')
+    }
+  }
   return html
+}
+
+/**
+ * Drop hreflang links the static index.html template contributed to a page that
+ * did not emit its own.
+ *
+ * The template's trio points at the home page (en -> /, ar -> /ar). Copied onto a
+ * blog post it claims that post's Arabic version is the home page, which is false.
+ * Routes with a real Arabic twin overwrite the trio via Helmet and are handled by
+ * dedupeHeadTags; what reaches here is a page that deliberately advertises no
+ * alternate — an English-only article — so the leftovers must go rather than be
+ * corrected. Home keeps them: there the template's trio is the correct one.
+ */
+function stripTemplateHreflang(html) {
+  return html.replace(/<link rel="alternate" hreflang="[^"]*"(?![^>]*data-rh)[^>]*>\s*/g, '')
 }
 
 /** Recursively collect all index.html files under a directory. */
@@ -1040,6 +1078,7 @@ async function main() {
       html = fixRenderBlockingCss(html)
       html = removePrerenderedRuntimeScripts(html)
       html = dedupeHeadTags(html)
+      if (htmlPath !== homeHtmlPath) html = stripTemplateHreflang(html)
 
       // The #lcp-bg placeholder + its fetchpriority=high preload exist in the
       // shared index.html shell for every route, but only Home's TrilogyHeroVideo

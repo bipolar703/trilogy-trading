@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { m, AnimatePresence, useMotionValueEvent } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { setLanguage } from '@/i18n'
+import { localizedPath } from '@/utils/localePath'
 import { scrollY } from '@/lib/scrollMotionValues'
 import { NAV_LINKS } from '@/data/siteData'
 import MagneticButton from '@/components/MagneticButton'
@@ -16,11 +16,12 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [tickerMounted, setTickerMounted] = useState(false)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const { i18n, t } = useTranslation()
   const isAr = i18n.language === 'ar'
   // setLanguage awaits the lazy Arabic bundle before switching, so text and the
   // RTL flip happen together — no English-in-RTL flash, and no "stuck" language.
-  const toggleLang = () => { void setLanguage(isAr ? 'en' : 'ar') }
+  const toggleLang = () => { navigate(localizedPath(pathname, isAr ? 'en' : 'ar')) }
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
 

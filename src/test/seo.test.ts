@@ -12,6 +12,7 @@ import { getSEO } from '@/utils/seo'
 import { buildTitle, clampDescription } from '@/components/SEO'
 import { slugify } from '@/lib/blogGenerator'
 import { getBreadcrumbsForPath } from '@/utils/schema'
+import { localizedPath, localeFromPath } from '@/utils/localePath'
 
 // Read the route list out of the prerender script rather than importing it —
 // prerender.ts launches a browser at module load.
@@ -115,5 +116,32 @@ describe('getBreadcrumbsForPath', () => {
 
   it('still maps the bare home path', () => {
     expect(getBreadcrumbsForPath('/')).not.toBeNull()
+  })
+})
+
+describe('locale-prefixed URLs', () => {
+  it('maps an Arabic path back to its English SEO entry', () => {
+    expect(getSEO('/ar/products')).toEqual(getSEO('/products'))
+    expect(getSEO('/ar')).toEqual(getSEO('/'))
+  })
+
+  it('builds breadcrumbs for Arabic paths instead of returning null', () => {
+    expect(getBreadcrumbsForPath('/ar/products')).toEqual(getBreadcrumbsForPath('/products'))
+    expect(getBreadcrumbsForPath('/ar/products/pozzolana'))
+      .toEqual(getBreadcrumbsForPath('/products/pozzolana'))
+  })
+
+  it('round-trips a path through both locales', () => {
+    expect(localizedPath('/products', 'ar')).toBe('/ar/products')
+    expect(localizedPath('/', 'ar')).toBe('/ar')
+    expect(localizedPath('/ar/products', 'en')).toBe('/products')
+    expect(localizedPath('/ar/products', 'ar')).toBe('/ar/products')
+  })
+
+  it('reads the locale off the path without matching lookalike routes', () => {
+    expect(localeFromPath('/ar')).toBe('ar')
+    expect(localeFromPath('/ar/blog')).toBe('ar')
+    expect(localeFromPath('/products')).toBe('en')
+    expect(localeFromPath('/arrivals')).toBe('en')
   })
 })

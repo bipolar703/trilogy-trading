@@ -12,6 +12,7 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
+import { hasArabicVersion } from '../src/utils/localePath'
 
 const execFileAsync = promisify(execFile)
 
@@ -215,17 +216,37 @@ async function buildSitemapEntries(blogEntries: BlogEntry[]): Promise<SitemapEnt
   return entries
 }
 
+/** `/products` -> `/ar/products`, `/` -> `/ar`. Mirrors the expansion in prerender.ts. */
+function arabicLoc(loc: string): string {
+  const routePath = loc.slice(BASE_URL.length)
+  return `${BASE_URL}${routePath === '/' ? '/ar' : `/ar${routePath}`}`
+}
+
 function renderSitemap(entries: SitemapEntry[]): string {
   const lines: string[] = []
   lines.push('<?xml version="1.0" encoding="UTF-8"?>')
-  lines.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+  lines.push(
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  )
   for (const e of entries) {
-    lines.push('  <url>')
-    lines.push(`    <loc>${e.loc}</loc>`)
-    lines.push(`    <lastmod>${e.lastmod}</lastmod>`)
-    lines.push(`    <changefreq>${e.changefreq}</changefreq>`)
-    lines.push(`    <priority>${e.priority}</priority>`)
-    lines.push('  </url>')
+    const ar = arabicLoc(e.loc)
+    // A translated route is prerendered in both locales, so both belong in the
+    // sitemap, each declaring the other as its hreflang alternate. An English-only
+    // route (a blog post) is listed once, with no alternates to claim.
+    const translated = hasArabicVersion(e.loc.slice(BASE_URL.length))
+    for (const loc of translated ? [e.loc, ar] : [e.loc]) {
+      lines.push('  <url>')
+      lines.push(`    <loc>${loc}</loc>`)
+      if (translated) {
+        lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${e.loc}"/>`)
+        lines.push(`    <xhtml:link rel="alternate" hreflang="ar" href="${ar}"/>`)
+        lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${e.loc}"/>`)
+      }
+      lines.push(`    <lastmod>${e.lastmod}</lastmod>`)
+      lines.push(`    <changefreq>${e.changefreq}</changefreq>`)
+      lines.push(`    <priority>${e.priority}</priority>`)
+      lines.push('  </url>')
+    }
   }
   lines.push('</urlset>')
   lines.push('')

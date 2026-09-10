@@ -3,9 +3,9 @@ import { useEffect, useState, lazy, Suspense } from 'react'
 import { useFooterInView } from '@/hooks/useFooterInView'
 import { useHeroCtaInView } from '@/hooks/useHeroCtaInView'
 import { generateBreadcrumbSchema, getBreadcrumbsForPath } from '@/utils/schema'
+import { localeFromPath, localizedPath } from '@/utils/localePath'
+import { setLanguage } from '@/i18n'
 import { AnimatePresence, m, LazyMotion, domAnimation } from 'framer-motion'
-
-// Load the animation features EAGERLY (bundled), not via a deferred dynamic
 // import. Deferring them created a load-timing race: on a slower connection the
 // feature chunk arrived after the user had already scrolled, so `whileInView`
 // reveals never fired and below-the-fold sections (footer, product pages, etc.)
@@ -50,6 +50,46 @@ const DAPFertilizerSupplier = lazy(() => import('./pages/landing/DAPFertilizerSu
 const HDPESupplierMENA      = lazy(() => import('./pages/landing/HDPESupplierMENA'))
 const CommodityBrokerJordan = lazy(() => import('./pages/landing/CommodityBrokerJordan'))
 const JordanPozzolanaEgypt  = lazy(() => import('./pages/landing/JordanPozzolanaEgypt'))
+
+const LOCALES = ['en', 'ar'] as const
+
+/**
+ * Every publicly indexable page, rendered once per language. English keeps the
+ * bare path; Arabic gets the /ar prefix, which is what gives the Arabic half of
+ * the site a URL that hreflang can point at and a crawler can index.
+ */
+const PUBLIC_PAGES: ReadonlyArray<readonly [string, React.ComponentType]> = [
+  ['/', Home],
+  ['/products', Products],
+  ['/products/srf', SRFProduct],
+  ['/products/:productId', ProductDetail],
+  ['/services', Services],
+  ['/projects', Projects],
+  ['/markets', Markets],
+  ['/prices', Prices],
+  ['/about', About],
+  ['/contact', Contact],
+  ['/blog', Blog],
+  ['/blog/:slug', BlogPost],
+  ['/buy-urea-jordan', UreaJordan],
+  ['/steel-rebar-supplier-mena', SteelRebarMENA],
+  ['/dap-fertilizer-supplier', DAPFertilizerSupplier],
+  ['/hdpe-supplier-mena', HDPESupplierMENA],
+  ['/commodity-broker-jordan', CommodityBrokerJordan],
+  ['/jordan-pozzolana-egypt', JordanPozzolanaEgypt],
+]
+
+/**
+ * The URL is the source of truth for language. Without this the detector would
+ * restore a stored preference and /ar/products could render in English — which
+ * is exactly what a crawler would then index under the Arabic URL.
+ */
+function LocaleFromPath() {
+  const { pathname } = useLocation()
+  const locale = localeFromPath(pathname)
+  useEffect(() => { void setLanguage(locale) }, [locale])
+  return null
+}
 
 const GRAIN_BG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
@@ -195,29 +235,22 @@ export default function App() {
           {/* mode="sync": both exit and enter animate simultaneously.
               PageTransition sets position:absolute on the exiting page so it's
               taken out of flow — the entering page never causes a layout shift. */}
+          <LocaleFromPath />
           <AnimatePresence mode="sync">
             <Routes location={location} key={location.pathname}>
-              <Route path="/"          element={<Suspense fallback={<PageLoader />}><Home /></Suspense>} />
-              <Route path="/products"  element={<Suspense fallback={<PageLoader />}><Products /></Suspense>} />
-              <Route path="/products/srf"       element={<Suspense fallback={<PageLoader />}><SRFProduct /></Suspense>} />
-              <Route path="/products/:productId" element={<Suspense fallback={<PageLoader />}><ProductDetail /></Suspense>} />
-              <Route path="/services"  element={<Suspense fallback={<PageLoader />}><Services /></Suspense>} />
-              <Route path="/projects"  element={<Suspense fallback={<PageLoader />}><Projects /></Suspense>} />
-              <Route path="/markets"   element={<Suspense fallback={<PageLoader />}><Markets /></Suspense>} />
-              <Route path="/prices"   element={<Suspense fallback={<PageLoader />}><Prices /></Suspense>} />
-              <Route path="/about"     element={<Suspense fallback={<PageLoader />}><About /></Suspense>} />
-              <Route path="/contact"   element={<Suspense fallback={<PageLoader />}><Contact /></Suspense>} />
-              <Route path="/blog"      element={<Suspense fallback={<PageLoader />}><Blog /></Suspense>} />
+              {PUBLIC_PAGES.flatMap(([routePath, Page]) =>
+                LOCALES.map((lng) => (
+                  <Route
+                    key={`${lng}:${routePath}`}
+                    path={localizedPath(routePath, lng)}
+                    element={<Suspense fallback={<PageLoader />}><Page /></Suspense>}
+                  />
+                )),
+              )}
+              {/* Private tooling — English only, and kept out of the sitemap. */}
               <Route path="/login"      element={<Suspense fallback={<PageLoader />}><Login /></Suspense>} />
               <Route path="/admin/rfqs" element={<Suspense fallback={<PageLoader />}><AdminRFQ /></Suspense>} />
               <Route path="/blog/admin" element={<Suspense fallback={<PageLoader />}><BlogAdmin /></Suspense>} />
-              <Route path="/blog/:slug" element={<Suspense fallback={<PageLoader />}><BlogPost /></Suspense>} />
-              <Route path="/buy-urea-jordan"           element={<Suspense fallback={<PageLoader />}><UreaJordan /></Suspense>} />
-              <Route path="/steel-rebar-supplier-mena" element={<Suspense fallback={<PageLoader />}><SteelRebarMENA /></Suspense>} />
-              <Route path="/dap-fertilizer-supplier"  element={<Suspense fallback={<PageLoader />}><DAPFertilizerSupplier /></Suspense>} />
-              <Route path="/hdpe-supplier-mena"        element={<Suspense fallback={<PageLoader />}><HDPESupplierMENA /></Suspense>} />
-              <Route path="/commodity-broker-jordan"  element={<Suspense fallback={<PageLoader />}><CommodityBrokerJordan /></Suspense>} />
-              <Route path="/jordan-pozzolana-egypt"   element={<Suspense fallback={<PageLoader />}><JordanPozzolanaEgypt /></Suspense>} />
               <Route path="*"          element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
             </Routes>
           </AnimatePresence>
