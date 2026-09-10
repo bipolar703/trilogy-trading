@@ -12,6 +12,7 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
+import { hasArabicVersion } from '../src/utils/localePath'
 
 const execFileAsync = promisify(execFile)
 
@@ -229,14 +230,18 @@ function renderSitemap(entries: SitemapEntry[]): string {
   )
   for (const e of entries) {
     const ar = arabicLoc(e.loc)
-    // Every route is prerendered in both locales, so both belong in the sitemap,
-    // each declaring the other as its hreflang alternate.
-    for (const loc of [e.loc, ar]) {
+    // A translated route is prerendered in both locales, so both belong in the
+    // sitemap, each declaring the other as its hreflang alternate. An English-only
+    // route (a blog post) is listed once, with no alternates to claim.
+    const translated = hasArabicVersion(e.loc.slice(BASE_URL.length))
+    for (const loc of translated ? [e.loc, ar] : [e.loc]) {
       lines.push('  <url>')
       lines.push(`    <loc>${loc}</loc>`)
-      lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${e.loc}"/>`)
-      lines.push(`    <xhtml:link rel="alternate" hreflang="ar" href="${ar}"/>`)
-      lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${e.loc}"/>`)
+      if (translated) {
+        lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${e.loc}"/>`)
+        lines.push(`    <xhtml:link rel="alternate" hreflang="ar" href="${ar}"/>`)
+        lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${e.loc}"/>`)
+      }
       lines.push(`    <lastmod>${e.lastmod}</lastmod>`)
       lines.push(`    <changefreq>${e.changefreq}</changefreq>`)
       lines.push(`    <priority>${e.priority}</priority>`)

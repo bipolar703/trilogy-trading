@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { useTranslation } from 'react-i18next'
-import { localizedPath, stripLocale } from '@/utils/localePath'
+import { hasArabicVersion, localizedPath, stripLocale } from '@/utils/localePath'
 import { getSEOEntry } from '@/utils/seo'
 
 interface SEOProps {
@@ -85,7 +85,12 @@ export default function SEO({
   const desc = clampDescription(arSeo?.descriptionAr ?? description ?? BASE_DESC)
   const enUrl = `${BASE_URL}${localizedPath(basePath, 'en')}`
   const arUrl = `${BASE_URL}${localizedPath(basePath, 'ar')}`
-  const url = isAr ? arUrl : enUrl
+
+  // An English-only route reached under /ar (a blog post, via the language toggle)
+  // points its canonical back at the English URL and advertises no alternates, so
+  // the /ar address is never offered to search as an Arabic version of anything.
+  const translated = hasArabicVersion(basePath)
+  const url = isAr && translated ? arUrl : enUrl
   const ogImage = image || BASE_IMAGE
 
   return (
@@ -117,9 +122,9 @@ export default function SEO({
           English is unprefixed and is x-default; Arabic lives under /ar.
           A previous version pointed en/ar/zh at one URL, which is invalid
           (and zh was never a supported locale — only en and ar ship). */}
-      <link rel="alternate" hrefLang="en" href={enUrl} />
-      <link rel="alternate" hrefLang="ar" href={arUrl} />
-      <link rel="alternate" hrefLang="x-default" href={enUrl} />
+      {translated && <link rel="alternate" hrefLang="en" href={enUrl} />}
+      {translated && <link rel="alternate" hrefLang="ar" href={arUrl} />}
+      {translated && <link rel="alternate" hrefLang="x-default" href={enUrl} />}
 
       {/* ── Freshness & authorship signals ───────────────────── */}
       {dateModified && <meta property="article:modified_time" content={dateModified} />}

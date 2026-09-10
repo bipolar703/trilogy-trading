@@ -34,3 +34,17 @@ export function localizedPath(pathname: string, locale: AppLocale): string {
   if (locale !== 'ar') return base
   return base === '/' ? AR_PREFIX : `${AR_PREFIX}${base}`
 }
+
+/**
+ * Whether a route has a real Arabic counterpart.
+ *
+ * Blog posts do not: the articles are written in English, so an /ar/blog/<slug>
+ * URL would serve English prose while hreflang told Google it was Arabic. That is
+ * duplicate content plus a false language claim, and a false claim can cost the
+ * hreflang annotations on the 23 pages that ARE translated. They are therefore
+ * left out of the prerender, the sitemap and the hreflang set, and the /ar route
+ * stays reachable only so the language toggle does not dead-end on an article.
+ */
+export function hasArabicVersion(pathname: string): boolean {
+  return !stripLocale(pathname).startsWith('/blog/')
+}

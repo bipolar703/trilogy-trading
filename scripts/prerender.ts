@@ -17,6 +17,7 @@ import { chromium } from '@playwright/test'
 import { spawn } from 'node:child_process'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { hasArabicVersion } from '../src/utils/localePath'
 
 const PORT = 4173
 const BASE = `http://localhost:${PORT}`
@@ -238,7 +239,9 @@ async function main(): Promise<void> {
     // crawler, which is the same as not having an Arabic site at all.
     const allRoutes = [
       ...englishRoutes,
-      ...englishRoutes.map((r) => (r === '/' ? '/ar' : `/ar${r}`)),
+      ...englishRoutes
+        .filter(hasArabicVersion)
+        .map((r) => (r === '/' ? '/ar' : `/ar${r}`)),
     ]
 
     const page = await context.newPage()

@@ -967,6 +967,21 @@ function dedupeHeadTags(html) {
   return html
 }
 
+/**
+ * Drop hreflang links the static index.html template contributed to a page that
+ * did not emit its own.
+ *
+ * The template's trio points at the home page (en -> /, ar -> /ar). Copied onto a
+ * blog post it claims that post's Arabic version is the home page, which is false.
+ * Routes with a real Arabic twin overwrite the trio via Helmet and are handled by
+ * dedupeHeadTags; what reaches here is a page that deliberately advertises no
+ * alternate — an English-only article — so the leftovers must go rather than be
+ * corrected. Home keeps them: there the template's trio is the correct one.
+ */
+function stripTemplateHreflang(html) {
+  return html.replace(/<link rel="alternate" hreflang="[^"]*"(?![^>]*data-rh)[^>]*>\s*/g, '')
+}
+
 /** Recursively collect all index.html files under a directory. */
 async function findAllHtmlFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true })
@@ -1063,6 +1078,7 @@ async function main() {
       html = fixRenderBlockingCss(html)
       html = removePrerenderedRuntimeScripts(html)
       html = dedupeHeadTags(html)
+      if (htmlPath !== homeHtmlPath) html = stripTemplateHreflang(html)
 
       // The #lcp-bg placeholder + its fetchpriority=high preload exist in the
       // shared index.html shell for every route, but only Home's TrilogyHeroVideo
