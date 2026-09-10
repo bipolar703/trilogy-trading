@@ -6,8 +6,6 @@ import { generateBreadcrumbSchema, getBreadcrumbsForPath } from '@/utils/schema'
 import { localeFromPath, localizedPath } from '@/utils/localePath'
 import { setLanguage } from '@/i18n'
 import { AnimatePresence, m, LazyMotion, domAnimation } from 'framer-motion'
-import { AnimatePresence, m, LazyMotion, domAnimation } from 'framer-motion'
-// Load the animation features EAGERLY (bundled), not via a deferred dynamic
 // import. Deferring them created a load-timing race: on a slower connection the
 // feature chunk arrived after the user had already scrolled, so `whileInView`
 // reveals never fired and below-the-fold sections (footer, product pages, etc.)
