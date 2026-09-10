@@ -3,9 +3,12 @@ import { test, expect } from '@playwright/test'
 test('pozzolana specs table has no untranslated English labels in Arabic', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('trilogy-cookie-consent', 'accepted')
-    localStorage.setItem('i18nextLng', 'ar')
   })
-  await page.goto('/products/pozzolana')
+  // The URL is what selects the language, not a stored preference: seeding
+  // i18nextLng and loading the English URL renders English by design, since a
+  // stored preference deciding the language is what let an /ar URL serve English
+  // prose to a crawler.
+  await page.goto('/ar/products/pozzolana')
   await page.waitForLoadState('load')
   await page.waitForTimeout(3500)
 

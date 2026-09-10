@@ -87,7 +87,9 @@ test.describe('Product catalog browsing', () => {
   test('mobile Arabic search finds translated products without horizontal overflow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.getByRole('button', { name: 'Toggle menu' }).click()
-    await page.getByRole('button', { name: 'التبديل إلى العربية' }).click()
+    // Scoped to the mobile menu: the desktop toggle carries the same aria-label and
+    // is still in the DOM at this width, so an unscoped locator matches two buttons.
+    await page.locator('#mobile-menu').getByRole('button', { name: 'التبديل إلى العربية' }).click()
     await page.getByRole('button', { name: 'Toggle menu' }).click()
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
     const heading = await page.locator('#catalog-heading').boundingBox()
