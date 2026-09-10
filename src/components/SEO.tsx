@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 import { useTranslation } from 'react-i18next'
 import { localizedPath, stripLocale } from '@/utils/localePath'
+import { getSEOEntry } from '@/utils/seo'
 
 interface SEOProps {
   title?: string
@@ -22,6 +23,8 @@ interface SEOProps {
 // title guaranteed a >60-char title (SERP/AI-snippet truncation) on 27/28 pages.
 const BASE_TITLE = 'Trilogy Supplies Commercial Agencies Trading LLC'
 const BRAND_SHORT = 'Trilogy Trading'
+// Arabic brand, matching how the site already refers to itself in ar.json.
+const BRAND_SHORT_AR = 'ترايلوجي'
 const BASE_DESC = 'Trusted B2B commodity trading for MENA markets — fertilizers, metals, energy products, and construction materials.'
 const BASE_URL = 'https://www.trilogytradingllc.com'
 const BASE_IMAGE = `${BASE_URL}/hero/ship-side.webp`
@@ -46,9 +49,14 @@ export function clampDescription(text: string): string {
  * from utils/seo.ts, where several already end in "| Trilogy Trading"; without this
  * check those pages would render the brand twice.
  */
-export function buildTitle(title?: string): string {
-  if (!title) return `${BASE_TITLE} — Trusted B2B Commodity Trading for MENA Markets`
-  return title.includes(BRAND_SHORT) ? title : `${title} | ${BRAND_SHORT}`
+export function buildTitle(title?: string, isAr = false): string {
+  const brand = isAr ? BRAND_SHORT_AR : BRAND_SHORT
+  if (!title) {
+    return isAr
+      ? `${BRAND_SHORT_AR} — تجارة سلع B2B موثوقة لأسواق الشرق الأوسط`
+      : `${BASE_TITLE} — Trusted B2B Commodity Trading for MENA Markets`
+  }
+  return title.includes(brand) ? title : `${title} | ${brand}`
 }
 
 export default function SEO({
@@ -63,12 +71,18 @@ export default function SEO({
   const { i18n } = useTranslation()
   const isAr = i18n.language?.startsWith('ar')
 
-  const fullTitle = buildTitle(title)
-  const desc = clampDescription(description || BASE_DESC)
-
   // Pages pass their canonical English path. Both language URLs are derived from
   // it so hreflang always points at addresses that actually resolve.
   const basePath = stripLocale(path)
+
+  // Callers pass English title/description (they read them from utils/seo.ts, or
+  // build them from Firestore content). On an /ar URL the Arabic variants from the
+  // same table win, so the SERP entry matches the language of the page body. Routes
+  // with no Arabic copy yet — blog posts, whose articles are English — keep theirs.
+  const arSeo = isAr ? getSEOEntry(basePath) : undefined
+
+  const fullTitle = buildTitle(arSeo?.titleAr ?? title, isAr)
+  const desc = clampDescription(arSeo?.descriptionAr ?? description ?? BASE_DESC)
   const enUrl = `${BASE_URL}${localizedPath(basePath, 'en')}`
   const arUrl = `${BASE_URL}${localizedPath(basePath, 'ar')}`
   const url = isAr ? arUrl : enUrl
