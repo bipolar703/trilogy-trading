@@ -215,17 +215,33 @@ async function buildSitemapEntries(blogEntries: BlogEntry[]): Promise<SitemapEnt
   return entries
 }
 
+/** `/products` -> `/ar/products`, `/` -> `/ar`. Mirrors the expansion in prerender.ts. */
+function arabicLoc(loc: string): string {
+  const routePath = loc.slice(BASE_URL.length)
+  return `${BASE_URL}${routePath === '/' ? '/ar' : `/ar${routePath}`}`
+}
+
 function renderSitemap(entries: SitemapEntry[]): string {
   const lines: string[] = []
   lines.push('<?xml version="1.0" encoding="UTF-8"?>')
-  lines.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+  lines.push(
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  )
   for (const e of entries) {
-    lines.push('  <url>')
-    lines.push(`    <loc>${e.loc}</loc>`)
-    lines.push(`    <lastmod>${e.lastmod}</lastmod>`)
-    lines.push(`    <changefreq>${e.changefreq}</changefreq>`)
-    lines.push(`    <priority>${e.priority}</priority>`)
-    lines.push('  </url>')
+    const ar = arabicLoc(e.loc)
+    // Every route is prerendered in both locales, so both belong in the sitemap,
+    // each declaring the other as its hreflang alternate.
+    for (const loc of [e.loc, ar]) {
+      lines.push('  <url>')
+      lines.push(`    <loc>${loc}</loc>`)
+      lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${e.loc}"/>`)
+      lines.push(`    <xhtml:link rel="alternate" hreflang="ar" href="${ar}"/>`)
+      lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${e.loc}"/>`)
+      lines.push(`    <lastmod>${e.lastmod}</lastmod>`)
+      lines.push(`    <changefreq>${e.changefreq}</changefreq>`)
+      lines.push(`    <priority>${e.priority}</priority>`)
+      lines.push('  </url>')
+    }
   }
   lines.push('</urlset>')
   lines.push('')

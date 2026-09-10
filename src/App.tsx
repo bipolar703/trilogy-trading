@@ -236,7 +236,6 @@ export default function App() {
               PageTransition sets position:absolute on the exiting page so it's
               taken out of flow — the entering page never causes a layout shift. */}
           <LocaleFromPath />
-          <LocaleFromPath />
           <AnimatePresence mode="sync">
             <Routes location={location} key={location.pathname}>
               {PUBLIC_PAGES.flatMap(([routePath, Page]) =>

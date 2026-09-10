@@ -1,181 +1,541 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.trilogytradingllc.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/"/>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/"/>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/products</loc>
-    <lastmod>2026-09-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products"/>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/products</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products"/>
+    <lastmod>2026-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/products/fertilizers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/fertilizers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/fertilizers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/fertilizers"/>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/products/fertilizers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/fertilizers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/fertilizers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/fertilizers"/>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/products/metals</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/metals"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/metals"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/metals"/>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/products/metals</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/metals"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/metals"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/metals"/>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/products/energy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/energy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/energy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/energy"/>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/products/energy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/energy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/energy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/energy"/>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/products/srf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/srf"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/srf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/srf"/>
+    <lastmod>2026-08-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/products/srf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/srf"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/srf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/srf"/>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/products/sulphur</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/sulphur"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/sulphur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/sulphur"/>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/products/sulphur</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/sulphur"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/sulphur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/sulphur"/>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/products/silica</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/silica"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/silica"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/silica"/>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/products/silica</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/silica"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/silica"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/silica"/>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/products/pozzolana</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/pozzolana"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/pozzolana"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/pozzolana"/>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/products/pozzolana</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/pozzolana"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/pozzolana"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/pozzolana"/>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/products/rock-phosphate</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/rock-phosphate"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/rock-phosphate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/rock-phosphate"/>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/products/rock-phosphate</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/products/rock-phosphate"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/products/rock-phosphate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/products/rock-phosphate"/>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/services"/>
+    <lastmod>2026-08-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/services"/>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/projects</loc>
-    <lastmod>2026-08-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/projects"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/projects"/>
+    <lastmod>2026-09-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/projects"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/projects"/>
+    <lastmod>2026-09-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/markets</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/markets"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/markets"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/markets"/>
+    <lastmod>2026-08-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/markets</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/markets"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/markets"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/markets"/>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/prices</loc>
-    <lastmod>2026-09-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/prices"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/prices"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/prices"/>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/prices</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/prices"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/prices"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/prices"/>
+    <lastmod>2026-09-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/about"/>
+    <lastmod>2026-09-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/about"/>
     <lastmod>2026-09-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/contact"/>
+    <lastmod>2026-08-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/contact"/>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog"/>
+    <lastmod>2026-09-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog"/>
     <lastmod>2026-09-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/buy-urea-jordan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/buy-urea-jordan"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/buy-urea-jordan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/buy-urea-jordan"/>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/buy-urea-jordan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/buy-urea-jordan"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/buy-urea-jordan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/buy-urea-jordan"/>
     <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/steel-rebar-supplier-mena</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/steel-rebar-supplier-mena"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/steel-rebar-supplier-mena"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/steel-rebar-supplier-mena"/>
+    <lastmod>2026-08-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/steel-rebar-supplier-mena</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/steel-rebar-supplier-mena"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/steel-rebar-supplier-mena"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/steel-rebar-supplier-mena"/>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/dap-fertilizer-supplier</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/dap-fertilizer-supplier"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/dap-fertilizer-supplier"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/dap-fertilizer-supplier"/>
+    <lastmod>2026-08-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/dap-fertilizer-supplier</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/dap-fertilizer-supplier"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/dap-fertilizer-supplier"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/dap-fertilizer-supplier"/>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/hdpe-supplier-mena</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/hdpe-supplier-mena"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/hdpe-supplier-mena"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/hdpe-supplier-mena"/>
+    <lastmod>2026-08-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/hdpe-supplier-mena</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/hdpe-supplier-mena"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/hdpe-supplier-mena"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/hdpe-supplier-mena"/>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/commodity-broker-jordan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/commodity-broker-jordan"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/commodity-broker-jordan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/commodity-broker-jordan"/>
+    <lastmod>2026-08-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/commodity-broker-jordan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/commodity-broker-jordan"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/commodity-broker-jordan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/commodity-broker-jordan"/>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/jordan-pozzolana-egypt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/jordan-pozzolana-egypt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/jordan-pozzolana-egypt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/jordan-pozzolana-egypt"/>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/jordan-pozzolana-egypt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/jordan-pozzolana-egypt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/jordan-pozzolana-egypt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/jordan-pozzolana-egypt"/>
     <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr"/>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr"/>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric"/>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric"/>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/blog/navigating-epcf-a-strategic-imperative-for-mena-industrial-p</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/navigating-epcf-a-strategic-imperative-for-mena-industrial-p"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/navigating-epcf-a-strategic-imperative-for-mena-industrial-p"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/navigating-epcf-a-strategic-imperative-for-mena-industrial-p"/>
+    <lastmod>2026-05-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/blog/navigating-epcf-a-strategic-imperative-for-mena-industrial-p</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/navigating-epcf-a-strategic-imperative-for-mena-industrial-p"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/navigating-epcf-a-strategic-imperative-for-mena-industrial-p"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/navigating-epcf-a-strategic-imperative-for-mena-industrial-p"/>
     <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/blog/navigating-steel-rebar-import-costs-iraq-and-jordan-market-a</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/navigating-steel-rebar-import-costs-iraq-and-jordan-market-a"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/navigating-steel-rebar-import-costs-iraq-and-jordan-market-a"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/navigating-steel-rebar-import-costs-iraq-and-jordan-market-a"/>
+    <lastmod>2026-05-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/blog/navigating-steel-rebar-import-costs-iraq-and-jordan-market-a</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/navigating-steel-rebar-import-costs-iraq-and-jordan-market-a"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/navigating-steel-rebar-import-costs-iraq-and-jordan-market-a"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/navigating-steel-rebar-import-costs-iraq-and-jordan-market-a"/>
     <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/blog/natural-pozzolana-benefits-for-cement-makers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/natural-pozzolana-benefits-for-cement-makers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/natural-pozzolana-benefits-for-cement-makers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/natural-pozzolana-benefits-for-cement-makers"/>
+    <lastmod>2026-09-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/blog/natural-pozzolana-benefits-for-cement-makers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/natural-pozzolana-benefits-for-cement-makers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/natural-pozzolana-benefits-for-cement-makers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/natural-pozzolana-benefits-for-cement-makers"/>
     <lastmod>2026-09-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook"/>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook"/>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.trilogytradingllc.com/blog/red-sea-shipping-disruptions-unpacking-the-impact-on-mena-co</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/red-sea-shipping-disruptions-unpacking-the-impact-on-mena-co"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/red-sea-shipping-disruptions-unpacking-the-impact-on-mena-co"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/red-sea-shipping-disruptions-unpacking-the-impact-on-mena-co"/>
+    <lastmod>2026-05-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.trilogytradingllc.com/ar/blog/red-sea-shipping-disruptions-unpacking-the-impact-on-mena-co</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.trilogytradingllc.com/blog/red-sea-shipping-disruptions-unpacking-the-impact-on-mena-co"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.trilogytradingllc.com/ar/blog/red-sea-shipping-disruptions-unpacking-the-impact-on-mena-co"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.trilogytradingllc.com/blog/red-sea-shipping-disruptions-unpacking-the-impact-on-mena-co"/>
     <lastmod>2026-05-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
