@@ -1,3 +1,4 @@
+import { stripLocale } from '@/utils/localePath'
 /**
  * Schema.org JSON-LD generator utilities
  * Optimized for AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization).
@@ -155,7 +156,9 @@ const STATIC_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
  */
 export function getBreadcrumbsForPath(rawPathname: string): BreadcrumbItem[] | null {
   // A trailing slash used to leave an empty slug, emitting a nameless breadcrumb into JSON-LD.
-  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : rawPathname
+  const trimmed = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : rawPathname
+  // Arabic routes carry an /ar prefix that no breadcrumb entry knows about.
+  const pathname = stripLocale(trimmed)
 
   if (STATIC_BREADCRUMBS[pathname]) return STATIC_BREADCRUMBS[pathname]
 

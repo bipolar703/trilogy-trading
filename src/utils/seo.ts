@@ -1,3 +1,4 @@
+import { stripLocale } from '@/utils/localePath'
 /**
  * Centralized SEO metadata for all Trilogy Trading pages.
  *
@@ -410,6 +411,9 @@ const SEO_DATA: Record<string, PageSEO> = {
  * Falls back to home SEO if the route is not registered.
  */
 export function getSEO(pathname: string): PageSEO {
-  return SEO_DATA[pathname] ?? SEO_DATA['/']
+  // Arabic routes share the English SEO entries; the /ar prefix is a routing
+  // concern, not a separate page. Without stripping it every /ar/* URL would
+  // silently inherit the home page's title and keywords.
+  return SEO_DATA[stripLocale(pathname)] ?? SEO_DATA['/']
 }
 

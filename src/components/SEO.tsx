@@ -1,4 +1,6 @@
 import { Helmet } from 'react-helmet-async'
+import { useTranslation } from 'react-i18next'
+import { localizedPath, stripLocale } from '@/utils/localePath'
 
 interface SEOProps {
   title?: string
@@ -58,9 +60,18 @@ export default function SEO({
   dateModified,
   authorUrl,
 }: SEOProps) {
+  const { i18n } = useTranslation()
+  const isAr = i18n.language?.startsWith('ar')
+
   const fullTitle = buildTitle(title)
   const desc = clampDescription(description || BASE_DESC)
-  const url = `${BASE_URL}${path}`
+
+  // Pages pass their canonical English path. Both language URLs are derived from
+  // it so hreflang always points at addresses that actually resolve.
+  const basePath = stripLocale(path)
+  const enUrl = `${BASE_URL}${localizedPath(basePath, 'en')}`
+  const arUrl = `${BASE_URL}${localizedPath(basePath, 'ar')}`
+  const url = isAr ? arUrl : enUrl
   const ogImage = image || BASE_IMAGE
 
   return (
@@ -85,14 +96,16 @@ export default function SEO({
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="Trilogy Trading LLC — B2B Commodity Trading MENA" />
       <meta property="og:site_name" content={BASE_TITLE} />
-      <meta property="og:locale" content="en_US" />
-      <meta property="og:locale:alternate" content="ar_JO" />
+      <meta property="og:locale" content={isAr ? 'ar_JO' : 'en_US'} />
+      <meta property="og:locale:alternate" content={isAr ? 'en_US' : 'ar_JO'} />
 
-      {/* ── hreflang — EN / AR / ZH served at same URL via JS toggle ─ */}
-      <link rel="alternate" hrefLang="en" href={url} />
-      <link rel="alternate" hrefLang="ar" href={url} />
-      <link rel="alternate" hrefLang="zh" href={url} />
-      <link rel="alternate" hrefLang="x-default" href={url} />
+      {/* ── hreflang — each language has its own crawlable URL ──────
+          English is unprefixed and is x-default; Arabic lives under /ar.
+          A previous version pointed en/ar/zh at one URL, which is invalid
+          (and zh was never a supported locale — only en and ar ship). */}
+      <link rel="alternate" hrefLang="en" href={enUrl} />
+      <link rel="alternate" hrefLang="ar" href={arUrl} />
+      <link rel="alternate" hrefLang="x-default" href={enUrl} />
 
       {/* ── Freshness & authorship signals ───────────────────── */}
       {dateModified && <meta property="article:modified_time" content={dateModified} />}
