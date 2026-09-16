@@ -21,6 +21,12 @@ import { hasArabicVersion } from '../src/utils/localePath'
 
 const PORT = 4173
 const BASE = `http://localhost:${PORT}`
+// The origin the canonical tags claim. BASE is the local preview server the
+// snapshots are taken from; these are not interchangeable.
+const PROD_ORIGIN = 'https://www.trilogytradingllc.com'
+// Routes whose canonical never settled — collected so the build can fail loudly
+// instead of shipping a page that points at the homepage.
+const canonicalStalls: string[] = []
 const DIST = path.resolve(process.cwd(), 'dist')
 const ENV_FILE = path.join(DIST, '..', '.env.local')
 
@@ -267,6 +273,31 @@ async function main(): Promise<void> {
         await page.waitForLoadState('networkidle').catch(() => {});
         await new Promise((r) => setTimeout(r, 300));
 
+        // Wait for react-helmet to have swapped in THIS route's canonical before
+        // capturing. Without it the snapshot can keep index.html's defaults, and
+        // a page that ships with the homepage canonical tells Google it is a
+        // duplicate of the homepage — it deindexes itself. The race was
+        // intermittent, which is worse than consistent: /products captured
+        // correctly on one build and pointed at / on the next.
+        // Match the Helmet-managed tag specifically. The static shell also ships a
+        // canonical pointing at "/", and it sits first in <head>, so a bare
+        // querySelector always returns the template's. inject-schemas drops the
+        // static twin afterwards (dedupeHeadTags); at capture time both are present.
+        const wantCanonical = `${PROD_ORIGIN}${route === '/' ? '/' : route}`
+        await page
+          .waitForFunction(
+            (want) =>
+              document
+                .querySelector('link[rel="canonical"][data-rh="true"]')
+                ?.getAttribute('href') === want,
+            wantCanonical,
+            { timeout: 8_000 },
+          )
+          .catch(() => {
+            canonicalStalls.push(route)
+            console.warn(`[prerender] ! ${route} — canonical never settled to ${wantCanonical}`)
+          })
+
         const html = await page.content()
 
         // Root route → overwrite dist/index.html
@@ -289,6 +320,15 @@ async function main(): Promise<void> {
 
     await browser.close()
     console.log(`[prerender] Done — ${allRoutes.length} routes processed`)
+
+    // Fail the build rather than ship a page whose canonical points at the
+    // homepage. A warning here would be read past; a non-zero exit cannot be.
+    if (canonicalStalls.length) {
+      throw new Error(
+        `[prerender] ${canonicalStalls.length} route(s) captured before their canonical settled: ` +
+        `${canonicalStalls.join(', ')}. Shipping these would tell Google they duplicate the homepage.`,
+      )
+    }
   } finally {
     server.kill()
   }
