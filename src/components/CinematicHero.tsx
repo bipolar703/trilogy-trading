@@ -302,34 +302,40 @@ export default function CinematicHero() {
 
         {/* Headline */}
         <div className="text-center mb-8 overflow-hidden">
-          <m.h1
+          {/* Both lines live inside the h1. They used to be siblings — the h1
+              held only title1 — so the highest-authority heading on the site
+              read "Your Gateway to" and the keyword sat outside it. The two
+              m.spans keep their own clip-path reveal and the 0.12s stagger, so
+              nothing changes visually. */}
+          <h1
             className={`font-black text-white tracking-tight ${isAr ? 'leading-[1.15]' : 'leading-[0.88]'}`}
             style={{ fontSize: 'clamp(52px, 9vw, 128px)' }}
-            initial={IS_PRERENDERED ? false : { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
-            animate={phase >= 2
-              ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }
-              : {}
-            }
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
-            {t('home.hero.title1')}
-          </m.h1>
-          <m.div
-            className="overflow-hidden"
-            initial={IS_PRERENDERED ? false : { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
-            animate={phase >= 2
-              ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }
-              : {}
-            }
-            transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span
-              className={`font-black tracking-tight text-gold-400 ${isAr ? 'leading-[1.15]' : 'leading-[0.88] italic'}`}
-              style={{ fontSize: 'clamp(52px, 9vw, 128px)' }}
+            <m.span
+              className="block overflow-hidden"
+              initial={IS_PRERENDERED ? false : { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
+              animate={phase >= 2
+                ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }
+                : {}
+              }
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
-              {t('home.hero.title2')}
-            </span>
-          </m.div>
+              {t('home.hero.title1')}
+            </m.span>
+            <m.span
+              className="block overflow-hidden"
+              initial={IS_PRERENDERED ? false : { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
+              animate={phase >= 2
+                ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }
+                : {}
+              }
+              transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className={`text-gold-400 ${isAr ? '' : 'italic'}`}>
+                {t('home.hero.title2')}
+              </span>
+            </m.span>
+          </h1>
         </div>
 
         {/* Subtitle */}

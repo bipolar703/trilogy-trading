@@ -62,7 +62,7 @@ export default function ProductSpecsTable({
                        <div className="w-8 h-8 rounded-lg bg-gold-500/20 flex items-center justify-center">
                           <ShieldCheck size={16} className="text-gold-500" />
                        </div>
-                       <h3 className="text-4xl font-black text-white tracking-tighter uppercase font-display">{t('product_detail.governance_title', { defaultValue: 'Quality & Governance' })}</h3>
+                       <h2 className="text-4xl font-black text-white tracking-tighter uppercase font-display">{t('product_detail.governance_title', { defaultValue: 'Quality & Governance' })}</h2>
                     </div>
                     <div className={`h-px w-full bg-gradient-to-r from-gold-500/30 to-transparent ${isAr ? 'rotate-180' : ''}`} />
                  </div>
@@ -81,7 +81,7 @@ export default function ProductSpecsTable({
                              <span className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-black text-emerald-400 uppercase tracking-widest">{t('product_detail.labels.sgs_compliant')}</span>
                           </div>
                           <div>
-                             <h4 className="text-3xl font-black text-white mb-4 uppercase tracking-tight">{t('product_detail.compliance.title')}</h4>
+                             <h3 className="text-3xl font-black text-white mb-4 uppercase tracking-tight">{t('product_detail.compliance.title')}</h3>
                              <p className="text-sm text-white/60 font-light leading-relaxed text-pretty">
                                 {t('product_detail.compliance.desc')}
                               </p>
@@ -325,7 +325,7 @@ export default function ProductSpecsTable({
                    <span className="text-xs font-black uppercase tracking-widest text-gold-500 block mb-1.5">
                      {t('product_detail.logistics.phase', { n: step.id + 1, defaultValue: 'Phase 0{{n}}' })}
                    </span>
-                   <h5 className="text-white font-bold text-lg mb-2">{t(`product_detail.logistics.steps.${step.key}.title`)}</h5>
+                   <h3 className="text-white font-bold text-lg mb-2">{t(`product_detail.logistics.steps.${step.key}.title`)}</h3>
                    <p className="text-xs text-white/55 font-light leading-relaxed">{t(`product_detail.logistics.steps.${step.key}.desc`)}</p>
                  </div>
                </li>
@@ -392,7 +392,7 @@ export default function ProductSpecsTable({
                              className={`absolute left-1/2 -translate-x-1/2 w-64 p-6 bg-navy-900/95 backdrop-blur-sm border border-white/15 z-30 ${step.id === 2 ? 'bottom-full mb-6' : 'top-full mt-6'}`}
                            >
                               <span className="text-xs font-black uppercase tracking-widest text-gold-500 block mb-2">{t('product_detail.logistics.phase', { n: step.id + 1, defaultValue: 'Phase 0{{n}}' })}</span>
-                              <h5 className="text-white font-bold text-lg mb-3">{t(`product_detail.logistics.steps.${step.key}.title`)}</h5>
+                              <h3 className="text-white font-bold text-lg mb-3">{t(`product_detail.logistics.steps.${step.key}.title`)}</h3>
                               <p className="text-xs text-white/55 font-light leading-relaxed">{t(`product_detail.logistics.steps.${step.key}.desc`)}</p>
                            </m.div>
                          )}

@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next'
 import LandingPageTemplate from '@/components/landing/LandingPageTemplate'
 
 export default function SteelRebarMENA() {
+  const { t } = useTranslation()
   return (
     <LandingPageTemplate
       seo={{
@@ -8,10 +10,10 @@ export default function SteelRebarMENA() {
         keywords: ['steel rebar supplier MENA', 'deformed bar Iraq', 'rebar supplier Jordan', 'steel wire rod MENA', 'H-beam steel Jordan', 'construction steel MENA bulk'],
         path: '/steel-rebar-supplier-mena',
       }}
-      eyebrow="Metals & Steel · MENA"
-      h1="Steel Rebar &"
-      h1Gold="Structural Steel, MENA"
-      subtitle="Deformed rebar, wire rod, H-beam, and hot-rolled coil sourced from GB/JIS/ASTM-certified Chinese mills. SGS-inspected. Delivered to any MENA port."
+      eyebrow={t('landing.steel_rebar_mena.eyebrow')}
+      h1={t('landing.steel_rebar_mena.h1')}
+      h1Gold={t('landing.steel_rebar_mena.h1_gold')}
+      subtitle={t('landing.steel_rebar_mena.subtitle')}
       badges={['GB / JIS / ASTM Certified', 'SGS / Bureau Veritas', 'LC / SBLC Accepted', 'FOB · CIF · CFR', 'Min 100 MT']}
       specsTitle="Steel Products — Standard Grades"
       specs={[

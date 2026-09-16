@@ -96,7 +96,7 @@ export default function BlogCard({ post, featured = false, compact = false }: Bl
             )}
           </div>
 
-          <h3
+          <h2
             dir={titleIsAr ? 'rtl' : 'ltr'}
             className={`font-display font-semibold text-white leading-tight mb-3 text-balance ${
               featured ? 'text-2xl md:text-3xl' : compact ? 'text-base' : 'text-xl'
@@ -108,7 +108,7 @@ export default function BlogCard({ post, featured = false, compact = false }: Bl
               {displayTitle}
               <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left rtl:origin-right scale-x-0 bg-gold-400 transition-transform duration-500 group-hover:scale-x-100" />
             </span>
-          </h3>
+          </h2>
 
           <p
             dir={excerptIsAr ? 'rtl' : 'ltr'}

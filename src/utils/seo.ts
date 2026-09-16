@@ -45,9 +45,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Trilogy Trading — Fertilizer, Steel & Energy Supplier MENA',
     titleAr: 'ترايلوجي — مورّد الأسمدة والحديد ومنتجات الطاقة',
     descriptionAr:
-      'وسيط سلع B2B مقره الأردن، يربط موردين موثوقين بمشترين مؤسسيين للفوسفات وأسمدة DAP 18-46-0 والمعادن والسلع الزراعية في 20 سوقاً نشطاً بالشرق الأوسط وشمال أفريقيا. تأسست عام 2014.',
+      'وسيط سلع أردني بين الشركات منذ 2014. أسمدة وفوسفات وحديد ومنتجات طاقة للمشترين المؤسسيين في 20 سوقاً بالشرق الأوسط وشمال أفريقيا.',
     description:
-      'Jordan-based B2B commodity broker connecting verified suppliers with institutional buyers of phosphates, DAP 18-46-0 fertilizers, metals, and agricultural goods across 20 active MENA markets. Established 2014.',
+      'Jordan-based B2B commodity broker since 2014. Fertilizers, phosphates, steel and energy supplied to institutional buyers across 20 MENA markets.',
     keywords: [
       'DAP 18-46-0 supplier',
       'rock phosphate exporter Jordan',
@@ -69,9 +69,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'EPC+F & BOT Projects — MENA & Africa',
     titleAr: 'مشاريع EPC+F و BOT — الشرق الأوسط وأفريقيا',
     descriptionAr:
-      'تنفّذ ترايلوجي حلول EPC+F المتكاملة (الهندسة والتوريد والإنشاء مع التمويل) ومشاريع BOT في قطاعات الطاقة والمياه والبنية التحتية والاتصالات وإعادة الإعمار في الشرق الأوسط وأفريقيا والأسواق العالمية.',
+      'تنفيذ مشاريع EPC+F وBOT في المنطقة وأفريقيا: طاقة ومياه وبنية تحتية وإعادة إعمار، مع هيكلة التمويل ضمن العقد.',
     description:
-      'Trilogy Trading LLC delivers integrated EPC+F (Engineering, Procurement, Construction + Finance) and BOT project solutions across energy, water, infrastructure, telecom, and reconstruction in the Middle East, Africa, and global markets.',
+      'EPC+F and BOT project delivery across MENA and Africa: energy, water, infrastructure and reconstruction, with the financing structured alongside.',
     keywords: [
       'EPC+F projects Middle East',
       'BOT infrastructure Jordan',
@@ -93,7 +93,7 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Commodity Products — Fertilizers, Metals',
     titleAr: 'منتجات السلع — أسمدة ومعادن ومواد بناء',
     descriptionAr:
-      'استعرض محفظة ترايلوجي من السلع: DAP 18-46-0، وصخر الفوسفات 73/75 BPL و70–72% BPL و64–62% BPL، والبوزولانا البركانية، والحديد الإنشائي، ومنتجات الطاقة، والكبريت الخام.',
+      'سلع بالجملة من مصدر واحد: أسمدة، معادن وحديد، منتجات طاقة، بوزولانا، سيليكا، كبريت، وفوسفات. فحص SGS لكل شحنة.',
     description:
       "Browse Trilogy Trading's commodity portfolio: DAP 18-46-0, Rock Phosphate 73/75 BPL, 70–72% BPL, 64–62% BPL, Pozzolana volcanic tuff, structural steel, energy products, and elemental sulphur.",
     keywords: [
@@ -115,9 +115,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Fertilizers — DAP 18-46-0, Urea 46%N Bulk',
     titleAr: 'الأسمدة — DAP 18-46-0 ويوريا 46%N بالجملة',
     descriptionAr:
-      'اشترِ DAP 18-46-0 واليوريا 46%N و MAP 12-61-0 وخلطات NPK بالجملة. تورّد ترايلوجي من JPMC الأردن و GNFC الهند مع فحص SGS وشهادة تحليل كاملة. الحد الأدنى 500 طن، بشروط FOB/CIF/CFR.',
+      'شراء DAP 18-46-0 ويوريا 46%N وMAP 12-61-0 وخلطات NPK بالجملة. منشأ JPMC الأردن، فحص SGS. الحد الأدنى 500 طن.',
     description:
-      'Buy DAP 18-46-0, Urea 46%N, MAP 12-61-0, and NPK blends in bulk. Trilogy Trading sources from JPMC (Jordan) and GNFC (India) with SGS inspection and full COA. Min 500 MT, FOB/CIF/CFR available.',
+      'Buy DAP 18-46-0, Urea 46%N, MAP 12-61-0 and NPK blends in bulk. Sourced from JPMC Jordan and GNFC India, SGS-inspected. Min 500 MT, FOB/CIF/CFR.',
     keywords: [
       'buy DAP 18-46-0 bulk',
       'diammonium phosphate supplier',
@@ -139,9 +139,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Metals & Steel — Rebar, HR Coil, Wire Rod',
     titleAr: 'المعادن والحديد — تسليح ولفائف وسلك',
     descriptionAr:
-      'منتجات حديد إنشائية ومسطحة: لفائف وألواح مدرفلة على الساخن، ولفائف مدرفلة على البارد، وصاج مجلفن، و PPGI، وسلك 5.5–25 مم، وحديد تسليح مضلع 6–50 مم، وكمرات H. مصانع صينية معتمدة بمواصفات GB/JIS/ASTM. الحد الأدنى 100 طن.',
+      'حديد إنشائي ومسطح من مصانع معتمدة GB/JIS/ASTM: لفائف، تسليح 6-50 مم، سلك، كمرات H. الحد الأدنى 100 طن.',
     description:
-      'Structural and flat steel products: hot-rolled coil/plate, cold-rolled coil, galvanized sheet, PPGI, wire rod 5.5–25 mm, deformed rebar 6–50 mm, H-beam. GB/JIS/ASTM certified Chinese mills. Min 100 MT.',
+      'Structural and flat steel from GB/JIS/ASTM-certified mills: HR coil, rebar 6-50 mm, wire rod, H-beam. SGS-inspected, min 100 MT to any MENA port.',
     keywords: [
       'hot rolled coil MENA supplier',
       'steel rebar importer Jordan',
@@ -162,9 +162,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Energy Products — Gas Oil EN590, Diesel',
     titleAr: 'منتجات الطاقة — غاز أويل EN590 وديزل',
     descriptionAr:
-      'منتجات بترولية مكررة لأسواق الشرق الأوسط: غاز أويل 0.1% منخفض الكبريت، وديزل EN590، وزيت وقود 180/380 CST، وغاز البترول المسال بروبان/بيوتان، وبيتومين 60/70. منشأ الإمارات والعراق وعُمان وكازاخستان. فحص Saybolt/SGS.',
+      'منتجات بترولية مكررة: زيت غاز 0.1%، ديزل 10 ppm وفق ASTM D975، زيت وقود IFO 180/380، Jet A-1، وغاز مسال. فحص مستقل.',
     description:
-      'Refined petroleum products for MENA markets: Gas Oil 0.1% low sulphur, Diesel EN590, Fuel Oil 180/380 CST, LPG propane/butane, Bitumen 60/70. UAE, Iraq, Oman, Kazakhstan origin. Saybolt/SGS inspection.',
+      'Refined petroleum for MENA: gas oil 0.1%, ULSD 10 ppm to ASTM D975, fuel oil IFO 180/380, Jet A-1 and LPG. Saybolt or SGS inspected at load port.',
     keywords: [
       'gas oil EN590 supplier MENA',
       'diesel fuel oil bulk',
@@ -184,9 +184,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Solid Recovered Fuel (SRF/RDF) — EN 15359',
     titleAr: 'الوقود الصلب المسترد SRF/RDF — معيار EN 15359',
     descriptionAr:
-      'وقود صلب مسترد معتمد وفق EN 15359. قيمة حرارية 17.1 ميجاجول/كجم، و64.4% كتلة حيوية، وكلور 0.11%. بديل للفحم في أفران الأسمنت بانبعاثات كربون أقل بنسبة 40%. منشأ بريطاني وأوروبي. فحص UKAS/ISO 17025.',
+      'وقود صلب مسترد معتمد EN 15359 لأفران الأسمنت. قيمة حرارية 14-22 ميغاجول/كغ، كلور دون 0.5%، رماد دون 15%.',
     description:
-      'EN 15359-certified Solid Recovered Fuel (SRF/RDF). NCV 17.1 MJ/kg, 64.4% biomass, chlorine 0.11%. Coal substitute for cement kilns — 40% lower CO₂ vs coal. UK and European origin. UKAS/ISO 17025 inspection.',
+      'EN 15359-certified Solid Recovered Fuel for cement kilns. NCV 14-22 MJ/kg, chlorine below 0.5%, ash below 15%. Supplied from EU processing plants.',
     keywords: [
       'SRF solid recovered fuel supplier',
       'RDF refuse derived fuel MENA',
@@ -206,9 +206,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Elemental Sulphur 99.5% — Iraqi Origin',
     titleAr: 'كبريت خام بنقاء 99.5% — منشأ عراقي',
     descriptionAr:
-      'كبريت خام بنقاء 99.5%+ من العراق (حقلا المشراق وكركوك). حبيبي 2–6 مم، وكتل مجروشة، ومسحوق 200 مِش. رطوبة أقل من 0.5%، ورماد أقل من 0.03%. تسليم FOB البصرة. الحد الأدنى 1000 طن. فحص SGS/Intertek.',
+      'كبريت عنصري بنقاوة 99.5%، محبب أو كتلي مجروش. منشأ الشرق الأوسط وكازاخستان وروسيا، مع فحص SGS لكل شحنة.',
     description:
-      'Elemental sulphur 99.5%+ purity from Iraq (Mishraq and Kirkuk fields). Granular 2–6 mm, lump/crushed, powder 200 mesh. Moisture <0.5%, ash <0.03%. FOB Basrah. Min 1,000 MT. SGS/Intertek inspection.',
+      'Elemental sulphur at 99.5% purity, granular or crushed lump. Middle East, Kazakhstan and Russia origin. SGS-inspected, for sulphuric acid producers.',
     keywords: [
       'elemental sulphur 99.5 purity',
       'sulphur FOB Basrah supplier',
@@ -228,9 +228,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Silica Sand — SiO2 99.5%+, Glass & Foundry',
     titleAr: 'رمل السيليكا — SiO2 بنقاء 99.5%+ للزجاج والسبك',
     descriptionAr:
-      'رمل سيليكا عالي النقاء من ترايلوجي. من الدرجة الخاصة حتى الدرجة الثالثة (SiO₂ 99.5%+، Fe₂O₃ ≤0.05%)، بأحجام حبيبات 30–12,000 ميكرون، لصناعة الزجاج وترشيح المياه والسبك والتكسير الهيدروليكي والسيراميك والبناء. تسليم FOB العقبة.',
+      'رمل سيليكا عالي النقاوة SiO2 99.5%+ من العقبة. درجة خاصة حتى الثالثة، مقاسات 30-12,000 ميكرون للزجاج والمسابك.',
     description:
-      'High-purity silica sand (silicon dioxide) from Trilogy Trading. Special Grade to Grade-3 (SiO₂ 99.5%+, Fe₂O₃ ≤0.05%), particle sizes 30–12,000 µm for glass, water filtration, foundry casting, frac sand, ceramics, and construction. FOB Aqaba.',
+      'High-purity silica sand, SiO2 99.5%+ from Aqaba, Jordan. Special Grade to Grade-3, 30-12,000 micron sizing for glass, foundry and filtration use.',
     keywords: [
       'silica sand supplier',
       'silica sand SiO2 99.5',
@@ -274,7 +274,7 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Rock Phosphate — 54-60 TCP & 64-66 BPL',
     titleAr: 'صخر الفوسفات — 54-60 TCP و64-66 BPL',
     descriptionAr:
-      'صخر فوسفات بأساسي TCP و BPL. الدرجة 54-60: نسبة P2O5 من 24.7 إلى 27.46%. الدرجة 64-66: نسبة P2O5 من 29.29 إلى 30.20%، وأكسيد الكالسيوم 47-49%. تحليل كيميائي كامل وتدرّج حبيبي بمقياس تايلر.',
+      'صخر فوسفات من JPMC الأردن بدرجتين: 64-66 على أساس BPL و 54-60 على أساس TCP. فحص SGS في ميناء التحميل.',
     description:
       'Rock phosphate on TCP and BPL bases. Grade 54-60: P2O5 24.7-27.46%. Grade 64-66: P2O5 29.29-30.20%, CaO 47-49%. Full chemical assay and Tyler-mesh sizing.',
     keywords: [
@@ -315,9 +315,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Trade Services — Finance, Logistics, SGS',
     titleAr: 'خدمات التجارة — تمويل ولوجستيات وفحص SGS',
     descriptionAr:
-      'تقدّم ترايلوجي خدمات تجارة سلع متكاملة: التوريد العالمي، وتمويل التجارة بالاعتمادات المستندية والضمانات (UCP 600)، والشحن FCL/LCL إلى أي ميناء في المنطقة، وفحص الجودة عبر SGS/Intertek، وتحليلات السوق.',
+      'خدمات تجارة متكاملة: توريد عالمي، هيكلة اعتمادات مستندية، شحن وتخليص جمركي، فحص SGS، وتوثيق تصدير.',
     description:
-      'Trilogy Trading offers end-to-end commodity trade services: global sourcing, LC/SBLC trade finance (UCP 600), FCL/LCL logistics to any MENA port, SGS/Intertek quality inspection, and market intelligence.',
+      'End-to-end commodity trade services: global sourcing, LC and SBLC structuring, freight and customs, SGS inspection, and export documentation.',
     keywords: [
       'commodity trade finance LC SBLC',
       'letter of credit UCP 600',
@@ -336,9 +336,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'MENA Markets — Jordan, Iraq, Saudi, Egypt',
     titleAr: 'أسواق المنطقة — الأردن والعراق والسعودية ومصر',
     descriptionAr:
-      'تخدم ترايلوجي مشتري السلع في الأردن والسعودية ومصر والإمارات والعراق والكويت وليبيا والمغرب والجزائر وتونس ولبنان. أهم الموانئ: العقبة وجدة وبورسعيد وجبل علي.',
+      'توريد سلع إلى 11 سوقاً في المنطقة — الأردن والسعودية ومصر والإمارات والعراق، عبر العقبة وجدة وبورسعيد.',
     description:
-      'Trilogy Trading serves commodity buyers across the MENA region: Jordan, Saudi Arabia, Egypt, UAE, Iraq, Kuwait, Libya, Morocco, Algeria, Tunisia, and Lebanon. Key ports: Aqaba, Jeddah, Port Said, Jebel Ali.',
+      'Commodity supply across 11 MENA markets - Jordan, Saudi Arabia, Egypt, UAE and Iraq. Delivered through Aqaba, Jeddah, Port Said and Jebel Ali.',
     keywords: [
       'MENA commodity import markets',
       'commodity buyer Jordan',
@@ -378,9 +378,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'About — B2B Commodity Broker Since 2014',
     titleAr: 'من نحن — وسيط سلع B2B منذ عام 2014',
     descriptionAr:
-      'شركة ترايلوجي للتوريدات والوكالات التجارية ذ.م.م وسيط سلع B2B تأسس في عمّان بالأردن عام 2014. حاصلة على شهادة ISO 9001:2015، وتربط موردين موثوقين بمشترين مؤسسيين في 20 سوقاً بالمنطقة، بفحص من SGS و Intertek.',
+      'شركة ترايلوجي للتوريدات والوكالات التجارية: وسيط سلع أردني تأسس 2014. معتمد ISO 9001:2015 وSGS وIntertek.',
     description:
-      'Trilogy Supplies Commercial Agencies Trading LLC is a B2B commodity broker established in Amman, Jordan in 2014. ISO 9001:2015 certified, connecting verified suppliers with institutional buyers across 20 active MENA markets. SGS and Intertek inspected.',
+      'Trilogy Supplies Commercial Agencies Trading LLC: a Jordan-based B2B commodity broker established 2014. ISO 9001:2015, SGS and Intertek inspected.',
     keywords: [
       'Trilogy Trading LLC Amman Jordan',
       'B2B commodity broker MENA',
@@ -398,9 +398,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Request a Quote — 24h RFQ Response',
     titleAr: 'اطلب عرض سعر — رد خلال 24 ساعة',
     descriptionAr:
-      'أرسل طلب عرض سعر للفوسفات والأسمدة والمعادن والسلع الزراعية. ترد ترايلوجي خلال 24 ساعة بالسعر والتوافر وشروط الشحن. البريد الإلكتروني: info@trilogytradingllc.com',
+      'اطلب عرض سعر للأسمدة أو الفوسفات أو المعادن أو منتجات الطاقة. أرسل المواصفة والكمية وميناء الوجهة.',
     description:
-      'Submit an RFQ for phosphates, fertilizers, metals, or agricultural commodities. Trilogy Trading responds within 24 hours with pricing, availability, and shipping terms. Email: info@trilogytradingllc.com.',
+      'Request a quotation for fertilizers, phosphates, metals or energy products. Send your specification, quantity and destination port for a 24h reply.',
     keywords: [
       'commodity RFQ Jordan',
       'request fertilizer quote',
@@ -418,7 +418,7 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Buy Urea 46%N Bulk — Jordan & MENA',
     titleAr: 'شراء يوريا 46%N بالجملة — الأردن والمنطقة',
     descriptionAr:
-      'تورّد ترايلوجي اليوريا 46%N (المُحبّبة والمُكوّرة) لمشترين في الأردن والعراق ومصر والخليج. مفحوصة من SGS، بشروط FOB/CIF، والحد الأدنى 500 طن. عرض سعر خلال 24 ساعة.',
+      'شراء يوريا 46%N محببة أو منشورة بالجملة. توريد للأردن والمنطقة مع فحص SGS. الحد الأدنى 500 طن، عرض خلال 24 ساعة.',
     description: 'Trilogy Trading supplies Urea 46%N (prilled and granular) to buyers across Jordan, Iraq, Egypt, and the Gulf. SGS-inspected, FOB/CIF, min 500 MT. 24h quote.',
     keywords: ['buy urea Jordan', 'urea 46N supplier MENA', 'urea prilled granular bulk', 'nitrogen fertilizer Jordan', 'urea importer Jordan', 'fertilizer supplier MENA'],
     ogImage: `${BASE_URL}/hero/ship-side.webp`,
@@ -429,8 +429,8 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Steel Rebar Supplier MENA — Deformed Bar',
     titleAr: 'مورّد حديد التسليح في الشرق الأوسط',
     descriptionAr:
-      'اشترِ حديد تسليح مضلع (6–50 مم) وسلك (5.5–25 مم) وكمرات H من مصانع صينية معتمدة بمواصفات GB/JIS/ASTM وفحص SGS. تسليم FOB/CIF لأي ميناء في المنطقة. الحد الأدنى 100 طن.',
-    description: 'Buy deformed steel rebar (6–50mm), wire rod (5.5–25mm), and H-beam from certified Chinese mills. GB/JIS/ASTM. SGS inspected. FOB/CIF to any MENA port. Min 100 MT.',
+      'حديد تسليح مضلع 6-50 مم وقضبان سلك وكمرات H من مصانع GB/JIS/ASTM. فحص SGS، تسليم لأي ميناء في المنطقة.',
+    description: 'Buy deformed rebar 6-50 mm, wire rod 5.5-25 mm and H-beam from GB/JIS/ASTM mills. SGS-inspected, FOB or CIF to any MENA port. Minimum 100 MT.',
     keywords: ['steel rebar supplier MENA', 'deformed bar Iraq', 'rebar supplier Jordan', 'steel wire rod MENA', 'H-beam steel Jordan', 'construction steel MENA bulk'],
     ogImage: `${BASE_URL}/product-metals.webp`,
     canonical: `${BASE_URL}/steel-rebar-supplier-mena`,
@@ -440,7 +440,7 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'DAP 18-46-0 Fertilizer Supplier, MENA',
     titleAr: 'مورّد سماد DAP 18-46-0 في الشرق الأوسط',
     descriptionAr:
-      'اشترِ DAP 18-46-0 (فوسفات ثنائي الأمونيوم) بالجملة. تورّد ترايلوجي من JPMC الأردن و GNFC الهند مع فحص SGS. بشروط FOB/CIF، والحد الأدنى 500 طن، وعرض سعر خلال 24 ساعة.',
+      'فوسفات ثنائي الأمونيوم DAP 18-46-0 بالجملة. سائب أو أكياس 50 كغ أو جامبو طن. فحص SGS، اعتماد مستندي عند الاطلاع.',
     description: 'Buy DAP 18-46-0 (diammonium phosphate) in bulk. Trilogy Trading sources from JPMC Jordan and GNFC India with SGS inspection. FOB/CIF, min 500 MT, 24h quote.',
     keywords: ['DAP 18-46-0 supplier', 'diammonium phosphate bulk', 'DAP fertilizer MENA', 'buy DAP Jordan', 'JPMC DAP supplier', 'phosphate fertilizer bulk MENA'],
     ogImage: `${BASE_URL}/product-fertilizers.webp`,
@@ -451,8 +451,8 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'HDPE Pellets Supplier MENA — Pipe & Film',
     titleAr: 'مورّد حبيبات HDPE — للأنابيب والأفلام',
     descriptionAr:
-      'اشترِ حبيبات البولي إيثيلين عالي الكثافة (HDPE) بالجملة لصناعة الأنابيب والأفلام والحقن. تورّد ترايلوجي HDPE لمصانع المنطقة. الحد الأدنى 50 طن. عرض سعر خلال 24 ساعة.',
-    description: 'Buy HDPE (High-Density Polyethylene) pellets in bulk for pipe, film, and injection moulding. Trilogy Trading supplies HDPE to MENA manufacturers. Min 50 MT. 24h quote.',
+      'حبيبات HDPE بالجملة للأنابيب والأفلام والحقن. درجة بكر أولى لمصانع المنطقة. الحد الأدنى 50 طناً.',
+    description: 'Buy HDPE pellets in bulk for pipe, film and injection moulding. Prime virgin grade supplied to MENA manufacturers. Minimum 50 MT, quotation in 24h.',
     keywords: ['HDPE supplier MENA', 'HDPE pellets Jordan', 'polyethylene supplier', 'HDPE pipe grade bulk', 'high density polyethylene MENA', 'plastic resin supplier Jordan'],
     ogImage: `${BASE_URL}/hero/ship-side.webp`,
     canonical: `${BASE_URL}/hdpe-supplier-mena`,
@@ -462,8 +462,8 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Jordan Natural Pozzolana Supply to Egypt',
     titleAr: 'توريد البوزولانا الأردنية إلى مصر',
     descriptionAr:
-      'توريد البوزولانا الطبيعية الأردنية (التوف البركاني) لمصانع الأسمنت المصرية. تحليل XRF معتمد من SGS، وكيمياء مطابقة لمعيار ASTM C618 صنف N. بشروط FOB/CFR/CIF/DAP، والحد الأدنى 500 طن.',
-    description: 'Jordanian natural pozzolana (volcanic tuff) supply to Egyptian cement producers. SGS-certified XRF analysis, ASTM C618 Class N chemistry. FOB/CFR/CIF/DAP, min 500 MT.',
+      'بوزولانا طبيعية أردنية لمنتجي الأسمنت في مصر. أكاسيد فعّالة 72.80%، مطابقة ASTM C618 الصنف N، اعتماد SGS.',
+    description: 'Jordanian natural pozzolana for Egyptian cement producers. Active oxides 72.80%, ASTM C618 Class N, SGS-certified. Min 500 MT, CIF Alexandria.',
     keywords: ['pozzolana supplier Egypt', 'Jordan pozzolana Egypt', 'natural pozzolana Egypt', 'Jordan natural pozzolana supplier Egypt', 'pozzolana for Egyptian cement plants', 'volcanic tuff Egypt supplier'],
     ogImage: `${BASE_URL}/product-construction.webp`,
     canonical: `${BASE_URL}/jordan-pozzolana-egypt`,
@@ -473,8 +473,8 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Commodity Broker Jordan — B2B Trading Desk',
     titleAr: 'وسيط سلع في الأردن — مكتب تداول B2B',
     descriptionAr:
-      'ترايلوجي للتوريدات والوكالات التجارية ذ.م.م وسيط سلع B2B مقره عمّان بالأردن. نربط موردين موثوقين بمشترين مؤسسيين في المنطقة للأسمدة والمعادن ومنتجات الطاقة والبتروكيماويات.',
-    description: 'Trilogy Trading LLC is a B2B commodity broker based in Amman, Jordan. We connect verified suppliers with institutional buyers across MENA for fertilizers, metals, energy products, and petrochemicals.',
+      'وسيط سلع بين الشركات في عمّان منذ 2014. نربط المنتجين المؤهّلين بالمشترين المؤسسيين مع فحص SGS وIntertek.',
+    description: 'B2B commodity broker in Amman, Jordan since 2014. Connecting verified producers with institutional buyers across MENA. SGS and Intertek inspection.',
     keywords: ['commodity broker Jordan', 'B2B commodity trading Jordan', 'trading company Amman', 'commodity broker MENA', 'B2B commodity brokerage Jordan', 'commodity supplier Jordan'],
     ogImage: `${BASE_URL}/hero/ship-side.webp`,
     canonical: `${BASE_URL}/commodity-broker-jordan`,

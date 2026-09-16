@@ -56,7 +56,7 @@ describe('BlogCard', () => {
     await withArabic(() => {
       renderWithProviders(<BlogCard post={basePost} />)
       const heading = screen.getByText('آفاق سوق اليوريا')
-      expect(heading.closest('h3')).toHaveAttribute('dir', 'rtl')
+      expect(heading.closest('h2')).toHaveAttribute('dir', 'rtl')
     })
   })
 
@@ -65,7 +65,7 @@ describe('BlogCard', () => {
     await withArabic(() => {
       renderWithProviders(<BlogCard post={untranslated} />)
       const heading = screen.getByText('Urea Market Outlook')
-      expect(heading.closest('h3')).toHaveAttribute('dir', 'ltr')
+      expect(heading.closest('h2')).toHaveAttribute('dir', 'ltr')
     })
   })
 

@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { m, AnimatePresence, useMotionValueEvent } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { localizedPath } from '@/utils/localePath'
+import { localeFromPath, localizedPath } from '@/utils/localePath'
 import { scrollY } from '@/lib/scrollMotionValues'
 import { NAV_LINKS } from '@/data/siteData'
 import MagneticButton from '@/components/MagneticButton'
@@ -19,9 +19,16 @@ export default function Navbar() {
   const navigate = useNavigate()
   const { i18n, t } = useTranslation()
   const isAr = i18n.language === 'ar'
+  // The URL, not i18n.language, decides which locale the links point at. During
+  // the prerender capture the Arabic bundle may not have resolved yet, so
+  // i18n.language still reads 'en' on an /ar/* route — keying off it baked
+  // English hrefs into every prerendered Arabic page, leaving the whole /ar
+  // section with zero inbound internal links.
+  const locale = localeFromPath(pathname)
+  const lp = useCallback((p: string) => localizedPath(p, locale), [locale])
   // setLanguage awaits the lazy Arabic bundle before switching, so text and the
   // RTL flip happen together — no English-in-RTL flash, and no "stuck" language.
-  const toggleLang = () => { navigate(localizedPath(pathname, isAr ? 'en' : 'ar')) }
+  const toggleLang = () => { navigate(localizedPath(pathname, locale === 'ar' ? 'en' : 'ar')) }
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
 
@@ -131,7 +138,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-14 xl:h-16">
 
             {/* Logo */}
-            <Link to="/" className="flex items-center shrink-0" aria-label="Trilogy Trading Home">
+            <Link to={lp('/')} className="flex items-center shrink-0" aria-label="Trilogy Trading Home">
               <Logo height={72} />
             </Link>
 
@@ -142,11 +149,11 @@ export default function Navbar() {
             <div className="hidden xl:flex items-center flex-1 gap-0 min-w-0">
               <ul className="flex items-center">
                 {NAV_LINKS.map((link) => {
-                  const isActive = pathname === link.href
+                  const isActive = pathname === lp(link.href)
                   return (
                     <li key={link.href} className="relative">
                       <Link
-                        to={link.href}
+                        to={lp(link.href)}
                         aria-current={isActive ? 'page' : undefined}
                         className={`relative px-1.5 py-2 pb-3 block transition-colors duration-200 ${
                           isAr
@@ -190,7 +197,7 @@ export default function Navbar() {
               {/* CTA */}
               <MagneticButton>
                 <Link
-                  to="/contact"
+                  to={lp('/contact')}
                   className="group relative flex items-center gap-2 text-black text-[11px] font-bold uppercase tracking-[0.14em] px-3.5 py-2.5 rounded-full overflow-hidden transition duration-500 hover:scale-[1.05] active:scale-[0.97] rtl:flex-row-reverse"
                   style={{
                     background: 'var(--gradient-gold-btn)',
@@ -235,11 +242,11 @@ export default function Navbar() {
             >
               <ul className="px-4 py-5 space-y-0.5">
                 {NAV_LINKS.map((link) => {
-                  const isActive = pathname === link.href
+                  const isActive = pathname === lp(link.href)
                   return (
                     <li key={link.href}>
                       <Link
-                        to={link.href}
+                        to={lp(link.href)}
                         aria-current={isActive ? 'page' : undefined}
                         className={`flex items-center justify-between min-h-[44px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rounded-lg px-2 ${
                           isAr ? 'text-sm font-bold' : 'text-xs font-black uppercase tracking-[0.3em]'
@@ -268,7 +275,7 @@ export default function Navbar() {
 
                 <li className="pt-2">
                   <Link
-                    to="/contact"
+                    to={lp('/contact')}
                     className="group relative flex items-center justify-center gap-2 min-h-[44px] text-black text-xs font-black uppercase tracking-[0.3em] px-4 py-3.5 rounded-full overflow-hidden transition duration-500 active:scale-[0.97] w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rtl:flex-row-reverse"
                     style={{
                       background: 'var(--gradient-gold-btn)',

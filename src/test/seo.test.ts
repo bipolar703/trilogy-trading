@@ -126,9 +126,63 @@ describe('locale-prefixed URLs', () => {
   })
 
   it('builds breadcrumbs for Arabic paths instead of returning null', () => {
-    expect(getBreadcrumbsForPath('/ar/products')).toEqual(getBreadcrumbsForPath('/products'))
-    expect(getBreadcrumbsForPath('/ar/products/pozzolana'))
-      .toEqual(getBreadcrumbsForPath('/products/pozzolana'))
+    expect(getBreadcrumbsForPath('/ar/products')).not.toBeNull()
+    expect(getBreadcrumbsForPath('/ar/products/pozzolana')).not.toBeNull()
+  })
+
+  it('keeps Arabic breadcrumbs on Arabic URLs', () => {
+    // The trail used to be built from English URLs on every Arabic page, so a
+    // page whose canonical said /ar/products had breadcrumbs claiming
+    // /products. Names stay English (they are the site's own labels); the URLs
+    // must match the locale the page is served at.
+    expect(getBreadcrumbsForPath('/ar/products')).toEqual([
+      { name: 'Home', url: 'https://www.trilogytradingllc.com/ar' },
+      { name: 'Products', url: 'https://www.trilogytradingllc.com/ar/products' },
+    ])
+    expect(getBreadcrumbsForPath('/ar/products/pozzolana')?.at(-1)?.url)
+      .toBe('https://www.trilogytradingllc.com/ar/products/pozzolana')
+  })
+
+  it('covers the routes that previously emitted no BreadcrumbList', () => {
+    for (const path of ['/prices', '/projects', '/buy-urea-jordan', '/commodity-broker-jordan']) {
+      expect(getBreadcrumbsForPath(path), path).not.toBeNull()
+    }
+  })
+})
+
+describe('title length', () => {
+  it('appends the brand when the result still fits', () => {
+    const short = 'Sulphur 99.5%'
+    expect(buildTitle(short)).toContain('Trilogy Trading')
+    expect(buildTitle(short).length).toBeLessThanOrEqual(60)
+  })
+
+  it('drops the brand rather than overflow the SERP limit', () => {
+    // " | Trilogy Trading" is 18 chars and used to be appended unconditionally,
+    // so a title in the mid-40s rendered past 60 and was cut mid-brand.
+    const title = 'A'.repeat(45)
+    expect(buildTitle(title)).toBe(title)
+    expect(buildTitle(title).length).toBeLessThanOrEqual(60)
+  })
+
+  it('never emits the brand twice', () => {
+    const already = 'Natural Pozzolana | Trilogy Trading'
+    expect(buildTitle(already)).toBe(already)
+  })
+
+  it('keeps every route in utils/seo.ts within the limit once built', () => {
+    const routes = [
+      '/', '/products', '/products/metals', '/products/silica', '/products/pozzolana',
+      '/products/sulphur', '/products/fertilizers', '/products/energy', '/products/srf',
+      '/products/rock-phosphate', '/services', '/projects', '/markets', '/prices',
+      '/about', '/contact', '/blog', '/buy-urea-jordan', '/dap-fertilizer-supplier',
+      '/steel-rebar-supplier-mena', '/hdpe-supplier-mena', '/jordan-pozzolana-egypt',
+      '/commodity-broker-jordan',
+    ]
+    for (const route of routes) {
+      const built = buildTitle(getSEO(route).title)
+      expect(built.length, `${route} -> ${built}`).toBeLessThanOrEqual(60)
+    }
   })
 
   it('round-trips a path through both locales', () => {

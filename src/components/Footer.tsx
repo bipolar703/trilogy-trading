@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { m } from 'framer-motion'
 import {
   Mail, Phone, MapPin, Linkedin, MessageCircle,
@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { SITE, NAV_LINKS } from '@/data/siteData'
+import { localeFromPath, localizedPath } from '@/utils/localePath'
 import Logo from '@/components/Logo'
 import MagneticButton from '@/components/MagneticButton'
 
@@ -33,9 +34,28 @@ const PRODUCT_KEYS = [
 ]
 const SERVICE_KEYS = ['sourcing', 'logistics', 'finance', 'quality', 'intelligence', 'agency']
 
+// The commercial landing pages. Same rule as PRODUCT_KEYS above, and until now
+// nothing in the site linked to any of them — they existed only as routes in
+// App.tsx and rows in the sitemap, which is the weakest possible signal for the
+// pages carrying the highest purchase intent.
+const SOURCING_LINKS = [
+  ['/buy-urea-jordan',           'footer.sourcing.urea'],
+  ['/dap-fertilizer-supplier',   'footer.sourcing.dap'],
+  ['/steel-rebar-supplier-mena', 'footer.sourcing.rebar'],
+  ['/hdpe-supplier-mena',        'footer.sourcing.hdpe'],
+  ['/jordan-pozzolana-egypt',    'footer.sourcing.pozzolana'],
+  ['/commodity-broker-jordan',   'footer.sourcing.broker'],
+] as const
+
 
 export default function Footer() {
   const { t } = useTranslation()
+  // Every href below used to be a hardcoded English path, so the footer on an
+  // Arabic page linked straight out of the Arabic site. Locale comes from the
+  // URL, not i18n.language, so the prerendered /ar/* pages get it right.
+  const { pathname } = useLocation()
+  const locale = localeFromPath(pathname)
+  const lp = (p: string) => localizedPath(p, locale)
   const complianceRaw = t('footer.compliance', { returnObjects: true })
   const compliance = Array.isArray(complianceRaw) ? complianceRaw : []
   const [email, setEmail] = useState('')
@@ -123,7 +143,7 @@ export default function Footer() {
         <div className="relative max-w-7xl mx-auto px-6 py-14 flex flex-col lg:flex-row items-center justify-between gap-10">
           {/* Left — logo + tagline */}
           <div>
-            <Link to="/" className="inline-block mb-4" aria-label="Trilogy Trading Home">
+            <Link to={lp('/')} className="inline-block mb-4" aria-label="Trilogy Trading Home">
               <Logo height={52} />
             </Link>
             <p className="text-xs text-white/50 font-light tracking-[0.15em] uppercase max-w-[380px] leading-relaxed rtl:text-right rtl:tracking-normal">
@@ -141,7 +161,7 @@ export default function Footer() {
             <p className="text-xs font-black uppercase tracking-[0.4em] text-white/50 rtl:tracking-normal">{t('footer.response')}</p>
             <MagneticButton>
               <Link
-                to="/contact"
+                to={lp('/contact')}
                 className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-full overflow-hidden text-black text-xs font-black uppercase tracking-[0.35em] transition duration-500 hover:scale-[1.05] active:scale-[0.97] whitespace-nowrap rtl:tracking-normal"
                 style={{
                   background: 'var(--gradient-gold-btn)',
@@ -207,11 +227,33 @@ export default function Footer() {
                 {PRODUCT_KEYS.map(key => (
                   <li key={key}>
                     <Link
-                      to={`/products/${key}`}
+                      to={lp(`/products/${key}`)}
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300"
                     >
                       <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors flex-shrink-0 rtl:hidden" />
                       {t(`products.${key}.title`, key)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Sourcing desks — the commercial landing pages. Kept in the
+                commodities column rather than given their own, so the 4-column
+                grid is unchanged. */}
+            <span className="text-[11px] font-black uppercase tracking-[0.3em] text-white/35 pt-4 block rtl:tracking-normal">
+              {t('footer.sourcing_title')}
+            </span>
+            <nav aria-label={t('footer.sourcing_title')}>
+              <ul className="space-y-2.5">
+                {SOURCING_LINKS.map(([href, key]) => (
+                  <li key={href}>
+                    <Link
+                      to={lp(href)}
+                      className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300"
+                    >
+                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors flex-shrink-0 rtl:hidden" />
+                      {t(key)}
                     </Link>
                   </li>
                 ))}
@@ -229,7 +271,7 @@ export default function Footer() {
                 {SERVICE_KEYS.map(key => (
                   <li key={key}>
                     <Link
-                      to="/services"
+                      to={lp('/services')}
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300"
                     >
                       <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors flex-shrink-0 rtl:hidden" />
@@ -251,7 +293,7 @@ export default function Footer() {
                 {NAV_LINKS.map(link => (
                   <li key={link.href}>
                     <Link
-                      to={link.href}
+                      to={lp(link.href)}
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300"
                     >
                       <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors flex-shrink-0 rtl:hidden" />

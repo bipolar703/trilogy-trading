@@ -1,17 +1,20 @@
+import { useTranslation } from 'react-i18next'
 import LandingPageTemplate from '@/components/landing/LandingPageTemplate'
 
 export default function CommodityBrokerJordan() {
+  const { t } = useTranslation()
   return (
     <LandingPageTemplate
       seo={{
-        description: 'B2B commodity broker based in Amman, Jordan — connecting verified suppliers with institutional buyers across MENA for fertilizers, metals, and energy products.',
+        // Kept under 158: at 159 this was clamped and shipped ending in an ellipsis.
+        description: 'B2B commodity broker in Amman, Jordan. Connecting verified suppliers with institutional buyers across MENA for fertilizers, metals and energy.',
         keywords: ['commodity broker Jordan', 'B2B commodity trading Jordan', 'trading company Amman', 'commodity broker MENA', 'B2B commodity brokerage Jordan', 'commodity supplier Jordan'],
         path: '/commodity-broker-jordan',
       }}
-      eyebrow="About Trilogy Trading LLC"
-      h1="B2B Commodity Broker —"
-      h1Gold="Amman, Jordan"
-      subtitle="Trilogy Trading LLC connects pre-qualified commodity suppliers with institutional buyers across MENA. Established in Amman in 2014 — we broker, not trade, so every transaction is properly documented between verified counterparties."
+      eyebrow={t('landing.commodity_broker_jordan.eyebrow')}
+      h1={t('landing.commodity_broker_jordan.h1')}
+      h1Gold={t('landing.commodity_broker_jordan.h1_gold')}
+      subtitle={t('landing.commodity_broker_jordan.subtitle')}
       badges={['Established 2014', 'Amman, Jordan', 'ISO 9001:2015', 'SGS / Intertek', '20 Active Markets', '50+ Transactions Closed']}
       specsTitle="What We Broker"
       specs={[

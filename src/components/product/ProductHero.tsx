@@ -330,7 +330,13 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    {title}
+                    {/* products.<id>.h1 exists only where the bare product name
+                        is too thin to work as a heading — "Sulphur" is seven
+                        characters and says nothing a search engine can use. It
+                        is deliberately separate from products.<id>.title, which
+                        labels the footer links, the product cards and the RFQ
+                        dropdown and has to stay short. */}
+                    {t(`products.${productId}.h1`, { defaultValue: title })}
                   </m.span>
                 </h1>
               </div>

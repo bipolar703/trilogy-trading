@@ -262,6 +262,66 @@ const productSchemas = {
       { '@type': 'Product', name: 'Frac Sand Proppant' },
     ],
   },
+
+  // Pozzolana and rock phosphate were missing from this map, so neither page
+  // shipped a static Product schema. Pozzolana picked one up from the
+  // client-side injector during prerender; rock phosphate picked up nothing.
+  pozzolana: {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${BASE_URL}/products/pozzolana#product`,
+    name: "Natural Pozzolana (Volcanic Tuff) — ASTM C618 Class N, Azraq Jordan",
+    description:
+      "Natural pozzolana (volcanic tuff) quarried at Azraq, Jordan. Active oxides (SiO2 + Al2O3 + Fe2O3) 72.80%, above the 70% minimum ASTM C618 sets for Class N natural pozzolan. SGS-certified by X-ray spectrometric analysis to BS EN 15309:2007. Used as a supplementary cementitious material to reduce clinker factor in blended cement and concrete. MOQ 500 MT, lead time 7-21 days.",
+    url: `${BASE_URL}/products/pozzolana`,
+    image: [`${BASE_URL}/hero/mining.webp`],
+    brand: { '@type': 'Brand', name: 'Trilogy Trading LLC' },
+    manufacturer: { '@id': `${BASE_URL}/#organization` },
+    category: 'Industrial Minerals / Supplementary Cementitious Materials',
+    material: 'Natural Pozzolan (Volcanic Tuff)',
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Active Oxides (SiO2+Al2O3+Fe2O3)', value: '72.80%' },
+      { '@type': 'PropertyValue', name: 'Standard Compliance', value: 'ASTM C618 Class N' },
+      { '@type': 'PropertyValue', name: 'Test Method', value: 'X-Ray Spectrometry, BS EN 15309:2007' },
+      { '@type': 'PropertyValue', name: 'Origin', value: 'Azraq, Jordan' },
+      { '@type': 'PropertyValue', name: 'Inspection', value: 'SGS' },
+      { '@type': 'PropertyValue', name: 'Incoterms', value: 'FOB, CIF, CFR, DAP' },
+      { '@type': 'PropertyValue', name: 'Minimum Order', value: '500 MT' },
+      { '@type': 'PropertyValue', name: 'Lead Time', value: '7-21 days' },
+    ],
+    offers: makeOffer('500 MT'),
+    isSimilarTo: [
+      { '@type': 'Product', name: 'Fly Ash Class F' },
+      { '@type': 'Product', name: 'Ground Granulated Blast Furnace Slag' },
+    ],
+  },
+  'rock-phosphate': {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${BASE_URL}/products/rock-phosphate#product`,
+    name: "Rock Phosphate — BPL 64-66 and TCP 54-60, JPMC Jordan",
+    description:
+      "Phosphate rock from Jordan Phosphate Mines Company (JPMC) in two commercial grades: 64-66 on BPL basis carrying P2O5 29.29-30.20%, and 54-60 on TCP basis carrying P2O5 24.7-27.46%. Feedstock for phosphoric acid and DAP/MAP fertilizer production, direct soil application, and animal feed phosphate. SGS-inspected at load port, FOB Aqaba.",
+    url: `${BASE_URL}/products/rock-phosphate`,
+    image: [`${BASE_URL}/hero/mining.webp`],
+    brand: { '@type': 'Brand', name: 'Trilogy Trading LLC' },
+    manufacturer: { '@id': `${BASE_URL}/#organization` },
+    category: 'Fertilizer Raw Materials / Phosphate Rock',
+    material: 'Phosphate Rock',
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Grade (BPL basis)', value: '64-66, P2O5 29.29-30.20%' },
+      { '@type': 'PropertyValue', name: 'Grade (TCP basis)', value: '54-60, P2O5 24.7-27.46%' },
+      { '@type': 'PropertyValue', name: 'Producer', value: 'Jordan Phosphate Mines Company (JPMC)' },
+      { '@type': 'PropertyValue', name: 'Origin', value: 'Jordan' },
+      { '@type': 'PropertyValue', name: 'Inspection', value: 'SGS' },
+      { '@type': 'PropertyValue', name: 'Incoterms', value: 'FOB Aqaba, CIF, CFR' },
+    ],
+    offers: makeOffer('1,000 MT'),
+    isSimilarTo: [
+      { '@type': 'Product', name: 'DAP 18-46-0' },
+      { '@type': 'Product', name: 'Phosphoric Acid' },
+    ],
+  },
 }
 
 // ── Product FAQ schemas ──────────────────────────────────────────────────────
@@ -478,6 +538,116 @@ const productFaqSchemas = {
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Silica sand is used across 11 industries: glass manufacturing, sports fields and golf courses, calcium silicate bricks, water filtration, metal casting and production, paints and coatings, construction, ceramics and refractories, industrial abrasives, kaolin applications, and oil & gas (frac sand).',
+        },
+      },
+    ],
+  },
+  pozzolana: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${BASE_URL}/products/pozzolana#faq`,
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: "Does your pozzolana meet ASTM C618 Class N?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Yes. Active oxides - SiO2 plus Al2O3 plus Fe2O3 - measure 72.80%, against the 70% minimum that ASTM C618 sets for Class N natural pozzolan. The figure is established by X-ray spectrometric analysis, not estimated.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "Where is the material quarried?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Azraq, Jordan. It is natural volcanic tuff from a single quarry source, which is why the chemistry stays consistent between consignments rather than varying with blending.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "What certification accompanies the material?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "SGS certification by X-ray spectrometric analysis to BS EN 15309:2007. Each shipment carries a certificate of analysis stating the active oxide content and loss on ignition.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "What is the minimum order and lead time?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Minimum 500 MT, with a lead time of 7-21 days from confirmed order. The short lead time reflects the quarry's proximity to Aqaba port.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "How is pozzolana used in cement production?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "As a supplementary cementitious material, replacing a portion of clinker in blended cement and concrete. It reduces the clinker factor - lowering both cost per tonne and embodied CO2 - while contributing to long-term strength development and sulphate resistance.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "Which delivery terms do you offer?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "FOB, CIF, CFR and DAP. For Egyptian cement producers, CIF to Alexandria or Damietta is the most common structure, with the short Aqaba sea leg keeping freight competitive against more distant sources.",
+        },
+      },
+    ],
+  },
+  'rock-phosphate': {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${BASE_URL}/products/rock-phosphate#faq`,
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: "Which phosphate rock grades do you supply?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Two commercial grades. The 54-60 grade on TCP basis, carrying P2O5 of 24.7-27.46%, and the 64-66 grade on BPL basis, carrying P2O5 of 29.29-30.20%. Always confirm which basis a quotation refers to - TCP and BPL are not interchangeable figures.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "What is the difference between TCP and BPL basis?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "BPL - bone phosphate of lime - is the traditional trading basis and equals roughly 2.185 times the P2O5 percentage. TCP expresses tricalcium phosphate content. A grade quoted without its basis is ambiguous, which is why every offer we issue states it explicitly.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "Where is the rock sourced?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Jordan Phosphate Mines Company (JPMC), one of the region's established producers. Single-source supply means the chemical profile stays consistent across shipments.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "What are the main applications?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Phosphoric acid and DAP/MAP fertilizer production, direct application in acidic soils, and animal feed phosphate manufacturing. The grade required differs markedly between these uses.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "What inspection accompanies a shipment?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "SGS inspection at load port with certificate of analysis covering P2O5 content on the agreed basis, moisture, and the cadmium and heavy metal profile that EU-bound cargo requires.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "What delivery terms are available?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "FOB Aqaba, or CIF and CFR to the destination port. Aqaba loading gives a short sea leg to Red Sea, East African and South Asian destinations.",
         },
       },
     ],
@@ -795,6 +965,18 @@ const ROUTE_SCHEMAS = {
     makeBreadcrumb('Silica Sand', 'silica'),
     makeProductSpeakable('/products/silica', 'silica'),
   ],
+  '/products/pozzolana': [
+    productSchemas.pozzolana,
+    productFaqSchemas.pozzolana,
+    makeBreadcrumb('Natural Pozzolana', 'pozzolana'),
+    makeProductSpeakable('/products/pozzolana', 'pozzolana'),
+  ],
+  '/products/rock-phosphate': [
+    productSchemas['rock-phosphate'],
+    productFaqSchemas['rock-phosphate'],
+    makeBreadcrumb('Rock Phosphate', 'rock-phosphate'),
+    makeProductSpeakable('/products/rock-phosphate', 'rock-phosphate'),
+  ],
 
   // About: Organization entity block + BreadcrumbList
   '/about': [
@@ -813,6 +995,33 @@ const ROUTE_SCHEMAS = {
   '/blog': [
     blogWebPageSchema,
     makePageBreadcrumb('Blog', 'blog'),
+  ],
+
+  // Prices and the commercial landing pages. The client-side injector in
+  // App.tsx covers these at runtime, but it runs in a useEffect and the
+  // prerender snapshot does not reliably catch it — /projects landed one,
+  // /prices did not. Static injection is deterministic, so these routes ship
+  // their BreadcrumbList the same way /about and /contact already do.
+  '/prices': [
+    makePageBreadcrumb('Commodity Prices', 'prices'),
+  ],
+  '/buy-urea-jordan': [
+    makePageBreadcrumb('Buy Urea 46%N', 'buy-urea-jordan'),
+  ],
+  '/dap-fertilizer-supplier': [
+    makePageBreadcrumb('DAP 18-46-0 Supply', 'dap-fertilizer-supplier'),
+  ],
+  '/steel-rebar-supplier-mena': [
+    makePageBreadcrumb('Steel Rebar Supply', 'steel-rebar-supplier-mena'),
+  ],
+  '/hdpe-supplier-mena': [
+    makePageBreadcrumb('HDPE Pellets Supply', 'hdpe-supplier-mena'),
+  ],
+  '/jordan-pozzolana-egypt': [
+    makePageBreadcrumb('Jordanian Pozzolana for Egypt', 'jordan-pozzolana-egypt'),
+  ],
+  '/commodity-broker-jordan': [
+    makePageBreadcrumb('Commodity Broker, Amman', 'commodity-broker-jordan'),
   ],
 }
 
@@ -1136,7 +1345,19 @@ async function main() {
   let skipped = 0
   let duplicatesDropped = 0
 
+  // Mirror every route onto its /ar twin. Arabic pages used to receive schemas
+  // only from the client-side injector in App.tsx, which runs in a useEffect —
+  // the prerender snapshot caught it inconsistently, so /ar/products/pozzolana
+  // shipped without a BreadcrumbList and /ar/products/rock-phosphate without
+  // either that or its FAQPage, while their English twins had both. Schema
+  // values are language-neutral (grades, standards, incoterms, @id URLs), so
+  // the same objects apply; what matters is that injection is deterministic.
+  const ROUTE_SCHEMAS_ALL = { ...ROUTE_SCHEMAS }
   for (const [route, schemas] of Object.entries(ROUTE_SCHEMAS)) {
+    ROUTE_SCHEMAS_ALL[route === '/' ? '/ar' : `/ar${route}`] = schemas
+  }
+
+  for (const [route, schemas] of Object.entries(ROUTE_SCHEMAS_ALL)) {
     // Determine the HTML file path for this route
     const htmlPath = route === '/'
       ? join(DIST, 'index.html')
@@ -1179,7 +1400,7 @@ async function main() {
     }
   }
 
-  const total = Object.keys(ROUTE_SCHEMAS).length
+  const total = Object.keys(ROUTE_SCHEMAS_ALL).length
   console.log(
     `[inject-schemas] Done — ${processed}/${total} routes patched, ` +
     `${skipped} skipped, ${duplicatesDropped} schema(s) deduplicated`

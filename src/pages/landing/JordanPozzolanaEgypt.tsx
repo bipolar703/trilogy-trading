@@ -8,7 +8,8 @@ export default function JordanPozzolanaEgypt() {
     <>
       <LandingPageTemplate
         seo={{
-          description: 'Jordanian natural pozzolana (volcanic tuff) supply to Egyptian cement producers. SGS-certified XRF analysis, ASTM C618 Class N chemistry. FOB/CFR/CIF/DAP, min 500 MT.',
+          // Kept under 158: this was clamped and shipped ending in an ellipsis.
+          description: 'Jordanian natural pozzolana for Egyptian cement producers. SGS-certified XRF, ASTM C618 Class N chemistry. FOB/CIF/CFR/DAP, min 500 MT.',
           keywords: ['pozzolana supplier Egypt', 'Jordan pozzolana Egypt', 'natural pozzolana Egypt', 'Jordan natural pozzolana supplier Egypt', 'pozzolana for Egyptian cement plants', 'volcanic tuff Egypt supplier'],
           path: '/jordan-pozzolana-egypt',
         }}

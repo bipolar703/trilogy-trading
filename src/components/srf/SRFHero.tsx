@@ -2,6 +2,7 @@ import { m, useTransform, useSpring } from 'framer-motion'
 import { scrollY, scrollProgress } from '@/lib/scrollMotionValues'
 import { Leaf, ShieldCheck, Zap, ChevronLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { fadeUp, AnimatedNumber } from './srfUtils'
@@ -55,6 +56,9 @@ const VALUE_CARDS = [
 ]
 
 export default function SRFHero() {
+  // The h1 was a hardcoded English string, so the Arabic page shipped an English
+  // heading under an hreflang that declares it as ar.
+  const { t } = useTranslation()
   const scaleXSpring = useSpring(scrollProgress, { stiffness: 200, damping: 30 })
 
   // SRF hero is ~90vh tall starting from top — use absolute pixel ranges
@@ -176,7 +180,7 @@ export default function SRFHero() {
                 fontSize: 'clamp(42px, 7vw, 110px)',
               }}
             >
-              Solid Recovered Fuel
+              {t('products.srf.title', { defaultValue: 'Solid Recovered Fuel' })}
             </h1>
             <div className="flex items-center justify-center gap-4 mt-3">
               <span className="h-px w-16 bg-emerald-500/30" />

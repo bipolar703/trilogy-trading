@@ -27,7 +27,7 @@ export default function ProcessStep({ step, index, isLast }: ProcessStepProps) {
       {/* Text side */}
       <div className={`pb-12 ${isRight ? 'md:text-right md:pl-10 rtl:md:text-left rtl:md:pl-0 rtl:md:pr-10' : 'md:pr-10 rtl:md:pr-0 rtl:md:pl-10'}`}>
         <span className="text-xs font-black font-mono uppercase tracking-[0.35em] text-gold-400/70 block mb-2">{t(`services_page.steps.${step.step}.sub`)}</span>
-        <h4 className="text-2xl font-black text-white/90 mb-3 tracking-tight leading-tight">{t(`services_page.steps.${step.step}.title`)}</h4>
+        <h3 className="text-2xl font-black text-white/90 mb-3 tracking-tight leading-tight">{t(`services_page.steps.${step.step}.title`)}</h3>
         <p className="text-sm text-white/65 leading-[1.75] font-light max-w-xs">{t(`services_page.steps.${step.step}.desc`)}</p>
       </div>
 

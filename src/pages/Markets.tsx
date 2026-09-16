@@ -107,9 +107,9 @@ function MarketCard({ market, index, onClick }: { market: typeof MENA_MARKETS[0]
         <div>
           <div className="flex items-center gap-3 mb-2">
             <span className="text-3xl select-none leading-none">{flagEmoji}</span>
-            <h3 className="font-black text-2xl text-white leading-none group-hover:text-gold-400 transition-colors duration-300">
+            <h2 className="font-black text-2xl text-white leading-none group-hover:text-gold-400 transition-colors duration-300">
               {market.name}
-            </h3>
+            </h2>
           </div>
           <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-xs font-black uppercase tracking-[0.2em] ${regionColor}`}>
             {t(REGION_LABEL_KEYS[market.region] ?? 'markets_page.region_gulf')}

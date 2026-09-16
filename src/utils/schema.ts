@@ -1,4 +1,4 @@
-import { stripLocale } from '@/utils/localePath'
+import { AR_PREFIX, stripLocale } from '@/utils/localePath'
 /**
  * Schema.org JSON-LD generator utilities
  * Optimized for AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization).
@@ -126,8 +126,12 @@ export function generateBreadcrumbSchema(
 
 // ─── Route → Breadcrumb Map ────────────────────────────────────────────────────
 
-const HOME = { name: 'Home', url: BASE_URL }
-const PRODUCTS = { name: 'Products', url: `${BASE_URL}/products` }
+// Names paired with the site-relative path they point at. The absolute URL is
+// built per call, because it has to carry the /ar prefix on Arabic routes —
+// breadcrumbs used to claim the English URL on every Arabic page, contradicting
+// that page's own canonical.
+const HOME_PATH = '/'
+const PRODUCTS_PATH = '/products'
 
 const PRODUCT_LABEL_MAP: Record<string, string> = {
   fertilizers:  'Fertilizers',
@@ -140,14 +144,39 @@ const PRODUCT_LABEL_MAP: Record<string, string> = {
   'rock-phosphate': 'Rock Phosphate',
 }
 
-const STATIC_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
-  '/':          [HOME],
-  '/products':  [HOME, PRODUCTS],
-  '/services':  [HOME, { name: 'Services',  url: `${BASE_URL}/services`  }],
-  '/markets':   [HOME, { name: 'Markets',   url: `${BASE_URL}/markets`   }],
-  '/about':     [HOME, { name: 'About',     url: `${BASE_URL}/about`     }],
-  '/contact':   [HOME, { name: 'Contact',   url: `${BASE_URL}/contact`   }],
-  '/blog':      [HOME, { name: 'Blog',      url: `${BASE_URL}/blog`      }],
+/** [name, site-relative path] — resolved to absolute URLs by withLocale(). */
+type Crumb = readonly [string, string]
+
+const HOME_CRUMB: Crumb = ['Home', HOME_PATH]
+const PRODUCTS_CRUMB: Crumb = ['Products', PRODUCTS_PATH]
+
+const STATIC_BREADCRUMBS: Record<string, readonly Crumb[]> = {
+  '/':          [HOME_CRUMB],
+  '/products':  [HOME_CRUMB, PRODUCTS_CRUMB],
+  '/services':  [HOME_CRUMB, ['Services',  '/services']],
+  '/markets':   [HOME_CRUMB, ['Markets',   '/markets']],
+  '/about':     [HOME_CRUMB, ['About',     '/about']],
+  '/contact':   [HOME_CRUMB, ['Contact',   '/contact']],
+  '/blog':      [HOME_CRUMB, ['Blog',      '/blog']],
+  // Previously absent, so these shipped with no BreadcrumbList at all.
+  '/prices':    [HOME_CRUMB, ['Commodity Prices', '/prices']],
+  '/projects':  [HOME_CRUMB, ['Projects',         '/projects']],
+  // The commercial landing pages. Parented under Products so the crumb trail
+  // states the relationship the internal links now also express.
+  '/buy-urea-jordan':           [HOME_CRUMB, PRODUCTS_CRUMB, ['Buy Urea 46%N',                  '/buy-urea-jordan']],
+  '/dap-fertilizer-supplier':   [HOME_CRUMB, PRODUCTS_CRUMB, ['DAP 18-46-0 Supply',             '/dap-fertilizer-supplier']],
+  '/steel-rebar-supplier-mena': [HOME_CRUMB, PRODUCTS_CRUMB, ['Steel Rebar Supply',             '/steel-rebar-supplier-mena']],
+  '/hdpe-supplier-mena':        [HOME_CRUMB, PRODUCTS_CRUMB, ['HDPE Pellets Supply',            '/hdpe-supplier-mena']],
+  '/jordan-pozzolana-egypt':    [HOME_CRUMB, PRODUCTS_CRUMB, ['Jordanian Pozzolana for Egypt',  '/jordan-pozzolana-egypt']],
+  '/commodity-broker-jordan':   [HOME_CRUMB, ['Commodity Broker, Amman', '/commodity-broker-jordan']],
+}
+
+/** Site-relative crumbs → absolute URLs on the locale the page is actually served at. */
+function withLocale(crumbs: readonly Crumb[], prefix: string): BreadcrumbItem[] {
+  return crumbs.map(([name, path]) => ({
+    name,
+    url: path === '/' ? `${BASE_URL}${prefix || '/'}` : `${BASE_URL}${prefix}${path}`,
+  }))
 }
 
 /**
@@ -159,25 +188,24 @@ export function getBreadcrumbsForPath(rawPathname: string): BreadcrumbItem[] | n
   const trimmed = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : rawPathname
   // Arabic routes carry an /ar prefix that no breadcrumb entry knows about.
   const pathname = stripLocale(trimmed)
+  // ...but the emitted URLs must keep it, or an Arabic page's breadcrumbs point
+  // at the English version of every step in the trail.
+  const prefix = trimmed === pathname ? '' : AR_PREFIX
 
-  if (STATIC_BREADCRUMBS[pathname]) return STATIC_BREADCRUMBS[pathname]
+  if (STATIC_BREADCRUMBS[pathname]) return withLocale(STATIC_BREADCRUMBS[pathname], prefix)
 
   if (pathname.startsWith('/products/')) {
     const slug = pathname.replace('/products/', '')
     const label = PRODUCT_LABEL_MAP[slug]
       ?? (slug.charAt(0).toUpperCase() + slug.slice(1))
-    return [HOME, PRODUCTS, { name: label, url: `${BASE_URL}${pathname}` }]
+    return withLocale([HOME_CRUMB, PRODUCTS_CRUMB, [label, pathname]], prefix)
   }
 
   if (pathname.startsWith('/blog/')) {
     const slug = pathname.replace('/blog/', '')
     // Use slug as label (readable fallback; real title resolved at runtime)
     const label = slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-    return [
-      HOME,
-      { name: 'Blog', url: `${BASE_URL}/blog` },
-      { name: label, url: `${BASE_URL}${pathname}` },
-    ]
+    return withLocale([HOME_CRUMB, ['Blog', '/blog'], [label, pathname]], prefix)
   }
 
   return null

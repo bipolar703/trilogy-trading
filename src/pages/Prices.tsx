@@ -171,6 +171,40 @@ export default function Prices() {
           </div>
         </section>
 
+        {/* How to read these numbers. The page was 155 words of ticker and a
+            disclaimer — nothing a search engine or an AI assistant could answer
+            a procurement question from. This explains what the benchmarks are
+            and what separates them from a quotation. */}
+        <section className="py-12 px-6 border-t border-white/[0.04]">
+          <div className="max-w-3xl mx-auto space-y-6">
+            <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
+              {t('prices_page.context.title')}
+            </h2>
+            <p className="text-white/70 leading-relaxed">
+              {t('prices_page.context.intro')}
+            </p>
+            <h3 className="text-lg font-bold text-white/90 pt-2">
+              {t('prices_page.context.benchmark_title')}
+            </h3>
+            <p className="text-white/70 leading-relaxed">
+              {t('prices_page.context.benchmark_body')}
+            </p>
+            <h3 className="text-lg font-bold text-white/90 pt-2">
+              {t('prices_page.context.quote_title')}
+            </h3>
+            <p className="text-white/70 leading-relaxed">
+              {t('prices_page.context.quote_body')}
+            </p>
+            <h3 className="text-lg font-bold text-white/90 pt-2">
+              {t('prices_page.context.factors_title')}
+            </h3>
+            <ul className="text-white/70 leading-relaxed space-y-2 list-disc ps-5">
+              {(t('prices_page.context.factors', { returnObjects: true, defaultValue: [] }) as string[])
+                .map((f, i) => <li key={i}>{f}</li>)}
+            </ul>
+          </div>
+        </section>
+
         {/* Disclaimer */}
         <section className="pb-16 px-6">
           <div className="max-w-6xl mx-auto">

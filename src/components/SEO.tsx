@@ -44,10 +44,19 @@ export function clampDescription(text: string): string {
   return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.\s]+$/, '')}…`
 }
 
+/** Google renders roughly 60 characters of a title before truncating. */
+const TITLE_MAX = 60
+
 /**
  * Append the brand only when the title does not already carry it. Titles now come
  * from utils/seo.ts, where several already end in "| Trilogy Trading"; without this
  * check those pages would render the brand twice.
+ *
+ * The brand is also dropped when it would not fit. " | Trilogy Trading" is 18
+ * characters and was appended unconditionally, so a 44-character title rendered
+ * at 62 and Google cut it mid-brand — the page lost the tail of its own title to
+ * show a partial company name. The page titles carry the commodity and the
+ * region on their own, so the bare title is the better half to keep.
  */
 export function buildTitle(title?: string, isAr = false): string {
   const brand = isAr ? BRAND_SHORT_AR : BRAND_SHORT
@@ -56,7 +65,9 @@ export function buildTitle(title?: string, isAr = false): string {
       ? `${BRAND_SHORT_AR} — تجارة سلع B2B موثوقة لأسواق الشرق الأوسط`
       : `${BASE_TITLE} — Trusted B2B Commodity Trading for MENA Markets`
   }
-  return title.includes(brand) ? title : `${title} | ${brand}`
+  if (title.includes(brand)) return title
+  const withBrand = `${title} | ${brand}`
+  return withBrand.length <= TITLE_MAX ? withBrand : title
 }
 
 export default function SEO({

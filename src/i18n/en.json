@@ -359,6 +359,15 @@
     "cred_speed_val": "24h"
   },
   "footer": {
+    "sourcing_title": "Sourcing Desks",
+    "sourcing": {
+      "urea": "Buy Urea 46%N",
+      "dap": "DAP 18-46-0 Supply",
+      "rebar": "Steel Rebar Supply",
+      "hdpe": "HDPE Pellets Supply",
+      "pozzolana": "Pozzolana for Egypt",
+      "broker": "Commodity Broker, Amman"
+    },
     "description": "Institutional commodity brokerage connecting global producers with MENA buyers. Established 2014.",
     "newsletter_title": "MENA Market Intelligence",
     "newsletter_subtitle": "Weekly commodity pricing, trade flow data, and procurement alerts.",
@@ -399,6 +408,7 @@
   },
   "products": {
     "fertilizers": {
+      "h1": "Fertilizers — DAP, Urea, MAP, NPK",
       "title": "Fertilizers",
       "subtitle": "Crop nutrition solutions",
       "items": [
@@ -482,10 +492,13 @@
       ]
     },
     "srf": {
+      "long_description": "Solid Recovered Fuel produced to EU standards from commercial and industrial waste streams, supplied to cement kilns and industrial furnaces across MENA. Net calorific value runs 14-22 MJ/kg with chlorine held below 0.5% and ash below 15% - the two parameters that decide whether a kiln can accept the fuel at all. Sourced from established processing facilities in Germany, the Netherlands, the United Kingdom and Austria, where output quality is consistent and the classification documentation is complete. For cement producers, SRF displaces coal and petcoke in the burner, cutting fuel cost per tonne of clinker while contributing to thermal substitution targets. Every consignment is analysed before loading and shipped against a certificate stating the calorific value, chlorine, ash and moisture actually measured - not a nominal specification.",
       "title": "Solid Recovered Fuel",
       "subtitle": "SRF / RDF — EN 15359"
     },
     "sulphur": {
+      "h1": "Sulphur — Granular 99.5% & Lump",
+      "long_description": "Elemental sulphur in granular form at 99.5% purity and as crushed lump, supplied to fertilizer producers, petrochemical plants and industrial manufacturers across MENA and beyond. Granular product suits bulk conveying and controlled feed rates; lump is supplied where crushing happens on site. Origins are the Middle East, Kazakhstan and Russia, and origin is fixed at contract stage because downstream process tolerances differ measurably by source. The dominant application is sulphuric acid production feeding phosphate fertilizer manufacture, followed by petrochemical processing, rubber vulcanisation and pharmaceutical use. Shipment is bulk in vessel hold for large tonnages or 1 MT jumbo bags where the receiving facility lacks bulk handling, with moisture control addressed in the stowage plan and SGS inspection at load port covering purity, moisture, ash and acidity.",
       "title": "Sulphur",
       "subtitle": "Elemental — Iraqi origin"
     },
@@ -1450,62 +1463,210 @@
     "faq": {
       "fertilizers": [
         {
-          "q": "What fertilizer grades does Trilogy Trading supply?",
-          "a": "Trilogy Trading supplies Urea 46%N (prilled and granular), DAP 18-46-0 (Diammonium Phosphate), MAP 12-61-0 (Monoammonium Phosphate), custom NPK blends, and Ammonium Sulphate 21%N. All grades are sourced from certified producers and inspected by SGS or Bureau Veritas. Minimum order: 500 metric tonnes. Incoterms: FOB, CIF, or CFR."
+          "q": "Which fertilizer grades does Trilogy supply in bulk?",
+          "a": "Urea 46%N in prilled and granular form, DAP 18-46-0 (18% nitrogen, 46% P2O5), MAP 12-61-0, MOP 0-0-60, ammonium sulphate 21%N, and custom NPK blends to your agronomic specification. Grades are confirmed on the certificate of analysis before shipment."
         },
         {
-          "q": "What is DAP 18-46-0 fertilizer and where does Trilogy source it?",
-          "a": "DAP (Diammonium Phosphate) 18-46-0 is a high-phosphate fertilizer containing 18% nitrogen and 46% P₂O₅, widely used for pre-planting soil enrichment. Trilogy Trading sources DAP 18-46-0 from Jordan Phosphate Mines Company (JPMC) and GNFC with SGS or Intertek third-party inspection at origin."
+          "q": "What is the minimum order quantity and lead time?",
+          "a": "Minimum 500 MT per shipment. Lead time is 15-30 days from confirmed order, depending on origin and vessel availability. Larger tonnages on annual contract can be scheduled against an agreed delivery calendar."
+        },
+        {
+          "q": "Which origins do you source fertilizer from?",
+          "a": "Jordan (JPMC), Egypt, Syria, Russia, Belarus, China, Morocco and Saudi Arabia. Origin is fixed at contract stage and stated on the bill of lading - we do not substitute origin after confirmation."
+        },
+        {
+          "q": "How is the product packed?",
+          "a": "Bulk in vessel hold, 50 kg polypropylene bags, or 1 MT jumbo bags. Bagged cargo can be palletised and shrink-wrapped for container shipment. Packing is priced separately from the commodity."
+        },
+        {
+          "q": "What inspection and documentation do you provide?",
+          "a": "SGS or Bureau Veritas inspection at load port, with a full certificate of analysis covering nutrient content, moisture and granulometry. Standard document set includes B/L, packing list, certificate of origin, and phytosanitary certificate where the destination requires one."
+        },
+        {
+          "q": "What payment and delivery terms are available?",
+          "a": "Letter of credit at sight, SBLC, or telegraphic transfer against agreed milestones. Delivery on FOB, CIF or CFR terms to any MENA port. Terms are set per contract based on tonnage and buyer relationship."
         }
       ],
       "metals": [
         {
-          "q": "What steel products does Trilogy Trading supply?",
-          "a": "Trilogy Trading supplies hot-rolled coil and plate (0.8–25 mm), cold-rolled coil (0.30–2.60 mm), galvanized steel (aluzinc coil, PPGI/PPGL), wire rod (5.5–25 mm), deformed rebar (6–50 mm), H-beam (100×100 to 900×300 mm), angle, and channel. All products are sourced from certified Chinese mills to GB, JIS, and ASTM standards."
+          "q": "What steel products and standards do you supply?",
+          "a": "Deformed rebar HRB400/HRB500 in 6-50 mm diameter and 6-12 m lengths, wire rod 5.5-25 mm in SAE1006/1008, H-beam from 100x100 to 900x300 mm, hot-rolled coil and plate 0.8-25 mm thick, and galvanized coil 0.11-6 mm with Z60-Z275 coating. All produced to GB, JIS or ASTM standards."
         },
         {
-          "q": "What steel standards does Trilogy Trading supply to?",
-          "a": "Steel products are supplied to GB (Chinese National Standard), JIS (Japanese Industrial Standard), and ASTM (American Society for Testing and Materials) standards as specified by the buyer. Mill certificates (MTC) and pre-shipment inspection reports by SGS or Intertek are included with every shipment."
+          "q": "Do you supply semi-finished steel and non-ferrous metals?",
+          "a": "Yes. Carbon steel billets 100x100 mm to 150x150 mm in 6-12 m lengths, iron ore at Fe 62% and above, LME-registered Grade A copper cathodes, and aluminium ingots at 99.7% purity."
+        },
+        {
+          "q": "Which mills do you source from?",
+          "a": "Certified mills in China, Turkey, Ukraine, Russia and Brazil. Mill test certificates are issued against the specific heat number for every consignment."
+        },
+        {
+          "q": "What is the minimum order for steel?",
+          "a": "100 MT for structural and flat products. Mixed-product shipments are accepted provided the total meets the vessel or container minimum."
+        },
+        {
+          "q": "How is quality verified before shipment?",
+          "a": "SGS or Bureau Veritas inspection at the mill or load port, covering dimensional tolerance, chemical composition and mechanical properties against the nominated standard. Third-party inspection reports are released with the shipping documents."
+        },
+        {
+          "q": "Which ports do you deliver to?",
+          "a": "Any MENA port on FOB, CIF or CFR terms - Aqaba, Umm Qasr, Alexandria, Jebel Ali, Misrata and others. Inland delivery beyond the discharge port can be arranged through our logistics desk."
         }
       ],
       "energy": [
         {
-          "q": "What energy products does Trilogy Trading supply?",
-          "a": "Trilogy Trading supplies ULSD diesel (10 ppm sulfur, EN 590 / ASTM D975), fuel oil (IFO 380, IFO 180), jet fuel (Jet A-1, DEF STAN 91-091), crude oil (various API grades), and LPG (propane/butane mix). Delivery under FOB, CIF, or CFR Incoterms. Minimum order: 500,000 litres."
+          "q": "Which petroleum products does Trilogy trade?",
+          "a": "Ultra-low sulphur diesel at 10 ppm to ASTM D975, gas oil, fuel oil in IFO 380 and IFO 180 grades, Jet A-1 to DEF STAN 91-091, LPG as a propane/butane mix, bitumen, and crude oil across various API grades."
         },
         {
-          "q": "What diesel specification does Trilogy Trading supply?",
-          "a": "Trilogy Trading supplies Ultra Low Sulfur Diesel (ULSD) with 10 ppm maximum sulfur content, meeting EN 590 (European) and ASTM D975 (American) specifications. Cetane number minimum 51. Used for road transport, power generation, and industrial equipment across MENA."
+          "q": "What specification documentation accompanies a cargo?",
+          "a": "A certificate of quality against the nominated standard, certificate of quantity, and independent inspection report from Saybolt or SGS at the load port. For Jet A-1, the refinery certificate of analysis and a fresh recertification where the batch requires it."
+        },
+        {
+          "q": "Where do you source energy products?",
+          "a": "UAE, Iraq and Oman primarily, with additional supply lines into the wider Gulf. Origin and refinery are named in the contract."
+        },
+        {
+          "q": "What delivery terms apply?",
+          "a": "CIF, CFR and FOB. Vessel nomination and laycan are agreed at contract stage; demurrage terms are set out in the charter party clause."
+        },
+        {
+          "q": "Can you supply against a tender or annual contract?",
+          "a": "Yes. We structure term contracts with agreed monthly liftings and a pricing formula referenced to Platts or Argus, which suits utilities and industrial buyers with predictable offtake."
+        },
+        {
+          "q": "What payment instruments do you accept?",
+          "a": "Documentary letter of credit at sight, SBLC, or TT against shipping documents. Trade finance structuring is available through our finance desk where the buyer needs a facility arranged."
         }
       ],
       "srf": [
         {
-          "q": "What is Solid Recovered Fuel (SRF) and what grades does Trilogy supply?",
-          "a": "Solid Recovered Fuel (SRF) is a high-calorific alternative fuel produced from non-hazardous waste, classified under EN 15359. Trilogy Trading supplies EN 15359-certified SRF with net calorific value (NCV) of 14–22 MJ/kg, chlorine content below 0.5%, and ash content below 15%. Supplied to cement kilns, industrial furnaces, and waste-to-energy facilities. Origin: Germany, Netherlands, UK, Austria."
+          "q": "What is the calorific value of your SRF?",
+          "a": "Net calorific value of 14-22 MJ/kg, specified per consignment. The exact figure within that band is confirmed on the analysis certificate before the cargo is loaded."
         },
         {
-          "q": "Why do cement kilns use SRF instead of coal?",
-          "a": "SRF offers cement kilns approximately 40% lower CO₂ emissions compared to coal while achieving similar calorific values (NCV 17.1 MJ/kg). The 64.4% biomass fraction qualifies SRF as a partially renewable fuel. Trilogy Trading's SRF has 0.11% chlorine content — within kiln operational limits — and meets EN 15359 Class 3 classification for industrial co-processing."
-        }
-      ],
-      "pozzolana": [
-        {
-          "q": "What is natural pozzolana and what standard does it meet?",
-          "a": "Natural pozzolana is a volcanic material that reacts with calcium hydroxide in the presence of water to form additional cementitious compounds. Trilogy Trading supplies natural pozzolana from Azraq, Jordan, classified as ASTM C618 Class N, with active oxides (SiO₂ + Al₂O₃ + Fe₂O₃) of 72.80% against the ≥70% requirement, SO₃ of 0.066%, and loss on ignition of 1.94%. Analysis is SGS-certified by X-Ray Spectrometry (BS EN 15309:2007) at the Ministry of Energy & Mineral Resources laboratory in Jordan."
+          "q": "What are the chlorine and ash limits?",
+          "a": "Chlorine content below 0.5% and ash below 15%. These are the two parameters cement kiln operators screen first, and both are tested and certified per shipment rather than quoted as a nominal range."
         },
         {
-          "q": "How much clinker can natural pozzolana replace in cement production?",
-          "a": "Natural pozzolana can replace 15–40% of clinker in cement production (CEM II/A-P and CEM II/B-P blends) with no capital expenditure or production-line changes. Because it requires no calcination, every percentage point of replacement directly cuts CO₂ emissions and cost per tonne, while the pozzolanic reaction improves late strength, sulfate resistance, and durability. Minimum order: 500 MT. Incoterms: FOB, CIF, CFR, or DAP."
+          "q": "Is the fuel EU-compliant?",
+          "a": "Yes. The material is produced to EU Solid Recovered Fuel standards and is accompanied by documentation covering the classification parameters. Transfrontier shipment paperwork is prepared where the destination requires it."
+        },
+        {
+          "q": "Which origins do you supply from?",
+          "a": "Germany, the Netherlands, the United Kingdom and Austria - established processing facilities with consistent output quality and reliable documentation."
+        },
+        {
+          "q": "What applications is SRF suitable for?",
+          "a": "Cement kiln co-processing as a substitute for coal and petcoke, industrial furnaces, and waste-to-energy facilities. The high calorific band suits kilns targeting a meaningful thermal substitution rate."
+        },
+        {
+          "q": "Can you supply a trial cargo before a term contract?",
+          "a": "Yes. A trial consignment lets your process engineers verify burn behaviour and emissions against your kiln's acceptance criteria before committing to volume."
         }
       ],
       "sulphur": [
         {
-          "q": "What sulphur grades does Trilogy Trading supply?",
-          "a": "Trilogy Trading supplies granular sulphur (99.5%+ purity) and crushed lump sulphur sourced from Iraqi oil refineries and natural deposits, including Mishraq and Kirkuk fields. Available in bulk or 1 MT big bags. Minimum order: 500 metric tonnes. Applications: sulphuric acid production for fertilizers, petrochemical processing, rubber vulcanization, and pharmaceuticals."
+          "q": "What forms and purity of sulphur do you supply?",
+          "a": "Granular sulphur at 99.5% purity and crushed lump sulphur. Form is selected according to your handling and dissolution requirements - granular for bulk conveying and controlled feed, lump where crushing is done on site."
         },
         {
-          "q": "What sulphur purity does Trilogy Trading guarantee?",
-          "a": "Trilogy Trading supplies elemental sulphur with minimum 99.5% purity, as certified by SGS or Intertek third-party inspection at origin. Chemical analysis includes carbon (max 0.02%), ash (max 0.03%), acidity (max 0.001%), and moisture (max 0.1%). Certificate of Analysis and MSDS are provided with every shipment."
+          "q": "Which origins are available?",
+          "a": "Middle East, Kazakhstan and Russia. Origin is fixed at contract stage and is a material term, since downstream process tolerances differ by source."
+        },
+        {
+          "q": "What are the main applications?",
+          "a": "Sulphuric acid production for the fertilizer industry, petrochemical processing, rubber vulcanisation, and pharmaceutical manufacturing. Grade and form are matched to the end use."
+        },
+        {
+          "q": "How is sulphur shipped and packed?",
+          "a": "Bulk in vessel hold for large tonnages, or in 1 MT jumbo bags where the receiving facility lacks bulk handling. Moisture control during transit is addressed in the stowage plan."
+        },
+        {
+          "q": "What inspection is provided?",
+          "a": "SGS inspection at load port with certificate of analysis covering purity, moisture, ash and acidity. Weight and draft survey are certified independently."
+        },
+        {
+          "q": "What is the minimum order?",
+          "a": "Quantities are set by vessel economics rather than a fixed floor - send your required tonnage, destination port and form, and we will confirm whether it can be shipped efficiently or is better consolidated."
+        }
+      ],
+      "pozzolana": [
+        {
+          "q": "Does your pozzolana meet ASTM C618 Class N?",
+          "a": "Yes. Active oxides - SiO2 plus Al2O3 plus Fe2O3 - measure 72.80%, against the 70% minimum that ASTM C618 sets for Class N natural pozzolan. The figure is established by X-ray spectrometric analysis, not estimated."
+        },
+        {
+          "q": "Where is the material quarried?",
+          "a": "Azraq, Jordan. It is natural volcanic tuff from a single quarry source, which is why the chemistry stays consistent between consignments rather than varying with blending."
+        },
+        {
+          "q": "What certification accompanies the material?",
+          "a": "SGS certification by X-ray spectrometric analysis to BS EN 15309:2007. Each shipment carries a certificate of analysis stating the active oxide content and loss on ignition."
+        },
+        {
+          "q": "What is the minimum order and lead time?",
+          "a": "Minimum 500 MT, with a lead time of 7-21 days from confirmed order. The short lead time reflects the quarry's proximity to Aqaba port."
+        },
+        {
+          "q": "How is pozzolana used in cement production?",
+          "a": "As a supplementary cementitious material, replacing a portion of clinker in blended cement and concrete. It reduces the clinker factor - lowering both cost per tonne and embodied CO2 - while contributing to long-term strength development and sulphate resistance."
+        },
+        {
+          "q": "Which delivery terms do you offer?",
+          "a": "FOB, CIF, CFR and DAP. For Egyptian cement producers, CIF to Alexandria or Damietta is the most common structure, with the short Aqaba sea leg keeping freight competitive against more distant sources."
+        }
+      ],
+      "silica": [
+        {
+          "q": "What purity and grades of silica sand do you supply?",
+          "a": "High-purity silica sand at SiO2 99.5% and above, available from Special Grade through Grade-3. The grade determines the iron oxide ceiling, which is the parameter that matters most for clear glass production."
+        },
+        {
+          "q": "What particle sizes are available?",
+          "a": "From 30 to 12,000 microns. Sizing is specified per order - foundry and glass applications sit at very different points in that range, so tell us the end use and we will confirm the correct fraction."
+        },
+        {
+          "q": "Where is the sand sourced?",
+          "a": "Aqaba, Jordan. Single-origin supply from a Jordanian deposit, with proximity to port keeping freight cost low for Gulf and Mediterranean destinations."
+        },
+        {
+          "q": "What applications does it serve?",
+          "a": "Container and flat glass manufacturing, foundry moulding sand, water filtration media, ceramics, frac sand for oilfield use, and construction. Each application has its own grade and size specification."
+        },
+        {
+          "q": "What inspection and analysis is provided?",
+          "a": "Certificate of analysis covering SiO2 content, iron oxide, alumina, loss on ignition, and particle size distribution, with independent inspection at load port."
+        },
+        {
+          "q": "How is silica sand shipped?",
+          "a": "Bulk in vessel hold, or in 1 MT jumbo bags for container shipment where the receiving plant handles bagged material. Moisture specification is agreed in the contract."
+        }
+      ],
+      "rock-phosphate": [
+        {
+          "q": "Which phosphate rock grades do you supply?",
+          "a": "Two commercial grades. The 54-60 grade on TCP basis, carrying P2O5 of 24.7-27.46%, and the 64-66 grade on BPL basis, carrying P2O5 of 29.29-30.20%. Always confirm which basis a quotation refers to - TCP and BPL are not interchangeable figures."
+        },
+        {
+          "q": "What is the difference between TCP and BPL basis?",
+          "a": "BPL - bone phosphate of lime - is the traditional trading basis and equals roughly 2.185 times the P2O5 percentage. TCP expresses tricalcium phosphate content. A grade quoted without its basis is ambiguous, which is why every offer we issue states it explicitly."
+        },
+        {
+          "q": "Where is the rock sourced?",
+          "a": "Jordan Phosphate Mines Company (JPMC), one of the region's established producers. Single-source supply means the chemical profile stays consistent across shipments."
+        },
+        {
+          "q": "What are the main applications?",
+          "a": "Phosphoric acid and DAP/MAP fertilizer production, direct application in acidic soils, and animal feed phosphate manufacturing. The grade required differs markedly between these uses."
+        },
+        {
+          "q": "What inspection accompanies a shipment?",
+          "a": "SGS inspection at load port with certificate of analysis covering P2O5 content on the agreed basis, moisture, and the cadmium and heavy metal profile that EU-bound cargo requires."
+        },
+        {
+          "q": "What delivery terms are available?",
+          "a": "FOB Aqaba, or CIF and CFR to the destination port. Aqaba loading gives a short sea leg to Red Sea, East African and South Asian destinations."
         }
       ]
     }
@@ -1562,6 +1723,24 @@
     "cta_button": "Request a quote"
   },
   "prices_page": {
+  
+    "context": {
+      "title": "How to read these prices",
+      "intro": "The figures above are market benchmarks, not offers. They track published index levels and give a reference point for where a commodity is trading before you request a quotation.",
+      "benchmark_title": "What a benchmark represents",
+      "benchmark_body": "A benchmark is a reference price for a standard grade at a named loading point, usually quoted FOB. It excludes freight, insurance, inspection, financing cost and the premium or discount attached to a specific origin. Two cargoes of the same commodity can sit well apart on price and both be consistent with the benchmark.",
+      "quote_title": "What a quotation adds",
+      "quote_body": "A quotation prices your actual shipment. It fixes the grade and its expression basis, the origin, the packing, the incoterm and discharge port, the inspection body, the payment instrument, and the laycan. Trilogy issues quotations against a specification, not against an index, which is why the two numbers rarely match.",
+      "factors_title": "What moves your delivered cost",
+      "factors": [
+        "Grade and its basis — BPL and TCP are not interchangeable figures, and a grade quoted without its basis is ambiguous.",
+        "Origin — the producing mine or mill, which sets the impurity profile your process has to tolerate.",
+        "Packing — bulk, 50 kg bags, or 1 MT jumbo bags, priced separately from the commodity.",
+        "Incoterm and route — FOB, CIF, CFR or DAP, and the freight and war-risk premium attached to the sea leg.",
+        "Inspection — SGS, Intertek or Bureau Veritas at load port, with the certificate of analysis that accompanies the cargo.",
+        "Payment instrument — a letter of credit at sight, SBLC or telegraphic transfer each carries a different financing cost."
+      ]
+    },
     "eyebrow": "Market Intelligence",
     "title1": "Commodity",
     "title2": "Prices",
@@ -1573,6 +1752,30 @@
     "disclaimer": "All prices are indicative reference indices sourced from Alpha Vantage and the Federal Reserve Economic Database (FRED). They reflect global benchmarks, not Trilogy's transaction prices. Actual trade prices depend on origin, volume, Incoterms, and timing. Contact our trade desk for a firm offer."
   },
   "landing": {
+    "commodity_broker_jordan": {
+      "eyebrow": "B2B Brokerage · Amman",
+      "h1": "B2B Commodity Broker —",
+      "h1_gold": "Amman, Jordan",
+      "subtitle": "Licensed Jordanian intermediary connecting pre-qualified producers with institutional buyers across MENA. Established 2014. SGS and Intertek inspection on every cargo."
+    },
+    "dap_fertilizer_supplier": {
+      "eyebrow": "Fertilizers · MENA Supply",
+      "h1": "DAP 18-46-0 —",
+      "h1_gold": "Bulk Fertilizer Supplier",
+      "subtitle": "Diammonium phosphate in bulk, 50 kg bags, or 1 MT jumbo bags. Morocco, Saudi, and Chinese origin. LC at sight, SBLC, or TT. SGS-inspected."
+    },
+    "hdpe_supplier_mena": {
+      "eyebrow": "Polymers · MENA Supply",
+      "h1": "HDPE Pellets —",
+      "h1_gold": "Supplier for MENA",
+      "subtitle": "High-density polyethylene for pipe, film, and injection moulding. Prime virgin grade, delivered to MENA manufacturers. Minimum 50 MT, quotation within 24 hours."
+    },
+    "steel_rebar_mena": {
+      "eyebrow": "Metals & Steel · MENA",
+      "h1": "Steel Rebar &",
+      "h1_gold": "Structural Steel, MENA",
+      "subtitle": "Deformed rebar, wire rod, H-beam, and hot-rolled coil sourced from GB/JIS/ASTM-certified Chinese mills. SGS-inspected. Delivered to any MENA port."
+    },
     "common": {
       "faq_title": "Frequently Asked Questions",
       "cta_eyebrow": "Start a Trade",

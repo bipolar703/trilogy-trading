@@ -48,10 +48,50 @@ AddType font/woff .woff
   RewriteEngine On
   RewriteBase /
 
+  # ── Host canonicalisation ───────────────────────────────────────────────
+  # Both hostnames used to answer 200 with no redirect, so the whole site
+  # existed twice. Google crawled the non-www copy and indexed
+  # trilogytradingllc.com/feed/ from it. Canonical tags name the www host, so
+  # that is the one to keep. Must run before any other rule.
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # ── Retired blog slugs — NOT YET ACTIVE ─────────────────────────────────
+  # slugify() used to cut at a fixed 60 characters, severing the last word; it
+  # now cuts on a word boundary (src/lib/blogGenerator.ts). Six published posts
+  # still carry the old truncated slugs, and those slugs live in Firestore, not
+  # in this repo.
+  #
+  # The redirects belong here ONLY AFTER those posts are re-slugged through
+  # /blog/admin and the site is rebuilt. Adding them first points a working URL
+  # at a slug that does not exist yet, and the catch-all below would turn that
+  # into a hard 404 — breaking five live, indexed articles.
+  #
+  # ACTIVE since the migration ran on 2026-09-12. scripts/migrate-blog-slugs.mjs
+  # rewrote the six slugs in Firestore, and a rebuild confirmed every target
+  # below exists at dist/blog/<new-slug>/index.html before these were enabled.
+  # Enabling them earlier would have pointed a live indexed URL at a path that
+  # did not exist yet, and the catch-all further down turns that into a hard 404.
+  #
+  # Targets are duplicated in scripts/migrate-blog-slugs.mjs. If a slug changes
+  # again, both files move together or these redirects break.
+  #
+  # Do not delete these. Every left-hand path is a URL Google has indexed and
+  # that external sites may link to; the 301 is what carries that history onto
+  # the new address.
+  RewriteRule ^blog/dap-fertilizer-demand-outlook-navigating-north-africas-agric/?$ /blog/dap-fertilizer-demand-outlook-north-africa [R=301,L]
+  RewriteRule ^blog/how-to-evaluate-sulphur-suppliers-for-mena-markets-a-data-dr/?$ /blog/how-to-evaluate-sulphur-suppliers-for-mena-markets [R=301,L]
+  RewriteRule ^blog/navigating-epcf-a-strategic-imperative-for-mena-industrial-p/?$ /blog/epcf-financing-mena-industrial-projects [R=301,L]
+  RewriteRule ^blog/navigating-steel-rebar-import-costs-iraq-and-jordan-market-a/?$ /blog/steel-rebar-import-costs-iraq-jordan [R=301,L]
+  RewriteRule ^blog/navigating-indias-dap-fertilizer-demand-a-strategic-outlook/?$ /blog/india-dap-demand-outlook-mena-suppliers [R=301,L]
+  RewriteRule ^blog/red-sea-shipping-disruptions-unpacking-the-impact-on-mena-co/?$ /blog/red-sea-disruptions-mena-commodity-prices [R=301,L]
+
   # Bypass rewrite for real files/dirs. REQUEST_FILENAME (not DOCUMENT_ROOT +
   # REQUEST_URI) — on Hostinger's edge/CDN layer DOCUMENT_ROOT doesn't match
   # the real filesystem path, so that form of the check silently always
   # failed and even /api/ itself fell through to the SPA fallback below.
+  # Every prerendered route is a real directory, so this is what serves the
+  # 53 public pages.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
@@ -62,6 +102,22 @@ AddType font/woff .woff
   RewriteCond %{REQUEST_URI} \.(js|mjs|css|woff2|woff|webp|svg|png|jpg|jpeg|ico|txt|json|webmanifest|map|php)$ [NC]
   RewriteRule ^ - [L]
 
-  # SPA fallback — everything else serves index.html
-  RewriteRule ^ index.html [L]
+  # ── SPA fallback, restricted to routes that are genuinely client-rendered ─
+  # Everything public is prerendered and was already served by the -d check
+  # above. What is left that must still boot the app:
+  #   /blog/<slug>        — posts published since the last build
+  #   /products/<id>      — ProductDetail's dynamic segment
+  #   /login, /admin/rfqs, /blog/admin  — private tooling, never prerendered
+  # Anything else genuinely does not exist and must say so.
+  RewriteRule ^(ar/)?blog/[^/]+/?$ index.html [L]
+  RewriteRule ^(ar/)?products/[^/]+/?$ index.html [L]
+  RewriteRule ^(login|admin/rfqs|blog/admin)/?$ index.html [L]
+
+  # ── Real 404 ────────────────────────────────────────────────────────────
+  # The catch-all used to serve index.html with a 200, so every mistyped or
+  # legacy URL was a valid page as far as a crawler was concerned. That is
+  # how /feed/ — a WordPress path this site has never had — got indexed.
+  RewriteRule ^ - [R=404,L]
 </IfModule>
+
+ErrorDocument 404 /404.html

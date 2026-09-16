@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next'
 import LandingPageTemplate from '@/components/landing/LandingPageTemplate'
 
 export default function DAPFertilizerSupplier() {
+  const { t } = useTranslation()
   return (
     <LandingPageTemplate
       seo={{
@@ -8,10 +10,10 @@ export default function DAPFertilizerSupplier() {
         keywords: ['DAP 18-46-0 supplier', 'diammonium phosphate bulk', 'DAP fertilizer MENA', 'buy DAP Jordan', 'JPMC DAP supplier', 'phosphate fertilizer bulk MENA'],
         path: '/dap-fertilizer-supplier',
       }}
-      eyebrow="Fertilizers · Phosphates"
-      h1="DAP 18-46-0 —"
-      h1Gold="Bulk Fertilizer Supplier"
-      subtitle="Diammonium Phosphate 18-46-0 sourced from JPMC (Jordan) and GNFC (India). SGS-inspected, full COA, minimum 500 MT. Available FOB, CFR, CIF to all MENA ports."
+      eyebrow={t('landing.dap_fertilizer_supplier.eyebrow')}
+      h1={t('landing.dap_fertilizer_supplier.h1')}
+      h1Gold={t('landing.dap_fertilizer_supplier.h1_gold')}
+      subtitle={t('landing.dap_fertilizer_supplier.subtitle')}
       badges={['JPMC / GNFC Origin', 'SGS Inspected', 'LC / SBLC', 'FOB · CIF · CFR', 'Min 500 MT']}
       specsTitle="DAP 18-46-0 — Typical Specification"
       specs={[

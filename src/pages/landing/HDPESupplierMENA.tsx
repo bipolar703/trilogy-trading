@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next'
 import LandingPageTemplate from '@/components/landing/LandingPageTemplate'
 
 export default function HDPESupplierMENA() {
+  const { t } = useTranslation()
   return (
     <LandingPageTemplate
       seo={{
@@ -8,10 +10,10 @@ export default function HDPESupplierMENA() {
         keywords: ['HDPE supplier MENA', 'HDPE pellets Jordan', 'polyethylene supplier', 'HDPE pipe grade bulk', 'high density polyethylene MENA', 'plastic resin supplier Jordan'],
         path: '/hdpe-supplier-mena',
       }}
-      eyebrow="Petrochemicals · Polymers"
-      h1="HDPE Pellets —"
-      h1Gold="Supplier for MENA"
-      subtitle="High-density polyethylene (HDPE) in film, pipe, and blow moulding grades. Sourced from Gulf petrochemical producers. Delivered FOB or CIF to MENA ports."
+      eyebrow={t('landing.hdpe_supplier_mena.eyebrow')}
+      h1={t('landing.hdpe_supplier_mena.h1')}
+      h1Gold={t('landing.hdpe_supplier_mena.h1_gold')}
+      subtitle={t('landing.hdpe_supplier_mena.subtitle')}
       badges={['Gulf Origin', 'SGS Inspected', 'LC / SBLC', 'Film · Pipe · Injection Grade', 'Min 50 MT']}
       specsTitle="HDPE — Available Grades"
       specs={[

@@ -14,7 +14,12 @@
     <meta name="apple-mobile-web-app-title" content="Trilogy Supplies" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <title>Trilogy Supplies Commercial Agencies Trading LLC</title>
-    <meta name="description" content="Trilogy Supplies Commercial Agencies Trading LLC is a Jordan-based B2B commodity broker established in 2014, supplying phosphate fertilizers, steel, energy products, and construction materials to buyers across 11 MENA countries. ISO 9001:2015 certified, SGS and Intertek inspected." />
+    <!-- Kept under 158 chars. Google renders ~155-160; at 281 this was being cut
+         mid-sentence in the SERP on the highest-authority page on the site. The
+         clampDescription() guard in SEO.tsx does not reach this tag - it is the
+         static shell, which is what the homepage and every non-prerendered
+         route actually serve. -->
+    <meta name="description" content="Jordan-based B2B commodity broker since 2014. Fertilizers, steel, energy and construction materials across 11 MENA markets. SGS and Intertek inspected." />
     <!-- Open Graph -->
     <meta property="og:title" content="Trilogy Supplies Commercial Agencies Trading LLC — B2B Commodity Trading for MENA Markets" />
     <meta property="og:description" content="Jordan-based B2B commodity broker established 2014. Supplying fertilizers, metals, energy, and construction materials to institutional buyers across 11 MENA countries. ISO 9001:2015 certified." />

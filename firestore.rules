@@ -32,16 +32,28 @@ service cloud.firestore {
     }
 
     // ── Blog posts ────────────────────────────────────────────────────────────
-    // Public read; create requires an admin custom claim + schema validation
-    // (matches /leads model). No client code ever updates or deletes a post
-    // today (blogGenerator.ts only calls addDoc) — deny both to keep the
-    // attack surface as small as the app actually uses.
+    // Public read; create and update require an admin custom claim + the same
+    // schema validation (matches the /leads model).
+    //
+    // `update` was denied on the reasoning that no client code called it, which
+    // made the collection append-only: a published post could not be corrected
+    // by anyone, through any path. That is how six posts stayed live with titles
+    // running 68-83 characters and slugs severed mid-word by the old slugify()
+    // — every one of them a known defect with no route to a fix.
+    //
+    // The rule is no wider than create: same admin claim, same full-schema
+    // validation, so an update cannot introduce a shape that create would have
+    // rejected. delete stays denied — removing a post is not something the app
+    // does, and an indexed URL should be redirected, never dropped.
     match /blogPosts/{postId} {
       allow read: if true;
       allow create: if request.auth != null &&
                        request.auth.token.admin == true &&
                        isValidBlogPost(request.resource.data);
-      allow update, delete: if false;
+      allow update: if request.auth != null &&
+                       request.auth.token.admin == true &&
+                       isValidBlogPost(request.resource.data);
+      allow delete: if false;
     }
 
     // ── Newsletter ────────────────────────────────────────────────────────────

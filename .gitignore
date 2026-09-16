@@ -105,3 +105,9 @@ firebase-export-*/
 .claude/.proven-config-version
 .claude-flow/
 .impeccable/
+
+# Local pre-change archives — large zips, never belong in the repo
+.backups/
+[INFO] Recording command outcome: printf
+
+[OK] Command outcome recorded
