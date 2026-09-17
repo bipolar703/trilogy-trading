@@ -2,10 +2,30 @@ import React, { useRef, useState, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, X, ChevronLeft, ChevronRight, Images } from 'lucide-react'
+import { ArrowUpRight, X, ChevronLeft, ChevronRight, Images, Sprout, Cog, Zap, FlaskConical, Hourglass, Mountain, Pickaxe, Globe2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PRODUCT_META } from '@/data/productData'
 import { responsiveImg, IMG_SIZES } from '@/utils/responsiveImage'
+import { Progress } from '@/components/ui/progress'
+
+// Emoji -> icon component. The data model stores an emoji per category (siteData.ts);
+// this maps it to a real icon for the card's badge and background watermark. srf and
+// energy share the same lightning emoji in the source data, so they intentionally
+// share Zap here too — inherited from how the categories were authored, not a bug.
+const iconMap: Record<string, React.ElementType> = {
+  '🌱': Sprout, '⚙️': Cog, '⚡': Zap, '🟡': FlaskConical,
+  '⏳': Hourglass, '🪨': Mountain, '⛏️': Pickaxe,
+}
+
+// Restored from the pre-token-collapse design (dropped in a6b8b78 along with an ad-hoc
+// palette that had genuine problems elsewhere on the page). Chemicals is added here —
+// sulphur and silica carry that sector now and didn't exist when this map was written.
+const sectorColor: Record<string, string> = {
+  Agriculture:  'text-emerald-400 bg-emerald-400/10 border-emerald-400/20',
+  Construction: 'text-amber-400 bg-amber-400/10 border-amber-400/20',
+  Energy:       'text-blue-400 bg-blue-400/10 border-blue-400/20',
+  Chemicals:    'text-violet-400 bg-violet-400/10 border-violet-400/20',
+}
 
 // ─── Full-screen gallery modal ──────────────────────────────
 const GalleryModal = React.forwardRef<HTMLDivElement, {
@@ -230,16 +250,83 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
   const closeGallery = useCallback(() => setGalleryOpen(false), [])
   const linkFocus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800'
 
+  const Icon = iconMap[cat.icon] || Globe2
+  const sectorCls = sectorColor[meta.sector] ?? 'text-gold-400 bg-gold-400/10 border-gold-400/20'
+  const sectorLabel = t(`products_page.sectors.${meta.sector.toLowerCase()}`, { defaultValue: meta.sector })
+  const demandVal = meta.demand
+
+  // Cursor-follow spotlight, restored from the pre-token-collapse design.
+  // rAF-throttled so the mousemove handler never runs more than once per frame.
+  const cardRef = useRef<HTMLElement | null>(null)
+  const rafRef = useRef(0)
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    const node = cardRef.current
+    if (!node) return
+    const clientX = e.clientX
+    const clientY = e.clientY
+    cancelAnimationFrame(rafRef.current)
+    rafRef.current = requestAnimationFrame(() => {
+      const rect = node.getBoundingClientRect()
+      node.style.setProperty('--mouse-x', `${clientX - rect.left}px`)
+      node.style.setProperty('--mouse-y', `${clientY - rect.top}px`)
+    })
+  }, [])
+  const handleMouseLeave = useCallback(() => cancelAnimationFrame(rafRef.current), [])
+
   return (
     <>
-      <article aria-labelledby={`product-${cat.id}`} className="group flex flex-col h-full min-w-0 rounded-xl overflow-hidden bg-navy-800 border border-white/10 hover:border-gold-400/40 transition-colors duration-200">
-        {photos.length > 0 && <PhotoCarousel images={photos} title={title} onOpenGallery={openGallery} />}
-        <div className="flex flex-col flex-1 p-5 lg:p-6">
-          <p className="text-[0.6875rem] font-mono tracking-[0.12em] uppercase text-gold-400 mb-2">
-            {t(`products_page.sectors.${meta.sector.toLowerCase()}`, { defaultValue: meta.sector })}
-          </p>
-          <h3 id={`product-${cat.id}`} className="font-display text-3xl font-semibold text-white leading-tight">
-            <Link to={`/products/${cat.id}`} className={`rounded-sm hover:text-gold-300 transition-colors ${linkFocus}`}>{title}</Link>
+      <article
+        ref={cardRef as React.RefObject<HTMLElement>}
+        aria-labelledby={`product-${cat.id}`}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="group relative flex flex-col h-full min-w-0 rounded-2xl overflow-hidden bg-navy-800 border border-white/10 hover:border-gold-400/40 hover:shadow-[0_16px_50px_rgba(0,0,0,0.55)] transition-[border-color,box-shadow] duration-300"
+      >
+        {/* Cursor-follow spotlight */}
+        <div
+          className="pointer-events-none absolute -inset-px z-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          style={{ background: 'radial-gradient(420px circle at var(--mouse-x,50%) var(--mouse-y,50%), var(--gold-07), transparent 70%)' }}
+        />
+
+        {/* Sector accent strip */}
+        <div
+          className="absolute start-0 inset-y-6 w-[3px] rounded-full z-20 pointer-events-none"
+          style={{ background: `rgba(${meta.accentRgb}, 0.55)`, boxShadow: `0 0 14px rgba(${meta.accentRgb}, 0.35)` }}
+        />
+
+        {/* Faint watermark icon */}
+        <Icon size={120} strokeWidth={0.4} aria-hidden="true" className="absolute top-1 end-1 z-0 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity duration-700 pointer-events-none" />
+
+        {photos.length > 0 && (
+          <div className="relative">
+            <PhotoCarousel images={photos} title={title} onOpenGallery={openGallery} />
+            <span className={`absolute top-3 start-3 z-30 text-xs font-black uppercase tracking-[0.18em] border px-2 py-1 rounded-lg ${sectorCls}`}>
+              {sectorLabel}
+            </span>
+          </div>
+        )}
+
+        <div className="relative z-10 flex flex-col flex-1 p-5 lg:p-6">
+          <div className="flex items-start justify-between gap-3 mb-4">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400/15 to-gold-400/5 border border-gold-400/20 flex items-center justify-center text-gold-400 shrink-0 group-hover:border-gold-400/40 transition-colors duration-500">
+              <Icon size={20} aria-hidden="true" />
+            </div>
+            {photos.length === 0 && (
+              <p className="text-[0.6875rem] font-mono tracking-[0.12em] uppercase text-gold-400">{sectorLabel}</p>
+            )}
+            {demandVal != null && (
+              <div className="flex flex-col items-end gap-1 shrink-0">
+                <span className="text-[0.65rem] font-black uppercase tracking-widest text-white/45">{t('products_page.market_demand')}</span>
+                <div className="flex items-center gap-1.5">
+                  <div className="w-16"><Progress value={demandVal} className="h-1 bg-white/5 [&>div]:bg-gold-400" /></div>
+                  <span className="text-xs font-mono font-bold text-gold-400/80 tabular-nums">{demandVal}%</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <h3 id={`product-${cat.id}`} className="font-display text-2xl font-semibold text-white leading-tight group-hover:text-gold-300 transition-colors duration-300">
+            <Link to={`/products/${cat.id}`} className={`rounded-sm ${linkFocus}`}>{title}</Link>
           </h3>
           <p className="mt-2 text-sm text-white/65 leading-relaxed">{subtitle}</p>
           {Array.isArray(items) && <ul aria-label={t('products_page.modal.specs_label')} className="flex flex-wrap gap-1.5 mt-4 mb-5">
