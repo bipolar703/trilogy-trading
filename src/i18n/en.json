@@ -1823,34 +1823,126 @@
       "h1": "Jordanian Natural Pozzolana Supply",
       "h1_gold": "for Egyptian Cement Producers",
       "subtitle": "Volcanic tuff sourced from Azraq, Jordan, SGS-certified by X-Ray Spectrometry (BS EN 15309:2007) at the Ministry of Energy & Mineral Resources laboratory. Reported active oxides of 72.80% meet the ASTM C618 Class N chemical threshold. Bulk supply coordination to Egyptian ports, subject to quotation.",
-      "badges": ["SGS-Certified XRF Analysis", "ASTM C618 Class N Chemistry", "FOB · CFR · CIF · DAP", "Min 500 MT", "COA on Request"],
+      "badges": [
+        "SGS-Certified XRF Analysis",
+        "ASTM C618 Class N Chemistry",
+        "FOB · CFR · CIF · DAP",
+        "Min 500 MT",
+        "COA on Request"
+      ],
       "specs_title": "Natural Pozzolana — Technical & Commercial Specifications",
       "specs": [
-        { "label": "Active Oxides (SiO₂+Al₂O₃+Fe₂O₃)", "value": "72.80% (≥70.0% threshold)" },
-        { "label": "SO₃", "value": "0.066% (≤4.0% threshold)" },
-        { "label": "Loss on Ignition (LOI)", "value": "1.94% (≤10.0% threshold)" },
-        { "label": "Moisture", "value": "0.70% (≤3.0% threshold)" },
-        { "label": "Origin", "value": "Azraq, Jordan" },
-        { "label": "Analysis", "value": "SGS — XRF, BS EN 15309:2007" },
-        { "label": "Laboratory", "value": "Ministry of Energy & Mineral Resources, Jordan" },
-        { "label": "Minimum Order", "value": "500 Metric Tons" },
-        { "label": "Incoterms", "value": "FOB, CIF, CFR, DAP" },
-        { "label": "Lead Time", "value": "7–21 days from contract confirmation" }
+        {
+          "label": "Active Oxides (SiO₂+Al₂O₃+Fe₂O₃)",
+          "value": "72.80% (≥70.0% threshold)"
+        },
+        {
+          "label": "SO₃",
+          "value": "0.066% (≤4.0% threshold)"
+        },
+        {
+          "label": "Loss on Ignition (LOI)",
+          "value": "1.94% (≤10.0% threshold)"
+        },
+        {
+          "label": "Moisture",
+          "value": "0.70% (≤3.0% threshold)"
+        },
+        {
+          "label": "Origin",
+          "value": "Azraq, Jordan"
+        },
+        {
+          "label": "Analysis",
+          "value": "SGS — XRF, BS EN 15309:2007"
+        },
+        {
+          "label": "Laboratory",
+          "value": "Ministry of Energy & Mineral Resources, Jordan"
+        },
+        {
+          "label": "Minimum Order",
+          "value": "500 Metric Tons"
+        },
+        {
+          "label": "Incoterms",
+          "value": "FOB, CIF, CFR, DAP"
+        },
+        {
+          "label": "Lead Time",
+          "value": "7–21 days from contract confirmation"
+        }
       ],
       "steps_title": "How to Source Pozzolana for Egypt",
       "steps": [
-        { "number": "01", "title": "Submit RFQ", "desc": "Tell us destination port, required quantity, and specification. Include your preferred Incoterm." },
-        { "number": "02", "title": "Receive Quotation", "desc": "We respond with CFR/CIF pricing to your Egyptian port and a Certificate of Analysis reference on request." },
-        { "number": "03", "title": "Confirm & Ship", "desc": "Terms confirmed at contract stage; shipment coordinated with full documentation and COA per lot." }
+        {
+          "number": "01",
+          "title": "Submit RFQ",
+          "desc": "Tell us destination port, required quantity, and specification. Include your preferred Incoterm."
+        },
+        {
+          "number": "02",
+          "title": "Receive Quotation",
+          "desc": "We respond with CFR/CIF pricing to your Egyptian port and a Certificate of Analysis reference on request."
+        },
+        {
+          "number": "03",
+          "title": "Confirm & Ship",
+          "desc": "Terms confirmed at contract stage; shipment coordinated with full documentation and COA per lot."
+        }
       ],
       "faqs": [
-        { "question": "Does Trilogy Trading supply natural pozzolana to Egyptian cement producers?", "answer": "Yes. Trilogy Trading coordinates bulk supply of Jordanian natural pozzolana to Egyptian buyers. Commercial terms are confirmed at RFQ stage and shipment is subject to availability." },
-        { "question": "Does the material meet ASTM C618 Class N?", "answer": "The available SGS XRF analysis reports active oxides (SiO₂+Al₂O₃+Fe₂O₃) of 72.80%, SO₃ of 0.066%, and loss on ignition of 1.94% — meeting the chemical thresholds cited under ASTM C618 Class N for these parameters. Buyers should confirm shipment-specific results via COA." },
-        { "question": "What Incoterms are available for shipments to Egypt?", "answer": "FOB, CFR, CIF, and DAP terms can be arranged to Egyptian ports, subject to final quotation and vessel availability." },
-        { "question": "Can Trilogy Trading provide a Certificate of Analysis (COA)?", "answer": "Yes. A Certificate of Analysis referencing SGS XRF testing (BS EN 15309:2007) is available on request, with shipment-specific COAs issued per lot." },
-        { "question": "What is the minimum order quantity?", "answer": "500 metric tons, with a typical lead time of 7–21 days from contract confirmation." }
+        {
+          "question": "Does Trilogy Trading supply natural pozzolana to Egyptian cement producers?",
+          "answer": "Yes. Trilogy Trading coordinates bulk supply of Jordanian natural pozzolana to Egyptian buyers. Commercial terms are confirmed at RFQ stage and shipment is subject to availability."
+        },
+        {
+          "question": "Does the material meet ASTM C618 Class N?",
+          "answer": "The available SGS XRF analysis reports active oxides (SiO₂+Al₂O₃+Fe₂O₃) of 72.80%, SO₃ of 0.066%, and loss on ignition of 1.94% — meeting the chemical thresholds cited under ASTM C618 Class N for these parameters. Buyers should confirm shipment-specific results via COA."
+        },
+        {
+          "question": "What Incoterms are available for shipments to Egypt?",
+          "answer": "FOB, CFR, CIF, and DAP terms can be arranged to Egyptian ports, subject to final quotation and vessel availability."
+        },
+        {
+          "question": "Can Trilogy Trading provide a Certificate of Analysis (COA)?",
+          "answer": "Yes. A Certificate of Analysis referencing SGS XRF testing (BS EN 15309:2007) is available on request, with shipment-specific COAs issued per lot."
+        },
+        {
+          "question": "What is the minimum order quantity?",
+          "answer": "500 metric tons, with a typical lead time of 7–21 days from contract confirmation."
+        },
+        {
+          "question": "How much clinker can natural pozzolana replace?",
+          "answer": "EN 197-1 provides for 21-35% natural pozzolana in a CEM II/B-P, and higher proportions in CEM IV pozzolanic cements. The rate any specific plant can run depends on its target strength class, grinding fineness and the acceptance testing described above - the standard sets the envelope, your mix design sets the number."
+        },
+        {
+          "question": "How does this compare with fly ash or GGBS?",
+          "answer": "Fly ash and ground granulated blast furnace slag are industrial by-products, so their availability follows coal-fired power generation and steelmaking rather than demand for cement. A natural pozzolan is quarried, which makes supply a function of the quarry rather than of someone else's production schedule. For a plant in a region where by-product supply is tightening, that is the main argument for a natural pozzolan."
+        },
+        {
+          "question": "What does a low loss on ignition mean in practice?",
+          "answer": "LOI measures what burns off or drives off when the sample is heated - unburnt carbon, bound water, carbonates. At 1.94% against the 10.0% ASTM C618 ceiling, very little of a tonne is material that will not participate in the pozzolanic reaction. It is also a proxy for consistency: a high or variable LOI usually signals a blended or poorly processed source."
+        },
+        {
+          "question": "Can you supply a trial cargo before an annual contract?",
+          "answer": "Yes, and it is the sequence we recommend. A 500 MT trial lets your laboratory run strength activity index, water demand and setting time against your own acceptance criteria before any volume is committed. The trial ships on the same incoterms, from the same quarry, with the same SGS certification as the term supply."
+        }
       ],
-      "cta_label": "Request Egypt Quotation"
+      "cta_label": "Request Egypt Quotation",
+      "deepdive": {
+        "title": "Replacing clinker with natural pozzolana",
+        "intro": "Clinker is the expensive part of a tonne of cement and almost all of its carbon. A natural pozzolan substitutes for a share of it without a kiln, a grinding circuit upgrade, or a change to the finished product's standard. EN 197-1 provides for it directly: a CEM II/B-P carries 21-35% natural pozzolana, and a CEM IV pozzolanic cement carries more.",
+        "chem_title": "What the assay says",
+        "chem_body": "ASTM C618 sets the Class N threshold for natural pozzolan at 70.0% combined active oxides. This material assays at 72.80% - 2.8 points of margin, not a borderline pass. The other three controlled parameters sit far inside their limits: SO3 at 0.066% against a 4.0% ceiling, loss on ignition at 1.94% against 10.0%, and moisture at 0.70% against 3.0%. A low LOI matters more than it looks: it means little unburnt or hydrated material is riding along as dead weight in a tonne you are paying freight on.",
+        "chem_note": "Figures are from SGS analysis by X-ray fluorescence to BS EN 15309:2007, run at the Ministry of Energy and Mineral Resources laboratory in Jordan. Each shipment carries its own certificate of analysis - the numbers above are the material's established profile, not a substitute for the COA on your cargo.",
+        "why_title": "Why a single-quarry source matters",
+        "why_body": "Blended supply drifts. If a supplier aggregates from several deposits, the oxide split moves between consignments and your quality team re-qualifies each one. This material comes from one quarry at Azraq in northern Jordan, so the chemistry a plant qualifies on the trial cargo is the chemistry that arrives on the tenth. For a cement producer running a fixed substitution rate, that consistency is worth more than a marginal price difference.",
+        "egypt_title": "The Jordan-to-Egypt route",
+        "egypt_body": "Azraq sits within short inland haul of Aqaba, and Aqaba to Alexandria or Damietta is a brief sea leg by the standards of this trade. Supplementary cementitious materials are heavy and low-value per tonne, so freight decides landed cost - the distance from quarry to berth is a larger factor than the price at the quarry gate. Egypt has volcanic tuff of its own in the Eastern Desert, but it has never been developed into commercial supply at scale, which leaves imported material competing against fly ash and slag rather than against a domestic pozzolan industry.",
+        "qualify_title": "Qualifying before a term contract",
+        "qualify_body": "No plant should sign an annual volume on a paper specification. The normal sequence is a trial cargo at the 500 MT minimum, your own laboratory running the material against the acceptance criteria that matter to your mix - strength activity index, water demand, setting time - and only then a term structure with an agreed delivery calendar. We supply the trial on the same incoterms and the same certification as the volume that would follow it, so the trial is a real test of the supply line and not a sample."
+      }
     }
   },
   "pozzolana_page": {
