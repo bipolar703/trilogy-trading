@@ -56,13 +56,19 @@ test.describe('Product catalog browsing', () => {
     await expect(page.getByRole('searchbox')).toBeFocused()
   })
 
-  test('photo buttons work by keyboard and gallery returns focus', async ({ page }) => {
+  test('dot navigation changes the photo and gallery opens/returns focus by keyboard', async ({ page }) => {
+    // Photos auto-rotate by default (paused on hover/focus), so dots — not
+    // prev/next arrows — are the primary manual navigation. Arrows exist only
+    // under prefers-reduced-motion; see the dedicated test below for those.
+    //
+    // AnimatePresence mode="sync" briefly renders both the exiting and entering
+    // <img> during the 0.8s crossfade, so this scopes to the freshly-mounted one
+    // (.last()) and waits the transition out before asserting a single image.
     const card = page.getByRole('article', { name: 'Fertilizers', exact: true })
-    const image = card.getByRole('img')
-    const initialSource = await image.getAttribute('src')
-    await card.getByRole('button', { name: 'Next photo', exact: true }).focus()
-    await page.keyboard.press('Enter')
-    await expect(image).not.toHaveAttribute('src', initialSource!)
+    const initialSource = await card.getByRole('img').getAttribute('src')
+    await card.getByRole('button', { name: 'Go to photo 2' }).click()
+    await expect(card.getByRole('img')).toHaveCount(1, { timeout: 2000 })
+    await expect(card.getByRole('img').last()).not.toHaveAttribute('src', initialSource!)
     await expect(page.getByRole('dialog')).toHaveCount(0)
     const trigger = card.getByRole('button', { name: 'Open Fertilizers photo gallery' })
     await trigger.focus()
@@ -73,6 +79,20 @@ test.describe('Product catalog browsing', () => {
     await page.keyboard.press('Escape')
     await expect(dialog).toHaveCount(0)
     await expect(trigger).toBeFocused()
+  })
+
+  test('reduced motion disables auto-rotate and exposes manual prev/next arrows', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.reload()
+    const card = page.getByRole('article', { name: 'Fertilizers', exact: true })
+    const initialSource = await card.getByRole('img').getAttribute('src')
+    await card.getByRole('button', { name: 'Next photo', exact: true }).focus()
+    await page.keyboard.press('Enter')
+    await expect(card.getByRole('img')).toHaveCount(1, { timeout: 2000 })
+    await expect(card.getByRole('img').last()).not.toHaveAttribute('src', initialSource!)
+    await card.getByRole('button', { name: 'Previous photo', exact: true }).click()
+    await expect(card.getByRole('img')).toHaveCount(1, { timeout: 2000 })
+    await expect(card.getByRole('img').last()).toHaveAttribute('src', initialSource!)
   })
 
   test('single-photo products have an accessible gallery and retain quote destinations', async ({ page }) => {
