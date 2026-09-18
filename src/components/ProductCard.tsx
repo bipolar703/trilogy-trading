@@ -2,11 +2,12 @@ import React, { useRef, useState, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, X, ChevronLeft, ChevronRight, Images, Sprout, Cog, Zap, FlaskConical, Hourglass, Mountain, Pickaxe, Globe2 } from 'lucide-react'
+import { ArrowUpRight, X, ChevronLeft, ChevronRight, Images, MapPin, Anchor, Sprout, Cog, Zap, FlaskConical, Hourglass, Mountain, Pickaxe, Globe2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PRODUCT_META } from '@/data/productData'
 import { responsiveImg, IMG_SIZES } from '@/utils/responsiveImage'
 import { Progress } from '@/components/ui/progress'
+import { Separator } from '@/components/ui/separator'
 
 // Emoji -> icon component. The data model stores an emoji per category (siteData.ts);
 // this maps it to a real icon for the card's badge and background watermark. srf and
@@ -199,31 +200,119 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
   )
 })
 
-// Product photos stay still until the buyer chooses another image.
+// Restored from the pre-5df1bea design: photos auto-rotate and crossfade rather
+// than sitting still for a manual click-through. Real richness the "cut the
+// invented market data" pass took out as collateral damage — nothing here claims
+// to be live data, it is just a slideshow.
 function PhotoCarousel({ images, title, onOpenGallery }: {
   images: string[]; title: string; onOpenGallery: (index: number) => void
 }) {
   const { t } = useTranslation()
+  const prefersReducedMotion = useReducedMotion() ?? false
   const [current, setCurrent] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  // Stop rotating once the card scrolls off-screen — no point animating what
+  // nobody can see, and it keeps a long grid from running dozens of timers.
+  const areaRef = useRef<HTMLDivElement>(null)
+  const visibleRef = useRef(false)
+  useEffect(() => {
+    const el = areaRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(([e]) => { visibleRef.current = e.isIntersecting }, { threshold: 0.1 })
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (paused || prefersReducedMotion || images.length < 2) return
+    const id = setInterval(() => {
+      if (!visibleRef.current) return
+      setCurrent((i) => (i + 1) % images.length)
+    }, 3500)
+    return () => clearInterval(id)
+  }, [paused, prefersReducedMotion, images.length])
+
   const focusClass = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-400'
+
   return (
-    <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-navy-900">
-      <button type="button" onClick={() => onOpenGallery(current)} aria-label={t('products_page.catalog.gallery_open', { title })}
-        className={`group/photo absolute inset-0 w-full h-full ${focusClass}`}>
-        <img src={images[current]} {...responsiveImg(images[current], '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px')}
-          alt={title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 motion-safe:group-hover/photo:scale-[1.03]" />
-        <span className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy-950/75 to-transparent pointer-events-none" />
-        <span className="absolute bottom-3 end-3 inline-flex items-center gap-2 px-2.5 py-2 rounded-md bg-navy-950/85 text-xs text-white">
-          <Images size={14} aria-hidden="true" />{t('product_card.photo_count', { n: images.length, count: images.length })}
-        </span>
-      </button>
-      {images.length > 1 && <div className="absolute bottom-2 start-2 flex items-center gap-1" dir="ltr">
-        <button type="button" onClick={() => setCurrent(i => (i - 1 + images.length) % images.length)} aria-label={t('products_page.catalog.photo_previous')}
-          className={`w-11 h-11 flex items-center justify-center rounded-md bg-navy-950/85 text-white hover:bg-navy-800 transition-colors ${focusClass}`}><ChevronLeft size={18} aria-hidden="true" /></button>
-        <span className="text-xs font-mono text-white px-1 tabular-nums bg-navy-950/85 rounded py-1">{current + 1}/{images.length}</span>
-        <button type="button" onClick={() => setCurrent(i => (i + 1) % images.length)} aria-label={t('products_page.catalog.photo_next')}
-          className={`w-11 h-11 flex items-center justify-center rounded-md bg-navy-950/85 text-white hover:bg-navy-800 transition-colors ${focusClass}`}><ChevronRight size={18} aria-hidden="true" /></button>
-      </div>}
+    <div
+      ref={areaRef}
+      role="button"
+      tabIndex={0}
+      aria-label={t('products_page.catalog.gallery_open', { title })}
+      className={`group/photo relative aspect-[16/10] shrink-0 overflow-hidden bg-navy-900 cursor-pointer ${focusClass}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => { if (!prefersReducedMotion) setPaused(false) }}
+      onFocus={() => setPaused(true)}
+      onClick={() => onOpenGallery(current)}
+      onKeyDown={(e) => {
+        // Guard against bubbled keydowns from the nested prev/next/dot buttons.
+        // Without the target check, pressing Enter on "Next photo" bubbled here,
+        // this handler preventDefault()'d it (cancelling the button's own native
+        // Enter-activates-click behavior) and opened the gallery instead of
+        // advancing the photo — the reduced-motion arrows were unusable by
+        // keyboard.
+        if (e.target !== e.currentTarget) return
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenGallery(current) }
+      }}
+    >
+      <AnimatePresence mode="sync">
+        <m.img
+          key={current}
+          src={images[current]}
+          {...responsiveImg(images[current], '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px')}
+          alt={title}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.8 }}
+        />
+      </AnimatePresence>
+      <span className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy-950/75 to-transparent pointer-events-none" />
+      <span className="absolute bottom-3 end-3 inline-flex items-center gap-2 px-2.5 py-2 rounded-md bg-navy-950/85 text-xs text-white pointer-events-none">
+        <Images size={14} aria-hidden="true" />{t('product_card.photo_count', { n: images.length, count: images.length })}
+      </span>
+
+      {/* Manual prev/next only for reduced-motion users — auto-rotation is off for
+          them, so this is how they see the other photos at all. */}
+      {prefersReducedMotion && images.length > 1 && (
+        <div className="absolute inset-y-0 inset-x-0 flex items-center justify-between px-2 pointer-events-none z-10" dir="ltr">
+          <button type="button"
+            onClick={(e) => { e.stopPropagation(); setCurrent(i => (i - 1 + images.length) % images.length) }}
+            aria-label={t('products_page.catalog.photo_previous')}
+            className={`pointer-events-auto w-11 h-11 flex items-center justify-center rounded-full bg-black/60 border border-white/10 text-white/70 hover:text-white transition-colors ${focusClass}`}
+          ><ChevronLeft size={16} aria-hidden="true" /></button>
+          <button type="button"
+            onClick={(e) => { e.stopPropagation(); setCurrent(i => (i + 1) % images.length) }}
+            aria-label={t('products_page.catalog.photo_next')}
+            className={`pointer-events-auto w-11 h-11 flex items-center justify-center rounded-full bg-black/60 border border-white/10 text-white/70 hover:text-white transition-colors ${focusClass}`}
+          ><ChevronRight size={16} aria-hidden="true" /></button>
+        </div>
+      )}
+
+      {/* Dot indicators — the primary way to jump to a photo when motion is on.
+          44px touch target on the button; the visible dot itself is smaller. */}
+      {images.length > 1 && (
+        <div className="absolute bottom-0 start-1/2 -translate-x-1/2 flex z-10">
+          {images.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={(e) => { e.stopPropagation(); setPaused(true); setCurrent(i) }}
+              aria-label={`Go to photo ${i + 1}`}
+              className={`w-11 h-11 flex items-center justify-center ${focusClass}`}
+            >
+              <span className={`block rounded-full transition duration-300 ${
+                i === current ? 'w-4 h-1.5 bg-gold-400' : 'w-1.5 h-1.5 bg-white/30 hover:bg-white/60'
+              }`} />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -306,6 +395,26 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
           </div>
         )}
 
+        {/* Trade data strip — restored from the pre-strip design. Sits right under
+            the photo instead of buried at the bottom of the card, since min order
+            and lead time are usually the first two numbers a buyer scans for. */}
+        {photos.length > 0 && (
+          <div className="relative z-10 flex items-stretch divide-x rtl:divide-x-reverse divide-white/[0.06] bg-navy-950/80 shrink-0 border-b border-white/[0.05]">
+            <div className="flex-1 min-w-0 flex flex-col gap-0.5 px-2.5 py-2.5">
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.06em] text-white/60 truncate">{t('product_card.min_order')}</span>
+              <span className="text-xs font-mono font-bold text-white/80 truncate">{meta.minOrder}</span>
+            </div>
+            <div className="flex-1 min-w-0 flex flex-col gap-0.5 px-2.5 py-2.5">
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.06em] text-white/60 truncate">{t('product_card.lead_time')}</span>
+              <span className="text-xs font-mono font-bold text-white/80 truncate">{meta.leadTime}</span>
+            </div>
+            <div className="flex-1 min-w-0 flex flex-col gap-0.5 px-2.5 py-2.5">
+              <span className="text-[0.6875rem] font-black uppercase tracking-[0.06em] text-white/60 truncate">{t('product_card.inspection')}</span>
+              <span title={meta.inspection} className="text-xs font-mono font-bold text-emerald-400/70 truncate">{meta.inspection.split(' / ')[0]}</span>
+            </div>
+          </div>
+        )}
+
         <div className="relative z-10 flex flex-col flex-1 p-5 lg:p-6">
           <div className="flex items-start justify-between gap-3 mb-4">
             <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400/15 to-gold-400/5 border border-gold-400/20 flex items-center justify-center text-gold-400 shrink-0 group-hover:border-gold-400/40 transition-colors duration-500">
@@ -332,18 +441,64 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
           {Array.isArray(items) && <ul aria-label={t('products_page.modal.specs_label')} className="flex flex-wrap gap-1.5 mt-4 mb-5">
             {items.slice(0, 4).map(item => <li key={item} className="max-w-full px-2.5 py-1.5 rounded bg-white/[0.05] text-xs leading-relaxed text-white/80">{item}</li>)}
           </ul>}
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-4 mt-auto pt-5 border-t border-white/10 text-sm">
-            <div><dt className="text-white/55 text-xs mb-1">{t('product_card.min_order')}</dt><dd className="font-mono text-white/90 tabular-nums">{meta.minOrder}</dd></div>
-            <div><dt className="text-white/55 text-xs mb-1">{t('product_card.lead_time')}</dt><dd className="font-mono text-white/90 tabular-nums">{meta.leadTime}</dd></div>
-            <div><dt className="text-white/55 text-xs mb-1">{t('product_card.sourcing')}</dt><dd className="text-white/80 leading-relaxed min-h-[2.75rem]">{meta.origin.join(' · ')}</dd></div>
-            <div><dt className="text-white/55 text-xs mb-1">{t('products_page.modal.incoterms')}</dt><dd className="text-white/80 leading-relaxed min-h-[2.75rem]">{meta.incoterms.join(' · ')}</dd></div>
-          </dl>
-          <p className="mt-4 min-h-8 text-xs leading-relaxed text-white/60"><span>{t('product_card.inspection')}: </span>{meta.inspection}</p>
-          <div className="grid grid-cols-2 gap-3 mt-5 pt-5 border-t border-white/10">
+
+          {/* Secondary thumbnail row — a second, always-visible way into the
+              gallery besides the auto-rotating hero photo. Restored from the
+              pre-strip design; only earns its keep when there is more than one
+              photo to jump between. */}
+          {photos.length > 1 && (
+            <div className="flex gap-1.5 mb-5">
+              {photos.slice(0, 4).map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => openGallery(i)}
+                  aria-label={`View ${title} photo ${i + 1}`}
+                  className="group/thumb relative flex-1 h-14 rounded-lg overflow-hidden border border-white/[0.06] hover:border-gold-400/40 transition-colors duration-300"
+                >
+                  <img src={src} {...responsiveImg(src, IMG_SIZES.thumb)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover brightness-75 group-hover/thumb:brightness-100 transition duration-300" />
+                  {i === 3 && photos.length > 4 && (
+                    <span className="absolute inset-0 bg-black/60 flex items-center justify-center text-xs font-black text-white/85">+{photos.length - 4}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <Separator className="bg-white/10 mt-auto mb-4" />
+
+          {/* Sourcing + Incoterms, compact — min order/lead time/inspection already
+              live in the strip above the fold, so this is the second-tier detail
+              rather than a repeat of it. */}
+          <div className="grid grid-cols-2 gap-3 mb-5">
+            <div>
+              <div className="flex items-center gap-1.5 mb-1">
+                <MapPin size={9} aria-hidden="true" className="text-white/50 shrink-0" />
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50">{t('product_card.sourcing')}</span>
+              </div>
+              <p className="text-xs font-mono text-white/70 truncate">{meta.origin.slice(0, 2).join(' · ')}</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-1.5 mb-1">
+                <Anchor size={9} aria-hidden="true" className="text-white/50 shrink-0" />
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50">{t('products_page.modal.incoterms')}</span>
+              </div>
+              <p className="text-xs font-mono text-white/70 truncate">{meta.incoterms.slice(0, 3).join(' · ')}</p>
+            </div>
+          </div>
+
+          {/* Request Quote takes the category's own accent color instead of a
+              uniform gold everywhere — real per-category data (accentRgb),
+              already defined in productData.ts, just never rendered. */}
+          <div className="grid grid-cols-2 gap-3">
             <Link to={`/products/${cat.id}`} className={`inline-flex items-center justify-center gap-1.5 min-h-11 px-2 py-2 rounded-md text-sm font-medium text-white/90 border border-white/20 hover:bg-white/5 hover:border-white/40 transition-colors ${linkFocus}`}>
               {t('products_page.full_spec')}<ArrowUpRight size={16} aria-hidden="true" className="shrink-0 rtl:-scale-x-100" />
             </Link>
-            <Link to={`/contact?product=${cat.id}`} className={`inline-flex items-center justify-center min-h-11 px-2 py-2 rounded-md text-sm font-semibold text-navy-950 bg-gold-400 hover:bg-gold-300 transition-colors active:translate-y-px ${linkFocus}`}>
+            <Link
+              to={`/contact?product=${cat.id}`}
+              className={`inline-flex items-center justify-center min-h-11 px-2 py-2 rounded-md text-sm font-semibold transition-[filter] duration-300 hover:brightness-110 active:translate-y-px ${linkFocus}`}
+              style={{ background: `rgba(${meta.accentRgb}, 0.16)`, border: `1px solid rgba(${meta.accentRgb}, 0.35)`, color: `rgb(${meta.accentRgb})` }}
+            >
               {t('products_page.request_quote')}
             </Link>
           </div>
