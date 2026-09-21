@@ -15,7 +15,7 @@ export default function CommodityBrokerJordan() {
       h1={t('landing.commodity_broker_jordan.h1')}
       h1Gold={t('landing.commodity_broker_jordan.h1_gold')}
       subtitle={t('landing.commodity_broker_jordan.subtitle')}
-      badges={['Established 2014', 'Amman, Jordan', 'ISO 9001:2015', 'SGS / Intertek', '20 Active Markets', '50+ Transactions Closed']}
+      badges={['Established 2014', 'Amman, Jordan', 'ISO 9001:2015', 'SGS / Intertek', '11 Active Markets', '50+ Transactions Closed']}
       specsTitle="What We Broker"
       specs={[
         { label: 'Fertilizers', value: 'Urea 46%N, DAP 18-46-0, MAP, NPK blends' },

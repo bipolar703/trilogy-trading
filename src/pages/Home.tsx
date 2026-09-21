@@ -47,6 +47,8 @@ const Home: React.FC = () => {
   const TESTIMONIALS: Testimonial[] = Array.isArray(testimonialsRaw) ? testimonialsRaw : []
   const fertItemsRaw = t('products.fertilizers.items', { returnObjects: true })
   const fertItems: string[] = Array.isArray(fertItemsRaw) ? fertItemsRaw : []
+  const faqItemsRaw = t('home.faq.items', { returnObjects: true })
+  const faqItems: { q: string; a: string }[] = Array.isArray(faqItemsRaw) ? faqItemsRaw : []
   const lineDraw = useTransform(scrollProgress, [0.3, 0.8], [0, 1]);
 
   return (
@@ -54,7 +56,7 @@ const Home: React.FC = () => {
     <div className="relative overflow-hidden font-sans">
       <SEO
         title={getSEO('/').title}
-        description="Jordan-based B2B commodity broker since 2014 — bulk phosphates, fertilizers, metals and energy products for institutional buyers across 20 MENA markets."
+        description="Jordan-based B2B commodity broker since 2014 — bulk phosphates, fertilizers, metals and energy products for institutional buyers across 11 MENA markets."
         path="/"
         dateModified="2026-06-24"
       />
@@ -518,7 +520,7 @@ const Home: React.FC = () => {
                   {/* Stage eyebrow */}
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-black uppercase tracking-[0.4em] font-mono" style={{ color: `rgba(var(--accent-gold),0.5)` }}>
-                      Stage 0{i + 1}
+                      {t('home.trade_cycle.stage_label')} 0{i + 1}
                     </span>
                     <div className="h-px flex-1" style={{ background: `rgba(var(--accent-gold),0.12)` }} />
                   </div>
@@ -678,87 +680,27 @@ const Home: React.FC = () => {
           <div className="max-w-5xl mx-auto px-6">
             <div className="mb-12">
               <p className="font-display tracking-widest text-xs text-gold-400/70 uppercase mb-4">
-                Common questions
+                {t('home.faq.eyebrow')}
               </p>
               <h2 className="text-3xl font-display font-bold text-white">
-                Frequently Asked Questions
+                {t('home.faq.title')}
               </h2>
             </div>
 
             <div className="divide-y divide-white/[0.06]">
-
-              <details open className="py-6 group">
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
-                  <h3 className="text-lg font-display font-semibold text-white/90">
-                    What commodities does Trilogy Trading supply?
-                  </h3>
-                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
-                </summary>
-                <p className="text-sm text-white/60 leading-relaxed mt-4">
-                  Trilogy Supplies Commercial Agencies Trading LLC supplies six commodity categories to B2B buyers across MENA: agricultural fertilizers (Urea 46%N, DAP 18-46-0, MAP 12-61-0, NPK blends), metals and steel (HR coil, cold rolled, rebar, H-beam), construction materials (OPC/SRC cement, pozzolana, ceramics), energy products (Gas Oil EN590, fuel oil, jet fuel), solid recovered fuel (SRF/RDF per EN 15359, NCV 17.1 MJ/kg), and elemental sulphur (99.5%+ purity, Iraqi origin).
-                </p>
-              </details>
-
-              <details className="py-6 group">
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
-                  <h3 className="text-lg font-display font-semibold text-white/90">
-                    What trade finance terms does Trilogy Trading accept?
-                  </h3>
-                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
-                </summary>
-                <p className="text-sm text-white/60 leading-relaxed mt-4">
-                  Trilogy Trading supports Letters of Credit (LC at sight, deferred LC), Standby Letters of Credit (SBLC), and documentary collection under UCP 600. All trade finance instruments are coordinated through MENA's leading correspondent banks. Incoterms 2020 terms available: FOB, CIF, CFR, DAP, and DDP.
-                </p>
-              </details>
-
-              <details className="py-6 group">
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
-                  <h3 className="text-lg font-display font-semibold text-white/90">
-                    Which countries does Trilogy Trading serve?
-                  </h3>
-                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
-                </summary>
-                <p className="text-sm text-white/60 leading-relaxed mt-4">
-                  Trilogy Trading serves institutional buyers across 11 active MENA markets: Jordan, Saudi Arabia, Egypt, United Arab Emirates, Iraq, Kuwait, Libya, Morocco, Algeria, Tunisia, and Lebanon. The company is headquartered in Amman, Jordan, established 2014.
-                </p>
-              </details>
-
-              <details className="py-6 group">
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
-                  <h3 className="text-lg font-display font-semibold text-white/90">
-                    How does Trilogy Trading ensure commodity quality?
-                  </h3>
-                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
-                </summary>
-                <p className="text-sm text-white/60 leading-relaxed mt-4">
-                  Every shipment undergoes third-party inspection by SGS or Intertek at point of loading. Trilogy Trading holds ISO 9001:2015 Quality Management System certification. All fertilizers include Certificate of Analysis (CoA), MSDS, and phytosanitary certificates where applicable. Steel products comply with GB, JIS, or ASTM standards as specified.
-                </p>
-              </details>
-
-              <details className="py-6 group">
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
-                  <h3 className="text-lg font-display font-semibold text-white/90">
-                    What is the minimum order quantity for commodity purchases?
-                  </h3>
-                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
-                </summary>
-                <p className="text-sm text-white/60 leading-relaxed mt-4">
-                  Minimum order quantities vary by commodity: fertilizers (Urea, DAP, MAP) start at 500 metric tonnes; metals and steel from 25 metric tonnes; construction materials (cement) from 500 metric tonnes; energy products from 500,000 litres; SRF from 1,000 metric tonnes; elemental sulphur from 500 metric tonnes. Smaller trial orders may be available subject to prior arrangement.
-                </p>
-              </details>
-
-              <details className="py-6 group">
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
-                  <h3 className="text-lg font-display font-semibold text-white/90">
-                    How do I request a price quotation from Trilogy Trading?
-                  </h3>
-                  <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
-                </summary>
-                <p className="text-sm text-white/60 leading-relaxed mt-4">
-                  Submit an RFQ through the contact form at trilogytradingllc.com/contact or email info@trilogytradingllc.com. Include commodity type, required grade/specification, quantity in metric tonnes, destination port, and preferred Incoterms. Trilogy Trading responds within 24 business hours with indicative pricing, availability, and shipping schedule.
-                </p>
-              </details>
-
+              {faqItems.map((item, i) => (
+                <details key={item.q} open={i === 0} className="py-6 group">
+                  <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
+                    <h3 className="text-lg font-display font-semibold text-white/90">
+                      {item.q}
+                    </h3>
+                    <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+                  </summary>
+                  <p className="text-sm text-white/60 leading-relaxed mt-4">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

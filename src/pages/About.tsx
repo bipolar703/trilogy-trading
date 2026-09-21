@@ -50,14 +50,6 @@ const TEAM = [
     tenure: 'Founder · Est. 2014',
   },
   {
-    name: 'Enad',
-    role: 'Marketing Manager',
-    bio: "Leads brand strategy, digital presence, and market communications across MENA. Drives Trilogy's visibility among industrial buyers and procurement professionals.",
-    initials: 'EN',
-    id: 'TR_MKT_05',
-    tenure: 'Marketing',
-  },
-  {
     name: 'Abd Alhadi',
     role: 'Logistics Manager',
     bio: 'Manages end-to-end freight operations, port coordination, and multimodal routing across MENA entry points including Aqaba, Jeddah, and Jebel Ali.',
@@ -135,7 +127,7 @@ export default function About() {
       <div className="bg-navy-950 overflow-hidden">
         <SEO
           title={getSEO('/about').title}
-          description="B2B commodity broker in Amman, Jordan since 2014 — connecting suppliers with buyers across 20 MENA markets. ISO 9001, SGS/Intertek certified."
+          description="B2B commodity broker in Amman, Jordan since 2014 — connecting suppliers with buyers across 11 MENA markets. ISO 9001, SGS/Intertek certified."
           path="/about"
           dateModified="2026-06-24"
           authorUrl="https://www.trilogytradingllc.com/about"

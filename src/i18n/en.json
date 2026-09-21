@@ -290,7 +290,7 @@
     "editorial": {
       "serving": "Serving",
       "clients": "50+ clients",
-      "middle": "across 20 active markets for over 10 years —",
+      "middle": "across 11 active markets for over 10 years —",
       "suffix": "from Jordan to the world."
     },
     "sourcing_map": {
@@ -330,7 +330,8 @@
       "stage3_desc": "Integrated freight oversight with containerized and bulk cargo tracking to all MENA entry points.",
       "credential1": "20 Origin Countries",
       "credential2": "SGS · Intertek Certified",
-      "credential3": "98% On-Time Rate"
+      "credential3": "98% On-Time Rate",
+      "stage_label": "Stage"
     },
     "testimonials": {
       "eyebrow": "Our Commitment",
@@ -344,6 +345,36 @@
       "title": "Ready to Source?",
       "subtitle": "Our trade desk responds within 24 hours — with a real offer, not a brochure.",
       "button": "Open a Trade"
+    },
+    "faq": {
+      "eyebrow": "Common questions",
+      "title": "Frequently Asked Questions",
+      "items": [
+        {
+          "q": "What commodities does Trilogy Trading supply?",
+          "a": "Trilogy Supplies Commercial Agencies Trading LLC supplies six commodity categories to B2B buyers across MENA: agricultural fertilizers (Urea 46%N, DAP 18-46-0, MAP 12-61-0, NPK blends), metals and steel (HR coil, cold rolled, rebar, H-beam), construction materials (OPC/SRC cement, pozzolana, ceramics), energy products (Gas Oil EN590, fuel oil, jet fuel), solid recovered fuel (SRF/RDF per EN 15359, NCV 17.1 MJ/kg), and elemental sulphur (99.5%+ purity, Iraqi origin)."
+        },
+        {
+          "q": "What trade finance terms does Trilogy Trading accept?",
+          "a": "Trilogy Trading supports Letters of Credit (LC at sight, deferred LC), Standby Letters of Credit (SBLC), and documentary collection under UCP 600. All trade finance instruments are coordinated through MENA's leading correspondent banks. Incoterms 2020 terms available: FOB, CIF, CFR, DAP, and DDP."
+        },
+        {
+          "q": "Which countries does Trilogy Trading serve?",
+          "a": "Trilogy Trading serves institutional buyers across 11 active MENA markets: Jordan, Saudi Arabia, Egypt, United Arab Emirates, Iraq, Kuwait, Libya, Morocco, Algeria, Tunisia, and Lebanon. The company is headquartered in Amman, Jordan, established 2014."
+        },
+        {
+          "q": "How does Trilogy Trading ensure commodity quality?",
+          "a": "Every shipment undergoes third-party inspection by SGS or Intertek at point of loading. Trilogy Trading holds ISO 9001:2015 Quality Management System certification. All fertilizers include Certificate of Analysis (CoA), MSDS, and phytosanitary certificates where applicable. Steel products comply with GB, JIS, or ASTM standards as specified."
+        },
+        {
+          "q": "What is the minimum order quantity for commodity purchases?",
+          "a": "Minimum order quantities vary by commodity: fertilizers (Urea, DAP, MAP) start at 500 metric tonnes; metals and steel from 25 metric tonnes; construction materials (cement) from 500 metric tonnes; energy products from 500,000 litres; SRF from 1,000 metric tonnes; elemental sulphur from 500 metric tonnes. Smaller trial orders may be available subject to prior arrangement."
+        },
+        {
+          "q": "How do I request a price quotation from Trilogy Trading?",
+          "a": "Submit an RFQ through the contact form at trilogytradingllc.com/contact or email info@trilogytradingllc.com. Include commodity type, required grade/specification, quantity in metric tonnes, destination port, and preferred Incoterms. Trilogy Trading responds within 24 business hours with indicative pricing, availability, and shipping schedule."
+        }
+      ]
     },
     "verified_network_title": "Verified Supply Network",
     "verified_network_desc": "We work with a curated network of verified commodity suppliers — screened for compliance, certification, and delivery reliability.",
@@ -700,7 +731,7 @@
     "operations_eyebrow": "In the Field",
     "operations_heading": "Operations",
     "operations_subheading": "Across Borders",
-    "operations_desc": "From origin to destination — our brokerage operations span ports, warehouses, farmlands, and mineral sites across 20 active markets.",
+    "operations_desc": "From origin to destination — our brokerage operations span ports, warehouses, farmlands, and mineral sites across 11 active markets.",
     "history_prefix": "Legacy in",
     "open_a_trade": "Open a Trade",
     "footprint_desc": "Active trade presence across key MENA import markets, serviced from our Amman hub.",
@@ -710,7 +741,7 @@
       "ISO 9001:2015",
       "SGS Inspected",
       "UCP 600",
-      "20 Active Markets"
+      "11 Active Markets"
     ],
     "iso_badge_line1": "ISO 9001",
     "iso_badge_line2": "Certified",

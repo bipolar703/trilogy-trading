@@ -643,7 +643,7 @@ const faqSchema = {
       name: 'How long has Trilogy Trading been in business?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Trilogy Trading was established in 2014 and has over 10 years of experience in B2B commodity brokerage across MENA markets. The company operates across 20 active markets and has facilitated 50+ verified transactions.',
+        text: 'Trilogy Trading was established in 2014 and has over 10 years of experience in B2B commodity brokerage across MENA markets. The company operates across 11 active markets and has facilitated 50+ verified transactions.',
       },
     },
     {

@@ -45,9 +45,9 @@ const SEO_DATA: Record<string, PageSEO> = {
     title: 'Trilogy Trading — Fertilizer, Steel & Energy Supplier MENA',
     titleAr: 'ترايلوجي — مورّد الأسمدة والحديد ومنتجات الطاقة',
     descriptionAr:
-      'وسيط سلع أردني بين الشركات منذ 2014. أسمدة وفوسفات وحديد ومنتجات طاقة للمشترين المؤسسيين في 20 سوقاً بالشرق الأوسط وشمال أفريقيا.',
+      'وسيط سلع أردني بين الشركات منذ 2014. أسمدة وفوسفات وحديد ومنتجات طاقة للمشترين المؤسسيين في 11 سوقاً بالشرق الأوسط وشمال أفريقيا.',
     description:
-      'Jordan-based B2B commodity broker since 2014. Fertilizers, phosphates, steel and energy supplied to institutional buyers across 20 MENA markets.',
+      'Jordan-based B2B commodity broker since 2014. Fertilizers, phosphates, steel and energy supplied to institutional buyers across 11 MENA markets.',
     keywords: [
       'DAP 18-46-0 supplier',
       'rock phosphate exporter Jordan',
