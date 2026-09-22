@@ -20,9 +20,13 @@ import { PRODUCT_CATEGORIES } from '../data/siteData';
 import MagneticButton from '@/components/MagneticButton';
 import LazyMount from '@/components/LazyMount';
 import { scrollProgress } from '@/lib/scrollMotionValues';
+// Eager: renders the LCP element. Lazy-loading it forces an extra fetch+parse
+// round-trip behind a Suspense boundary before the LCP node can even mount,
+// which was adding ~2s of pure render-delay to mobile LCP (image itself loads
+// in <1s — the component code, not the image, was the bottleneck).
+import TrilogyHeroVideo from '@/components/TrilogyHeroVideo';
 const SupplyMap = React.lazy(() => import('@/components/SupplyMap'));
 const CinematicHero = React.lazy(() => import('@/components/CinematicHero'));
-const TrilogyHeroVideo = React.lazy(() => import('@/components/TrilogyHeroVideo'));
 const MarketNews = React.lazy(() => import('@/components/MarketNews'));
 const PartnersCarousel = React.lazy(() => import('@/components/PartnersCarousel'));
 import { useStructuredData } from '@/hooks/useStructuredData';
@@ -86,9 +90,7 @@ const Home: React.FC = () => {
           {/* Remotion video — full-bleed background */}
           <div className="absolute inset-0 z-0">
             <ErrorBoundary silent>
-              <React.Suspense fallback={<div className="absolute inset-0 bg-navy-950" />}>
-                <TrilogyHeroVideo />
-              </React.Suspense>
+              <TrilogyHeroVideo />
             </ErrorBoundary>
           </div>
           {/* Dark overlay so hero UI stays readable */}
