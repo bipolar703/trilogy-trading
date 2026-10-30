@@ -97,6 +97,12 @@
       "skillPath": ".agents/skills/local-seo/SKILL.md",
       "computedHash": "c28a0d4613979288d57d31bb0671b5297f886141ce50c654303f918fa8285715"
     },
+    "security-audit": {
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "computedHash": "e6b2e317de75da97e9de18d842982994803f3a67a4a6d8154a82323dc3de8528"
+    },
     "seo-aeo-best-practices": {
       "source": "sanity-io/agent-toolkit",
       "sourceType": "github",
