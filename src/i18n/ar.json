@@ -284,7 +284,14 @@
       "cta_quote": "طلب عرض أسعار",
       "trust1": "معتمد من SGS",
       "trust2": "نقبل LC / SBLC",
-      "trust3": "مطابق لمعايير ISO"
+      "trust3": "مطابق لمعايير ISO",
+      "markets": "11 سوقاً في الشرق الأوسط وشمال أفريقيا",
+      "indicative": "أسعار استرشادية",
+      "scroll": "مرّر",
+      "stat_classes": "فئات السلع",
+      "stat_countries": "دولة نخدمها",
+      "stat_years": "سنوات من العمل",
+      "stat_certified": "فحص طرف ثالث"
     },
     "certifications_strip": "معايير الامتثال والاعتماد",
     "editorial": {
