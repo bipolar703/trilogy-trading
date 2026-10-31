@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router'
 import { useEffect, useState, lazy, Suspense } from 'react'
 import { useFooterInView } from '@/hooks/useFooterInView'
 import { useHeroCtaInView } from '@/hooks/useHeroCtaInView'

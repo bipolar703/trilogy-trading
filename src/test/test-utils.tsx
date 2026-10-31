@@ -1,12 +1,9 @@
 import type { ReactElement, ReactNode } from 'react'
 import { render, act, type RenderOptions } from '@testing-library/react'
 import { I18nextProvider } from 'react-i18next'
-import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { MemoryRouter, Routes, Route } from 'react-router'
 import { HelmetProvider } from 'react-helmet-async'
 import i18n, { setLanguage } from '@/i18n'
-
-// Matches main.tsx's BrowserRouter — tests must run on the same router semantics as production.
-const ROUTER_FUTURE = { v7_startTransition: true, v7_relativeSplatPath: true } as const
 
 /**
  * Wraps a component the same way it's wrapped in production: real i18n
@@ -20,7 +17,7 @@ const ROUTER_FUTURE = { v7_startTransition: true, v7_relativeSplatPath: true } a
 function Providers({ children }: { children: ReactNode }) {
   return (
     <HelmetProvider>
-      <MemoryRouter future={ROUTER_FUTURE}>
+      <MemoryRouter>
         <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
       </MemoryRouter>
     </HelmetProvider>
@@ -48,7 +45,7 @@ export function renderWithRoute(
 ) {
   return render(
     <HelmetProvider>
-      <MemoryRouter initialEntries={[route]} future={ROUTER_FUTURE}>
+      <MemoryRouter initialEntries={[route]}>
         <I18nextProvider i18n={i18n}>
           <Routes>
             <Route path={path} element={ui} />

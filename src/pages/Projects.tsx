@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { m, useReducedMotion, useTransform } from 'framer-motion'
 import { scrollProgress } from '@/lib/scrollMotionValues'
 import { useTranslation } from 'react-i18next'

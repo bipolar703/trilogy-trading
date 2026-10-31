@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router';
 import { useStructuredData } from '@/hooks/useStructuredData';
 import { generateProductSchema } from '@/utils/schema';
 import { getSEO } from '@/utils/seo';

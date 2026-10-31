@@ -1,6 +1,6 @@
 import { m } from 'framer-motion'
 import { Leaf, FlameKindling, ChevronLeft, Award } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { fadeUp } from './srfUtils'
 

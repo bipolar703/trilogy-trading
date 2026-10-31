@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router'
 import { signInWithEmailAndPassword } from 'firebase/auth'
 import { getAuthInstance } from '@/lib/firebase'
 import PageTransition from '@/components/PageTransition'

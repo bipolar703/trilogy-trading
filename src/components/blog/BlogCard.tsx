@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { Calendar, Clock } from 'lucide-react'
