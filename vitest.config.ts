@@ -17,8 +17,10 @@ export default defineConfig({
     },
     coverage: {
       provider: 'v8',
-      include: ['src/services/**/*.ts'],
-      exclude: ['src/test/**'],
+      // All app code, not just services — a services-only scope reported ~79%
+      // while every component, page and hook went unmeasured.
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/test/**', 'src/**/*.d.ts'],
     },
   },
   resolve: {
