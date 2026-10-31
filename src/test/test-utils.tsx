@@ -5,6 +5,9 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import i18n, { setLanguage } from '@/i18n'
 
+// Matches main.tsx's BrowserRouter — tests must run on the same router semantics as production.
+const ROUTER_FUTURE = { v7_startTransition: true, v7_relativeSplatPath: true } as const
+
 /**
  * Wraps a component the same way it's wrapped in production: real i18n
  * instance (not a mock — src/i18n.ts already loads both locale bundles), a
@@ -17,7 +20,7 @@ import i18n, { setLanguage } from '@/i18n'
 function Providers({ children }: { children: ReactNode }) {
   return (
     <HelmetProvider>
-      <MemoryRouter>
+      <MemoryRouter future={ROUTER_FUTURE}>
         <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
       </MemoryRouter>
     </HelmetProvider>
@@ -45,7 +48,7 @@ export function renderWithRoute(
 ) {
   return render(
     <HelmetProvider>
-      <MemoryRouter initialEntries={[route]}>
+      <MemoryRouter initialEntries={[route]} future={ROUTER_FUTURE}>
         <I18nextProvider i18n={i18n}>
           <Routes>
             <Route path={path} element={ui} />
