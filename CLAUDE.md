@@ -35,6 +35,8 @@ Web font swap causes reflow on load. Metric-matched fallback `@font-face` overri
 
 `src/App.tsx` — `initAppCheck` is dynamically imported inside the existing idle-callback deferred effect, not a static top-level import. A static import eagerly `modulepreload`s the ~506KB Firebase/Firestore SDK on every page load. Verify via checking `dist/index.html`'s `<link rel="modulepreload">` tags.
 
+Firestore Lite vs full: public paths (`blog.ts` reads, Footer newsletter, `leadsService` writes, `blogGenerator`) use `firebase/firestore/lite` (~30KB gz); only `rfqService` (admin `onSnapshot`) uses full `firebase/firestore` (~108KB gz). `src/lib/firebase.ts` exports `app`, not a `db` — each caller does `getFirestore(app)` from its SDK, so the shared module never drags either SDK in. Never mix both on one page. `blog.ts` must keep its Firestore import dynamic: `App.tsx` idle-prefetches the Blog route chunk on every page, and a static import there put the whole Firestore SDK on `/`. `vite.config.ts` `manualChunks` keeps Lite/full in separate `firebase-*` chunks (name prefix matters for `globIgnores`/`modulePreload`).
+
 ## Hero background images
 
 `src/components/TrilogyHeroVideo.tsx` — CSS `background-image` can't use `srcset`, so responsive variant is picked via a `quality` state (`'768' | '1200' | 'full'`), not read inline from `window.innerWidth` at render time. First paint is always the `'768'` tier regardless of real viewport, then upgrades post-mount — must stay viewport-independent on first render so a real client's first paint matches the single fixed-viewport prerender capture (no hydration mismatch).
