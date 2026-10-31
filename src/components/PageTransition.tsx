@@ -1,5 +1,15 @@
 import { m, useIsPresent, useReducedMotion } from 'framer-motion'
-import { ReactNode } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
+
+// The first page React renders over a prerendered snapshot (data-prerendered,
+// see CLAUDE.md) mounts at its settled state instead of fading in from
+// opacity 0. The snapshot is already on screen fully opaque, so the fade only
+// added a flash, and Chrome ignores image paints under an opacity-0 ancestor
+// for LCP: on slow mobile, where createRoot replaces the snapshot before its
+// first frame, the hero image never registered and LCP fell to a carousel
+// slide ~10 s later. Consumed once; client-side navigations still animate.
+let skipFirstEntrance =
+  typeof document !== 'undefined' && document.documentElement.hasAttribute('data-prerendered')
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const
 const EXPO_IN  = [0.7, 0, 0.84, 0] as const
@@ -39,10 +49,14 @@ export default function PageTransition({ children }: { children: ReactNode }) {
   const isPresent             = useIsPresent()
   const prefersReducedMotion  = useReducedMotion()
   const contentVariants       = prefersReducedMotion ? REDUCED_VARIANTS : FULL_VARIANTS
+  // Read in render, cleared only after commit: the first mount suspends on
+  // lazy children, and React discards and re-runs a suspended first render.
+  const [skipEntrance] = useState(() => skipFirstEntrance)
+  useEffect(() => { skipFirstEntrance = false }, [])
 
   return (
     <m.div
-      initial="hidden"
+      initial={skipEntrance ? false : 'hidden'}
       animate="show"
       exit="out"
       className="relative"

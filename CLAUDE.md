@@ -41,6 +41,13 @@ Web font swap causes reflow on load. Metric-matched fallback `@font-face` overri
 
 Chrome's LCP candidate algorithm DOES count CSS `background-image` as a valid LCP candidate — don't assume otherwise.
 
+LCP rules that bit the mobile hero (verified with `PerformanceObserver` + trace `largestContentfulPaint::Candidate` events):
+- An image covering the ENTIRE viewport is ignored as a background. `#lcp-bg` at `top:0;height:100svh` was never a candidate on mobile; it now starts below the navbar (`top:80px`, `96px` at lg, to match `main`'s `pt-20 lg:pt-24`). Don't move it back to `top:0`.
+- Upscaled images are discounted: size = visible area × min(1, intrinsic px / box px), and a background's box is the whole element (the hero is ~412×1500 on mobile). A later carousel slide with more intrinsic pixels than slide 0 at the same tier becomes a NEW, later LCP. `deal-*` was square (768² vs 768×431) and won at ~12.9s. Keep every slide variant's pixel area ≤ `ship-side`'s at the same tier (equal is fine: a new entry must be strictly larger).
+- Images painted under an `opacity:0` ancestor aren't recorded, and a candidate whose node is removed before its frame is presented is dropped. Paint Holding delays that first presentation (~1s quantized in headless), so `createRoot` replacing the snapshot erased the static hero candidate. `PageTransition` therefore skips its opacity-0 entrance on the first prerendered render.
+- A `<link rel=preload as=font>` is render-blocking in current Chrome. The injected Barlow 900 preload held mobile FCP until ~2.5s; it was removed (fallback metric overrides cover swap CLS).
+- Anything a page injects at runtime during prerender capture gets baked into the static HTML (GTM's `gtm.js`, idle-prefetch `modulepreload`s for ~16 other routes). Guard such code with `__IS_PRERENDERING__`.
+
 ## Lenis smooth-scroll gotcha
 
 `SmoothScroll.tsx` runs Lenis on desktop — it hijacks ALL wheel events for page scrolling. Any inner scrollable element (`overflow-y-auto`) is dead to the mouse wheel unless it has the `data-lenis-prevent` attribute. Symptom: "can't scroll" reports on chat widget, admin panels, datasheet tables. Touch devices unaffected (Lenis skipped there).
@@ -53,7 +60,9 @@ Chrome's LCP candidate algorithm DOES count CSS `background-image` as a valid LC
 
 ## Status as of last perf pass
 
-Desktop Lighthouse: 99 (LCP 0.8s, CLS 0, TBT 10ms). Mobile: 72-78 (LCP ~4.4-4.5s, CLS 0). Mobile LCP still above target — tried deferring the first hero slide's own render to stop it competing with `index.html`'s static `#lcp-bg` placeholder for the LCP timestamp, no measurable improvement across 3 runs (78→72→74, noise), reverted. Needs dedicated follow-up if mobile perf work resumes.
+Local `pnpm preview`, Lighthouse 12.8, median of 3. Devtools throttling (`requestLatencyMs=150`): mobile 91 (FCP = LCP 2.34s, CLS 0), desktop 91 (LCP 0.59s; Speed Index ~3.9s caps it). Default simulated throttling (PSI-like): mobile 85 (LCP 3.48s), desktop 99 (LCP 0.91s). The LCP element is `#lcp-bg > img` on both. The remaining mobile phase is render delay: render-blocking CSS lands ~1.2s, then the first frame waits for Paint Holding. Next levers: the CSS size (167 KB raw), and Speed Index from `createRoot` replacing the snapshot with the Suspense fallback before Home's chunk resolves.
+
+Lighthouse in headless Chrome presents early frames on a ~1s grid, so FCP/LCP are bimodal (2.34s vs 3.36s) depending on whether CSS arrives before the ~1.34s tick. Use 3+ runs and check FCP clustering before trusting a delta. `--disable-features=PaintHolding` shows the unheld paint time (~1.3–1.5s).
 
 ## User preferences
 
