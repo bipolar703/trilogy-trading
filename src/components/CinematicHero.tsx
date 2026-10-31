@@ -32,12 +32,26 @@ const INDICATIVE_DATA = [
   { code: 'OPC-CEMENT', price: '$98',    change: '-0.5%', up: false },
 ]
 
+/* ─── Credential stats (shared by mobile + desktop rows) ── */
+// Years: established 2014 → 10+ (was "15+", contradicting Est. 2014).
+const STATS = [
+  { num: 5,    suffix: '',  labelKey: 'home.hero.stat_classes' },
+  { num: 40,   suffix: '+', labelKey: 'home.hero.stat_countries' },
+  { num: 10,   suffix: '+', labelKey: 'home.hero.stat_years' },
+  { num: null, suffix: '',  text: 'SGS', labelKey: 'home.hero.stat_certified' },
+]
+
 /* ─── Animated counter ──────────────────────────────────── */
 const LiveNumber = memo(function LiveNumber({ to, prefix = '', suffix = '' }: { to: number; prefix?: string; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const val = useMotionValue(0)
   const [announced, setAnnounced] = useState('')
+  const prefersReduced = useReducedMotion() ?? false
+  // Prerendered HTML already shows the final value — counting from 0 after
+  // createRoot's remount would visibly drop the number, then re-climb.
+  const skip = IS_PRERENDERED || prefersReduced
   useEffect(() => {
+    if (skip) return
     const ctrl = animate(val, to, {
       duration: 1.8,
       ease: [0.16, 1, 0.3, 1],
@@ -49,7 +63,8 @@ const LiveNumber = memo(function LiveNumber({ to, prefix = '', suffix = '' }: { 
       },
     })
     return ctrl.stop
-  }, [to, prefix, suffix, val])
+  }, [skip, to, prefix, suffix, val])
+  if (skip) return <span>{prefix}{to}{suffix}</span>
   return (
     <>
       <span ref={ref} aria-hidden="true">{prefix}0{suffix}</span>
@@ -269,10 +284,8 @@ export default function CinematicHero() {
         animate={{ opacity: phase >= 2 ? 1 : 0 }}
         transition={{ duration: 0.6, delay: 0.1 }}
       >
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-black font-mono uppercase tracking-[0.3em] text-emerald-400/50">MARKETS OPEN</span>
-        </div>
+        {/* "MARKETS OPEN" pulse removed — it was hardcoded on 24/7 next to
+            static prices, a fake live signal on a trust-first B2B page. */}
         <span className="text-xs font-mono text-white/55 uppercase tracking-widest">EST. 2014</span>
       </m.div>
 
@@ -295,7 +308,7 @@ export default function CinematicHero() {
               {t('home.hero.badge', 'Amman Headquartered · Global Commodity Trading')}
             </span>
             <span className="hidden md:block text-xs font-mono text-white/50 border-l border-white/10 pl-3">
-              20 ACTIVE MARKETS
+              {t('home.hero.markets')}
             </span>
           </div>
         </m.div>
@@ -359,7 +372,7 @@ export default function CinematicHero() {
           <MagneticButton>
             <Link
               to="/products"
-              className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95"
+              className="group inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-black text-xs font-black uppercase tracking-[0.3em] transition hover:scale-105 active:scale-95"
               style={{
                 background: 'var(--gradient-gold-btn)',
                 boxShadow: '0 12px 40px var(--gold-22)',
@@ -371,7 +384,7 @@ export default function CinematicHero() {
           </MagneticButton>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl border border-white/[0.09] bg-white/[0.03] text-white/60 hover:text-white hover:border-white/20 text-xs font-black uppercase tracking-[0.3em] transition"
+            className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl border border-white/20 bg-white/[0.05] text-white/85 hover:text-white hover:border-white/40 hover:bg-white/[0.08] text-xs font-black uppercase tracking-[0.3em] transition"
           >
             {t('home.hero.cta_quote')}
           </Link>
@@ -386,7 +399,7 @@ export default function CinematicHero() {
         >
           <div className="flex items-center gap-2 mr-2">
             <Activity size={11} className="text-emerald-400/60" />
-            <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60">Indicative Prices</span>
+            <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60">{t('home.hero.indicative')}</span>
           </div>
           {INDICATIVE_DATA.map((item, i) => (
             <DataCard key={item.code} item={item} delay={i * 0.07} visible={phase >= 3} />
@@ -400,17 +413,17 @@ export default function CinematicHero() {
           animate={{ opacity: phase >= 4 ? 1 : 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <span className="flex items-center gap-2 hover:text-gold-400/60 transition-colors duration-300 cursor-default">
+          <span className="flex items-center gap-2">
             <ShieldCheck size={12} className="text-gold-400/35" />
             {t('home.hero.trust1')}
           </span>
           <span className="text-white/[0.06]">·</span>
-          <span className="flex items-center gap-2 hover:text-gold-400/60 transition-colors duration-300 cursor-default">
+          <span className="flex items-center gap-2">
             <Globe2 size={12} className="text-gold-400/35" />
             {t('home.hero.trust2')}
           </span>
           <span className="text-white/[0.06]">·</span>
-          <span className="flex items-center gap-2 hover:text-gold-400/60 transition-colors duration-300 cursor-default">
+          <span className="flex items-center gap-2">
             <Building2 size={12} className="text-gold-400/35" />
             {t('home.hero.trust3')}
           </span>
@@ -423,19 +436,14 @@ export default function CinematicHero() {
           animate={{ opacity: phase >= 4 ? 1 : 0 }}
           transition={{ duration: 0.8, delay: 0.35 }}
         >
-          {[
-            { num: 5,  suffix: '',  label: 'Commodity classes' },
-            { num: 40, suffix: '+', label: 'Countries served' },
-            { num: 15, suffix: '+', label: 'Years active' },
-            { num: null, text: 'SGS', label: 'Third-party certified' },
-          ].map((item) => (
-            <div key={item.label} className="flex items-baseline gap-1.5">
+          {STATS.map((item) => (
+            <div key={item.labelKey} className="flex items-baseline gap-1.5">
               <span className="text-xl font-black font-mono text-white/80 tracking-tight tabular-nums">
                 {item.num !== null && phase >= 4
-                  ? <LiveNumber to={item.num} suffix={item.suffix ?? ''} />
-                  : (item.text ?? `${item.num}${item.suffix ?? ''}`)}
+                  ? <LiveNumber to={item.num} suffix={item.suffix} />
+                  : (item.text ?? `${item.num}${item.suffix}`)}
               </span>
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55">{t(item.labelKey)}</span>
             </div>
           ))}
         </m.div>
@@ -460,7 +468,7 @@ export default function CinematicHero() {
           animate={{ opacity: phase >= 4 ? 0.4 : 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          <span className="text-xs font-black uppercase tracking-[0.4em] text-white/55">Scroll</span>
+          <span className="text-xs font-black uppercase tracking-[0.4em] text-white/55">{t('home.hero.scroll')}</span>
           <m.div
             className="w-px h-6 bg-gradient-to-b from-gold-400/40 to-transparent"
             animate={prefersReducedMotion ? {} : { scaleY: [0.3, 1, 0.3], originY: 0 }}
@@ -470,14 +478,9 @@ export default function CinematicHero() {
 
         {/* Credential stats row */}
         <div className="flex items-center gap-8">
-          {[
-            { num: 5,  suffix: '',  label: 'Commodity classes' },
-            { num: 40, suffix: '+', label: 'Countries served' },
-            { num: 15, suffix: '+', label: 'Years active' },
-            { num: null, text: 'SGS', label: 'Third-party certified' },
-          ].map((item, i) => (
+          {STATS.map((item, i) => (
             <m.div
-              key={item.label}
+              key={item.labelKey}
               initial={IS_PRERENDERED ? false : { opacity: 0 }}
               animate={{ opacity: phase >= 3 ? 1 : 0 }}
               transition={{ delay: 0.35 + i * 0.07, duration: 0.5 }}
@@ -485,10 +488,10 @@ export default function CinematicHero() {
             >
               <span className="text-xl font-black font-mono text-white/80 tracking-tight tabular-nums">
                 {item.num !== null && phase >= 3
-                  ? <LiveNumber to={item.num} suffix={item.suffix ?? ''} />
-                  : (item.text ?? `${item.num}${item.suffix ?? ''}`)}
+                  ? <LiveNumber to={item.num} suffix={item.suffix} />
+                  : (item.text ?? `${item.num}${item.suffix}`)}
               </span>
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55">{item.label}</span>
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55">{t(item.labelKey)}</span>
             </m.div>
           ))}
         </div>

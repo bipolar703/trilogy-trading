@@ -284,7 +284,14 @@
       "cta_quote": "Request a Quote",
       "trust1": "SGS Certified",
       "trust2": "LC / SBLC Accepted",
-      "trust3": "ISO Compliant"
+      "trust3": "ISO Compliant",
+      "markets": "11 MENA Markets",
+      "indicative": "Indicative Prices",
+      "scroll": "Scroll",
+      "stat_classes": "Commodity classes",
+      "stat_countries": "Countries served",
+      "stat_years": "Years active",
+      "stat_certified": "Third-party certified"
     },
     "certifications_strip": "Compliance & Certification Standards",
     "editorial": {
