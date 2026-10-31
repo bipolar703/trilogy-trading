@@ -58,8 +58,12 @@ service cloud.firestore {
 
     // ── Newsletter ────────────────────────────────────────────────────────────
     // Anyone can subscribe; no client reads.
+    // Exact key set (what Footer.tsx writes): without it any client could
+    // attach arbitrary extra fields, up to the 1 MiB document limit.
     match /newsletter/{docId} {
-      allow create: if request.resource.data.email is string &&
+      allow create: if request.resource.data.keys().hasOnly(['email', 'subscribedAt']) &&
+                       request.resource.data.subscribedAt == request.time &&
+                       request.resource.data.email is string &&
                        request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') &&
                        request.resource.data.email.size() <= 254;
       allow read, update, delete: if false;
