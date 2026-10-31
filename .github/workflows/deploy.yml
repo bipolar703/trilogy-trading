@@ -1,7 +1,12 @@
 name: Deploy to Hostinger
 
 on:
-  push:
+  # Deploy only commits CI has already verified (tsc, unit tests, build and
+  # the main-branch e2e suite). A plain push trigger ran in parallel with CI
+  # and shipped 2ad3c9e even though its CI run failed.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch: {}
 
@@ -12,10 +17,13 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
+          # The exact commit CI verified, not whatever main points at by now.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           # Full history required: scripts/generate-sitemap.ts runs `git log`
           # per route file to compute real lastmod dates. Default depth-1
           # checkout only has the tip commit, so every route falls back to
@@ -28,7 +36,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
 
       - name: Install dependencies
@@ -81,6 +89,9 @@ jobs:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          # Explicit FTP over TLS (server answers AUTH TLS with 234). Plain FTP
+          # sent these credentials and every file in cleartext.
+          protocol: ftps
           local-dir: ./dist/
           # This FTP account is scoped directly to the domain's public_html
           # directory, so deploy into the account root (the live docroot).
