@@ -48,6 +48,11 @@ AddType font/woff .woff
   RewriteEngine On
   RewriteBase /
 
+  # Server-side state under /api/ is not public: the daily AI call counter
+  # written by generate.php and the price-cache lock. Must sit above the
+  # real-file bypass below, which would otherwise serve them as-is.
+  RewriteRule ^api/(generate-usage\.json|.+\.lock)$ - [F,L]
+
   # ── Host canonicalisation ───────────────────────────────────────────────
   # Both hostnames used to answer 200 with no redirect, so the whole site
   # existed twice. Google crawled the non-www copy and indexed
