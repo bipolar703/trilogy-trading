@@ -165,6 +165,10 @@ export default function App() {
 
   // Prefetch all route chunks on idle so page navigations are instant.
   useEffect(() => {
+    // Not during prerender capture: each import() injects <link rel=modulepreload>
+    // tags that the snapshot would bake into every static page, so real visitors
+    // would fetch ~16 other routes' chunks at High priority before first paint.
+    if ((window as unknown as Record<string, unknown>).__IS_PRERENDERING__ === true) return
     const prefetch = () => {
       import('./pages/Products'); import('./pages/Services'); import('./pages/About')
       import('./pages/Contact');  import('./pages/Projects'); import('./pages/Markets')
