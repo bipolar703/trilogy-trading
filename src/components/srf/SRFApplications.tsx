@@ -34,9 +34,9 @@ export default function SRFApplications() {
           <m.div
             key={title}
             {...fadeUp(i * 0.12)}
-            className="group relative flex gap-6 p-8 rounded-[1.75rem] bg-navy-800/60 border border-white/[0.06] hover:border-white/[0.12] transition duration-500 overflow-hidden"
+            className="group relative flex gap-6 p-8 rounded-[1.75rem] bg-navy-800/60 border border-white/6 hover:border-white/12 transition duration-500 overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-linear-to-br from-white/2 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
             <div className={`relative z-10 w-14 h-14 rounded-2xl border flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:scale-110 ${accentClass}`}>
               <Icon size={24} />

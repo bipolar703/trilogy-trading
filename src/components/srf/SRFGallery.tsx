@@ -55,8 +55,8 @@ export default function SRFGallery() {
           className="col-span-2 row-span-2 relative overflow-hidden rounded-2xl group"
           onClick={() => setLightbox(0)}
         >
-          <img src={SRF_PHOTOS[0]} {...responsiveImg(SRF_PHOTOS[0], IMG_SIZES.gridTile)} alt="Solid Recovered Fuel bales stored in processing facility" loading="lazy" decoding="async" className="w-full h-full object-cover brightness-80 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <img src={SRF_PHOTOS[0]} {...responsiveImg(SRF_PHOTOS[0], IMG_SIZES.gridTile)} alt="Solid Recovered Fuel bales stored in processing facility" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </button>
 
         {/* Photos 2–5 — each 1 col × 1 row */}
@@ -66,7 +66,7 @@ export default function SRFGallery() {
             className="relative overflow-hidden rounded-2xl group"
             onClick={() => setLightbox(i + 1)}
           >
-            <img src={src} {...responsiveImg(src, IMG_SIZES.gridTile)} alt={`Solid Recovered Fuel product — photo ${i + 2}`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-70 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
+            <img src={src} {...responsiveImg(src, IMG_SIZES.gridTile)} alt={`Solid Recovered Fuel product — photo ${i + 2}`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
           </button>
         ))}
 
@@ -77,7 +77,7 @@ export default function SRFGallery() {
             className={`relative overflow-hidden rounded-2xl group ${i === 3 ? 'relative' : ''}`}
             onClick={() => setLightbox(i + 5)}
           >
-            <img src={src} {...responsiveImg(src, IMG_SIZES.gridTile)} alt={`Solid Recovered Fuel product — photo ${i + 6}`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-70 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
+            <img src={src} {...responsiveImg(src, IMG_SIZES.gridTile)} alt={`Solid Recovered Fuel product — photo ${i + 6}`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
             {i === 3 && (
               <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
                 <span className="text-white font-black text-lg">+{SRF_PHOTOS.length - 8} more</span>
@@ -91,7 +91,7 @@ export default function SRFGallery() {
       <AnimatePresence>
         {lightbox != null && (
           <m.div
-            className="fixed inset-0 z-[9999] flex flex-col bg-black/95"
+            className="fixed inset-0 z-9999 flex flex-col bg-black/95"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -100,7 +100,7 @@ export default function SRFGallery() {
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 shrink-0">
               <span className="text-xs font-mono text-white/55">{lightbox + 1} / {SRF_PHOTOS.length}</span>
-              <button onClick={close} aria-label="Close gallery" className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition">
+              <button onClick={close} aria-label="Close gallery" className="w-11 h-11 rounded-full bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition">
                 <X size={16} />
               </button>
             </div>

@@ -21,7 +21,7 @@ export default function PriceCard({ label, proxy, value, unit, date, change = 0,
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="relative bg-navy-900 border border-white/[0.06] rounded-2xl p-5 flex flex-col gap-3 hover:border-gold-500/30 transition-colors duration-300"
+      className="relative bg-navy-900 border border-white/6 rounded-2xl p-5 flex flex-col gap-3 hover:border-gold-500/30 transition-colors duration-300"
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
@@ -32,7 +32,7 @@ export default function PriceCard({ label, proxy, value, unit, date, change = 0,
           <p className="text-xs text-white/55 font-light">{proxy}</p>
         </div>
         {isMock && (
-          <span className="shrink-0 text-xs font-mono uppercase tracking-wider text-white/50 border border-white/10 rounded px-1.5 py-0.5">
+          <span className="shrink-0 text-xs font-mono uppercase tracking-wider text-white/50 border border-white/10 rounded-sm px-1.5 py-0.5">
             indicative
           </span>
         )}
@@ -40,7 +40,7 @@ export default function PriceCard({ label, proxy, value, unit, date, change = 0,
 
       {/* Price */}
       {loading ? (
-        <div className="h-8 w-24 bg-white/5 rounded animate-pulse" />
+        <div className="h-8 w-24 bg-white/5 rounded-sm animate-pulse" />
       ) : (
         <div className="flex items-baseline gap-2">
           <span className="text-2xl font-black text-white font-mono tracking-tight">

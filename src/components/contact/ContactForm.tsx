@@ -59,7 +59,7 @@ const PARTICLES = [0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => {
 
 // ─── Shared input class ───────────────────────────────────────────
 const inputCls = (hasError?: boolean) =>
-  `w-full bg-navy-950 border ${hasError ? 'border-red-500/50' : 'border-white/[0.08]'} focus:border-gold-400/40 focus:ring-1 focus:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/25 outline-none transition text-sm`
+  `w-full bg-navy-950 border ${hasError ? 'border-red-500/50' : 'border-white/8'} focus:border-gold-400/40 focus:ring-1 focus:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/25 outline-hidden transition text-sm`
 
 // ─── Step indicator ───────────────────────────────────────────────
 function StepIndicator({ step }: { step: number }) {
@@ -70,9 +70,9 @@ function StepIndicator({ step }: { step: number }) {
     <div className="flex items-center w-full mb-10 relative px-2">
       <span className="sr-only" aria-live="polite">Step {step} of 4: {stepLabels[step - 1]}</span>
       {/* Background track */}
-      <div className="absolute top-[22px] left-[8%] right-[8%] h-[1px] bg-white/[0.05] z-0" />
+      <div className="absolute top-[22px] left-[8%] right-[8%] h-px bg-white/5 z-0" />
       {/* Gold progress track */}
-      <div className="absolute top-[22px] left-[8%] right-[8%] h-[1px] z-0">
+      <div className="absolute top-[22px] left-[8%] right-[8%] h-px z-0">
         <m.div
           className={`h-full ${isRTL ? 'origin-right' : 'origin-left'}`}
           style={{
@@ -189,7 +189,7 @@ export default function ContactForm({
             role="status"
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex flex-col items-center justify-center text-center bg-navy-900 rounded-2xl border border-white/[0.06] p-16 gap-8 min-h-[400px] md:min-h-[500px]"
+            className="flex flex-col items-center justify-center text-center bg-navy-900 rounded-2xl border border-white/6 p-16 gap-8 min-h-[400px] md:min-h-[500px]"
           >
             <m.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -227,7 +227,7 @@ export default function ContactForm({
 
             <MagneticButton>
               <button
-                className="px-10 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-black font-black uppercase tracking-[0.2em] text-xs hover:opacity-90 transition active:scale-95"
+                className="px-10 py-3.5 rounded-xl bg-linear-to-r from-gold-500 to-gold-400 text-black font-black uppercase tracking-[0.2em] text-xs hover:opacity-90 transition active:scale-95"
                 onClick={onNewRfq}
               >
                 {t('contact.new_rfq')}
@@ -241,10 +241,10 @@ export default function ContactForm({
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             dir={isAr ? 'rtl' : 'ltr'}
-            className={`bg-navy-900 rounded-2xl border border-white/[0.06] overflow-hidden${shaking ? ' animate-shake' : ''}`}
+            className={`bg-navy-900 rounded-2xl border border-white/6 overflow-hidden${shaking ? ' animate-shake' : ''}`}
           >
             {/* Terminal header bar */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.05] bg-navy-950/60">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 bg-navy-950/60">
               <div aria-hidden="true" className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-gold-400/50" />
                 <span className="w-3 h-3 rounded-full bg-white/15" />
@@ -292,11 +292,11 @@ export default function ContactForm({
                               className={`relative flex flex-col gap-3 p-4 rounded-2xl border transition duration-200 text-left group ${
                                 isEpcf
                                   ? selected
-                                    ? 'border-gold-400/50 bg-gold-400/[0.08] shadow-[0_0_32px_var(--gold-10)] col-span-2 sm:col-span-1'
-                                    : 'border-gold-400/20 bg-gold-400/[0.03] hover:border-gold-400/35 hover:bg-gold-400/[0.06] col-span-2 sm:col-span-1'
+                                    ? 'border-gold-400/50 bg-gold-400/8 shadow-[0_0_32px_var(--gold-10)] col-span-2 sm:col-span-1'
+                                    : 'border-gold-400/20 bg-gold-400/3 hover:border-gold-400/35 hover:bg-gold-400/6 col-span-2 sm:col-span-1'
                                   : selected
-                                    ? 'border-gold-400/40 bg-gold-400/[0.06] shadow-[0_0_24px_var(--gold-08)]'
-                                    : 'border-white/[0.06] bg-navy-950 hover:border-white/[0.12] hover:bg-white/[0.02]'
+                                    ? 'border-gold-400/40 bg-gold-400/6 shadow-[0_0_24px_var(--gold-08)]'
+                                    : 'border-white/6 bg-navy-950 hover:border-white/12 hover:bg-white/2'
                               }`}
                             >
                               {selected && (
@@ -304,7 +304,7 @@ export default function ContactForm({
                                   <Check size={10} className="text-black" strokeWidth={3} />
                                 </span>
                               )}
-                              <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${PRODUCT_ICON_CLS}`}>
+                              <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${PRODUCT_ICON_CLS}`}>
                                 {PRODUCT_ICON_MAP[cat.id] ?? <Package size={20} className="text-white/55" />}
                               </div>
                               <div className="min-w-0">
@@ -373,7 +373,7 @@ export default function ContactForm({
                           id="rfq-incoterm"
                           value={formData.incoterm}
                           onChange={e => set('incoterm', e.target.value)}
-                          className="w-full bg-navy-950 border border-white/[0.08] focus:border-gold-400/40 focus-visible:ring-1 focus-visible:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 outline-none transition appearance-none cursor-pointer text-sm"
+                          className="w-full bg-navy-950 border border-white/8 focus:border-gold-400/40 focus-visible:ring-1 focus-visible:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 outline-hidden transition appearance-none cursor-pointer text-sm"
                         >
                           <option value="" className="bg-navy-950">{t('contact.select_incoterm')}</option>
                           {INCOTERMS.map(inc => (
@@ -415,7 +415,7 @@ export default function ContactForm({
                                 className={`flex flex-col gap-1 px-4 py-2.5 rounded-lg border transition duration-200 text-left ${
                                   sel
                                     ? 'border-gold-400/35 bg-gold-400/[0.07]'
-                                    : 'border-white/[0.06] bg-navy-950 hover:border-gold-400/20'
+                                    : 'border-white/6 bg-navy-950 hover:border-gold-400/20'
                                 }`}
                               >
                                 <span className={`text-xs font-black uppercase tracking-widest ${sel ? 'text-gold-300' : 'text-white/65'}`}>
@@ -444,7 +444,7 @@ export default function ContactForm({
                                 className={`flex flex-col gap-1 px-4 py-3 rounded-xl border transition duration-200 text-left ${
                                   sel
                                     ? 'border-gold-400/35 bg-gold-400/[0.07] shadow-[0_0_16px_rgba(212,175,55,0.06)]'
-                                    : 'border-white/[0.06] bg-navy-950 hover:border-white/[0.12]'
+                                    : 'border-white/6 bg-navy-950 hover:border-white/12'
                                 }`}
                               >
                                 {sel && <span className="w-1.5 h-1.5 rounded-full bg-gold-400 mb-0.5" />}
@@ -547,7 +547,7 @@ export default function ContactForm({
                           value={formData.message}
                           onChange={e => set('message', e.target.value)}
                           rows={4}
-                          className="w-full bg-navy-950 border border-white/[0.08] focus:border-gold-400/40 focus-visible:ring-1 focus-visible:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/25 outline-none transition resize-none text-sm"
+                          className="w-full bg-navy-950 border border-white/8 focus:border-gold-400/40 focus-visible:ring-1 focus-visible:ring-gold-500/40 rounded-xl px-5 py-3.5 text-white/80 placeholder-white/25 outline-hidden transition resize-none text-sm"
                           placeholder={formData.product === 'epcf'
                             ? 'Describe your project — sector, location, scale, EPC+F / EBC / BOT structure, and timeline…'
                             : 'Grade, specs, certifications needed…'}
@@ -559,13 +559,13 @@ export default function ContactForm({
               </div>
 
               {/* Navigation */}
-              <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/[0.05]">
+              <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/5">
                 {step > 1 ? (
                   <button
                     type="button"
                     onClick={goBack}
                     aria-label={t('contact.back')}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/[0.08] text-white/55 hover:text-white hover:border-white/[0.15] transition font-black text-xs uppercase tracking-[0.2em] active:translate-y-[1px] rtl:flex-row-reverse"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/8 text-white/55 hover:text-white hover:border-white/15 transition font-black text-xs uppercase tracking-[0.2em] active:translate-y-px rtl:flex-row-reverse"
                   >
                     <ChevronLeft size={14} className="rtl-flip" /> {t('contact.back')}
                   </button>
@@ -578,7 +578,7 @@ export default function ContactForm({
                     <button
                       type="button"
                       onClick={goNext}
-                      className="flex items-center gap-2 px-7 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-black font-black uppercase tracking-[0.2em] text-xs hover:opacity-90 transition active:scale-95 rtl:flex-row-reverse"
+                      className="flex items-center gap-2 px-7 py-2.5 rounded-xl bg-linear-to-r from-gold-500 to-gold-400 text-black font-black uppercase tracking-[0.2em] text-xs hover:opacity-90 transition active:scale-95 rtl:flex-row-reverse"
                     >
                       {t('contact.next')} <ChevronRight size={14} className="rtl-flip" />
                     </button>
@@ -589,7 +589,7 @@ export default function ContactForm({
                       type="button"
                       onClick={handleSubmit}
                       disabled={isSubmitting}
-                      className="flex items-center gap-2 px-7 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-black font-black uppercase tracking-[0.2em] text-xs hover:opacity-90 transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 px-7 py-2.5 rounded-xl bg-linear-to-r from-gold-500 to-gold-400 text-black font-black uppercase tracking-[0.2em] text-xs hover:opacity-90 transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? (
                         <span className="w-4 h-4 border-2 border-black/20 border-t-black rounded-full animate-spin" />

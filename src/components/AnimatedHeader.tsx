@@ -43,8 +43,8 @@ export default function AnimatedHeader({
       {/* Corner accent brackets — static, brand-specific replacement for rotating rings */}
       <div className="absolute top-4 left-4 w-8 h-8 border-t border-l border-gold-500/[0.14] pointer-events-none" />
       <div className="absolute top-4 right-4 w-8 h-8 border-t border-r border-gold-500/[0.14] pointer-events-none" />
-      <div className="absolute bottom-4 left-4 w-8 h-8 border-b border-l border-gold-500/[0.08] pointer-events-none" />
-      <div className="absolute bottom-4 right-4 w-8 h-8 border-b border-r border-gold-500/[0.08] pointer-events-none" />
+      <div className="absolute bottom-4 left-4 w-8 h-8 border-b border-l border-gold-500/8 pointer-events-none" />
+      <div className="absolute bottom-4 right-4 w-8 h-8 border-b border-r border-gold-500/8 pointer-events-none" />
 
       {/* Pulsing ambient orbs — paused when off-screen or reduced-m */}
       <m.div
@@ -61,9 +61,9 @@ export default function AnimatedHeader({
       />
 
       {/* Top accent line */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
+      <div className="absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent via-gold-500/30 to-transparent" />
       {/* Bottom accent line */}
-      <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+      <div className="absolute bottom-0 inset-x-0 h-px bg-linear-to-r from-transparent via-white/5 to-transparent" />
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto space-y-6">
@@ -83,7 +83,7 @@ export default function AnimatedHeader({
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: badge ? 0.2 : 0, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-4xl md:text-5xl lg:text-7xl font-bold leading-[0.9] tracking-tighter text-white"
+          className="font-display text-4xl md:text-5xl/none lg:text-7xl/none font-bold leading-[0.9] tracking-tighter text-white"
         >
           {title}
         </m.h1>
@@ -93,7 +93,7 @@ export default function AnimatedHeader({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed font-light"
+            className="text-lg md:text-xl/7 text-white/60 max-w-2xl mx-auto leading-relaxed font-light"
           >
             {subtitle}
           </m.p>

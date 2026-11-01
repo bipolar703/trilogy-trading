@@ -183,7 +183,7 @@ export default function LogisticsPath() {
   return (
     <div ref={containerRef} className="relative w-full">
       {/* Outer panel */}
-      <div className="relative rounded-3xl border border-white/[0.04] bg-navy-950 overflow-hidden">
+      <div className="relative rounded-3xl border border-white/4 bg-navy-950 overflow-hidden">
 
         {/* Scan line texture */}
         <div
@@ -214,7 +214,7 @@ export default function LogisticsPath() {
         ))}
 
         {/* ── Header ────────────────────────────────────────────── */}
-        <div className="relative flex items-center justify-between px-8 pt-7 pb-5 border-b border-white/[0.04]">
+        <div className="relative flex items-center justify-between px-8 pt-7 pb-5 border-b border-white/4">
           <div>
             <span className="block text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 mb-1.5">
               Supply Chain Intelligence
@@ -229,12 +229,12 @@ export default function LogisticsPath() {
             {['FOB · CIF · CFR', 'SGS · BV', 'ISO 9001'].map((chip) => (
               <div
                 key={chip}
-                className="px-3 py-1 rounded-lg border border-white/[0.07] bg-white/[0.02] text-xs font-black uppercase tracking-[0.2em] text-white/55"
+                className="px-3 py-1 rounded-lg border border-white/[0.07] bg-white/2 text-xs font-black uppercase tracking-[0.2em] text-white/55"
               >
                 {chip}
               </div>
             ))}
-            <div className="flex items-center gap-2 pl-4 border-l border-white/[0.06]">
+            <div className="flex items-center gap-2 pl-4 border-l border-white/6">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_var(--emerald-glow)] animate-pulse" />
               <span className="text-xs font-black uppercase tracking-[0.25em] text-emerald-400/60">All Channels Active</span>
             </div>
@@ -244,14 +244,14 @@ export default function LogisticsPath() {
         {/* ── Rail + Nodes ───────────────────────────────────────── */}
         <div className="relative">
           {/* Right-edge fade cues that the rail scrolls horizontally on narrow screens */}
-          <div aria-hidden="true" className="md:hidden pointer-events-none absolute right-0 top-0 bottom-0 w-12 z-20 bg-gradient-to-l from-navy-950 to-transparent" />
+          <div aria-hidden="true" className="md:hidden pointer-events-none absolute right-0 top-0 bottom-0 w-12 z-20 bg-linear-to-l from-navy-950 to-transparent" />
           <div className="relative overflow-x-auto">
           <div className="relative min-w-[900px] px-14 py-8">
 
             {/* Horizontal rail */}
             <div className="absolute left-14 right-14" style={{ top: '50%', transform: 'translateY(-50%)' }}>
               {/* Base rail */}
-              <div className="h-[2px] w-full bg-white/[0.03] rounded-full" />
+              <div className="h-[2px] w-full bg-white/3 rounded-full" />
 
               {/* Animated fill */}
               <m.div
@@ -296,7 +296,7 @@ export default function LogisticsPath() {
                   transition={{ duration: 8, repeat: Infinity, ease: 'linear', delay: 4 }}
                 >
                   <div
-                    className="absolute top-1/2 -mt-[5px] -ml-[5px] w-2.5 h-2.5 rounded-full"
+                    className="absolute top-1/2 mt-[-5px] ml-[-5px] w-2.5 h-2.5 rounded-full"
                     style={{
                       background: 'radial-gradient(circle, var(--color-violet-400) 10%, rgba(167,139,250,0.3) 60%, transparent 100%)',
                       boxShadow: '0 0 12px 4px rgba(167,139,250,0.4)',
@@ -350,12 +350,12 @@ export default function LogisticsPath() {
         </div>
 
         {/* ── Bottom progress bar ────────────────────────────────── */}
-        <div className="relative px-8 pb-5 pt-2 border-t border-white/[0.03]">
+        <div className="relative px-8 pb-5 pt-2 border-t border-white/3">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-mono text-white/50 uppercase tracking-[0.25em]">Transaction Processing</span>
             <span className="text-xs font-mono text-white/55 uppercase tracking-[0.2em]">Avg. Lead Time 14–45 Days</span>
           </div>
-          <div className="h-px w-full bg-white/[0.04] rounded-full overflow-hidden relative">
+          <div className="h-px w-full bg-white/4 rounded-full overflow-hidden relative">
             <m.div
               className="absolute inset-y-0 left-0 rounded-full"
               style={{

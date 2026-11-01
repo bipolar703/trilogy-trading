@@ -141,16 +141,16 @@ export default function ProductDetail() {
           const faqs = t(`product_detail.faq.${productId}`, { returnObjects: true, defaultValue: [] }) as { q: string; a: string }[];
           if (!Array.isArray(faqs) || faqs.length === 0) return null;
           return (
-            <section aria-label={t('product_detail.faq_aria', { name: title, defaultValue: 'Frequently asked questions about {{name}}' })} className="py-16 bg-navy-950 border-t border-white/[0.04]">
+            <section aria-label={t('product_detail.faq_aria', { name: title, defaultValue: 'Frequently asked questions about {{name}}' })} className="py-16 bg-navy-950 border-t border-white/4">
               <div className="max-w-4xl mx-auto px-6">
                 <p className="text-xs font-display tracking-widest text-gold-400/70 uppercase mb-3">{t('product_detail.faq_eyebrow', { defaultValue: 'FAQ' })}</p>
                 <h2 className="text-2xl font-display font-bold text-white mb-8">{t('product_detail.faq_title', { defaultValue: 'Common Questions' })}</h2>
-                <div className="divide-y divide-white/[0.06]">
+                <div className="divide-y divide-white/6">
                   {faqs.map((faq, i) => (
                     <details key={i} className="group py-4" {...(i === 0 ? { open: true } : {})}>
                       <summary className="flex items-center justify-between cursor-pointer list-none gap-4">
                         <h3 className="text-base font-display font-semibold text-white/90">{faq.q}</h3>
-                        <span className="flex-shrink-0 text-gold-400/60 group-open:rotate-45 transition-transform duration-200 text-xl leading-none">+</span>
+                        <span className="shrink-0 text-gold-400/60 group-open:rotate-45 transition-transform duration-200 text-xl leading-none">+</span>
                       </summary>
                       <p className="mt-3 text-sm text-white/60 leading-relaxed">{faq.a}</p>
                     </details>
@@ -177,7 +177,7 @@ export default function ProductDetail() {
         {/* ─── Rock phosphate grades 54-60 TCP and 64-66 BPL ─── */}
         {productId === 'rock-phosphate' && <RockPhosphateSections />}
 
-        <section className="py-16 px-6 border-t border-white/[0.04]">
+        <section className="py-16 px-6 border-t border-white/4">
           <div className="max-w-lg mx-auto">
             <QuickQuoteWidget
               productId={productId!}

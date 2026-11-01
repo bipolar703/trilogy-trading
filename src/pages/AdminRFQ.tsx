@@ -182,7 +182,7 @@ export default function AdminRFQ() {
       <Helmet><meta name="robots" content="noindex,nofollow" /></Helmet>
 
       {/* Top bar */}
-      <div className="border-b border-white/[0.06] bg-navy-900 px-6 py-4 flex items-center justify-between gap-4">
+      <div className="border-b border-white/6 bg-navy-900 px-6 py-4 flex items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs font-mono uppercase tracking-[0.3em] text-gold-500 mb-0.5">Trilogy Trading</p>
           <h1 className="text-base font-black text-white">RFQ Pipeline</h1>
@@ -197,7 +197,7 @@ export default function AdminRFQ() {
           {loading && <RefreshCw size={14} className="text-white/50 animate-spin" aria-label="Loading" />}
           <button
             onClick={() => void handleSignOut()}
-            className="flex items-center gap-1.5 text-xs text-white/60 hover:text-white transition-colors rounded px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+            className="flex items-center gap-1.5 text-xs text-white/60 hover:text-white transition-colors rounded-sm px-1 py-0.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60"
           >
             <LogOut size={13} /> Sign out
           </button>
@@ -205,7 +205,7 @@ export default function AdminRFQ() {
       </div>
 
       {/* Stats strip */}
-      <div className="border-b border-white/[0.04] bg-navy-950 px-6 py-3 flex gap-6">
+      <div className="border-b border-white/4 bg-navy-950 px-6 py-3 flex gap-6">
         {STATUS_FILTERS.filter(f => f.key !== 'all').map(f => (
           <div key={f.key} className="text-center">
             <p className="text-lg font-black text-white font-mono tabular-nums">{counts[f.key] ?? 0}</p>
@@ -219,14 +219,14 @@ export default function AdminRFQ() {
       </div>
 
       {/* Filters + search */}
-      <div className="px-6 py-3 border-b border-white/[0.04] flex flex-wrap items-center gap-3">
+      <div className="px-6 py-3 border-b border-white/4 flex flex-wrap items-center gap-3">
         <div className="flex flex-wrap gap-2">
           {STATUS_FILTERS.map(f => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
               aria-pressed={filter === f.key}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 ${
                 filter === f.key
                   ? 'bg-gold-500 text-black'
                   : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white/80'
@@ -246,13 +246,13 @@ export default function AdminRFQ() {
             value={queryText}
             onChange={e => setQueryText(e.target.value)}
             placeholder="Search leads…"
-            className="w-full h-9 pl-9 pr-9 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder:text-white/50 focus:border-gold-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/20"
+            className="w-full h-9 pl-9 pr-9 rounded-lg bg-white/4 border border-white/8 text-sm text-white placeholder:text-white/50 focus:border-gold-400/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/20"
           />
           {queryText && (
             <button
               onClick={() => setQueryText('')}
               aria-label="Clear search"
-              className="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-white/50 hover:text-white rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+              className="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-white/50 hover:text-white rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60"
             >
               <X size={13} />
             </button>
@@ -269,7 +269,7 @@ export default function AdminRFQ() {
         {loading ? (
           <div className="space-y-2">
             {[...Array(5)].map((_, i) => (
-              <div key={i} className="h-16 bg-white/[0.03] rounded-xl animate-pulse" />
+              <div key={i} className="h-16 bg-white/3 rounded-xl animate-pulse" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
@@ -291,7 +291,7 @@ export default function AdminRFQ() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   onClick={() => setSelected(lead)}
-                  className="w-full text-left flex items-center gap-4 px-4 py-3 rounded-xl bg-navy-900 border border-white/[0.04] hover:border-gold-500/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+                  className="w-full text-left flex items-center gap-4 px-4 py-3 rounded-xl bg-navy-900 border border-white/4 hover:border-gold-500/25 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60"
                 >
                   {/* Freshness marker — under 24h */}
                   <span
@@ -347,7 +347,7 @@ export default function AdminRFQ() {
             <button
               onClick={() => void handleLoadMore()}
               disabled={loadingMore}
-              className="px-5 py-2.5 rounded-lg text-xs font-bold bg-white/5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+              className="px-5 py-2.5 rounded-lg text-xs font-bold bg-white/5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-50 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60"
             >
               {loadingMore ? 'Loading…' : 'Load 100 more'}
             </button>

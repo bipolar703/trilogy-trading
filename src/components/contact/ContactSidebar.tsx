@@ -12,16 +12,19 @@ export default function ContactSidebar() {
       whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5 }}
-      className="space-y-6"
+      // flex+gap rather than space-y-6: Tailwind 4's space-y spaces every child
+      // but the last, so the display:none <address> at the end would leave a
+      // trailing 24px gap; gap skips display:none items.
+      className="flex flex-col gap-6"
     >
       {/* Contact info card */}
-      <div className="relative bg-navy-900 rounded-3xl border border-white/[0.05] overflow-hidden">
+      <div className="relative bg-navy-900 rounded-3xl border border-white/5 overflow-hidden">
         {/* Corner brackets */}
         {['top-3 left-3 border-t border-l', 'top-3 right-3 border-t border-r', 'bottom-3 left-3 border-b border-l', 'bottom-3 right-3 border-b border-r'].map((cls, i) => (
           <div key={i} className={`absolute w-3 h-3 ${cls}`} style={{ borderColor: 'var(--gold-15)' }} />
         ))}
         {/* Ambient glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-24 bg-gold-400/[0.04] blur-[40px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-24 bg-gold-400/4 blur-2xl rounded-full pointer-events-none" />
 
         <div className="relative p-7 space-y-5">
           {/* Header */}
@@ -40,7 +43,7 @@ export default function ContactSidebar() {
           </div>
 
           {/* Divider */}
-          <div className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+          <div className="h-px bg-linear-to-r from-transparent via-white/6 to-transparent" />
 
           {/* Contact rows */}
           <div className="space-y-3">
@@ -49,8 +52,8 @@ export default function ContactSidebar() {
               ...SITE.phones.map((p, i) => ({ icon: <Phone size={13} />, label: i === 0 ? t('contact.trade_ops') : `${t('contact.trade_ops')} ${i + 1}`, value: p, href: `tel:${p}` })),
               { icon: <MapPin size={13} />, label: t('contact.headquarters'), value: SITE.address, href: undefined },
             ].map((item) => (
-              <div key={item.label} className="group flex items-start gap-3 p-3 rounded-xl border border-transparent hover:border-white/[0.06] hover:bg-white/[0.02] transition duration-200">
-                <div className="mt-0.5 w-7 h-7 rounded-lg bg-gold-400/8 border border-gold-400/15 flex items-center justify-center flex-shrink-0 group-hover:border-gold-400/25 transition-colors">
+              <div key={item.label} className="group flex items-start gap-3 p-3 rounded-xl border border-transparent hover:border-white/6 hover:bg-white/2 transition duration-200">
+                <div className="mt-0.5 w-7 h-7 rounded-lg border border-gold-400/15 flex items-center justify-center shrink-0 group-hover:border-gold-400/25 transition-colors">
                   <span className="text-gold-400/70">{item.icon}</span>
                 </div>
                 <div>
@@ -68,7 +71,7 @@ export default function ContactSidebar() {
           </div>
 
           {/* Office hours */}
-          <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+          <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/2 border border-white/4">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50">{t('contact.office_hours')}</p>
               <p className="text-white/60 text-xs mt-0.5">{t('contact.office_hours_schedule')}</p>
@@ -86,12 +89,13 @@ export default function ContactSidebar() {
           { id: 'inc', label: <>Incoterms 2020</> },
           { id: 'ucp', label: <><abbr title="Uniform Customs and Practice for Documentary Credits">UCP</abbr> 600</> },
         ].map(marker => (
-          <div key={marker.id} className="flex items-center gap-2 p-2.5 rounded-lg bg-navy-900/60 border border-white/[0.05]">
-            <CheckCircle2 size={10} className="text-gold-400/60 flex-shrink-0" />
+          <div key={marker.id} className="flex items-center gap-2 p-2.5 rounded-lg bg-navy-900/60 border border-white/5">
+            <CheckCircle2 size={10} className="text-gold-400/60 shrink-0" />
             <span className="text-xs font-bold text-white/55 uppercase tracking-widest">{marker.label}</span>
           </div>
         ))}
       </div>
+
 
       {/* Machine-readable address for AI/structured data */}
       <address className="not-italic hidden">

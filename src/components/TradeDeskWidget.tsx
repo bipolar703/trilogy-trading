@@ -366,7 +366,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
         onClick={() => (open ? handleClose() : setOpen(true))}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.93 }}
-        className="fixed bottom-24 end-5 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-2xl shadow-xl transition-shadow"
+        className="fixed bottom-24 inset-e-5 z-50 flex items-center gap-2.5 px-5 py-3.5 rounded-2xl shadow-xl transition-shadow"
         style={{
           background: open
             ? 'var(--color-navy-950)'
@@ -404,7 +404,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-24 end-5 z-50 w-[min(400px,calc(100vw-2.5rem))] flex flex-col rounded-3xl overflow-hidden"
+            className="fixed bottom-24 inset-e-5 z-50 w-[min(400px,calc(100vw-2.5rem))] flex flex-col rounded-3xl overflow-hidden"
             style={{
               maxHeight: '78vh',
               background: 'linear-gradient(160deg,var(--color-navy-900) 0%,var(--color-navy-950) 100%)',
@@ -414,7 +414,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
           >
             {/* ── Header ── */}
             <div
-              className="flex-shrink-0 px-5 pt-4 pb-3"
+              className="shrink-0 px-5 pt-4 pb-3"
               style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
             >
               {/* Top row: logo + status + close */}
@@ -422,7 +422,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                 <div className="flex items-center gap-3">
                   {/* Avatar */}
                   <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-black text-sm"
+                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-black text-black text-sm"
                     style={{ background: 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.65))' }}
                   >
                     T
@@ -546,7 +546,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                   {/* Agent avatar */}
                   {msg.role === 'agent' && (
                     <div
-                      className="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-xs font-black text-black mb-0.5"
+                      className="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-black text-black mb-0.5"
                       style={{ background: 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.65))' }}
                     >
                       T
@@ -603,7 +603,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
               {chatLoading && (
                 <div className="flex items-end gap-2">
                   <div
-                    className="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-xs font-black text-black"
+                    className="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-black text-black"
                     style={{ background: 'linear-gradient(135deg,rgb(var(--accent-gold)),rgba(var(--accent-gold),0.65))' }}
                   >
                     T
@@ -649,14 +649,14 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
 
             {/* Input row */}
             <div
-              className="flex-shrink-0 px-3 py-3 flex items-center gap-2"
+              className="shrink-0 px-3 py-3 flex items-center gap-2"
               style={{ borderTop: '1px solid rgba(255,255,255,0.06)', background: 'rgba(0,0,0,0.2)' }}
             >
               {hasSpeech && (
                 <button
                   onClick={toggleMic}
                   aria-label={listening ? 'Stop dictation' : 'Dictate message'}
-                  className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl transition"
+                  className="shrink-0 w-9 h-9 flex items-center justify-center rounded-xl transition"
                   style={
                     listening
                       ? { background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.4)', color: '#f87171' }
@@ -677,7 +677,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                 placeholder={listening ? t('chat.listening_placeholder') : t('chat.placeholder')}
                 aria-label="Chat message"
                 disabled={chatLoading}
-                className="flex-1 text-sm text-white placeholder-white/25 outline-none disabled:opacity-50 bg-transparent"
+                className="flex-1 text-sm text-white placeholder-white/25 outline-hidden disabled:opacity-50 bg-transparent"
                 style={{
                   background: 'rgba(255,255,255,0.04)',
                   border: '1px solid rgba(255,255,255,0.08)',
@@ -692,7 +692,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                 onClick={() => handleSend()}
                 disabled={!input.trim() || chatLoading}
                 aria-label="Send message"
-                className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl transition disabled:opacity-30 disabled:cursor-not-allowed"
+                className="shrink-0 w-9 h-9 flex items-center justify-center rounded-xl transition disabled:opacity-30 disabled:cursor-not-allowed"
                 style={{ background: 'linear-gradient(135deg,var(--color-gold-400),var(--color-gold-500))', color: '#000' }}
               >
                 <Send size={15} />
@@ -829,7 +829,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
                 </div>
 
                 {/* Call button */}
-                <div className="flex-shrink-0 px-5 pb-5">
+                <div className="shrink-0 px-5 pb-5">
                   <AnimatePresence mode="wait">
                     {!voiceActive ? (
                       <m.button
@@ -869,7 +869,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
 
             {/* ── Footer ── */}
             <div
-              className="flex-shrink-0 text-center py-2 text-xs font-medium tracking-widest uppercase"
+              className="shrink-0 text-center py-2 text-xs font-medium tracking-widest uppercase"
               style={{ color: 'rgba(255,255,255,0.1)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
             >
               {t('chat.footer')}

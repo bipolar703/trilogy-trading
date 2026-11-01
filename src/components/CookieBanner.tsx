@@ -39,9 +39,9 @@ export default function CookieBanner() {
         exit={{ opacity: 0, y: 100 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: footerInView ? 0 : 2 }}
         style={{ pointerEvents: footerInView ? 'none' : 'auto' }}
-        className="fixed bottom-0 left-0 right-0 z-[60] p-4 md:p-6"
+        className="fixed bottom-0 left-0 right-0 z-60 p-4 md:p-6"
       >
-        <div className="max-w-5xl mx-auto rounded-2xl bg-navy-850/98 border border-white/[0.08] backdrop-blur-2xl shadow-[0_-20px_60px_rgba(0,0,0,0.5)] p-6 md:p-8">
+        <div className="max-w-5xl mx-auto rounded-2xl border border-white/8 backdrop-blur-2xl shadow-[0_-20px_60px_rgba(0,0,0,0.5)] p-6 md:p-8">
           <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
 
             {/* Icon */}
@@ -80,7 +80,7 @@ export default function CookieBanner() {
                         { icon: Cookie, titleKey: 'cookie_banner.analytics', descKey: 'cookie_banner.analytics_desc', always: false },
                         { icon: Cookie, titleKey: 'cookie_banner.preferences', descKey: 'cookie_banner.preferences_desc', always: false },
                       ].map(item => (
-                        <div key={item.titleKey} className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                        <div key={item.titleKey} className="p-3 rounded-xl bg-white/3 border border-white/6">
                           <div className="flex items-center gap-2 mb-1.5">
                             <item.icon size={12} className="text-gold-500/50" />
                             <span className="text-xs font-black uppercase tracking-widest text-white/60">{t(item.titleKey)}</span>
@@ -99,7 +99,7 @@ export default function CookieBanner() {
             <div className="flex items-center gap-3 shrink-0">
               <button
                 onClick={decline}
-                className="px-5 py-2.5 rounded-xl border border-white/[0.08] text-white/55 text-xs font-black uppercase tracking-widest hover:border-white/20 hover:text-white/50 transition"
+                className="px-5 py-2.5 rounded-xl border border-white/8 text-white/55 text-xs font-black uppercase tracking-widest hover:border-white/20 hover:text-white/50 transition"
               >
                 {t('cookie_banner.decline')}
               </button>

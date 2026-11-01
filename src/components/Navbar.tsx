@@ -112,7 +112,7 @@ export default function Navbar() {
   }, [open, closeMenu])
 
   return (
-    <header className="fixed top-0 inset-x-0 z-[60] pointer-events-none">
+    <header className="fixed top-0 inset-x-0 z-60 pointer-events-none">
       {pathname !== '/' && (
         <div className="pointer-events-auto min-h-[40px]">
           {tickerMounted && (
@@ -126,11 +126,11 @@ export default function Navbar() {
       {/* transition would animate backdrop-filter as it appears, forcing the
           browser to recomposite every frame for 700 ms after crossing 20 px of
           scroll. Scoping to the specific properties that actually change keeps
-          the GPU out of it until backdrop-blur is fully settled. */}
+          the GPU out of it until backdrop-blur-sm is fully settled. */}
       <nav
         className={`pointer-events-auto transition-[background-color,border-color,padding,box-shadow] duration-500 w-full left-0 right-0 ${
           scrolled
-            ? 'bg-navy-950/95 backdrop-blur-xl border-b border-white/[0.05] py-2 shadow-2xl'
+            ? 'bg-navy-950/95 backdrop-blur-xl border-b border-white/5 py-2 shadow-2xl'
             : 'bg-transparent py-5'
         }`}
       >
@@ -143,7 +143,7 @@ export default function Navbar() {
             </Link>
 
             {/* Thin vertical separator after logo */}
-            <div className="hidden xl:block w-px h-5 bg-white/[0.06] mx-2 shrink-0" />
+            <div className="hidden xl:block w-px h-5 bg-white/6 mx-2 shrink-0" />
 
             {/* Desktop links */}
             <div className="hidden xl:flex items-center flex-1 gap-0 min-w-0">
@@ -182,12 +182,12 @@ export default function Navbar() {
             </div>
 
             {/* Right-side actions */}
-            <div className="hidden xl:flex items-center gap-1.5 pl-3 border-l border-white/[0.06] rtl:pl-0 rtl:pr-3 rtl:border-l-0 rtl:border-r rtl:border-r-white/[0.06] shrink-0">
+            <div className="hidden xl:flex items-center gap-1.5 pl-3 border-l border-white/6 rtl:pl-0 rtl:pr-3 rtl:border-l-0 rtl:border-r rtl:border-r-white/6 shrink-0">
               {/* Language Toggle */}
               <MagneticButton>
                 <button
                   onClick={toggleLang}
-                  className="text-[11px] font-semibold tracking-[0.14em] uppercase border border-white/25 px-2 py-1.5 rounded-lg text-white/75 bg-white/[0.05] hover:text-white hover:border-gold-400/60 hover:bg-white/[0.08] transition min-h-[44px] flex items-center"
+                  className="text-[11px] font-semibold tracking-[0.14em] uppercase border border-white/25 px-2 py-1.5 rounded-lg text-white/75 bg-white/5 hover:text-white hover:border-gold-400/60 hover:bg-white/8 transition min-h-[44px] flex items-center"
                   aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
                 >
                   {isAr ? 'EN' : 'AR'}
@@ -204,7 +204,7 @@ export default function Navbar() {
                     boxShadow: '0 0 0 1px var(--gold-20), 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',
                   }}
                 >
-                  <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                  <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-linear-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                   {t('nav.cta')}
                   <ArrowRight size={12} aria-hidden="true" className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
@@ -214,7 +214,7 @@ export default function Navbar() {
             {/* Mobile hamburger */}
             <button
               ref={hamburgerRef}
-              className="xl:hidden p-2 rounded-lg text-white/50 hover:text-white/90 hover:bg-white/[0.04] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="xl:hidden p-2 rounded-lg text-white/50 hover:text-white/90 hover:bg-white/4 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-500/60 min-h-[44px] min-w-[44px] flex items-center justify-center"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
               aria-expanded={open}
@@ -235,10 +235,10 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              // Solid bg — drawer is 98 % opaque so backdrop-blur blurs 2 % of
+              // Solid bg — drawer is 98 % opaque so backdrop-blur-sm blurs 2 % of
               // the content behind it. The visual effect is invisible but the
               // GPU layer it creates is real. Use opaque navy instead.
-              className="xl:hidden bg-navy-950 border-t border-white/[0.05]"
+              className="xl:hidden bg-navy-950 border-t border-white/5"
             >
               <ul className="px-4 py-5 space-y-0.5">
                 {NAV_LINKS.map((link) => {
@@ -248,7 +248,7 @@ export default function Navbar() {
                       <Link
                         to={lp(link.href)}
                         aria-current={isActive ? 'page' : undefined}
-                        className={`flex items-center justify-between min-h-[44px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rounded-lg px-2 ${
+                        className={`flex items-center justify-between min-h-[44px] transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-500/60 rounded-lg px-2 ${
                           isAr ? 'text-sm font-bold' : 'text-xs font-black uppercase tracking-[0.3em]'
                         } ${
                           isActive
@@ -263,10 +263,10 @@ export default function Navbar() {
                   )
                 })}
 
-                <li className="pt-4 border-t border-white/[0.05]">
+                <li className="pt-4 border-t border-white/5">
                   <button
                     onClick={toggleLang}
-                    className="w-full min-h-[44px] text-xs font-black tracking-[0.3em] uppercase border border-white/25 px-4 py-3 rounded-lg text-white/75 bg-white/[0.05] hover:text-white hover:border-gold-400/60 hover:bg-white/[0.08] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60"
+                    className="w-full min-h-[44px] text-xs font-black tracking-[0.3em] uppercase border border-white/25 px-4 py-3 rounded-lg text-white/75 bg-white/5 hover:text-white hover:border-gold-400/60 hover:bg-white/8 transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-500/60"
                     aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
                   >
                     {isAr ? 'EN' : 'AR'}
@@ -276,13 +276,13 @@ export default function Navbar() {
                 <li className="pt-2">
                   <Link
                     to={lp('/contact')}
-                    className="group relative flex items-center justify-center gap-2 min-h-[44px] text-black text-xs font-black uppercase tracking-[0.3em] px-4 py-3.5 rounded-full overflow-hidden transition duration-500 active:scale-[0.97] w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 rtl:flex-row-reverse"
+                    className="group relative flex items-center justify-center gap-2 min-h-[44px] text-black text-xs font-black uppercase tracking-[0.3em] px-4 py-3.5 rounded-full overflow-hidden transition duration-500 active:scale-[0.97] w-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-500/60 rtl:flex-row-reverse"
                     style={{
                       background: 'var(--gradient-gold-btn)',
                       boxShadow: '0 0 0 1px var(--gold-20), 0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.25)',
                     }}
                   >
-                    <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-linear-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                     {t('nav.cta')}
                     <ArrowRight size={12} aria-hidden="true" className="shrink-0 rtl-flip transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>

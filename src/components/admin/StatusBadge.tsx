@@ -10,7 +10,7 @@ const CONFIG: Record<RFQStatus, { label: string; classes: string }> = {
 export default function StatusBadge({ status }: { status: RFQStatus }) {
   const { label, classes } = CONFIG[status]
   return (
-    <span className={`inline-flex items-center text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${classes}`}>
+    <span className={`inline-flex items-center text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm border ${classes}`}>
       {label}
     </span>
   )

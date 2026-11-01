@@ -66,16 +66,16 @@ const PROSE = [
   '[&_ol]:text-white/70 [&_ol]:list-decimal [&_ol]:ps-6 [&_ol]:mb-6',
   '[&_li]:mb-2 [&_li]:leading-[1.7] [&_li]:marker:text-gold-400/50',
   '[&_strong]:text-gold-400 [&_strong]:font-semibold',
-  '[&_a]:text-gold-400 [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-gold-400/40 hover:[&_a]:decoration-gold-400',
-  '[&_blockquote]:border [&_blockquote]:border-gold-400/20 [&_blockquote]:bg-gold-400/[0.03] [&_blockquote]:rounded-2xl [&_blockquote]:p-5 [&_blockquote]:text-white/75 [&_blockquote]:my-8',
-  '[&_code]:font-mono [&_code]:text-sm [&_code]:text-gold-300 [&_code]:bg-white/5 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded',
+  '[&_a]:text-gold-400 [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-gold-400/40 [&_a]:hover:decoration-gold-400',
+  '[&_blockquote]:border [&_blockquote]:border-gold-400/20 [&_blockquote]:bg-gold-400/3 [&_blockquote]:rounded-2xl [&_blockquote]:p-5 [&_blockquote]:text-white/75 [&_blockquote]:my-8',
+  '[&_code]:font-mono [&_code]:text-sm [&_code]:text-gold-300 [&_code]:bg-white/5 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-sm',
   '[&_hr]:border-white/10 [&_hr]:my-10',
   // generate.php instructs the model to use a table for any comparison.
   // `display:block` is what lets a wide table scroll inside itself instead of
   // widening the page — the article column is only ~42rem.
   '[&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:my-8 [&_table]:border-collapse [&_table]:text-sm',
   '[&_th]:text-start [&_th]:font-display [&_th]:text-[0.6875rem] [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-[0.14em] [&_th]:text-white/55 [&_th]:py-3 [&_th]:px-4 [&_th]:whitespace-nowrap [&_th]:border-b [&_th]:border-white/15',
-  '[&_td]:py-3 [&_td]:px-4 [&_td]:align-top [&_td]:text-white/70 [&_td]:border-b [&_td]:border-white/[0.06]',
+  '[&_td]:py-3 [&_td]:px-4 [&_td]:align-top [&_td]:text-white/70 [&_td]:border-b [&_td]:border-white/6',
 ].join(' ')
 
 /**
@@ -84,7 +84,7 @@ const PROSE = [
  * letter from its ligature and renders the opening word as nonsense. English only.
  */
 const DROP_CAP = [
-  '[&>p:first-of-type]:first-letter:[float:inline-start]',
+  '[&>p:first-of-type]:first-letter:float-start',
   '[&>p:first-of-type]:first-letter:font-display',
   '[&>p:first-of-type]:first-letter:font-semibold',
   '[&>p:first-of-type]:first-letter:text-gold-400',
@@ -421,7 +421,7 @@ export default function BlogPost() {
                       </span>
                     </div>
 
-                    <h1 className="font-display font-semibold text-white text-4xl md:text-5xl tracking-tight leading-[1.1] mb-6 text-balance">
+                    <h1 className="font-display font-semibold text-white text-4xl md:text-5xl/none tracking-tight leading-[1.1] mb-6 text-balance">
                       {displayTitle}
                     </h1>
 
@@ -439,9 +439,9 @@ export default function BlogPost() {
                     </div>
 
                     {/* Author byline — E-E-A-T signal for AI crawlers and readers */}
-                    <div className="flex items-center gap-3 mt-5 pt-5 border-t border-white/[0.06]">
+                    <div className="flex items-center gap-3 mt-5 pt-5 border-t border-white/6">
                       <div
-                        className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-black flex-shrink-0"
+                        className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-black shrink-0"
                         style={{ background: 'linear-gradient(135deg,var(--color-gold-400),var(--color-gold-500))' }}
                         aria-hidden
                       >
@@ -479,7 +479,7 @@ export default function BlogPost() {
                     )}
                   </m.header>
 
-                  <div className="h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent mb-10" />
+                  <div className="h-px bg-linear-to-r from-transparent via-gold-400/40 to-transparent mb-10" />
 
                   {post.imageUrl && (
                     <div className="mb-10 rounded-2xl overflow-hidden bg-navy-800 border border-white/5">
@@ -513,7 +513,7 @@ export default function BlogPost() {
                     )}
 
                     {showToc && (
-                      <details className="lg:hidden mb-10 rounded-2xl border border-white/[0.08] bg-navy-900/50 px-5 py-4 group">
+                      <details className="lg:hidden mb-10 rounded-2xl border border-white/8 bg-navy-900/50 px-5 py-4 group">
                         <summary className="flex items-center justify-between cursor-pointer list-none text-white/70 text-[0.6875rem] font-bold uppercase tracking-[0.22em]">
                           {t('blog_post.contents')}
                           <span
@@ -553,12 +553,12 @@ export default function BlogPost() {
                     {faqList.length > 0 && (
                       <section
                         aria-label={t('blog_post.faq_title')}
-                        className="mt-14 pt-10 border-t border-white/[0.06]"
+                        className="mt-14 pt-10 border-t border-white/6"
                       >
                         <h2 className="font-display font-semibold text-2xl text-white mb-6 tracking-tight">
                           {t('blog_post.faq_title')}
                         </h2>
-                        <div className="divide-y divide-white/[0.06]">
+                        <div className="divide-y divide-white/6">
                           {faqList.map((pair, i) => (
                             <details key={pair.q} className="group py-4" {...(i === 0 ? { open: true } : {})}>
                               <summary className="flex items-start justify-between cursor-pointer list-none gap-4">
@@ -567,7 +567,7 @@ export default function BlogPost() {
                                 </h3>
                                 <span
                                   aria-hidden="true"
-                                  className="flex-shrink-0 text-gold-400/60 group-open:rotate-45 transition-transform duration-200 text-xl leading-none mt-0.5"
+                                  className="shrink-0 text-gold-400/60 group-open:rotate-45 transition-transform duration-200 text-xl leading-none mt-0.5"
                                 >
                                   +
                                 </span>
@@ -580,7 +580,7 @@ export default function BlogPost() {
                     )}
                   </div>
 
-                  <div className="mt-12 pt-8 border-t border-white/[0.06] flex flex-wrap items-center gap-3">
+                  <div className="mt-12 pt-8 border-t border-white/6 flex flex-wrap items-center gap-3">
                     <span className="text-white/40 text-[0.6875rem] font-bold uppercase tracking-[0.22em] me-1">
                       {t('blog_post.share')}
                     </span>
@@ -612,16 +612,16 @@ export default function BlogPost() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
-                    className="mt-16 p-10 md:p-12 rounded-3xl border border-white/[0.06] bg-navy-800/40 text-center relative overflow-hidden"
+                    className="mt-16 p-10 md:p-12 rounded-3xl border border-white/6 bg-navy-800/40 text-center relative overflow-hidden"
                   >
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(212,175,55,0.06),transparent_60%)] pointer-events-none" />
-                    <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-400/30 to-transparent" />
+                    <div className="absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent via-gold-400/30 to-transparent" />
 
                     <div className="relative z-10 space-y-5">
                       <h2 className="font-display font-semibold text-white text-2xl md:text-3xl tracking-tight">
                         {t('blog_post.cta_title')}
                       </h2>
-                      <p className="text-white/55 max-w-md mx-auto text-sm md:text-base font-light leading-relaxed">
+                      <p className="text-white/55 max-w-md mx-auto text-sm md:text-base/6 font-light leading-relaxed">
                         {t('blog_post.cta_desc')}
                       </p>
                       <div className="pt-2">
@@ -656,7 +656,7 @@ export default function BlogPost() {
 
               {related.length > 0 && (
                 <section
-                  className="mt-24 pt-12 border-t border-white/[0.06]"
+                  className="mt-24 pt-12 border-t border-white/6"
                   aria-label={t('blog_post.related_title')}
                 >
                   <h2 className="font-display font-semibold text-white text-2xl tracking-tight mb-8">

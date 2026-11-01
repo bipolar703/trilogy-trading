@@ -136,7 +136,7 @@ function ProductGallery({ images, title }: { images: string[]; title: string }) 
           aria-label={`View ${title} — image 1 of ${images.length}`}
         >
           <img src={images[0]} {...responsiveImg(images[0], IMG_SIZES.gridTile)} alt={`${title} — image 1`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5">
             <Images size={11} className="text-gold-400" />
             <span className="text-xs font-mono font-bold text-white/70">{t('product_card.photo_count', { n: images.length, defaultValue: '{{n}} photos' })}</span>
@@ -151,7 +151,7 @@ function ProductGallery({ images, title }: { images: string[]; title: string }) 
             onClick={() => openLightbox(i + 1)}
             aria-label={`View ${title} — image ${i + 2} of ${images.length}`}
           >
-            <img src={src} {...responsiveImg(src, IMG_SIZES.gridTile)} alt={`${title} — image ${i + 2}`} loading="lazy" decoding="async" className="w-full h-full object-cover brightness-65 group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
+            <img src={src} {...responsiveImg(src, IMG_SIZES.gridTile)} alt={`${title} — image ${i + 2}`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:brightness-100 group-hover:scale-105 transition duration-500" />
             {bento && i === 3 && images.length > 5 && (
               <div className="absolute inset-0 bg-black/60 flex items-center justify-center rounded-2xl">
                 <span className="text-white font-black text-2xl">+{images.length - 5}</span>
@@ -171,7 +171,7 @@ function ProductGallery({ images, title }: { images: string[]; title: string }) 
             aria-modal="true"
             aria-labelledby="pozzolana-gallery-title"
             tabIndex={-1}
-            className="fixed inset-0 z-[9999] flex flex-col bg-black/95 outline-none"
+            className="fixed inset-0 z-9999 flex flex-col bg-black/95 outline-hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -198,7 +198,7 @@ function ProductGallery({ images, title }: { images: string[]; title: string }) 
                 <button
                   onClick={close}
                   aria-label="Close image gallery"
-                  className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition"
+                  className="w-11 h-11 rounded-full bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white transition"
                 >
                   <X size={16} />
                 </button>
@@ -276,7 +276,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
   return (
     <>
       {/* ─── Luxury Hero Section ────────────────────────────── */}
-      <section className="relative min-h-[100svh] flex items-center justify-center overflow-visible">
+      <section className="relative min-h-svh flex items-center justify-center overflow-visible">
         {/* Parallax Background */}
         <div className="absolute inset-0 z-0 overflow-hidden">
         <m.div
@@ -294,7 +294,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                 decoding="async"
                 className="w-full h-full object-cover saturate-[0.7] brightness-[0.35] contrast-[1.1]"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-navy-950 via-transparent to-navy-950" />
+              <div className="absolute inset-0 bg-linear-to-b from-navy-950 via-transparent to-navy-950" />
             </div>
           ) : (
               <div className="w-full h-full bg-navy-850" />
@@ -303,7 +303,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
         </div>
 
         {/* Institutional Grid Glow */}
-        <div className="absolute inset-0 z-[1] opacity-[0.03] pointer-events-none"
+        <div className="absolute inset-0 z-1 opacity-[0.03] pointer-events-none"
           style={{ backgroundImage: 'linear-gradient(var(--gold-20) 1px, transparent 1px), linear-gradient(90deg, var(--gold-20) 1px, transparent 1px)', backgroundSize: '100px 100px' }}
         />
 
@@ -314,11 +314,11 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
              transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className={`flex items-center gap-6 mb-16 ${isAr ? 'flex-row-reverse' : ''}`}>
-              <Link to="/products" className={`group flex items-center gap-4 px-6 py-3 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-gold-500/30 transition shadow-2xl ${isAr ? 'flex-row-reverse' : ''}`}>
+              <Link to="/products" className={`group flex items-center gap-4 px-6 py-3 rounded-2xl border border-white/5 bg-white/2 hover:border-gold-500/30 transition shadow-2xl ${isAr ? 'flex-row-reverse' : ''}`}>
                 <ArrowLeft size={16} className={`text-white/50 group-hover:text-gold-500 transition ${isAr ? 'rotate-180 group-hover:translate-x-1' : 'group-hover:-translate-x-1'}`} />
                 <span className="text-xs font-black uppercase tracking-[0.3em] text-white/55 group-hover:text-white transition-colors">{t('product_detail.labels.back_to_portfolio', { defaultValue: 'PORTFOLIO' })}</span>
               </Link>
-              <div className={`h-px flex-1 bg-gradient-to-r from-gold-500/20 via-transparent to-transparent ${isAr ? 'rotate-180' : ''}`} />
+              <div className={`h-px flex-1 bg-linear-to-r from-gold-500/20 via-transparent to-transparent ${isAr ? 'rotate-180' : ''}`} />
             </div>
 
             <div className="grid lg:grid-cols-12 gap-16 items-end relative">
@@ -345,10 +345,10 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                    initial={{ opacity: 0, x: 30 }}
                    animate={{ opacity: 1, x: 0 }}
                    transition={{ duration: 1.2, delay: 0.6 }}
-                   className="bg-navy-900/80 border border-white/[0.08] overflow-hidden"
+                   className="bg-navy-900/80 border border-white/8 overflow-hidden"
                  >
                     {/* Card header */}
-                    <div className={`flex items-center justify-between px-8 py-4 border-b border-white/[0.06] ${isAr ? 'flex-row-reverse' : ''}`}>
+                    <div className={`flex items-center justify-between px-8 py-4 border-b border-white/6 ${isAr ? 'flex-row-reverse' : ''}`}>
                        <div className={`flex items-center gap-3 ${isAr ? 'flex-row-reverse' : ''}`}>
                           <Globe size={13} className="text-gold-500" />
                           <span className="text-[0.6875rem] font-black uppercase tracking-[0.45em] text-gold-500">{t(`products_page.sectors.${meta.sector.toLowerCase()}`, { defaultValue: meta.sector })}</span>
@@ -363,7 +363,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                     </div>
 
                     {/* Data grid */}
-                    <div className="grid grid-cols-2 border-t border-white/[0.05]">
+                    <div className="grid grid-cols-2 border-t border-white/5">
                       {[
                         { label: t('product_detail.labels.classification'), value: subtitle },
                         { label: t('product_detail.labels.market_status'), value: t('product_detail.values.dynamic_allocation') },
@@ -372,10 +372,10 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                       ].map((item, i) => (
                         <div
                           key={item.label}
-                          className={`min-w-0 px-8 py-5 ${i % 2 === 0 ? (isAr ? 'border-l border-white/[0.04]' : 'border-r border-white/[0.04]') : ''} ${i >= 2 ? 'border-t border-white/[0.04]' : ''} ${isAr ? 'text-right' : ''}`}
+                          className={`min-w-0 px-8 py-5 ${i % 2 === 0 ? (isAr ? 'border-l border-white/4' : 'border-r border-white/4') : ''} ${i >= 2 ? 'border-t border-white/4' : ''} ${isAr ? 'text-right' : ''}`}
                         >
                           <span className="text-[0.6875rem] font-black uppercase tracking-[0.2em] text-white/55 block mb-2">{item.label}</span>
-                          <p className="text-[0.8125rem] font-bold text-white/70 uppercase tracking-wide leading-tight break-words">{item.value}</p>
+                          <p className="text-[0.8125rem] font-bold text-white/70 uppercase tracking-wide leading-tight wrap-break-word">{item.value}</p>
                         </div>
                       ))}
                     </div>
@@ -397,21 +397,21 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
       </section>
 
       {/* ─── Product Definition — AI-extractable prose & specs ─── */}
-      <section aria-label={`${title} product overview`} className="relative z-10 border-t border-white/[0.05]">
+      <section aria-label={`${title} product overview`} className="relative z-10 border-t border-white/5">
         <article itemScope itemType="https://schema.org/Product">
           <meta itemProp="name" content={title} />
           <meta itemProp="brand" content="Trilogy Supplies Commercial Agencies Trading LLC" />
 
           <div className="max-w-[1400px] mx-auto">
             {/* Section identifier */}
-            <div className={`flex items-baseline justify-between px-6 py-4 border-b border-white/[0.04] ${isAr ? 'flex-row-reverse' : ''}`}>
+            <div className={`flex items-baseline justify-between px-6 py-4 border-b border-white/4 ${isAr ? 'flex-row-reverse' : ''}`}>
               <span className="text-[0.6875rem] font-black uppercase tracking-[0.5em] text-gold-400/70">{t('product_detail.product_overview', { defaultValue: 'Product Overview' })}</span>
               <span aria-hidden="true" className="text-[0.6875rem] font-mono text-white/55 uppercase tracking-widest hidden md:block">{productId?.toUpperCase()} / SPEC-SHEET</span>
             </div>
 
             {/* Two-column: description + spec rows */}
-            <div className="grid lg:grid-cols-5 divide-y lg:divide-y-0 divide-white/[0.04]">
-              <div className={`lg:col-span-2 px-6 py-10 ${isAr ? 'lg:border-l border-white/[0.04] lg:order-2' : 'lg:border-r border-white/[0.04]'}`}>
+            <div className="grid lg:grid-cols-5 divide-y lg:divide-y-0 divide-white/4">
+              <div className={`lg:col-span-2 px-6 py-10 ${isAr ? 'lg:border-l border-white/4 lg:order-2' : 'lg:border-r border-white/4'}`}>
                 <p className={`text-white/60 text-[0.9375rem] leading-[1.75] max-w-[55ch] font-body ${isAr ? 'text-right' : ''}`} itemProp="description">
                   {description}
                 </p>
@@ -428,7 +428,7 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
                 ].map(({ label, abbr: abbrTitle, value }) => (
                   <div
                     key={label}
-                    className={`flex items-baseline justify-between gap-8 px-6 py-4 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.012] transition-colors group cursor-default ${isAr ? 'flex-row-reverse' : ''}`}
+                    className={`flex items-baseline justify-between gap-8 px-6 py-4 border-b border-white/4 last:border-b-0 hover:bg-white/[0.012] transition-colors group cursor-default ${isAr ? 'flex-row-reverse' : ''}`}
                   >
                     <dt className="text-[0.6875rem] font-black uppercase tracking-[0.4em] text-white/55 group-hover:text-white/65 transition-colors shrink-0">
                       {abbrTitle ? <abbr title={abbrTitle} className="no-underline">{label}</abbr> : label}

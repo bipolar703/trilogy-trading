@@ -44,10 +44,10 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
-        className="group relative flex items-center gap-8 p-8 rounded-[1.5rem] border border-white/[0.06] bg-navy-900/80 hover:border-gold-400/25 transition-[border-color] duration-500 overflow-hidden cursor-default"
+        className="group relative flex items-center gap-8 p-8 rounded-3xl border border-white/6 bg-navy-900/80 hover:border-gold-400/25 transition-[border-color] duration-500 overflow-hidden cursor-default"
       >
-        <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-gold-400/0 to-transparent group-hover:via-gold-400/30 transition duration-700" />
-        <div className="w-14 h-14 rounded-xl bg-gold-400/[0.06] border border-gold-400/[0.12] flex items-center justify-center text-gold-400/70 group-hover:text-gold-400 group-hover:bg-gold-400/10 group-hover:border-gold-400/25 transition-[color,background-color,border-color] duration-500 shrink-0">
+        <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-gold-400/0 to-transparent group-hover:via-gold-400/30 transition duration-700" />
+        <div className="w-14 h-14 rounded-xl bg-gold-400/6 border border-gold-400/12 flex items-center justify-center text-gold-400/70 group-hover:text-gold-400 group-hover:bg-gold-400/10 group-hover:border-gold-400/25 transition-[color,background-color,border-color] duration-500 shrink-0">
           <Icon size={22} />
         </div>
         <div className="flex-1 min-w-0">
@@ -63,7 +63,7 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
           <ChevronRight size={10} className="group-hover:translate-x-1 transition-transform duration-300 rtl-flip" />
         </div>
         <div
-          className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+          className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
           style={{ boxShadow: 'inset 0 0 60px var(--gold-04)' }}
         />
       </m.div>
@@ -77,11 +77,11 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.9, delay: 0, ease: [0.16, 1, 0.3, 1] }}
-        className="group relative flex flex-col gap-0 p-10 rounded-[1.5rem] border border-white/[0.08] bg-navy-900/80 hover:border-gold-400/25 transition duration-500 overflow-hidden cursor-default h-full"
+        className="group relative flex flex-col gap-0 p-10 rounded-3xl border border-white/8 bg-navy-900/80 hover:border-gold-400/25 transition duration-500 overflow-hidden cursor-default h-full"
       >
-        <div className="absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent group-hover:via-gold-400/40 transition duration-700" />
+        <div className="absolute top-0 left-10 right-10 h-px bg-linear-to-r from-transparent via-gold-400/20 to-transparent group-hover:via-gold-400/40 transition duration-700" />
         <span className="absolute top-8 right-8 rtl:right-auto rtl:left-8 text-xs font-black font-mono text-gold-400/20 group-hover:text-gold-400/40 transition-colors duration-500 tabular-nums">01</span>
-        <div className="w-16 h-16 rounded-2xl bg-gold-400/[0.07] border border-gold-400/[0.15] flex items-center justify-center text-gold-400/80 group-hover:text-gold-400 group-hover:bg-gold-400/[0.12] group-hover:border-gold-400/30 transition-[color,background-color,border-color] duration-500 mb-8">
+        <div className="w-16 h-16 rounded-2xl bg-gold-400/[0.07] border border-gold-400/15 flex items-center justify-center text-gold-400/80 group-hover:text-gold-400 group-hover:bg-gold-400/12 group-hover:border-gold-400/30 transition-[color,background-color,border-color] duration-500 mb-8">
           <Icon size={26} />
         </div>
         <h3 className="text-2xl font-black text-white/90 mb-4 leading-tight tracking-tight group-hover:text-white transition-colors duration-300">
@@ -90,9 +90,9 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
         <p className="text-base text-white/65 leading-[1.75] font-light flex-1 mb-8 max-w-sm">
           {t(`services.${svc.id}.desc`, svc.description)}
         </p>
-        <div className="flex flex-wrap gap-3 pt-6 border-t border-white/[0.05] mb-6">
+        <div className="flex flex-wrap gap-3 pt-6 border-t border-white/5 mb-6">
           {featuredMetrics.map(m => (
-            <span key={m} className="px-3 py-1 rounded-lg bg-gold-400/[0.06] border border-gold-400/[0.12] text-xs font-black uppercase tracking-[0.2em] text-gold-400/70">
+            <span key={m} className="px-3 py-1 rounded-lg bg-gold-400/6 border border-gold-400/12 text-xs font-black uppercase tracking-[0.2em] text-gold-400/70">
               {m}
             </span>
           ))}
@@ -102,7 +102,7 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
           <ChevronRight size={10} className="group-hover:translate-x-1 transition-transform duration-300 rtl-flip" />
         </div>
         <div
-          className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+          className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
           style={{ boxShadow: 'inset 0 0 80px var(--gold-05)' }}
         />
       </m.div>
@@ -115,13 +115,13 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.8, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex flex-col gap-7 p-8 rounded-[1.5rem] border border-white/[0.06] bg-navy-900/80 hover:border-gold-400/25 transition-[border-color] duration-500 overflow-hidden cursor-default"
+      className="group relative flex flex-col gap-7 p-8 rounded-3xl border border-white/6 bg-navy-900/80 hover:border-gold-400/25 transition-[border-color] duration-500 overflow-hidden cursor-default"
     >
       <span className="absolute top-7 right-7 rtl:right-auto rtl:left-7 text-xs font-black font-mono text-white/55 group-hover:text-gold-400/30 transition-colors duration-500 tabular-nums">
         {String(index + 1).padStart(2, '0')}
       </span>
-      <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-gold-400/0 to-transparent group-hover:via-gold-400/30 transition duration-700" />
-      <div className="w-12 h-12 rounded-xl bg-gold-400/[0.06] border border-gold-400/[0.12] flex items-center justify-center text-gold-400/70 group-hover:text-gold-400 group-hover:bg-gold-400/10 group-hover:border-gold-400/25 transition duration-500">
+      <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-gold-400/0 to-transparent group-hover:via-gold-400/30 transition duration-700" />
+      <div className="w-12 h-12 rounded-xl bg-gold-400/6 border border-gold-400/12 flex items-center justify-center text-gold-400/70 group-hover:text-gold-400 group-hover:bg-gold-400/10 group-hover:border-gold-400/25 transition duration-500">
         <Icon size={20} />
       </div>
       <div className="flex-1">
@@ -137,7 +137,7 @@ export default function ServiceCard({ svc, index, variant = 'default' }: Service
         <ChevronRight size={10} className="group-hover:translate-x-1 transition-transform duration-300 rtl-flip" />
       </div>
       <div
-        className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+        className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
         style={{ boxShadow: 'inset 0 0 60px var(--gold-04)' }}
       />
     </m.div>

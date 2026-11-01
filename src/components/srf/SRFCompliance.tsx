@@ -16,7 +16,7 @@ export default function SRFCompliance() {
       {/* ════════════════════════════════════════════════
           COMPLIANCE SECTION
       ════════════════════════════════════════════════ */}
-      <section aria-label="Certifications and compliance standards" className="border-t border-white/[0.04] py-24 bg-[#070f1e]/40">
+      <section aria-label="Certifications and compliance standards" className="border-t border-white/4 py-24 bg-[#070f1e]/40">
         <div className="max-w-5xl mx-auto px-6">
           <m.div {...fadeUp(0)} className="text-center mb-14">
             <span className="text-xs font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Certification & Compliance</span>
@@ -30,7 +30,7 @@ export default function SRFCompliance() {
               <m.div
                 key={code}
                 {...fadeUp(i * 0.1)}
-                className="group relative flex flex-col gap-4 p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-emerald-500/25 hover:bg-emerald-500/[0.03] transition duration-500 overflow-hidden"
+                className="group relative flex flex-col gap-4 p-6 rounded-2xl border border-white/6 bg-white/2 hover:border-emerald-500/25 hover:bg-emerald-500/3 transition duration-500 overflow-hidden"
                 whileHover={{ boxShadow: '0 0 0 1px rgba(34,197,94,0.25), 0 0 24px rgba(34,197,94,0.08)' }}
               >
                 {/* Faint watermark checkmark */}
@@ -66,9 +66,9 @@ export default function SRFCompliance() {
           {/* Carbon reduction callout */}
           <m.div
             {...fadeUp(0.2)}
-            className="mt-10 p-8 rounded-2xl bg-gradient-to-l from-emerald-500/[0.08] to-transparent border border-emerald-500/15 flex flex-col md:flex-row items-center gap-6"
+            className="mt-10 p-8 rounded-2xl bg-linear-to-l from-emerald-500/8 to-transparent border border-emerald-500/15 flex flex-col md:flex-row items-center gap-6"
           >
-            <div className="flex-shrink-0 flex items-center justify-center w-20 h-20 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+            <div className="shrink-0 flex items-center justify-center w-20 h-20 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
               <Leaf size={36} className="text-emerald-400" />
             </div>
             <div className="text-center md:text-right flex-1">
@@ -80,7 +80,7 @@ export default function SRFCompliance() {
                 while maintaining production efficiency and meeting European environmental legislation requirements.
               </p>
             </div>
-            <div className="flex-shrink-0 text-center">
+            <div className="shrink-0 text-center">
               <span className="text-5xl font-black font-mono text-emerald-400 leading-none block">−40%</span>
               <span className="text-xs font-mono text-white/50 uppercase tracking-[0.15em] mt-1 block">CO₂ emissions</span>
             </div>
@@ -104,9 +104,13 @@ export default function SRFCompliance() {
         </div>
 
         <m.div {...fadeUp(0)} className="relative max-w-3xl mx-auto text-center space-y-8">
-          <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-gold-400/20 bg-gold-400/[0.05]">
-            <FlameKindling size={12} className="text-gold-400" />
-            <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400">Request a Quote</span>
+          {/* Block wrapper: v4 space-y spaces via this child's margin-bottom, which an
+              inline-flex badge would absorb into its line box (shows under RTL line-height). */}
+          <div>
+            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-gold-400/20 bg-gold-400/5">
+              <FlameKindling size={12} className="text-gold-400" />
+              <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400">Request a Quote</span>
+            </div>
           </div>
 
           <h2
@@ -131,7 +135,7 @@ export default function SRFCompliance() {
             </Link>
             <Link
               to="/products"
-              className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.3em] transition"
+              className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/9 bg-white/2 text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.3em] transition"
             >
               View Products
             </Link>

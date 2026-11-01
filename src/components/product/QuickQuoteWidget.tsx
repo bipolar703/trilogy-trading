@@ -18,7 +18,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+\d][\d\s()-]{4,}$/;
 
 const inputCls = (hasError: boolean) =>
-  `w-full bg-navy-950 border ${hasError ? 'border-red-500/50' : 'border-white/[0.08]'} focus:border-gold-400/40 focus:ring-1 focus:ring-gold-500/40 rounded-xl px-4 py-3 text-white/80 placeholder-white/25 outline-none transition text-sm`;
+  `w-full bg-navy-950 border ${hasError ? 'border-red-500/50' : 'border-white/8'} focus:border-gold-400/40 focus:ring-1 focus:ring-gold-500/40 rounded-xl px-4 py-3 text-white/80 placeholder-white/25 outline-hidden transition text-sm`;
 
 export default function QuickQuoteWidget({ productId, title, incoterms }: QuickQuoteWidgetProps) {
   const { t } = useTranslation();
@@ -77,7 +77,7 @@ export default function QuickQuoteWidget({ productId, title, incoterms }: QuickQ
 
   if (status === 'success') {
     return (
-      <div className="p-8 rounded-[2rem] bg-white/[0.02] border border-gold-500/20 text-center space-y-3">
+      <div className="p-8 rounded-4xl bg-white/2 border border-gold-500/20 text-center space-y-3">
         <div className="w-12 h-12 mx-auto rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center">
           <Check size={20} className="text-gold-400" />
         </div>
@@ -90,7 +90,7 @@ export default function QuickQuoteWidget({ productId, title, incoterms }: QuickQ
   }
 
   return (
-    <div className="p-8 rounded-[2rem] bg-white/[0.02] border border-white/10 space-y-5">
+    <div className="p-8 rounded-4xl bg-white/2 border border-white/10 space-y-5">
       <div>
         <h3 className="text-lg font-black text-white uppercase tracking-tight">
           {t('product_detail.quick_quote.title')}

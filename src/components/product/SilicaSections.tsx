@@ -70,11 +70,11 @@ export default function SilicaSections() {
   return (
     <>
       {/* ─── Industries We Serve ──────────────────────────────── */}
-      <section aria-label="Industries that use silica sand" className="relative py-32 border-t border-white/[0.04]">
+      <section aria-label="Industries that use silica sand" className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading kicker="Applications · 11 Markets" title="Industries We Serve" isAr={isAr} />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.05] border border-white/[0.05]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
             {INDUSTRIES.map(({ icon: Icon, title, desc }, i) => (
               <m.div
                 key={title}
@@ -84,7 +84,7 @@ export default function SilicaSections() {
                 transition={{ delay: (i % 3) * 0.08, duration: 0.5 }}
                 className={`group bg-navy-850 p-8 hover:bg-navy-800/60 transition-colors duration-500 ${isAr ? 'text-right' : ''}`}
               >
-                <span className={`inline-flex w-12 h-12 rounded-lg bg-gold-500/8 border border-gold-500/15 items-center justify-center text-gold-500 mb-6 group-hover:bg-gold-500/15 transition-colors duration-500 ${isAr ? 'ml-auto' : ''}`}>
+                <span className={`inline-flex w-12 h-12 rounded-lg border border-gold-500/15 items-center justify-center text-gold-500 mb-6 group-hover:bg-gold-500/15 transition-colors duration-500 ${isAr ? 'ml-auto' : ''}`}>
                   <Icon size={22} />
                 </span>
                 <h3 className="text-lg font-black text-white uppercase tracking-tight mb-2 group-hover:text-gold-400 transition-colors">{title}</h3>
@@ -96,14 +96,14 @@ export default function SilicaSections() {
       </section>
 
       {/* ─── Grades & Specifications ──────────────────────────── */}
-      <section aria-label="Silica sand grades and specifications" className="relative py-32 bg-navy-850 border-t border-white/[0.04]">
+      <section aria-label="Silica sand grades and specifications" className="relative py-32 bg-navy-850 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading kicker="Chemistry · Certified per Shipment" title="Grades & Specifications" isAr={isAr} />
 
-          <div className="overflow-x-auto border border-white/[0.06]">
+          <div className="overflow-x-auto border border-white/6">
             <table className="w-full min-w-[680px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-white/[0.08] bg-white/[0.015]">
+                <tr className="border-b border-white/8 bg-white/1.5">
                   <th className="px-6 py-5 text-xs font-black uppercase tracking-[0.35em] text-white/55">Parameter</th>
                   {GRADE_COLUMNS.map((col, i) => (
                     <th key={col} className={`px-6 py-5 text-xs font-black uppercase tracking-[0.2em] ${i === 0 ? 'text-gold-500' : 'text-white/70'}`}>
@@ -114,7 +114,7 @@ export default function SilicaSections() {
               </thead>
               <tbody>
                 {GRADE_ROWS.map((row) => (
-                  <tr key={row.param} className="border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.015] transition-colors">
+                  <tr key={row.param} className="border-b border-white/4 last:border-b-0 hover:bg-white/1.5 transition-colors">
                     <td className="px-6 py-5">
                       <span className="text-sm font-black text-white font-mono">{row.param}</span>
                       <span className="block text-xs text-white/55 font-light uppercase tracking-wide">{row.label}</span>
@@ -136,11 +136,11 @@ export default function SilicaSections() {
       </section>
 
       {/* ─── Particle Sizes ───────────────────────────────────── */}
-      <section aria-label="Silica sand particle sizes available" className="relative py-32 border-t border-white/[0.04]">
+      <section aria-label="Silica sand particle sizes available" className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading kicker="Granulometry · 30 – 12,000 µm" title="Particle Sizes Available" isAr={isAr} />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.05] border border-white/[0.05]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
             {PARTICLE_BANDS.map(({ range, grade, use }, i) => (
               <m.div
                 key={range}
@@ -160,11 +160,11 @@ export default function SilicaSections() {
       </section>
 
       {/* ─── Why Choose Trilogy ───────────────────────────────── */}
-      <section aria-label="Why choose Trilogy Trading for silica sand" className="relative py-32 bg-navy-850 border-t border-white/[0.04]">
+      <section aria-label="Why choose Trilogy Trading for silica sand" className="relative py-32 bg-navy-850 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading kicker="The Trilogy Difference" title="Why Choose Trilogy" isAr={isAr} />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.05] border border-white/[0.05]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
             {TRUST.map(({ icon: Icon, title, desc }, i) => (
               <m.div
                 key={title}
@@ -177,7 +177,7 @@ export default function SilicaSections() {
                 <div className={`absolute top-0 p-8 opacity-[0.02] group-hover:opacity-[0.05] transition duration-1000 ${isAr ? 'left-0' : 'right-0'}`}>
                   <Icon size={120} />
                 </div>
-                <span className={`relative z-10 inline-flex w-12 h-12 rounded-lg bg-gold-500/8 border border-gold-500/15 items-center justify-center text-gold-500 mb-6 ${isAr ? 'ml-auto' : ''}`}>
+                <span className={`relative z-10 inline-flex w-12 h-12 rounded-lg border border-gold-500/15 items-center justify-center text-gold-500 mb-6 ${isAr ? 'ml-auto' : ''}`}>
                   <Icon size={22} />
                 </span>
                 <h3 className="relative z-10 text-base font-black text-white uppercase tracking-tight mb-2.5">{title}</h3>
@@ -189,12 +189,12 @@ export default function SilicaSections() {
       </section>
 
       {/* ─── Contact / Quote ──────────────────────────────────── */}
-      <section aria-label="Silica sand sales contact" className="relative py-32 border-t border-white/[0.04]">
+      <section aria-label="Silica sand sales contact" className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-16 items-center">
             <div className={`lg:col-span-5 ${isAr ? 'text-right' : ''}`}>
               <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-500 block mb-4">Get in Touch</span>
-              <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter uppercase font-display leading-[0.95] mb-5">
+              <h2 className="text-4xl md:text-5xl/none font-black text-white tracking-tighter uppercase font-display leading-[0.95] mb-5">
                 Request a Silica Quote
               </h2>
               <p className="text-[0.9375rem] text-white/55 font-light leading-relaxed">
@@ -203,14 +203,14 @@ export default function SilicaSections() {
               </p>
             </div>
 
-            <div className="lg:col-span-7 border border-white/[0.06] divide-y divide-white/[0.05]">
+            <div className="lg:col-span-7 border border-white/6 divide-y divide-white/5">
               {[
                 { icon: <Mail size={20} />,  label: 'Email',   value: 'info@trilogytrading.com', href: 'mailto:info@trilogytrading.com' },
                 { icon: <Phone size={20} />, label: 'Phone',   value: '+962 79 656 4791',        href: 'tel:+962796564791' },
                 { icon: <MapPin size={20} />,label: 'Address', value: 'Aqaba — Alhmeima, Jordan', href: undefined },
               ].map(({ icon, label, value, href }) => (
                 <div key={label} className={`flex items-center gap-6 px-8 py-7 hover:bg-white/[0.012] transition-colors group ${isAr ? 'flex-row-reverse text-right' : ''}`}>
-                  <span className="w-12 h-12 bg-gold-500/8 border border-gold-500/15 flex items-center justify-center text-gold-500 shrink-0 group-hover:bg-gold-500/15 transition-colors">
+                  <span className="w-12 h-12 border border-gold-500/15 flex items-center justify-center text-gold-500 shrink-0 group-hover:bg-gold-500/15 transition-colors">
                     {icon}
                   </span>
                   <div className={`flex-1 ${isAr ? 'text-right' : ''}`}>

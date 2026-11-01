@@ -67,7 +67,7 @@ const Home: React.FC = () => {
       {/* Scroll Progress Bar */}
       <m.div
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-500 via-gold-200 to-gold-600 z-[100] origin-left"
+        className="fixed top-0 left-0 right-0 h-1 bg-linear-to-r from-gold-500 via-gold-200 to-gold-600 z-100 origin-left"
         style={{ scaleX: scrollProgress }}
       />
 
@@ -86,7 +86,7 @@ const Home: React.FC = () => {
       <div className="relative z-10 pb-20">
 
         {/* ─── Cinematic Hero + Remotion Video Background ────── */}
-        <div className="relative min-h-[100dvh]">
+        <div className="relative min-h-dvh">
           {/* Remotion video — full-bleed background */}
           <div className="absolute inset-0 z-0">
             <ErrorBoundary silent>
@@ -94,9 +94,9 @@ const Home: React.FC = () => {
             </ErrorBoundary>
           </div>
           {/* Dark overlay so hero UI stays readable */}
-          <div className="absolute inset-0 z-[1] bg-navy-950/60 pointer-events-none" />
+          <div className="absolute inset-0 z-1 bg-navy-950/60 pointer-events-none" />
           {/* CinematicHero UI on top */}
-          <div className="relative z-[2]">
+          <div className="relative z-2">
             <React.Suspense fallback={<div className="absolute inset-0" />}>
               <CinematicHero />
             </React.Suspense>
@@ -104,7 +104,7 @@ const Home: React.FC = () => {
         </div>
 
         {/* ─── Editorial Callout ───────────────────────────────── */}
-        <section aria-label="Client reach and market presence" className="section-lazy relative z-20 bg-navy-900 border-t border-b border-white/[0.04] py-16">
+        <section aria-label="Client reach and market presence" className="section-lazy relative z-20 bg-navy-900 border-t border-b border-white/4 py-16">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <m.blockquote
               initial={{ opacity: 0, y: 16 }}
@@ -112,7 +112,7 @@ const Home: React.FC = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="font-serif font-light text-white/70 leading-[1.5] tracking-tight"
+              <p className="font-serif font-light text-white/70 leading-normal tracking-tight"
                 style={{ fontSize: 'clamp(1.35rem, 3vw, 2.5rem)' }}>
                 {t('home.editorial.serving')}{' '}
                 <span className="text-gold-400 font-black not-italic">{t('home.editorial.clients')}</span>{' '}
@@ -124,7 +124,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ─── GEO: Company description — answer-ready for AI citation ─── */}
-        <section aria-label="About Trilogy Trading LLC" className="relative bg-navy-900 border-b border-white/[0.04] py-10">
+        <section aria-label="About Trilogy Trading LLC" className="relative bg-navy-900 border-b border-white/4 py-10">
           <div className="max-w-4xl mx-auto px-6">
             <p className="text-white/80 text-base leading-relaxed font-semibold text-center">
               {t('home.about_paragraph')}
@@ -133,7 +133,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ─── Certifications & Trust Strip ──────────────────── */}
-        <section aria-label="Quality certifications and compliance standards" className="relative py-10 bg-navy-950 border-b border-white/[0.04]">
+        <section aria-label="Quality certifications and compliance standards" className="relative py-10 bg-navy-950 border-b border-white/4">
           <div className="max-w-6xl mx-auto px-6">
             <p className="text-center text-xs font-black uppercase tracking-[0.45em] text-white/60 mb-8">
               {t('home.certifications_strip')}
@@ -145,9 +145,9 @@ const Home: React.FC = () => {
                 // flash-of-scale on mobile. CSS :hover only fires on pointer devices.
                 <div
                   key={cert.label}
-                  className="flex items-center gap-2.5 px-5 py-2.5 rounded-xl border border-white/[0.07] bg-navy-900 hover:border-gold-400/25 hover:bg-gold-400/[0.03] hover:scale-[1.04] transition duration-300 cursor-default"
+                  className="flex items-center gap-2.5 px-5 py-2.5 rounded-xl border border-white/[0.07] bg-navy-900 hover:border-gold-400/25 hover:bg-gold-400/3 hover:scale-[1.04] transition duration-300 cursor-default"
                 >
-                  <cert.Icon size={12} className="text-gold-400/70 flex-shrink-0" />
+                  <cert.Icon size={12} className="text-gold-400/70 shrink-0" />
                   <span className="text-xs font-black text-white/60 uppercase tracking-[0.25em]">{cert.label}</span>
                 </div>
               ))}
@@ -167,7 +167,7 @@ const Home: React.FC = () => {
                   <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.sourcing_map.title1')}</m.span>
                   <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-gold-400 font-serif italic">{t('home.sourcing_map.title2')}</m.span>
                 </h2>
-                <p className="text-white/65 max-w-lg text-lg font-light mt-4">
+                <p className="text-white/65 max-w-lg text-lg font-light">
                   {t('home.sourcing_map.subtitle')}
                 </p>
               </div>
@@ -211,7 +211,7 @@ const Home: React.FC = () => {
                   <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.products_section.title1')}</m.span>
                   <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="text-gold-400 italic font-serif">{t('home.products_section.title2')}</m.span>
                 </h2>
-                <p className="text-white/65 max-w-xl text-xl font-light mt-4">
+                <p className="text-white/65 max-w-xl text-xl font-light">
                   {t('home.products_section.subtitle')}
                 </p>
               </div>
@@ -221,7 +221,7 @@ const Home: React.FC = () => {
               {/* ── Row 1: Fertilizers (featured 2-col) + Metals ── */}
               <Link
                 to="/products/fertilizers"
-                className="group md:col-span-2 relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-10 border border-white/[0.05] hover:border-emerald-500/20 transition-[border-color] duration-500 bg-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
+                className="group md:col-span-2 relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-10 border border-white/5 hover:border-emerald-500/20 transition-[border-color] duration-500 bg-navy-950 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-emerald), 0.05) 0%, rgba(var(--accent-emerald), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.09]"
@@ -237,13 +237,13 @@ const Home: React.FC = () => {
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {fertItems.slice(0, 4).map(item => (
-                      <span key={item} className="text-xs font-black uppercase tracking-[0.2em] px-3 py-1.5 rounded-lg border border-emerald-500/15 text-emerald-400/60 bg-emerald-500/[0.04]">
+                      <span key={item} className="text-xs font-black uppercase tracking-[0.2em] px-3 py-1.5 rounded-lg border border-emerald-500/15 text-emerald-400/60 bg-emerald-500/4">
                         {item}
                       </span>
                     ))}
                   </div>
                 </div>
-                <div className="relative z-10 flex items-center justify-between pt-8 mt-6 border-t border-white/[0.05]">
+                <div className="relative z-10 flex items-center justify-between pt-8 mt-6 border-t border-white/5">
                   <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_explore')}</span>
                   <ArrowRight size={16} className="text-emerald-400/40 group-hover:text-emerald-400 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
@@ -251,7 +251,7 @@ const Home: React.FC = () => {
 
               <Link
                 to="/products/metals"
-                className="group relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-blue-500/20 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
+                className="group relative overflow-hidden rounded-2xl min-h-[320px] flex flex-col justify-between p-8 border border-white/5 hover:border-blue-500/20 transition-[border-color] duration-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-blue), 0.05) 0%, rgba(var(--accent-blue), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.06]"
@@ -267,7 +267,7 @@ const Home: React.FC = () => {
                     {t('products.metals.subtitle')}
                   </p>
                 </div>
-                <div className="relative z-10 flex items-center justify-between pt-6 mt-4 border-t border-white/[0.05]">
+                <div className="relative z-10 flex items-center justify-between pt-6 mt-4 border-t border-white/5">
                   <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_specs')}</span>
                   <ArrowRight size={14} className="text-blue-400/30 group-hover:text-blue-400/70 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
@@ -276,7 +276,7 @@ const Home: React.FC = () => {
               {/* ── Row 2: Pozzolana + Energy + SRF ── */}
               <Link
                 to="/products/pozzolana"
-                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-amber-500/20 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
+                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/5 hover:border-amber-500/20 transition-[border-color] duration-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-gold), 0.05) 0%, rgba(var(--accent-gold), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
@@ -288,7 +288,7 @@ const Home: React.FC = () => {
                   </h3>
                   <p className="text-white/60 font-light text-sm">{t('products.pozzolana.subtitle')}</p>
                 </div>
-                <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/[0.05]">
+                <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/5">
                   <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
                   <ArrowRight size={14} className="text-amber-400/30 group-hover:text-amber-400/70 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
@@ -296,7 +296,7 @@ const Home: React.FC = () => {
 
               <Link
                 to="/products/energy"
-                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-yellow-500/20 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
+                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/5 hover:border-yellow-500/20 transition-[border-color] duration-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-gold), 0.05) 0%, rgba(var(--accent-gold), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
@@ -308,7 +308,7 @@ const Home: React.FC = () => {
                   </h3>
                   <p className="text-white/60 font-light text-sm">{t('products.energy.subtitle')}</p>
                 </div>
-                <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/[0.05]">
+                <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/5">
                   <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
                   <ArrowRight size={14} className="text-yellow-400/30 group-hover:text-yellow-400/70 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
@@ -316,7 +316,7 @@ const Home: React.FC = () => {
 
               <Link
                 to="/products/srf"
-                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/[0.05] hover:border-teal-500/20 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
+                className="group relative overflow-hidden rounded-2xl min-h-[240px] flex flex-col justify-between p-8 border border-white/5 hover:border-teal-500/20 transition-[border-color] duration-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: `linear-gradient(145deg, rgba(var(--accent-emerald), 0.05) 0%, rgba(var(--accent-emerald), 0.02) 100%)` }}
               >
                 <div className="absolute inset-0 pointer-events-none opacity-[0.06]"
@@ -328,7 +328,7 @@ const Home: React.FC = () => {
                   </h3>
                   <p className="text-white/60 font-light text-sm">{t('products.srf.subtitle')}</p>
                 </div>
-                <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/[0.05]">
+                <div className="relative z-10 flex items-center justify-between pt-5 mt-4 border-t border-white/5">
                   <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 group-hover:text-white/60 transition-colors">{t('home.products_section.action_enquire')}</span>
                   <ArrowRight size={14} className="text-teal-400/30 group-hover:text-teal-400/70 group-hover:translate-x-1 transition-[color,transform] duration-300" />
                 </div>
@@ -337,7 +337,7 @@ const Home: React.FC = () => {
               {/* ── Row 3: Sulphur — full-width editorial banner ── */}
               <Link
                 to="/products/sulphur"
-                className="group md:col-span-3 relative overflow-hidden rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 p-10 md:px-14 md:py-12 border border-gold-400/15 hover:border-gold-400/35 transition-[border-color] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
+                className="group md:col-span-3 relative overflow-hidden rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 p-10 md:px-14 md:py-12 border border-gold-400/15 hover:border-gold-400/35 transition-[border-color] duration-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-inset"
                 style={{ background: 'linear-gradient(135deg, #0c0a02 0%, #100d03 45%, #0a0900 100%)' }}
               >
                 <div className="absolute inset-0 pointer-events-none">
@@ -397,7 +397,7 @@ const Home: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-50px' }}
                   transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                  className="group md:col-span-2 relative flex flex-col justify-between p-10 md:p-12 bg-navy-950 rounded-2xl border border-white/[0.06] hover:border-gold-400/20 transition-[border-color] duration-500 overflow-hidden"
+                  className="group md:col-span-2 relative flex flex-col justify-between p-10 md:p-12 bg-navy-950 rounded-2xl border border-white/6 hover:border-gold-400/20 transition-[border-color] duration-500 overflow-hidden"
                 >
                   {/* Decorative large quote — typographic, not boxed */}
                   <div aria-hidden="true" className="font-serif text-gold-400/15 leading-none select-none mb-2"
@@ -406,14 +406,14 @@ const Home: React.FC = () => {
                   </div>
 
                   <blockquote className="flex-1 mt-6 mb-10">
-                    <p className="text-white/75 text-base md:text-lg leading-[1.85] font-light max-w-2xl">
+                    <p className="text-white/75 text-base md:text-lg/7 leading-[1.85] font-light max-w-2xl">
                       {TESTIMONIALS[0].quote}
                     </p>
                   </blockquote>
 
-                  <div className="flex items-center gap-4 pt-6 border-t border-white/[0.05]">
+                  <div className="flex items-center gap-4 pt-6 border-t border-white/5">
                     <div
-                      className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center font-black text-base transition-transform duration-500 group-hover:scale-105"
+                      className="w-12 h-12 rounded-xl shrink-0 flex items-center justify-center font-black text-base transition-transform duration-500 group-hover:scale-105"
                       style={{ background: 'linear-gradient(135deg, var(--gold-15), var(--gold-05))', border: '1px solid var(--gold-20)' }}
                     >
                       <span className="text-gold-400/80">{TESTIMONIALS[0].name.charAt(0)}</span>
@@ -438,9 +438,9 @@ const Home: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
                     transition={{ delay: (i + 1) * 0.14, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                    className="group relative flex-1 flex flex-col p-6 bg-navy-950 rounded-2xl border border-white/[0.06] hover:border-gold-400/20 transition-[border-color] duration-500 overflow-hidden"
+                    className="group relative flex-1 flex flex-col p-6 bg-navy-950 rounded-2xl border border-white/6 hover:border-gold-400/20 transition-[border-color] duration-500 overflow-hidden"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-gold-400/[0.08] border border-gold-400/[0.15] flex items-center justify-center mb-4 shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-gold-400/8 border border-gold-400/15 flex items-center justify-center mb-4 shrink-0">
                       <span aria-hidden="true" className="text-gold-400 font-serif text-base leading-none">"</span>
                     </div>
 
@@ -448,9 +448,9 @@ const Home: React.FC = () => {
                       <p className="text-white/65 text-sm leading-[1.75]">{testimonial.quote}</p>
                     </blockquote>
 
-                    <div className="flex items-center gap-3 pt-4 border-t border-white/[0.05]">
+                    <div className="flex items-center gap-3 pt-4 border-t border-white/5">
                       <div
-                        className="w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center font-black text-xs"
+                        className="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center font-black text-xs"
                         style={{ background: 'linear-gradient(135deg, var(--gold-15), var(--gold-05))', border: '1px solid var(--gold-20)' }}
                       >
                         <span className="text-gold-400/80">{testimonial.name.charAt(0)}</span>
@@ -475,7 +475,7 @@ const Home: React.FC = () => {
           <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/5 hidden lg:block">
             <m.div
               style={{ scaleY: lineDraw }}
-              className="w-full h-full bg-gradient-to-b from-[var(--color-gold-400)] via-[#e8c84a] to-[var(--color-gold-400)] origin-top shadow-[0_0_15px_var(--gold-50)]"
+              className="w-full h-full bg-linear-to-b from-(--color-gold-400) via-[#e8c84a] to-(--color-gold-400) origin-top shadow-[0_0_15px_var(--gold-50)]"
             />
           </div>
 
@@ -505,7 +505,7 @@ const Home: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-80px' }}
                   transition={{ delay: i * 0.12, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  className="group relative flex flex-col gap-6 p-8 bg-navy-900 rounded-2xl border border-white/[0.06] hover:border-white/[0.12] transition-[border-color] duration-500 overflow-hidden cursor-default"
+                  className="group relative flex flex-col gap-6 p-8 bg-navy-900 rounded-2xl border border-white/6 hover:border-white/12 transition-[border-color] duration-500 overflow-hidden cursor-default"
                 >
                   {/* Number watermark */}
                   <div className="absolute -bottom-3 -right-1 text-[88px] font-black leading-none select-none pointer-events-none"
@@ -529,7 +529,7 @@ const Home: React.FC = () => {
 
                   {/* Icon */}
                   <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-[background-color,border-color] duration-500"
+                    className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-[background-color,border-color] duration-500"
                     style={{
                       background: `rgba(var(--accent-gold),0.07)`,
                       border: `1px solid rgba(var(--accent-gold),0.2)`,
@@ -560,7 +560,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* ─── EPC+F & BOT Teaser ──────────────────────────────── */}
-        <section aria-label="EPC+F and BOT strategic projects" className="relative py-28 bg-navy-950 border-t border-white/[0.04] overflow-hidden section-lazy">
+        <section aria-label="EPC+F and BOT strategic projects" className="relative py-28 bg-navy-950 border-t border-white/4 overflow-hidden section-lazy">
           {/* Background radial */}
           <div className="absolute inset-0 pointer-events-none"
             style={{ backgroundImage: 'radial-gradient(circle at 10% 50%, var(--gold-04) 0%, transparent 45%), radial-gradient(circle at 90% 50%, rgba(96,165,250,0.03) 0%, transparent 45%)' }} />
@@ -574,7 +574,7 @@ const Home: React.FC = () => {
                   viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                   className="mb-8"
                 >
-                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04] mb-8">
+                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/4 mb-8">
                     <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
                     <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">EPC+F · BOT</span>
                   </div>
@@ -600,7 +600,7 @@ const Home: React.FC = () => {
                 >
                   <Link
                     to="/projects"
-                    className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl border border-gold-400/25 bg-gold-400/[0.04] text-gold-400 text-xs font-black uppercase tracking-[0.3em] hover:bg-gold-400/[0.08] hover:border-gold-400/45 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+                    className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl border border-gold-400/25 bg-gold-400/4 text-gold-400 text-xs font-black uppercase tracking-[0.3em] hover:bg-gold-400/8 hover:border-gold-400/45 transition duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60"
                   >
                     {t('home.epcbot.cta')}
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
@@ -618,7 +618,7 @@ const Home: React.FC = () => {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: '-40px' }}
                       transition={{ duration: 0.65, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                      className="group flex flex-col gap-2 p-5 rounded-xl border border-white/[0.06] bg-navy-900/60 hover:border-white/[0.12] transition-[border-color] duration-500 cursor-default"
+                      className="group flex flex-col gap-2 p-5 rounded-xl border border-white/6 bg-navy-900/60 hover:border-white/12 transition-[border-color] duration-500 cursor-default"
                     >
                       <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'rgba(212,175,55,0.7)' }} />
                       <span className="text-sm font-black text-white/80 tracking-tight">{tile.label}</span>
@@ -636,7 +636,7 @@ const Home: React.FC = () => {
         <div className="section-lazy"><LazyMount minHeight={480}><React.Suspense fallback={<div className="min-h-[480px]" />}><MarketNews /></React.Suspense></LazyMount></div>
 
         {/* ─── Final CTA Section ──────────────────────────────── */}
-        <section aria-label="Request a commodity quote — contact Trilogy Trading" className="relative py-48 overflow-hidden bg-navy-950 border-t border-white/[0.04] section-lazy">
+        <section aria-label="Request a commodity quote — contact Trilogy Trading" className="relative py-48 overflow-hidden bg-navy-950 border-t border-white/4 section-lazy">
           {/* Centered radial glow */}
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-[radial-gradient(ellipse_at_center,var(--gold-07)_0%,transparent_70%)]" />
@@ -652,19 +652,19 @@ const Home: React.FC = () => {
             >
               <div>
                 <div aria-hidden="true" className="flex items-center justify-center gap-2 mb-6">
-                  <span className="w-1 h-1 rounded-full bg-gold-400/70 inline-block flex-shrink-0" />
+                  <span className="w-1 h-1 rounded-full bg-gold-400/70 inline-block shrink-0" />
                   <span className="text-xs font-black uppercase tracking-[0.25em] text-white/40">{t('home.cta.eyebrow')}</span>
                 </div>
                 <h2 className="text-5xl md:text-8xl font-black tracking-tight leading-none flex items-center justify-center gap-4 flex-wrap pb-4">
                   <m.span initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>{t('home.cta.title')}</m.span>
                 </h2>
               </div>
-              <p className="text-white/65 text-xl md:text-2xl font-light leading-relaxed max-w-2xl mx-auto">
+              <p className="text-white/65 text-xl md:text-2xl/8 font-light leading-relaxed max-w-2xl mx-auto">
                 {t('home.cta.subtitle')}
               </p>
               <div className="pt-4">
                 <Link to="/contact">
-                  <MagneticButton className="inline-flex items-center rounded-2xl px-14 py-5 bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 text-navy-950 font-black uppercase text-sm tracking-[0.3em] hover:from-gold-300 hover:via-gold-400 hover:to-gold-400 transition duration-300 shadow-[0_8px_40px_var(--gold-25)] hover:shadow-[0_12px_50px_var(--gold-40)]">
+                  <MagneticButton className="inline-flex items-center rounded-2xl px-14 py-5 bg-linear-to-r from-gold-400 via-gold-300 to-gold-500 text-navy-950 font-black uppercase text-sm tracking-[0.3em] hover:from-gold-300 hover:via-gold-400 hover:to-gold-400 transition duration-300 shadow-[0_8px_40px_var(--gold-25)] hover:shadow-[0_12px_50px_var(--gold-40)]">
                     {t('home.cta.button')}
                   </MagneticButton>
                 </Link>
@@ -677,7 +677,7 @@ const Home: React.FC = () => {
         <section
           id="faq"
           aria-label="Frequently asked questions about Trilogy Trading LLC"
-          className="py-24 bg-navy-950 border-t border-white/[0.04]"
+          className="py-24 bg-navy-950 border-t border-white/4"
         >
           <div className="max-w-5xl mx-auto px-6">
             <div className="mb-12">
@@ -689,14 +689,14 @@ const Home: React.FC = () => {
               </h2>
             </div>
 
-            <div className="divide-y divide-white/[0.06]">
+            <div className="divide-y divide-white/6">
               {faqItems.map((item, i) => (
                 <details key={item.q} open={i === 0} className="py-6 group">
                   <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
                     <h3 className="text-lg font-display font-semibold text-white/90">
                       {item.q}
                     </h3>
-                    <span aria-hidden="true" className="text-gold-400/70 flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+                    <span aria-hidden="true" className="text-gold-400/70 shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
                   </summary>
                   <p className="text-sm text-white/60 leading-relaxed mt-4">
                     {item.a}

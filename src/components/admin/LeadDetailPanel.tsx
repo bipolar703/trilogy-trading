@@ -37,10 +37,10 @@ export default function LeadDetailPanel({ lead, onClose }: { lead: RFQRecord | n
             initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 260 }}
             data-lenis-prevent
-            className="fixed top-0 right-0 h-full w-full max-w-xl bg-navy-900 border-l border-white/[0.06] z-50 overflow-y-auto"
+            className="fixed top-0 right-0 h-full w-full max-w-xl bg-navy-900 border-l border-white/6 z-50 overflow-y-auto"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.06]">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-white/6">
               <div>
                 <p className="text-xs font-mono text-white/55 mb-1">Lead ID: {lead.id.slice(0, 8)}…</p>
                 <h2 className="text-base font-bold text-white">{lead.full_name ?? '(no name)'}</h2>
@@ -52,7 +52,7 @@ export default function LeadDetailPanel({ lead, onClose }: { lead: RFQRecord | n
             </div>
 
             {/* Status selector */}
-            <div className="px-6 py-4 border-b border-white/[0.06]">
+            <div className="px-6 py-4 border-b border-white/6">
               <p className="text-xs font-mono uppercase tracking-wider text-white/30 mb-3">Status</p>
               <div className="flex flex-wrap gap-2">
                 {STATUSES.map(s => (
@@ -89,7 +89,7 @@ export default function LeadDetailPanel({ lead, onClose }: { lead: RFQRecord | n
             {lead.intent_summary && (
               <div className="px-6 pb-5">
                 <p className="text-xs font-mono uppercase tracking-wider text-white/30 mb-2">Intent Summary</p>
-                <p className="text-sm text-white/65 leading-relaxed bg-white/[0.03] rounded-xl p-4">{lead.intent_summary}</p>
+                <p className="text-sm text-white/65 leading-relaxed bg-white/3 rounded-xl p-4">{lead.intent_summary}</p>
               </div>
             )}
 
@@ -97,7 +97,7 @@ export default function LeadDetailPanel({ lead, onClose }: { lead: RFQRecord | n
             {lead.raw_transcript && (
               <div className="px-6 pb-8">
                 <p className="text-xs font-mono uppercase tracking-wider text-white/30 mb-2">Raw Transcript</p>
-                <pre className="text-xs text-white/55 leading-relaxed bg-white/[0.02] rounded-xl p-4 overflow-x-auto whitespace-pre-wrap font-mono">
+                <pre className="text-xs text-white/55 leading-relaxed bg-white/2 rounded-xl p-4 overflow-x-auto whitespace-pre-wrap font-mono">
                   {lead.raw_transcript}
                 </pre>
               </div>

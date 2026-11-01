@@ -14,7 +14,7 @@
    every heading on the page). Values computed from the actual .woff2 files'
    ascent/descent/unitsPerEm against their real fallback (Arial / Georgia),
    using the standard override formula (same technique Next.js's font
-   optimizer and the Fontaine/Capsize tools use) — see tailwind.config.js
+   optimizer and the Fontaine/Capsize tools use) — see the @theme block in globals.css
    for where these are slotted into the font-family stacks. */
 @font-face {
   font-family: 'Barlow Condensed Fallback';

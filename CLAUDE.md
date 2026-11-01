@@ -14,6 +14,15 @@ Two separate prerender flags — don't conflate:
 
 CSS on prerendered pages MUST stay render-blocking (`fixRenderBlockingCss` in `inject-schemas.mjs`). Beasties computes inline critical CSS from the EMPTY SPA shell before prerender, so it holds no Tailwind layout utilities (`.fixed`/`.pt-20`/`.flex-1` absent). Async-preload CSS on content-full pages = whole page paints unstyled for ~1 RTT then snaps → CLS 0.319 (`#main-content` y 427→0), seen on PSI, invisible on localhost. To reproduce latency-dependent bugs locally: `lighthouse --throttling-method=devtools --throttling.requestLatencyMs=150` — the default simulated throttling never delays real resource arrival, so it hides FOUC/race bugs.
 
+## Tailwind 4
+
+CSS-first config: no `tailwind.config.js`/PostCSS; `@tailwindcss/vite` + `@theme` in `src/styles/globals.css`. Gotchas hit during the v3→v4 upgrade (verified by per-element computed-style diff of 7 routes × 390/1440):
+- Plain CSS after the Tailwind import must stay in `@layer utilities` (v3 emitted it after utilities). Unlayered CSS beats every layer regardless of specificity. Exception: overrides of third-party unlayered CSS (`#nprogress`) must stay unlayered.
+- `space-y-*`/`divide-*` now style all-but-last children via `:where()` (zero specificity): child `mt-*`/`mb-*` now win, a `display:none` last child leaves a trailing gap, and an inline/inline-flex first child absorbs the gap into its line box (visible under RTL `line-height: 1.9`). Prefer `flex flex-col gap-*` or a block wrapper.
+- An unprefixed `leading-*` now beats a responsive `md:text-*` line-height. Where v3 parity matters use `md:text-xl/7`.
+- `--text-*--line-height` are pinned to v3's rem values: v4's unitless ratios grew Arabic text under the RTL `font-size: 1.0125em` override.
+- v4 `space-x`/`divide-x` use logical properties, so don't add `rtl:*-reverse`.
+
 ## CLS (biggest lever: Desktop 72→99, Mobile 65→~78)
 
 Root cause was **not** fonts — it was `<Footer>` mounting into a `flex-1` main column before content finished loading, causing a big layout jump. Fixed in `src/App.tsx`: track `firstContentReady` via `MutationObserver` watching `#main-content` for the `[data-page-loader]` marker disappearing, then gate `{firstContentReady && <Footer />}`.
@@ -29,7 +38,7 @@ CSS Grid default `align-items: stretch` also causes gap bugs: a short sidebar co
 
 ## Font CLS
 
-Web font swap causes reflow on load. Metric-matched fallback `@font-face` overrides (`ascent-override`/`descent-override`/`line-gap-override`/`size-adjust`) live in `src/styles/fonts.css`, computed from real `.woff2` OS/2 tables via `fontkit` against Arial/Georgia. Slotted into `tailwind.config.js` `fontFamily.display`/`fontFamily.serif` stacks. Independently correct but was NOT the CLS root cause (that was the Footer race above) — don't assume font fixes alone will fix a CLS score.
+Web font swap causes reflow on load. Metric-matched fallback `@font-face` overrides (`ascent-override`/`descent-override`/`line-gap-override`/`size-adjust`) live in `src/styles/fonts.css`, computed from real `.woff2` OS/2 tables via `fontkit` against Arial/Georgia. Slotted into the `--font-display`/`--font-serif` stacks in the `@theme` block of `src/styles/globals.css` (before the Tailwind 4 upgrade a duplicate `:root --font-display` without the fallback shadowed it, so it was never actually applied). Independently correct but was NOT the CLS root cause (that was the Footer race above) — don't assume font fixes alone will fix a CLS score.
 
 ## Firebase bundle
 

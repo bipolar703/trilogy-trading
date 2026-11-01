@@ -57,15 +57,15 @@ export default function Products() {
               <div className="flex flex-wrap gap-x-6 gap-y-3 mt-6 text-sm text-white/70">
                 <span><strong className="font-mono font-medium text-white tabular-nums">{PRODUCT_CATEGORIES.length.toLocaleString(i18n.resolvedLanguage)}</strong> {t('products_page.catalog.categories')}</span>
                 <span><strong className="font-mono font-medium text-white tabular-nums">{(SECTORS.length - 1).toLocaleString(i18n.resolvedLanguage)}</strong> {t('products_page.catalog.sectors')}</span>
-                <Link to="/contact" className="inline-flex items-center gap-2 text-gold-400 hover:text-gold-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 rounded-sm">
+                <Link to="/contact" className="inline-flex items-center gap-2 text-gold-400 hover:text-gold-200 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400 rounded-xs">
                   {t('products_page.request_quote')}<ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
                 </Link>
               </div>
             </div>
             <figure className="hidden lg:block relative overflow-hidden rounded-xl border border-white/10">
               <img src="/hero/port.webp" {...responsiveImg('/hero/port.webp', '420px')} alt={t('products_page.catalog.port_alt')}
-                width={640} height={480} fetchPriority="high" className="w-full aspect-[4/3] object-cover" />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950 via-navy-950/80 to-transparent px-6 pt-16 pb-5">
+                width={640} height={480} fetchPriority="high" className="w-full aspect-4/3 object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy-950 via-navy-950/80 to-transparent px-6 pt-16 pb-5">
                 <p className="text-xs font-mono tracking-[0.12em] text-gold-400 uppercase">{t('products_page.catalog.image_label')}</p>
                 <p className="mt-2 text-sm text-white/90">{t('products_page.catalog.image_caption')}</p>
               </figcaption>
@@ -82,12 +82,12 @@ export default function Products() {
               </div>
               <div className="relative w-full md:w-96">
                 <label htmlFor="products-search" className="sr-only">{t('products_page.catalog.search_label')}</label>
-                <Search size={18} aria-hidden="true" className="absolute start-4 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none" />
+                <Search size={18} aria-hidden="true" className="absolute inset-s-4 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none" />
                 <Input id="products-search" type="search" value={query} onChange={e => setQuery(e.target.value)}
                   placeholder={t('products_page.search_placeholder')} aria-controls="product-results"
-                  className="h-12 ps-11 pe-12 rounded-lg bg-white/[0.04] border-white/20 text-sm text-white placeholder:text-white/55 focus-visible:ring-gold-400/60 [&::-webkit-search-cancel-button]:appearance-none" />
+                  className="h-12 ps-11 pe-12 rounded-lg bg-white/4 border-white/20 text-sm text-white placeholder:text-white/55 focus-visible:ring-gold-400/60 [&::-webkit-search-cancel-button]:appearance-none" />
                 {query && <button type="button" onClick={() => { setQuery(''); document.getElementById('products-search')?.focus() }} aria-label={t('products_page.catalog.clear_search')}
-                  className="absolute end-1 top-1 h-10 w-10 flex items-center justify-center text-white/70 hover:text-white rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+                  className="absolute inset-e-1 top-1 h-10 w-10 flex items-center justify-center text-white/70 hover:text-white rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400">
                   <X size={16} aria-hidden="true" />
                 </button>}
               </div>
@@ -97,7 +97,7 @@ export default function Products() {
                 const count = searchMatches.filter(cat => !id || PRODUCT_META[cat.id].sector === id).length
                 const selected = activeSector === id
                 return <button type="button" key={id ?? 'all'} aria-pressed={selected} aria-controls="product-results" onClick={() => setActiveSector(id)}
-                  className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md border text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-px ${selected ? 'bg-gold-400 border-gold-400 text-navy-950' : 'bg-transparent border-white/15 text-white/70 hover:border-white/35 hover:text-white'}`}>
+                  className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md border text-sm font-medium transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-px ${selected ? 'bg-gold-400 border-gold-400 text-navy-950' : 'bg-transparent border-white/15 text-white/70 hover:border-white/35 hover:text-white'}`}>
                   {t(labelKey)}<span className={`font-mono text-xs tabular-nums ${selected ? 'text-navy-950/75' : 'text-white/55'}`}>{count}</span>
                 </button>
               })}
@@ -107,7 +107,7 @@ export default function Products() {
                 {t('products_page.catalog.result_count', { count: filtered.length, total: PRODUCT_CATEGORIES.length })}
               </p>
               {(query || activeSector) && <button type="button" onClick={resetFilters}
-                className="inline-flex items-center gap-2 min-h-11 text-sm text-gold-400 hover:text-gold-200 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+                className="inline-flex items-center gap-2 min-h-11 text-sm text-gold-400 hover:text-gold-200 rounded-xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400">
                 <X size={14} aria-hidden="true" />{t('products_page.clear_filters')}
               </button>}
             </div>
@@ -118,12 +118,12 @@ export default function Products() {
                 {filtered.map(cat => <ProductCard key={cat.id} cat={cat} />)}
               </div>
             ) : (
-              <div className="px-6 py-16 text-center rounded-xl border border-dashed border-white/20 bg-white/[0.02]">
+              <div className="px-6 py-16 text-center rounded-xl border border-dashed border-white/20 bg-white/2">
                 <Search size={28} aria-hidden="true" className="mx-auto mb-5 text-gold-400" />
                 <h3 className="font-display text-3xl font-semibold text-white">{t('products_page.empty_title')}</h3>
                 <p className="mt-3 mx-auto max-w-md text-white/65 leading-relaxed">{t('products_page.catalog.empty_help')}</p>
-                {query && <p className="mt-3 text-sm text-white/80 break-words">“{query}”</p>}
-                <Link to="/contact" className="inline-flex items-center gap-2 mt-6 min-h-11 text-gold-400 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 rounded-sm">
+                {query && <p className="mt-3 text-sm text-white/80 wrap-break-word">“{query}”</p>}
+                <Link to="/contact" className="inline-flex items-center gap-2 mt-6 min-h-11 text-gold-400 hover:text-gold-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400 rounded-xs">
                   {t('products_page.submit_custom_rfq')}<ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
                 </Link>
               </div>
@@ -132,7 +132,7 @@ export default function Products() {
         </section>
 
         {/* ── Trade Standards Strip ──────────────────────────── */}
-        <section aria-label="Trade certifications and standards" className="border-t border-white/[0.04] py-16 bg-navy-900/60">
+        <section aria-label="Trade certifications and standards" className="border-t border-white/4 py-16 bg-navy-900/60">
           <div className="max-w-7xl mx-auto px-6">
             <m.div
               initial={{ opacity: 0, y: 16 }}
@@ -159,7 +159,7 @@ export default function Products() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   viewport={{ once: true }}
-                  className="group relative flex flex-col p-8 rounded-2xl bg-white/[0.03] border border-white/[0.09] hover:border-white/[0.16] hover:bg-navy-900/70 transition-[border-color,background-color] duration-200 ease-out overflow-hidden"
+                  className="group relative flex flex-col p-8 rounded-2xl bg-white/3 border border-white/9 hover:border-white/16 hover:bg-navy-900/70 transition-[border-color,background-color] duration-200 ease-out overflow-hidden"
                 >
                   {/* Animated top accent — scaleX on hover */}
                   <span
@@ -172,7 +172,7 @@ export default function Products() {
                     <span className="text-xs font-mono font-bold tracking-[0.2em] text-gold-400/70 group-hover:text-gold-400 transition-colors duration-300 tabular-nums">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <Icon size={15} className="text-white/[0.18] group-hover:text-gold-400/60 transition-colors duration-300" />
+                    <Icon size={15} className="text-white/18 group-hover:text-gold-400/60 transition-colors duration-300" />
                   </div>
 
                   {/* Hairline rule */}
@@ -187,7 +187,7 @@ export default function Products() {
         </section>
 
         {/* ── CTA ────────────────────────────────────────────── */}
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-400/20 to-transparent" />
+        <div className="h-px w-full bg-linear-to-r from-transparent via-gold-400/20 to-transparent" />
         <section aria-label="Request a commodity quote" className="relative py-24 px-6 overflow-hidden">
           <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
             <div
@@ -196,9 +196,13 @@ export default function Products() {
             />
           </div>
           <div className="relative max-w-4xl mx-auto text-center space-y-10">
-            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-gold-400/20 bg-gold-400/5">
-              <TrendingUp size={12} className="text-gold-400" />
-              <span className="text-xs font-black uppercase tracking-[0.35em] text-gold-400">{t('products_page.cta.badge')}</span>
+            {/* Block wrapper: v4 space-y spaces via this child's margin-bottom, which an
+                inline-flex badge would absorb into its line box (shows under RTL line-height). */}
+            <div>
+              <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-gold-400/20 bg-gold-400/5">
+                <TrendingUp size={12} className="text-gold-400" />
+                <span className="text-xs font-black uppercase tracking-[0.35em] text-gold-400">{t('products_page.cta.badge')}</span>
+              </div>
             </div>
             <h2 className="font-display font-black text-[clamp(36px,6.5vw,90px)] leading-[1.05] tracking-tighter text-white uppercase">
               <m.span
@@ -236,7 +240,7 @@ export default function Products() {
               </MagneticButton>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/[0.09] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.35em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+                className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/9 bg-white/2 text-white/55 hover:text-white hover:border-white/25 text-xs font-black uppercase tracking-[0.35em] transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60"
               >
                 {t('products_page.cta.our_services')}
               </Link>

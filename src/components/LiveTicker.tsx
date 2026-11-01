@@ -81,20 +81,20 @@ export default function LiveTicker() {
   }, [loadPrices, startInterval, stopInterval]));
 
   if (Object.keys(prices).length === 0) {
-    return <div className="w-full bg-navy-850/80 border-b border-white/[0.03] h-10 flex items-center px-12" />;
+    return <div className="w-full bg-navy-850/80 border-b border-white/3 h-10 flex items-center px-12" />;
   }
 
   return (
     <div
-      className="w-full bg-navy-850/80 border-b border-white/[0.03] py-2 overflow-hidden flex items-center relative z-[60]"
+      className="w-full bg-navy-850/80 border-b border-white/3 py-2 overflow-hidden flex items-center relative z-60"
       role="region"
       aria-label="Live commodity price ticker"
       aria-live="off"
       style={{ touchAction: 'pan-y' }}
     >
       <span className="sr-only">Live commodity price updates. Use the main navigation to browse product categories.</span>
-      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-navy-950 to-transparent z-10" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-navy-950 to-transparent z-10" />
+      <div className="absolute left-0 top-0 bottom-0 w-24 bg-linear-to-r from-navy-950 to-transparent z-10" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 bg-linear-to-l from-navy-950 to-transparent z-10" />
 
       <div
         className="flex gap-12 whitespace-nowrap px-12"

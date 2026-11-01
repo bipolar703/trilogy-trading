@@ -22,10 +22,10 @@ export default function ProcessStep({ step, index, isLast }: ProcessStepProps) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-      className={`grid md:grid-cols-[1fr_80px_1fr] gap-0 items-start ${isRight ? 'md:[&>:first-child]:order-3 md:[&>:last-child]:order-1' : ''}`}
+      className={`grid md:grid-cols-[1fr_80px_1fr] gap-0 items-start ${isRight ? 'md:*:first:order-3 md:*:last:order-1' : ''}`}
     >
       {/* Text side */}
-      <div className={`pb-12 ${isRight ? 'md:text-right md:pl-10 rtl:md:text-left rtl:md:pl-0 rtl:md:pr-10' : 'md:pr-10 rtl:md:pr-0 rtl:md:pl-10'}`}>
+      <div className={`pb-12 ${isRight ? 'md:text-right md:pl-10 md:rtl:text-left md:rtl:pl-0 md:rtl:pr-10' : 'md:pr-10 md:rtl:pr-0 md:rtl:pl-10'}`}>
         <span className="text-xs font-black font-mono uppercase tracking-[0.35em] text-gold-400/70 block mb-2">{t(`services_page.steps.${step.step}.sub`)}</span>
         <h3 className="text-2xl font-black text-white/90 mb-3 tracking-tight leading-tight">{t(`services_page.steps.${step.step}.title`)}</h3>
         <p className="text-sm text-white/65 leading-[1.75] font-light max-w-xs">{t(`services_page.steps.${step.step}.desc`)}</p>
@@ -52,8 +52,8 @@ export default function ProcessStep({ step, index, isLast }: ProcessStepProps) {
       </div>
 
       {/* KPI side */}
-      <div className={`pb-12 flex ${isRight ? 'md:justify-end md:pr-10 rtl:md:justify-start rtl:md:pr-0 rtl:md:pl-10' : 'md:justify-start md:pl-10 rtl:md:pl-0 rtl:md:pr-10'}`}>
-        <div className="flex flex-col items-center justify-center w-24 h-24 rounded-2xl border border-white/[0.06] bg-white/[0.02]">
+      <div className={`pb-12 flex ${isRight ? 'md:justify-end md:pr-10 md:rtl:justify-start md:rtl:pr-0 md:rtl:pl-10' : 'md:justify-start md:pl-10 md:rtl:pl-0 md:rtl:pr-10'}`}>
+        <div className="flex flex-col items-center justify-center w-24 h-24 rounded-2xl border border-white/6 bg-white/2">
           <span className="text-2xl font-black font-mono text-gold-400 leading-none">{step.kpi}</span>
           <span className="text-xs font-black uppercase tracking-[0.2em] text-white/50 mt-1">{t(`services_page.steps.${step.step}.kpiLabel`)}</span>
         </div>

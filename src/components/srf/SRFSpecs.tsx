@@ -25,7 +25,7 @@ export default function SRFSpecs() {
       {/* ════════════════════════════════════════════════
           TECHNICAL SPECS TABLE
       ════════════════════════════════════════════════ */}
-      <section aria-label="SRF technical specifications" className="border-t border-white/[0.04] py-24 bg-[#070f1e]/60">
+      <section aria-label="SRF technical specifications" className="border-t border-white/4 py-24 bg-[#070f1e]/60">
         <div className="max-w-5xl mx-auto px-6">
           <m.div {...fadeUp(0)} className="text-center mb-14">
             <span className="text-xs font-black uppercase tracking-[0.5em] text-emerald-400/70 block mb-3">Certified Data</span>
@@ -41,7 +41,7 @@ export default function SRFSpecs() {
             className="rounded-[1.75rem] overflow-hidden border border-white/[0.07] bg-navy-800/80 shadow-[0_24px_80px_rgba(0,0,0,0.5)]"
           >
             {/* Header */}
-            <div className="grid grid-cols-4 bg-white/[0.03] border-b border-white/[0.06] px-6 py-4">
+            <div className="grid grid-cols-4 bg-white/3 border-b border-white/6 px-6 py-4">
               {['Parameter', 'Value', 'Unit', 'Level'].map((h) => (
                 <span key={h} className="text-xs font-black uppercase tracking-[0.3em] text-white/55">{h}</span>
               ))}
@@ -57,15 +57,15 @@ export default function SRFSpecs() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.07, duration: 0.5 }}
-                  className={`grid grid-cols-4 items-center px-6 py-5 border-b border-white/[0.04] last:border-0 transition duration-300 group/row ${
+                  className={`grid grid-cols-4 items-center px-6 py-5 border-b border-white/4 last:border-0 transition duration-300 group/row ${
                     highlight
-                      ? 'bg-gradient-to-l from-emerald-500/[0.06] to-transparent hover:from-emerald-500/[0.1]'
-                      : 'hover:bg-white/[0.02]'
+                      ? 'bg-linear-to-l from-emerald-500/6 to-transparent hover:from-emerald-500/10'
+                      : 'hover:bg-white/2'
                   }`}
                 >
                   {/* Parameter name */}
                   <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${highlight ? 'bg-emerald-500/15 text-emerald-400' : 'bg-white/[0.04] text-white/50'}`}>
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${highlight ? 'bg-emerald-500/15 text-emerald-400' : 'bg-white/4 text-white/50'}`}>
                       <Icon size={14} />
                     </div>
                     <div>
@@ -83,7 +83,7 @@ export default function SRFSpecs() {
 
                   {/* Unit */}
                   <div>
-                    <span className="text-xs font-mono text-white/55 bg-white/[0.04] px-2 py-1 rounded-md">{unit}</span>
+                    <span className="text-xs font-mono text-white/55 bg-white/4 px-2 py-1 rounded-md">{unit}</span>
                   </div>
 
                   {/* Visual bar column */}
@@ -124,8 +124,8 @@ export default function SRFSpecs() {
           className="rounded-[1.75rem] overflow-hidden border border-white/[0.07] bg-[#080f1d]/90 shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
         >
           {/* Comparison header */}
-          <div className="grid grid-cols-3 border-b border-white/[0.06]">
-            <div className="px-6 py-4 bg-white/[0.02]">
+          <div className="grid grid-cols-3 border-b border-white/6">
+            <div className="px-6 py-4 bg-white/2">
               <span className="text-xs font-black uppercase tracking-[0.3em] text-white/55">Parameter</span>
             </div>
             <div className="px-6 py-4 bg-emerald-500/[0.07] border-x border-emerald-500/10">
@@ -134,7 +134,7 @@ export default function SRFSpecs() {
                 <span className="text-xs font-black uppercase tracking-[0.2em] text-emerald-400">SRF / RDF</span>
               </div>
             </div>
-            <div className="px-6 py-4 bg-amber-500/[0.04]">
+            <div className="px-6 py-4 bg-amber-500/4">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0" />
                 <span className="text-xs font-black uppercase tracking-[0.2em] text-amber-600/70">Coal</span>
@@ -150,12 +150,12 @@ export default function SRFSpecs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.07, duration: 0.5 }}
-              className="grid grid-cols-3 border-b border-white/[0.04] last:border-0 group/crow hover:bg-white/[0.015] transition-colors duration-300"
+              className="grid grid-cols-3 border-b border-white/4 last:border-0 group/crow hover:bg-white/1.5 transition-colors duration-300"
             >
               <div className="px-6 py-4 flex items-center">
                 <span className="text-sm text-white/50 font-medium group-hover/crow:text-white/70 transition-colors">{label}</span>
               </div>
-              <div className="px-6 py-4 bg-emerald-500/[0.04] border-x border-emerald-500/[0.07] flex items-center">
+              <div className="px-6 py-4 bg-emerald-500/4 border-x border-emerald-500/[0.07] flex items-center">
                 <span className={`text-base font-black font-mono ${srfGood ? 'text-emerald-400' : 'text-white/60'}`}>{srf}</span>
                 {srfGood && <span className="mr-2 text-emerald-500 text-xs">✓</span>}
               </div>

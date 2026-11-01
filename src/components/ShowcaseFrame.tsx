@@ -20,7 +20,7 @@ export default function ShowcaseFrame({ src, label, tag, delay = 0, className = 
   return (
     <m.div
       {...fadeUp(delay)}
-      className={`relative overflow-hidden rounded-2xl border border-white/[0.06] group cursor-default ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-white/6 group cursor-default ${className}`}
     >
       <img
         src={src}
@@ -39,7 +39,7 @@ export default function ShowcaseFrame({ src, label, tag, delay = 0, className = 
         <div key={i} aria-hidden="true" className={`absolute w-4 h-4 ${cls}`} style={{ borderColor: 'var(--gold-30)' }} />
       ))}
       <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-1 group-hover:translate-y-0 transition-transform duration-300 ease-out">
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy-950/80 to-transparent pointer-events-none" />
         <div className="relative z-10">
           <p className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 mb-1">{tag}</p>
           <p className="text-sm font-black text-white/85 tracking-tight leading-tight">{label}</p>

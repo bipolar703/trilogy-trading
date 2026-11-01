@@ -46,9 +46,9 @@ function Ticker() {
   const items = [...TICKER, ...TICKER]
   const prefersReducedMotion = useReducedMotion()
   return (
-    <div aria-hidden="true" className="relative overflow-hidden h-8 flex items-center border-y border-white/[0.04]">
-      <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-[var(--color-navy-deep)] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-[var(--color-navy-deep)] to-transparent z-10 pointer-events-none" />
+    <div aria-hidden="true" className="relative overflow-hidden h-8 flex items-center border-y border-white/4">
+      <div className="absolute left-0 w-20 h-full bg-linear-to-r from-(--color-navy-deep) to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 w-20 h-full bg-linear-to-l from-(--color-navy-deep) to-transparent z-10 pointer-events-none" />
       <m.div
         className="flex gap-10 whitespace-nowrap"
         animate={prefersReducedMotion ? {} : { x: ['0%', '-50%'] }}
@@ -135,7 +135,7 @@ export default function Services() {
           <div className="max-w-7xl mx-auto">
             {/* Eyebrow */}
             <m.div {...fadeUp(0)} className="mb-10">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/4">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                 <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">{t('services_page.hero_eyebrow')}</span>
                 <span className="text-xs font-mono text-white/50">EST. 2014</span>
@@ -165,7 +165,7 @@ export default function Services() {
             </div>
 
             {/* Stats strip */}
-            <m.div {...fadeUp(0.2)} className="flex flex-wrap items-center border border-white/[0.06] rounded-2xl overflow-hidden divide-x divide-white/[0.06]">
+            <m.div {...fadeUp(0.2)} className="flex flex-wrap items-center border border-white/6 rounded-2xl overflow-hidden divide-x divide-white/6">
               {STATS.map((s, idx) => (
                 <div key={s.label} className="flex flex-col gap-0.5 px-6 py-4 flex-1 min-w-[130px]">
                   <span className="text-sm font-black font-mono text-white/80 leading-none tracking-tight tabular-nums">{s.value}</span>
@@ -185,7 +185,7 @@ export default function Services() {
         <section aria-label="Our trade services" className="section-lazy py-28 px-6">
           <div className="max-w-7xl mx-auto">
 
-            <m.div {...fadeUp(0)} className="flex items-end justify-between mb-14 border-b border-white/[0.05] pb-8">
+            <m.div {...fadeUp(0)} className="flex items-end justify-between mb-14 border-b border-white/5 pb-8">
               <div>
                 <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('services_page.grid_eyebrow')}</span>
                 <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">
@@ -220,7 +220,7 @@ export default function Services() {
         {/* ══════════════════════════════════════════════════
             TRADE FLOW
         ══════════════════════════════════════════════════ */}
-        <section aria-label="End-to-end trade flow process" className="section-lazy py-24 px-6 bg-navy-900 border-y border-white/[0.04]">
+        <section aria-label="End-to-end trade flow process" className="section-lazy py-24 px-6 bg-navy-900 border-y border-white/4">
           <div className="max-w-7xl mx-auto">
 
             <m.div {...fadeUp(0)} className="text-center mb-16">
@@ -235,7 +235,7 @@ export default function Services() {
 
             <m.div
               {...fadeUp(0.1)}
-              className="rounded-2xl border border-white/[0.05] bg-navy-950/60 p-6 md:p-10"
+              className="rounded-2xl border border-white/5 bg-navy-950/60 p-6 md:p-10"
             >
               <LogisticsPath />
             </m.div>
@@ -265,10 +265,10 @@ export default function Services() {
 
             <m.div
               {...fadeUp(0.1)}
-              className="rounded-[2rem] border border-white/[0.07] bg-navy-900 overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.5)]"
+              className="rounded-4xl border border-white/[0.07] bg-navy-900 overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.5)]"
             >
               {/* Top header bar */}
-              <div className="flex items-center justify-between px-8 py-4 border-b border-white/[0.05] bg-white/[0.02]">
+              <div className="flex items-center justify-between px-8 py-4 border-b border-white/5 bg-white/2">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-gold-400/40" />
                   <span className="text-xs font-black uppercase tracking-[0.3em] text-white/65">ROI Calculator</span>
@@ -279,7 +279,7 @@ export default function Services() {
               <div className="grid md:grid-cols-2 gap-0">
 
                 {/* Left: inputs */}
-                <div className="p-8 md:p-10 border-r border-white/[0.05] rtl:border-r-0 rtl:border-l rtl:border-l-white/[0.05] space-y-9">
+                <div className="p-8 md:p-10 border-r border-white/5 rtl:border-r-0 rtl:border-l rtl:border-l-white/5 space-y-9">
                   <div>
                     <label className="text-xs font-black uppercase tracking-[0.3em] text-white/50 block mb-4">{t('services_page.calc_commodity_label')}</label>
                     <div className="grid grid-cols-2 gap-2">
@@ -291,7 +291,7 @@ export default function Services() {
                           className={`px-3 py-3 min-h-[44px] rounded-xl text-xs font-black uppercase tracking-widest text-left rtl:text-right transition duration-200 ${
                             product === key
                               ? 'bg-gold-400/15 border border-gold-400/35 text-gold-300'
-                              : 'bg-white/[0.02] border border-white/[0.06] text-white/50 hover:border-white/15 hover:text-white/55'
+                              : 'bg-white/2 border border-white/6 text-white/50 hover:border-white/15 hover:text-white/55'
                           }`}
                         >
                           {t(`services_page.calc_products.${key}`)}
@@ -324,14 +324,14 @@ export default function Services() {
                 <div className="p-8 md:p-10 space-y-4">
                   <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50 mb-6">{t('services_page.calc_outcome')}</p>
 
-                  <div className="flex justify-between items-center py-4 border-b border-white/[0.05]">
+                  <div className="flex justify-between items-center py-4 border-b border-white/5">
                     <span className="text-xs font-black uppercase tracking-wider text-white/65">{t('services_page.calc_market_rate')}</span>
                     <span className="text-white/50 font-black font-mono tabular-nums text-sm line-through decoration-white/20">
                       ${marketCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                     </span>
                   </div>
 
-                  <div className="flex justify-between items-center py-4 border-b border-white/[0.05]">
+                  <div className="flex justify-between items-center py-4 border-b border-white/5">
                     <span className="text-xs font-black uppercase tracking-wider text-gold-400/70">{t('services_page.calc_via_trilogy')}</span>
                     <span className="text-gold-400 font-black font-mono tabular-nums text-sm">
                       ${trilogyCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
@@ -370,7 +370,7 @@ export default function Services() {
         {/* ══════════════════════════════════════════════════
             PROCESS STEPS
         ══════════════════════════════════════════════════ */}
-        <section aria-label="How Trilogy Trading works" className="section-lazy py-32 px-6 bg-navy-900 border-t border-white/[0.04]">
+        <section aria-label="How Trilogy Trading works" className="section-lazy py-32 px-6 bg-navy-900 border-t border-white/4">
           <div className="max-w-4xl mx-auto">
 
             <m.div {...fadeUp(0)} className="text-center mb-24">

@@ -120,7 +120,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative overflow-hidden bg-navy-950 border-t border-white/[0.05]"
+      className="relative overflow-hidden bg-navy-950 border-t border-white/5"
       aria-label={t('footer.nav_site')}
     >
       {/* Dot grid background */}
@@ -133,12 +133,12 @@ export default function Footer() {
       />
 
       {/* Top gold separator */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
+      <div className="h-px w-full bg-linear-to-r from-transparent via-gold-500/40 to-transparent" />
 
       {/* ── CTA band ──────────────────────────────────────────── */}
-      <m.div {...fadeUp(0)} className="relative border-b border-white/[0.04]">
+      <m.div {...fadeUp(0)} className="relative border-b border-white/4">
         {/* Ambient glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-gold-400/[0.03] blur-[80px] pointer-events-none rounded-full" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-gold-400/3 blur-[80px] pointer-events-none rounded-full" />
 
         <div className="relative max-w-7xl mx-auto px-6 py-14 flex flex-col lg:flex-row items-center justify-between gap-10">
           {/* Left — logo + tagline */}
@@ -168,7 +168,7 @@ export default function Footer() {
                   boxShadow: '0 0 0 1px var(--gold-25), 0 8px 40px rgba(201,168,76,0.45), inset 0 1px 0 rgba(255,255,255,0.28)',
                 }}
               >
-                <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-linear-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 {t('nav.cta')}
                 <ArrowUpRight size={14} className="rtl-flip transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
@@ -191,7 +191,7 @@ export default function Footer() {
 
           {/* Column 1 — Contact */}
           <m.div {...fadeUp(0.1)} className="space-y-6">
-            <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 mb-5 block rtl:tracking-normal">
+            <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70 block rtl:tracking-normal">
               {t('footer.contact_title', 'Contact')}
             </span>
 
@@ -202,11 +202,11 @@ export default function Footer() {
                 { Icon: MapPin,value: SITE.address,  href: undefined },
               ].map(item => (
                 <div key={item.value} className="group flex items-start gap-3">
-                  <div className="mt-0.5 w-6 h-6 rounded-md bg-gold-400/[0.06] border border-gold-400/[0.12] flex items-center justify-center flex-shrink-0 group-hover:border-gold-400/25 transition-colors">
+                  <div className="mt-0.5 w-6 h-6 rounded-md bg-gold-400/6 border border-gold-400/12 flex items-center justify-center shrink-0 group-hover:border-gold-400/25 transition-colors">
                     <item.Icon size={10} className="text-gold-400/50" />
                   </div>
                   {item.href ? (
-                    <a href={item.href} className="font-mono text-xs text-white/55 hover:text-gold-400 transition-colors leading-relaxed ltr-keep focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 focus-visible:rounded" dir="ltr">
+                    <a href={item.href} className="font-mono text-xs text-white/55 hover:text-gold-400 transition-colors leading-relaxed ltr-keep focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-gold-400 focus-visible:rounded-sm" dir="ltr">
                       {item.value}
                     </a>
                   ) : (
@@ -230,7 +230,7 @@ export default function Footer() {
                       to={lp(`/products/${key}`)}
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300"
                     >
-                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors flex-shrink-0 rtl:hidden" />
+                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors shrink-0 rtl:hidden" />
                       {t(`products.${key}.title`, key)}
                     </Link>
                   </li>
@@ -252,7 +252,7 @@ export default function Footer() {
                       to={lp(href)}
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300"
                     >
-                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors flex-shrink-0 rtl:hidden" />
+                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors shrink-0 rtl:hidden" />
                       {t(key)}
                     </Link>
                   </li>
@@ -274,7 +274,7 @@ export default function Footer() {
                       to={lp('/services')}
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300"
                     >
-                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors flex-shrink-0 rtl:hidden" />
+                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors shrink-0 rtl:hidden" />
                       {t(`services.${key}.title`)}
                     </Link>
                   </li>
@@ -296,7 +296,7 @@ export default function Footer() {
                       to={lp(link.href)}
                       className="group flex items-center gap-2 text-sm text-white/55 hover:text-white/70 transition-colors duration-300"
                     >
-                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors flex-shrink-0 rtl:hidden" />
+                      <ChevronRight size={10} aria-hidden="true" className="text-gold-400/0 group-hover:text-gold-400/50 transition-colors shrink-0 rtl:hidden" />
                       {t(NAV_KEYS[link.href] ?? link.href, link.label)}
                     </Link>
                   </li>
@@ -305,7 +305,7 @@ export default function Footer() {
             </nav>
 
             {/* Newsletter form */}
-            <div className="mt-6 pt-5 border-t border-white/[0.05]">
+            <div className="pt-5 border-t border-white/5">
               <div className="flex items-center gap-2 mb-3">
                 <Zap size={10} className="text-gold-400/50 shrink-0" />
                 <span className="text-xs font-black uppercase tracking-[0.2em] text-gold-400/70 rtl:tracking-normal whitespace-nowrap">
@@ -337,7 +337,7 @@ export default function Footer() {
                         placeholder={t('footer.email_placeholder')}
                         aria-label="Email address for market intelligence updates"
                         aria-describedby={emailError ? 'footer-email-error' : undefined}
-                        className={`w-full bg-white/[0.03] border ${emailError ? 'border-red-500/40' : 'border-white/[0.08]'} focus:border-gold-400/40 rounded-lg px-3 py-2.5 text-white/70 placeholder-white/20 outline-none transition text-xs font-mono`}
+                        className={`w-full bg-white/3 border ${emailError ? 'border-red-500/40' : 'border-white/8'} focus:border-gold-400/40 rounded-lg px-3 py-2.5 text-white/70 placeholder-white/20 outline-hidden transition text-xs font-mono`}
                       />
                     </div>
                     <button
@@ -360,7 +360,7 @@ export default function Footer() {
       </div>
 
       {/* ── Bottom bar ────────────────────────────────────────── */}
-      <div className="border-t border-white/[0.05]">
+      <div className="border-t border-white/5">
         {/* Grid, not flex-row: globals.css forces `flex-direction: row-reverse`
             on .md\:flex-row under [dir=rtl], which double-flips a row that RTL
             had already mirrored and put the copyright on the wrong side. Grid
@@ -394,7 +394,7 @@ export default function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`min-w-[44px] min-h-[44px] rounded-lg border border-white/[0.07] bg-white/[0.02] flex items-center justify-center text-white/50 transition duration-300 ${s.color}`}
+                  className={`min-w-[44px] min-h-[44px] rounded-lg border border-white/[0.07] bg-white/2 flex items-center justify-center text-white/50 transition duration-300 ${s.color}`}
                   aria-label={s.label}
                 >
                   {s.icon}

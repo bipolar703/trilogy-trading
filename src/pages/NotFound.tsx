@@ -57,7 +57,7 @@ const NotFound: React.FC = () => {
           </Link>
           <Link
             to="/products"
-            className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-gold-500/30 text-white font-bold uppercase text-xs tracking-[0.2em] transition duration-300"
+            className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl border border-white/10 bg-white/3 hover:bg-white/8 hover:border-gold-500/30 text-white font-bold uppercase text-xs tracking-[0.2em] transition duration-300"
           >
             <Package size={16} />
             {t('nav.products')}

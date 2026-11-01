@@ -37,7 +37,7 @@ export default function JordanPozzolanaEgypt() {
           to /products/pozzolana already sits below the CTA too) - the primary
           conversion path stays first, this is the depth for a reader who
           hasn't decided yet. */}
-      <section className="py-20 px-6 bg-navy-900 border-t border-white/[0.04]">
+      <section className="py-20 px-6 bg-navy-900 border-t border-white/4">
         <div className="max-w-3xl mx-auto space-y-10">
           <div>
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight mb-4">
@@ -90,7 +90,7 @@ export default function JordanPozzolanaEgypt() {
       </section>
 
       {/* Internal link back to the primary Pozzolana commercial/technical page */}
-      <section className="py-10 px-6 bg-navy-950 border-t border-white/[0.04] text-center">
+      <section className="py-10 px-6 bg-navy-950 border-t border-white/4 text-center">
         <p className="text-sm text-white/50">
           {t('landing.jordan_pozzolana_egypt.eyebrow')} ·{' '}
           <Link to="/products/pozzolana" className="text-gold-400 hover:text-gold-300 font-semibold underline underline-offset-4">

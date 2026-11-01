@@ -157,7 +157,7 @@ export default function About() {
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Badge */}
             <m.div {...fadeUp(0)} className="mb-10">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/4">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                 <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">{t('about.badge')}</span>
                 <span className="w-px h-3 bg-white/10" />
@@ -198,7 +198,7 @@ export default function About() {
             </div>
 
             {/* Stats strip */}
-            <m.div {...fadeUp(0.2)} className="mt-16 flex flex-wrap items-center border border-white/[0.06] rounded-2xl overflow-hidden divide-x divide-white/[0.06]">
+            <m.div {...fadeUp(0.2)} className="mt-16 flex flex-wrap items-center border border-white/6 rounded-2xl overflow-hidden divide-x divide-white/6">
               {STATS.map((s, idx) => (
                 <div key={s.label} className="flex flex-col gap-0.5 px-6 py-4 flex-1 min-w-[130px]">
                   <span className="text-sm font-black font-mono text-white/80 leading-none tracking-tight tabular-nums">{s.value}</span>
@@ -214,7 +214,7 @@ export default function About() {
         ══════════════════════════════════════════════════ */}
         <section
           aria-label="Company at a glance — key facts about Trilogy Trading"
-          className="px-6 py-10 bg-navy-900 border-t border-white/[0.04]"
+          className="px-6 py-10 bg-navy-900 border-t border-white/4"
         >
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center gap-3 mb-6 rtl:flex-row-reverse">
@@ -223,7 +223,7 @@ export default function About() {
                 {t('about.company_glance_eyebrow')}
               </h2>
             </div>
-            <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.06]">
+            <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/4 rounded-2xl overflow-hidden border border-white/6">
               {COMPANY_FACTS.map(({ label, value }) => (
                 <div
                   key={label}
@@ -244,7 +244,7 @@ export default function About() {
         {/* ══════════════════════════════════════════════════
             MANDATE
         ══════════════════════════════════════════════════ */}
-        <section aria-label="Company mandate — what Trilogy Trading does and why" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
+        <section aria-label="Company mandate — what Trilogy Trading does and why" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/4">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-start">
 
             {/* Left */}
@@ -269,9 +269,9 @@ export default function About() {
                   <m.div
                     key={i}
                     {...fadeUp(i * 0.1)}
-                    className="relative p-7 rounded-2xl border border-white/[0.05] bg-navy-950 hover:border-gold-400/15 transition duration-500 group overflow-hidden"
+                    className="relative p-7 rounded-2xl border border-white/5 bg-navy-950 hover:border-gold-400/15 transition duration-500 group overflow-hidden"
                   >
-                    <div className="absolute top-5 right-5 rtl:right-auto rtl:left-5 text-[64px] font-black leading-none text-white/[0.025] select-none pointer-events-none">
+                    <div className="absolute top-5 right-5 rtl:right-auto rtl:left-5 text-[64px] font-black leading-none text-white/2.5 select-none pointer-events-none">
                       {String(i + 1).padStart(2, '0')}
                     </div>
                     <p className="text-white/60 leading-relaxed text-base font-light relative z-10 group-hover:text-white/65 transition-colors duration-500">{p}</p>
@@ -283,7 +283,7 @@ export default function About() {
             {/* Right — quote panel */}
             <m.div {...fadeUp(0.15)} className="relative">
               <div
-                className="relative rounded-[2rem] p-10 overflow-hidden"
+                className="relative rounded-4xl p-10 overflow-hidden"
                 style={{
                   background: 'var(--color-navy-950)',
                   border: '1px solid var(--gold-12)',
@@ -316,7 +316,7 @@ export default function About() {
 
                 <div className="flex flex-wrap gap-2 pt-2">
                   {certTags.map(cert => (
-                    <span key={cert} className="px-3 py-1.5 rounded-lg border border-gold-400/[0.15] bg-gold-400/[0.04] text-xs font-black uppercase tracking-[0.15em] text-gold-400/70">
+                    <span key={cert} className="px-3 py-1.5 rounded-lg border border-gold-400/15 bg-gold-400/4 text-xs font-black uppercase tracking-[0.15em] text-gold-400/70">
                       {cert}
                     </span>
                   ))}
@@ -325,7 +325,7 @@ export default function About() {
 
               {/* Floating badge */}
               <div
-                className="absolute -bottom-6 -right-6 rtl:-right-auto rtl:-left-6 hidden xl:flex flex-col items-center justify-center w-28 h-28 rounded-[1.5rem] rotate-6 hover:rotate-0 transition-transform duration-700 cursor-default select-none"
+                className="absolute -bottom-6 -right-6 rtl:-right-auto rtl:-left-6 hidden xl:flex flex-col items-center justify-center w-28 h-28 rounded-3xl rotate-6 hover:rotate-0 transition-transform duration-700 cursor-default select-none"
                 style={{ background: 'var(--gradient-gold)', boxShadow: '0 16px 40px var(--gold-30)' }}
               >
                 <Building2 size={22} className="text-black mb-2" />
@@ -338,7 +338,7 @@ export default function About() {
         {/* ══════════════════════════════════════════════════
             EPC+F & BOT — beyond commodity trading
         ══════════════════════════════════════════════════ */}
-        <section aria-label="EPC+F and BOT strategic project capabilities" className="section-lazy py-28 px-6 bg-navy-950 border-t border-white/[0.04] overflow-hidden relative">
+        <section aria-label="EPC+F and BOT strategic project capabilities" className="section-lazy py-28 px-6 bg-navy-950 border-t border-white/4 overflow-hidden relative">
           <div
             className="absolute inset-0 pointer-events-none"
             style={{ background: 'radial-gradient(ellipse at 80% 50%, var(--gold-04) 0%, transparent 55%)' }}
@@ -384,7 +384,7 @@ export default function About() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.65, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                    className="group flex flex-col gap-2 p-5 rounded-xl border border-white/[0.06] bg-navy-900/60 hover:border-white/[0.12] transition-[border-color] duration-500 cursor-default"
+                    className="group flex flex-col gap-2 p-5 rounded-xl border border-white/6 bg-navy-900/60 hover:border-white/12 transition-[border-color] duration-500 cursor-default"
                   >
                     <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'rgba(212,175,55,0.7)' }} />
                     <span className="text-sm font-black text-white/80 tracking-tight leading-snug">{s.label}</span>
@@ -471,7 +471,7 @@ export default function About() {
         <section aria-label="Institutional values — integrity, precision, reach, speed" className="section-lazy py-28 px-6">
           <div className="max-w-7xl mx-auto">
 
-            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
+            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/4">
               <div>
                 <span className="text-xs font-black font-mono uppercase tracking-[0.4em] text-gold-400/70 block mb-3">{t('about.values_badge')} — 04</span>
                 <h2
@@ -484,7 +484,7 @@ export default function About() {
                   </span>
                 </h2>
               </div>
-              <p className="text-white/65 max-w-sm font-light text-base leading-relaxed lg:text-right rtl:lg:text-left">
+              <p className="text-white/65 max-w-sm font-light text-base leading-relaxed lg:text-right lg:rtl:text-left">
                 {t('about.values_subtitle')}
               </p>
             </m.div>
@@ -496,7 +496,7 @@ export default function About() {
                   <m.div
                     key={key}
                     {...fadeUp(idx * 0.08)}
-                    className="group relative flex flex-col gap-6 p-8 rounded-[1.5rem] border transition duration-500 cursor-default overflow-hidden"
+                    className="group relative flex flex-col gap-6 p-8 rounded-3xl border transition duration-500 cursor-default overflow-hidden"
                     style={{
                       background: 'var(--color-navy-950)',
                       borderColor: 'rgba(255,255,255,0.05)',
@@ -519,7 +519,7 @@ export default function About() {
                         {t(`about.values.${key}.desc`)}
                       </p>
                     </div>
-                    <div className="mt-auto pt-5 border-t border-white/[0.04]">
+                    <div className="mt-auto pt-5 border-t border-white/4">
                       <span className="text-xs font-black uppercase tracking-[0.28em]" style={{ color: GOLD_ACCENT.accent, opacity: 0.7 }}>
                         {valueCredentials[idx]}
                       </span>
@@ -534,11 +534,11 @@ export default function About() {
         {/* ══════════════════════════════════════════════════
             LEADERSHIP
         ══════════════════════════════════════════════════ */}
-        <section aria-label="Leadership team — CEO, Head of Commercial, Head of Logistics" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
+        <section aria-label="Leadership team — CEO, Head of Commercial, Head of Logistics" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/4">
           <div className="max-w-7xl mx-auto">
 
             <m.div {...fadeUp(0)} className="text-center mb-16">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04] mb-6">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/4 mb-6">
                 <Users size={12} className="text-gold-400/70" />
                 <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70">{t('about.team_badge')} — 05</span>
               </div>
@@ -562,7 +562,7 @@ export default function About() {
                   key={member.name}
                   id={member.id.toLowerCase()}
                   {...fadeUp(idx * 0.1)}
-                  className="group relative flex flex-col gap-7 p-8 rounded-[1.75rem] border border-white/[0.06] bg-navy-950 hover:border-white/[0.1] transition duration-500 overflow-hidden"
+                  className="group relative flex flex-col gap-7 p-8 rounded-[1.75rem] border border-white/6 bg-navy-950 hover:border-white/10 transition duration-500 overflow-hidden"
                   itemScope
                   itemType="https://schema.org/Person"
                 >
@@ -610,7 +610,7 @@ export default function About() {
                   </div>
 
                   {/* Role */}
-                  <div className="h-px bg-white/[0.05]" />
+                  <div className="h-px bg-white/5" />
                   <div>
                     <p
                       className="text-xs font-black uppercase tracking-[0.3em] mb-3"
@@ -676,10 +676,10 @@ export default function About() {
                     <m.div
                       key={year}
                       {...fadeUp(idx * 0.07)}
-                      className={`relative grid md:grid-cols-[1fr_64px_1fr] gap-0 items-center group ${isLeft ? '' : 'md:[&>:first-child]:order-3 md:[&>:last-child]:order-1'}`}
+                      className={`relative grid md:grid-cols-[1fr_64px_1fr] gap-0 items-center group ${isLeft ? '' : 'md:*:first:order-3 md:*:last:order-1'}`}
                     >
                       {/* Text */}
-                      <div className={`md:pr-10 rtl:md:pl-10 rtl:md:pr-0 ${isLeft ? '' : 'md:pl-10 md:pr-0 md:text-right rtl:md:pl-0 rtl:md:pr-10 rtl:md:text-left'}`}>
+                      <div className={`md:pr-10 md:rtl:pl-10 md:rtl:pr-0 ${isLeft ? '' : 'md:pl-10 md:pr-0 md:text-right md:rtl:pl-0 md:rtl:pr-10 md:rtl:text-left'}`}>
                         <p className="text-lg font-black text-white/80 mb-1.5 tracking-tight group-hover:text-white transition-colors duration-300">
                           {t(`about.milestones.${year}.event`)}
                         </p>
@@ -703,7 +703,7 @@ export default function About() {
                       </div>
 
                       {/* Year label on mobile + right side content */}
-                      <div className={`md:pl-10 rtl:md:pr-10 rtl:md:pl-0 ${isLeft ? '' : 'md:pr-10 md:pl-0 rtl:md:pr-0 rtl:md:pl-10'}`}>
+                      <div className={`md:pl-10 md:rtl:pr-10 md:rtl:pl-0 ${isLeft ? '' : 'md:pr-10 md:pl-0 md:rtl:pr-0 md:rtl:pl-10'}`}>
                         <div className="inline-flex items-center gap-2">
                           <span
                             className="text-2xl font-black font-mono text-white/60 group-hover:text-gold-400/25 transition-colors duration-500"
@@ -723,7 +723,7 @@ export default function About() {
         {/* ══════════════════════════════════════════════════
             FOOTPRINT
         ══════════════════════════════════════════════════ */}
-        <section aria-label="Geographic footprint — active trade markets across MENA" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
+        <section aria-label="Geographic footprint — active trade markets across MENA" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/4">
           <div className="max-w-7xl mx-auto">
 
             <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
@@ -757,7 +757,7 @@ export default function About() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.04, duration: 0.5 }}
-                  className="group flex items-center gap-2.5 px-4 py-3.5 rounded-xl border border-white/[0.05] bg-navy-950 hover:border-gold-400/20 hover:bg-gold-400/[0.03] transition duration-300 cursor-default"
+                  className="group flex items-center gap-2.5 px-4 py-3.5 rounded-xl border border-white/5 bg-navy-950 hover:border-gold-400/20 hover:bg-gold-400/3 transition duration-300 cursor-default"
                 >
                   <MapPin size={10} className="text-gold-400/30 group-hover:text-gold-400/60 transition-colors shrink-0" />
                   <span className="text-xs font-black uppercase tracking-[0.2em] text-white/65 group-hover:text-white/60 transition-colors duration-300">{market}</span>
@@ -768,7 +768,7 @@ export default function About() {
             {/* CTA panel */}
             <m.div
               {...fadeUp(0.15)}
-              className="relative rounded-[2rem] overflow-hidden p-14 md:p-20 text-center"
+              className="relative rounded-4xl overflow-hidden p-14 md:p-20 text-center"
               style={{
                 background: 'linear-gradient(135deg, var(--color-navy-950) 0%, var(--color-navy-950) 100%)',
                 border: '1px solid var(--gold-10)',

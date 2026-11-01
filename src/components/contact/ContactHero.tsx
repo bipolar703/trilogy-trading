@@ -28,7 +28,7 @@ export default function ContactHero() {
           <p className="text-xs font-black uppercase tracking-[0.5em] text-gold-400/70 mb-5">
             {t('contact.badge')}
           </p>
-          <h1 className="font-black text-4xl lg:text-6xl text-white leading-[1.0] tracking-tight mb-4">
+          <h1 className="font-black text-4xl lg:text-6xl text-white leading-none tracking-tight mb-4">
             {t('contact.title1')}{' '}
             <em className="not-italic text-gold-400">{t('contact.title2')}</em>
           </h1>
@@ -46,7 +46,7 @@ export default function ContactHero() {
           ].map(chip => (
             <div
               key={chip.id}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.07]"
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/4 border border-white/[0.07]"
             >
               <span className="text-gold-400/70">{chip.icon}</span>
               <span className="text-xs font-black uppercase tracking-[0.2em] text-white/55">{chip.label}</span>

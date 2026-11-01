@@ -21,7 +21,7 @@ export default function PartnersCarousel() {
   const isAr = i18n.language === 'ar'
 
   return (
-    <section className="relative py-32 bg-navy-950 border-y border-white/[0.04] overflow-hidden">
+    <section className="relative py-32 bg-navy-950 border-y border-white/4 overflow-hidden">
       {/* Ambient background */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -44,7 +44,7 @@ export default function PartnersCarousel() {
 
         {/* ── Header ─────────────────────────────────────────── */}
         <m.div {...fadeUp(0)} className={`text-center mb-20 ${isAr ? 'rtl' : ''}`}>
-          <div className={`inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04] mb-8 ${isAr ? 'flex-row-reverse' : ''}`}>
+          <div className={`inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/4 mb-8 ${isAr ? 'flex-row-reverse' : ''}`}>
             <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
             <span className="text-xs font-black uppercase tracking-[0.45em] text-gold-400/80 rtl:tracking-normal">
               {t('home.verified_network_title')}
@@ -65,14 +65,18 @@ export default function PartnersCarousel() {
         {/* ── Credential ledger ──────────────────────────────── */}
         <m.div
           {...fadeUp(0.1)}
-          className="relative mb-14 border border-white/[0.08] bg-navy-900/30"
+          className="relative mb-14 border border-white/8 bg-navy-900/30"
         >
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y divide-x divide-white/[0.07] lg:divide-y-0">
+          <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-gold-400/50 to-transparent" />
+          {/* v3's divide-x/y bordered the top/left of every cell but the first.
+              v4's divide-* borders the bottom/end of every cell but the last,
+              which in this 2x2 (mobile) grid moves two hairlines and adds 1px of
+              height, so the v3 rule is spelled out explicitly. */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 [&>*+*]:border-t [&>*+*]:border-l [&>*+*]:border-white/7 lg:[&>*+*]:border-t-0">
             {CREDENTIALS.map(({ icon: Icon, labelKey, valueKey }) => (
               <div
                 key={labelKey}
-                className={`group flex items-center gap-4 px-6 py-8 sm:px-8 hover:bg-gold-400/[0.03] transition-colors duration-500 cursor-default ${isAr ? 'flex-row-reverse text-right' : ''}`}
+                className={`group flex items-center gap-4 px-6 py-8 sm:px-8 hover:bg-gold-400/3 transition-colors duration-500 cursor-default ${isAr ? 'flex-row-reverse text-right' : ''}`}
               >
                 <Icon
                   size={16}
@@ -80,7 +84,7 @@ export default function PartnersCarousel() {
                   className="shrink-0 text-gold-400/45 group-hover:text-gold-400/80 transition-colors duration-500"
                 />
                 <div className="min-w-0">
-                  <p className="font-display text-3xl lg:text-4xl font-semibold text-white leading-none tracking-[-0.02em] tabular-nums truncate">
+                  <p className="font-display text-3xl lg:text-4xl/10 font-semibold text-white leading-none tracking-[-0.02em] tabular-nums truncate">
                     {t(valueKey)}
                   </p>
                   <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/40 rtl:tracking-normal">

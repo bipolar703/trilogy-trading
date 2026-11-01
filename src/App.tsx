@@ -95,7 +95,7 @@ const GRAIN_BG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='ht
 
 function PageLoader() {
   return (
-    <div data-page-loader className="fixed inset-0 z-[9998] bg-[#050d1a] flex flex-col items-center justify-center gap-8">
+    <div data-page-loader className="fixed inset-0 z-9998 bg-[#050d1a] flex flex-col items-center justify-center gap-8">
       <img src="/logo-en.svg" alt="" width={220} height={60} style={{ opacity: 0.9 }} />
       <div className="w-48 h-[2px] rounded-full overflow-hidden" style={{ background: 'rgba(212,175,55,0.15)' }}>
         <div
@@ -204,14 +204,14 @@ export default function App() {
         {/* Grain texture — mix-blend-overlay removed: it forced GPU compositing on every
             scroll frame. At 0.03 opacity the visual difference without blend mode is nil. */}
         <div
-          className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] hidden md:block"
+          className="fixed inset-0 pointer-events-none z-100 opacity-[0.03] hidden md:block"
           style={{ backgroundImage: GRAIN_BG }}
         />
         
         {/* Skip-to-content link for keyboard/screen-reader users */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-gold-500 focus:text-black focus:text-sm focus:font-bold focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-200 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-gold-500 focus:text-black focus:text-sm focus:font-bold focus:outline-hidden"
         >
           Skip to main content
         </a>
@@ -289,7 +289,7 @@ export default function App() {
           </m.button>
           <button
             onClick={() => setTradeDeskDismissed(true)}
-            className="relative w-6 h-6 flex items-center justify-center rounded-full bg-black/40 text-white/60 hover:bg-black/60 hover:text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70 focus-visible:ring-offset-1 focus-visible:ring-offset-black/50"
+            className="relative w-6 h-6 flex items-center justify-center rounded-full bg-black/40 text-white/60 hover:bg-black/60 hover:text-white transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/70 focus-visible:ring-offset-1 focus-visible:ring-offset-black/50"
             aria-label="Dismiss Trade Desk button"
           >
             <span className="absolute -inset-2.5" aria-hidden="true" />

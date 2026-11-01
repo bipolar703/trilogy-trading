@@ -50,7 +50,7 @@ export default function ProductSpecsTable({
   return (
     <>
       {/* ─── Institutional Protocol Grid ────────────────────── */}
-      <section className="relative py-32 border-t border-white/[0.04]">
+      <section className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-20">
 
@@ -64,11 +64,11 @@ export default function ProductSpecsTable({
                        </div>
                        <h2 className="text-4xl font-black text-white tracking-tighter uppercase font-display">{t('product_detail.governance_title', { defaultValue: 'Quality & Governance' })}</h2>
                     </div>
-                    <div className={`h-px w-full bg-gradient-to-r from-gold-500/30 to-transparent ${isAr ? 'rotate-180' : ''}`} />
+                    <div className={`h-px w-full bg-linear-to-r from-gold-500/30 to-transparent ${isAr ? 'rotate-180' : ''}`} />
                  </div>
 
                  <div className="space-y-8">
-                    <div className="p-8 bg-navy-800/20 border border-white/[0.05] hover:border-gold-500/15 transition duration-700 relative overflow-hidden group">
+                    <div className="p-8 bg-navy-800/20 border border-white/5 hover:border-gold-500/15 transition duration-700 relative overflow-hidden group">
                        <div className={`absolute top-0 p-12 opacity-[0.02] group-hover:opacity-[0.05] transition duration-1000 rotate-12 group-hover:rotate-0 ${isAr ? 'left-0' : 'right-0'}`}>
                           <ShieldCheck size={180} />
                        </div>
@@ -86,7 +86,7 @@ export default function ProductSpecsTable({
                                 {t('product_detail.compliance.desc')}
                               </p>
                           </div>
-                          <div className={`grid grid-cols-2 gap-10 pt-6 border-t border-white/[0.03] ${isAr ? 'flex-row-reverse' : ''}`}>
+                          <div className={`grid grid-cols-2 gap-10 pt-6 border-t border-white/3 ${isAr ? 'flex-row-reverse' : ''}`}>
                              <div className="space-y-1">
                                 <span className="text-xs font-black uppercase tracking-[0.3em] text-white/60 block">{t('product_detail.labels.standard')}</span>
                                 <p className="text-sm font-bold text-white/70 uppercase">ASTM / ISO 9001:2015</p>
@@ -111,7 +111,7 @@ export default function ProductSpecsTable({
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: idx * 0.1 }}
-                            className={`p-6 bg-white/[0.01] border border-white/[0.03] hover:bg-white/[0.03] transition group/info ${isAr ? 'text-right' : ''}`}
+                            className={`p-6 bg-white/1 border border-white/3 hover:bg-white/3 transition group/info ${isAr ? 'text-right' : ''}`}
                           >
                              <span className={`text-gold-500/60 group-hover/info:text-gold-500 transition-colors block mb-6 ${isAr ? 'flex justify-end' : ''}`}>{item.icon}</span>
                              <div className="space-y-2">
@@ -128,7 +128,7 @@ export default function ProductSpecsTable({
             {/* Technical Specifications Terminal */}
             <div className="lg:col-span-7 space-y-24">
               <div className="space-y-16">
-                 <div className={`flex items-end justify-between border-b border-white/[0.06] pb-10 ${isAr ? 'flex-row-reverse' : ''}`}>
+                 <div className={`flex items-end justify-between border-b border-white/6 pb-10 ${isAr ? 'flex-row-reverse' : ''}`}>
                     <div className={`space-y-3 ${isAr ? 'text-right' : ''}`}>
                        <h2 className="text-6xl md:text-7xl font-black text-white tracking-tighter uppercase font-display">{t('product_detail.specs_overview')}</h2>
                        <div className={`flex items-center gap-4 ${isAr ? 'flex-row-reverse' : ''}`}>
@@ -138,7 +138,7 @@ export default function ProductSpecsTable({
                     </div>
                  </div>
 
-                 <div className="border border-white/[0.05] divide-y divide-white/[0.04]">
+                 <div className="border border-white/5 divide-y divide-white/4">
                     {meta.specs.map((spec, i) => (
                       <m.div
                         key={i}
@@ -146,7 +146,7 @@ export default function ProductSpecsTable({
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ delay: i * 0.05, duration: 0.5 }}
-                        className={`group flex items-center gap-6 py-5 px-6 hover:bg-white/[0.015] transition-colors ${isAr ? 'flex-row-reverse text-right' : ''}`}
+                        className={`group flex items-center gap-6 py-5 px-6 hover:bg-white/1.5 transition-colors ${isAr ? 'flex-row-reverse text-right' : ''}`}
                       >
                         <span aria-hidden="true" className="text-xs font-mono text-white/60 tabular-nums w-6 shrink-0 leading-none">{String(i + 1).padStart(2, '0')}</span>
                         <p className="flex-1 text-[0.875rem] font-semibold text-white/70 leading-snug group-hover:text-white/90 transition-colors uppercase tracking-tight">
@@ -165,17 +165,21 @@ export default function ProductSpecsTable({
                   initial={{ x: '-100%' }}
                   animate={shouldReduceMotion ? {} : { x: '100%' }}
                   transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-                  className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent"
+                  className="absolute bottom-0 left-0 w-full h-px bg-linear-to-r from-transparent via-gold-500/40 to-transparent"
                 />
 
                 <div className="relative z-10 flex flex-col xl:flex-row gap-12 items-start">
                   <div className={`flex-1 space-y-10 ${isAr ? 'text-right flex flex-col items-end' : ''}`}>
-                    <div className="inline-flex items-center gap-4 px-5 py-2.5 rounded-full bg-gold-400/5 border border-gold-400/10 shadow-[0_0_20px_var(--gold-05)]">
-                      <Activity size={16} className="text-gold-500" />
-                      <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-500">{t('product_detail.intelligence.badge')}</span>
+                    {/* Block wrapper: v4 space-y spaces via this child's margin-bottom, which an
+                        inline-flex badge would absorb into its line box (shows under RTL line-height). */}
+                    <div>
+                      <div className="inline-flex items-center gap-4 px-5 py-2.5 rounded-full bg-gold-400/5 border border-gold-400/10 shadow-[0_0_20px_var(--gold-05)]">
+                        <Activity size={16} className="text-gold-500" />
+                        <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-500">{t('product_detail.intelligence.badge')}</span>
+                      </div>
                     </div>
                     <div className="space-y-4">
-                       <h3 className="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter uppercase font-display mb-6">
+                       <h3 className="text-5xl md:text-6xl/none font-black text-white leading-[0.9] tracking-tighter uppercase font-display mb-6">
                           {t('product_detail.intelligence.title_part1')} <br />
                           <span className="text-gold-400 italic font-serif lowercase">{t('product_detail.intelligence.title_part2')}</span>
                        </h3>
@@ -185,8 +189,8 @@ export default function ProductSpecsTable({
                     <div className={`grid gap-6 w-full ${isAr ? 'text-right' : ''}`}>
                        {loadingPulse ? (
                          <div className={`flex gap-4 ${shouldReduceMotion ? '' : 'animate-pulse'}`}>
-                           <div className="flex-1 h-20 rounded-2xl bg-white/[0.04]" />
-                           <div className="flex-1 h-20 rounded-2xl bg-white/[0.04]" />
+                           <div className="flex-1 h-20 rounded-2xl bg-white/4" />
+                           <div className="flex-1 h-20 rounded-2xl bg-white/4" />
                          </div>
                        ) : (
                          <>
@@ -196,13 +200,13 @@ export default function ProductSpecsTable({
                                initial={{ opacity: 0, x: isAr ? 20 : -20 }}
                                animate={{ opacity: 1, x: 0 }}
                                key={key}
-                               className={`p-5 bg-white/[0.02] border border-white/[0.04] flex items-center justify-between group/ticker hover:border-gold-500/30 hover:bg-gold-500/[0.015] transition duration-500 ${isAr ? 'flex-row-reverse' : ''}`}
+                               className={`p-5 bg-white/2 border border-white/4 flex items-center justify-between group/ticker hover:border-gold-500/30 hover:bg-gold-500/1.5 transition duration-500 ${isAr ? 'flex-row-reverse' : ''}`}
                              >
                                 <div className={`flex items-center gap-6 ${isAr ? 'flex-row-reverse' : ''}`}>
-                                   <div className="w-10 h-10 bg-gold-500/8 flex items-center justify-center text-gold-500 border border-gold-500/15">
+                                   <div className="w-10 h-10 flex items-center justify-center text-gold-500 border border-gold-500/15">
                                       <Activity size={22} />
                                    </div>
-                                   <div className={`space-y-1 ${isAr ? 'text-right' : ''}`}>
+                                   <div className={isAr ? 'text-right' : ''}>
                                       <span className="text-xs font-black uppercase tracking-[0.4em] text-white/60 block group-hover/ticker:text-gold-500/60 transition-colors">{key.replace('_', ' ')} INDEX</span>
                                       <span className="text-2xl font-bold text-white tracking-tighter uppercase">{data.value} <span className="text-xs font-black text-white/60">{data.unit}</span></span>
                                  </div>
@@ -221,7 +225,7 @@ export default function ProductSpecsTable({
                                initial={{ opacity: 0, x: isAr ? 20 : -20 }}
                                animate={{ opacity: 1, x: 0 }}
                                key={idx}
-                               className={`p-5 bg-gold-500/[0.02] border border-gold-500/15 flex items-center justify-between group/fred hover:border-gold-500/30 transition duration-500 ${isAr ? 'flex-row-reverse' : ''}`}
+                               className={`p-5 bg-gold-500/2 border border-gold-500/15 flex items-center justify-between group/fred hover:border-gold-500/30 transition duration-500 ${isAr ? 'flex-row-reverse' : ''}`}
                               >
                                <div className={`flex items-center gap-6 ${isAr ? 'flex-row-reverse text-right' : ''}`}>
                                   <div className="w-10 h-10 bg-gold-500/15 flex items-center justify-center text-gold-400 border border-gold-500/20">
@@ -233,7 +237,7 @@ export default function ProductSpecsTable({
                                        {data.isMockData && (
                                          <span
                                            title="Live data unavailable — FRED API requires a server-side proxy. This value is a static reference figure."
-                                           className="text-xs font-black uppercase tracking-widest text-amber-400/60 border border-amber-400/20 px-1.5 py-0.5 rounded cursor-help"
+                                           className="text-xs font-black uppercase tracking-widest text-amber-400/60 border border-amber-400/20 px-1.5 py-0.5 rounded-sm cursor-help"
                                          >
                                            indicative
                                          </span>
@@ -255,7 +259,7 @@ export default function ProductSpecsTable({
                            ))}
 
                            {!marketPulse && !economicPulse && !loadingPulse && (
-                             <div role="status" className="p-8 bg-white/[0.01] border border-dashed border-white/[0.08] text-center w-full space-y-2">
+                             <div role="status" className="p-8 bg-white/1 border border-dashed border-white/8 text-center w-full space-y-2">
                                 <p className="text-xs font-black text-white/70 uppercase tracking-[0.3em]">
                                   {t('product_detail.intelligence.unavailable_title', { defaultValue: 'Market feed unavailable' })}
                                 </p>
@@ -271,8 +275,8 @@ export default function ProductSpecsTable({
 
                   {/* Demand Indicator — omitted when no figure is on file */}
                   {meta.demand != null && (
-                  <div className={`w-full xl:w-56 border border-white/[0.06] shrink-0 ${isAr ? 'text-right' : ''}`}>
-                    <div className={`px-6 py-3 border-b border-white/[0.06] flex items-center justify-between ${isAr ? 'flex-row-reverse' : ''}`}>
+                  <div className={`w-full xl:w-56 border border-white/6 shrink-0 ${isAr ? 'text-right' : ''}`}>
+                    <div className={`px-6 py-3 border-b border-white/6 flex items-center justify-between ${isAr ? 'flex-row-reverse' : ''}`}>
                       <span className="text-xs font-black uppercase tracking-[0.45em] text-white/60">{t('product_detail.labels.market_engagement')}</span>
                       <span aria-hidden="true" className="text-xs font-mono text-gold-500/40 uppercase">Indicative</span>
                     </div>
@@ -281,8 +285,8 @@ export default function ProductSpecsTable({
                         <span className="text-[4.5rem] font-black text-white leading-none tracking-tighter tabular-nums">{meta.demand}</span>
                         <span className="text-gold-500 text-xl font-light mb-2">%</span>
                       </div>
-                      <div className="space-y-2">
-                        <div className="h-[2px] w-full bg-white/[0.06] overflow-hidden">
+                      <div>
+                        <div className="h-[2px] w-full bg-white/6 overflow-hidden">
                           <m.div
                             className="h-full bg-gold-400"
                             initial={{ width: '0%' }}
@@ -317,7 +321,7 @@ export default function ProductSpecsTable({
 
           <ol className="lg:hidden space-y-3">
              {LOGISTICS_STEPS.map((step) => (
-               <li key={step.id} className="flex gap-5 p-6 bg-white/[0.02] border border-white/[0.05]">
+               <li key={step.id} className="flex gap-5 p-6 bg-white/2 border border-white/5">
                  <span className="w-12 h-12 shrink-0 rounded-full bg-navy-850 border border-white/10 flex items-center justify-center text-gold-500">
                    {step.icon}
                  </span>
@@ -332,9 +336,9 @@ export default function ProductSpecsTable({
              ))}
           </ol>
 
-          <div className="relative hidden lg:block h-[460px] bg-white/[0.02] border border-white/[0.05] overflow-hidden group">
+          <div className="relative hidden lg:block h-[460px] bg-white/2 border border-white/5 overflow-hidden group">
              {/* Panel header */}
-             <div className={`absolute top-0 left-0 right-0 z-20 border-b border-white/[0.05] px-10 py-4 flex items-center justify-between ${isAr ? 'flex-row-reverse' : ''}`}>
+             <div className={`absolute top-0 left-0 right-0 z-20 border-b border-white/5 px-10 py-4 flex items-center justify-between ${isAr ? 'flex-row-reverse' : ''}`}>
                 <span aria-hidden="true" className="text-xs font-mono text-white/60 uppercase tracking-widest">TR_LOG / GLOBAL OPS</span>
                 <div className={`flex items-center gap-2 ${isAr ? 'flex-row-reverse' : ''}`}>
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
@@ -369,8 +373,8 @@ export default function ProductSpecsTable({
                       tabIndex={0}
                       aria-label={t(`product_detail.logistics.steps.${step.key}.title`)}
                       aria-expanded={activeStep === step.id}
-                      className={`relative w-20 h-20 rounded-full flex items-center justify-center transition duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 ${
-                         activeStep === step.id ? 'bg-gold-500 border-[10px] border-navy-850' : 'bg-navy-850 border border-white/10'
+                      className={`relative w-20 h-20 rounded-full flex items-center justify-center transition duration-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 ${
+                         activeStep === step.id ? 'bg-gold-500 border-10 border-navy-850' : 'bg-navy-850 border border-white/10'
                       }`}
                     >
                        <div className={`transition-colors duration-500 ${activeStep === step.id ? 'text-black' : 'text-gold-500'}`}>
@@ -379,7 +383,7 @@ export default function ProductSpecsTable({
 
                        {/* Connection Line */}
                        {step.id < 2 && (
-                         <div className="absolute top-1/2 left-full w-[20vw] h-px bg-gradient-to-r from-gold-500/50 to-transparent pointer-events-none hidden lg:block" />
+                         <div className="absolute top-1/2 left-full w-[20vw] h-px bg-linear-to-r from-gold-500/50 to-transparent pointer-events-none hidden lg:block" />
                        )}
 
                        {/* Hover Portal */}
@@ -389,7 +393,7 @@ export default function ProductSpecsTable({
                              initial={{ opacity: 0, scale: 0.9, y: 10 }}
                              animate={{ opacity: 1, scale: 1, y: 0 }}
                              exit={{ opacity: 0, scale: 0.9, y: 10 }}
-                             className={`absolute left-1/2 -translate-x-1/2 w-64 p-6 bg-navy-900/95 backdrop-blur-sm border border-white/15 z-30 ${step.id === 2 ? 'bottom-full mb-6' : 'top-full mt-6'}`}
+                             className={`absolute left-1/2 -translate-x-1/2 w-64 p-6 bg-navy-900/95 backdrop-blur-xs border border-white/15 z-30 ${step.id === 2 ? 'bottom-full mb-6' : 'top-full mt-6'}`}
                            >
                               <span className="text-xs font-black uppercase tracking-widest text-gold-500 block mb-2">{t('product_detail.logistics.phase', { n: step.id + 1, defaultValue: 'Phase 0{{n}}' })}</span>
                               <h3 className="text-white font-bold text-lg mb-3">{t(`product_detail.logistics.steps.${step.key}.title`)}</h3>
@@ -403,7 +407,7 @@ export default function ProductSpecsTable({
              </div>
 
              {/* Animated Path Overlay */}
-             <svg className="absolute inset-0 w-full h-full pointer-events-none z-[5] opacity-40" viewBox="0 0 100 100" preserveAspectRatio="none">
+             <svg className="absolute inset-0 w-full h-full pointer-events-none z-5 opacity-40" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <m.path
                   d="M 15 20 Q 45 40, 45 50 T 85 80"
                   fill="transparent"

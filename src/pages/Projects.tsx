@@ -70,9 +70,9 @@ function SectorTicker() {
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <div className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
-      <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
+    <div className="h-10 bg-navy-900 border-b border-white/4 overflow-hidden flex items-center relative">
+      <div className="absolute left-0 w-20 h-full bg-linear-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 w-20 h-full bg-linear-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
       <m.div
         className="flex items-center gap-14 whitespace-nowrap px-8"
         animate={!prefersReducedMotion ? { x: ['0%', '-33.33%'] } : {}}
@@ -102,7 +102,7 @@ function CapabilityCard({ cap, index }: { cap: CapItem; index: number }) {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.85, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ borderColor: `rgba(${cap.accent},0.28)` }}
-      className="group relative flex flex-col gap-7 p-8 rounded-[1.5rem] border overflow-hidden cursor-default"
+      className="group relative flex flex-col gap-7 p-8 rounded-3xl border overflow-hidden cursor-default"
       style={{ background: 'var(--color-navy-950)', borderColor: 'rgba(255,255,255,0.05)' }}
     >
       {/* Top shimmer */}
@@ -160,7 +160,7 @@ function CapabilityCard({ cap, index }: { cap: CapItem; index: number }) {
 
       {/* Inset glow */}
       <div
-        className="absolute inset-0 rounded-[1.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out pointer-events-none"
+        className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out pointer-events-none"
         style={{ boxShadow: `inset 0 0 80px rgba(${cap.accent},0.03)` }}
       />
     </m.div>
@@ -178,7 +178,7 @@ function BotCard({ sector, index }: { sector: BotItem; index: number }) {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.85, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ borderColor: `rgba(${sector.glow},0.22)` }}
-      className={`group relative flex flex-col gap-6 p-8 rounded-[1.5rem] border overflow-hidden cursor-default bg-gradient-to-br ${sector.bg}`}
+      className={`group relative flex flex-col gap-6 p-8 rounded-3xl border overflow-hidden cursor-default bg-linear-to-br ${sector.bg}`}
       style={{ borderColor: 'rgba(255,255,255,0.05)' }}
     >
       {/* Gold corner brackets */}
@@ -339,7 +339,7 @@ export default function Projects() {
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Badge */}
             <m.div {...fadeUp(0)} className="mb-10">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold-400/15 bg-gold-400/4">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
                 <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/80">{t('projects_page.hero_eyebrow')}</span>
                 <span className="w-px h-3 bg-white/10" />
@@ -362,15 +362,15 @@ export default function Projects() {
 
             {/* Two-col descriptor */}
             <div className="grid lg:grid-cols-[1fr_400px] gap-16 items-end mb-28">
-              <m.p {...fadeUp(0.12)} className="text-white/65 text-2xl md:text-3xl font-light leading-[1.7] max-w-3xl">
+              <m.p {...fadeUp(0.12)} className="text-white/65 text-2xl md:text-3xl/9 font-light leading-[1.7] max-w-3xl">
                 {t('projects_page.hero_desc')}
               </m.p>
               <m.div {...fadeUp(0.18)} className="flex flex-col gap-5">
-                <div className="h-px bg-gradient-to-r from-gold-400/25 to-transparent" />
+                <div className="h-px bg-linear-to-r from-gold-400/25 to-transparent" />
                 <p className="text-sm font-black uppercase tracking-[0.3em] text-white/40">{t('projects_page.hero_sectors_label')}</p>
                 <div className="flex flex-wrap gap-2.5">
                   {heroSectors.map((s) => (
-                    <span key={s} className="px-4 py-2 rounded-lg bg-gold-400/[0.05] border border-gold-400/[0.12] text-sm font-black uppercase tracking-[0.2em] text-gold-400/70">
+                    <span key={s} className="px-4 py-2 rounded-lg bg-gold-400/5 border border-gold-400/12 text-sm font-black uppercase tracking-[0.2em] text-gold-400/70">
                       {s}
                     </span>
                   ))}
@@ -381,7 +381,7 @@ export default function Projects() {
             {/* KPI strip */}
             <m.div
               {...fadeUp(0.22)}
-              className="flex flex-wrap items-center border border-white/[0.06] rounded-2xl overflow-hidden divide-x divide-white/[0.06]"
+              className="flex flex-wrap items-center border border-white/6 rounded-2xl overflow-hidden divide-x divide-white/6"
             >
               {[
                 { value: '10+',   label: t('projects_page.kpi_sectors')   },
@@ -390,7 +390,7 @@ export default function Projects() {
                 { value: 'EPC+F', label: t('projects_page.kpi_framework') },
               ].map((kpi) => (
                 <div key={kpi.label} className="flex flex-col gap-1.5 px-8 py-6 flex-1 min-w-[140px]">
-                  <span className="text-2xl md:text-3xl font-black font-mono text-white/90 leading-none tracking-tight tabular-nums">{kpi.value}</span>
+                  <span className="text-2xl md:text-3xl/9 font-black font-mono text-white/90 leading-none tracking-tight tabular-nums">{kpi.value}</span>
                   <span className="text-xs font-black uppercase tracking-[0.22em] text-white/50 truncate">{kpi.label}</span>
                 </div>
               ))}
@@ -401,7 +401,7 @@ export default function Projects() {
         {/* ══════════════════════════════════════════════════
             WHAT IS EPC+F — editorial statement
         ══════════════════════════════════════════════════ */}
-        <section aria-label="EPC+F explained" className="section-lazy bg-navy-900 border-y border-white/[0.04] py-24 px-6">
+        <section aria-label="EPC+F explained" className="section-lazy bg-navy-900 border-y border-white/4 py-24 px-6">
           <div className="max-w-5xl mx-auto">
             <m.div {...fadeUp(0)} className="grid md:grid-cols-[220px_1fr] gap-12 items-start">
               <div>
@@ -418,7 +418,7 @@ export default function Projects() {
                     { code: '+F', label: t('projects_page.epcf_step_f') },
                   ].map((step) => (
                     <div key={step.code} className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-gold-400/[0.07] border border-gold-400/[0.16] flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-gold-400/[0.07] border border-gold-400/16 flex items-center justify-center shrink-0">
                         <span className="text-[0.5625rem] font-black font-mono text-gold-400/75">{step.code}</span>
                       </div>
                       <span className="text-xs font-light text-white/55">{step.label}</span>
@@ -444,7 +444,7 @@ export default function Projects() {
         <section aria-label="EPC+F capabilities" className="section-lazy py-28 px-6">
           <div className="max-w-7xl mx-auto">
 
-            <m.div {...fadeUp(0)} className="flex items-end justify-between mb-14 pb-8 border-b border-white/[0.05]">
+            <m.div {...fadeUp(0)} className="flex items-end justify-between mb-14 pb-8 border-b border-white/5">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
@@ -471,7 +471,7 @@ export default function Projects() {
         {/* ══════════════════════════════════════════════════
             BOT SECTORS
         ══════════════════════════════════════════════════ */}
-        <section aria-label="BOT project sectors" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
+        <section aria-label="BOT project sectors" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/4">
           <div className="max-w-7xl mx-auto">
 
             <m.div {...fadeUp(0)} className="mb-16">
@@ -513,7 +513,7 @@ export default function Projects() {
           />
           <div className="max-w-7xl mx-auto relative z-10">
 
-            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.05]">
+            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/5">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
@@ -537,11 +537,11 @@ export default function Projects() {
               {/* Chinese ecosystem panel */}
               <m.div
                 {...fadeUp(0.06)}
-                className="relative rounded-[1.5rem] border border-white/[0.06] overflow-hidden"
+                className="relative rounded-3xl border border-white/6 overflow-hidden"
                 style={{ background: 'var(--color-navy-950)' }}
               >
                 <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 100% 0%, var(--gold-04) 0%, transparent 60%)' }} />
-                <div className="p-8 border-b border-white/[0.05] flex items-center justify-between">
+                <div className="p-8 border-b border-white/5 flex items-center justify-between">
                   <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-400/70">{t('projects_page.chinese_ecosystem')}</span>
                   <span aria-hidden="true" className="text-xs font-black font-mono text-white/20">CN · {chinesePartners.length} Types</span>
                 </div>
@@ -569,7 +569,7 @@ export default function Projects() {
               <div className="flex flex-col gap-3">
                 <m.div
                   {...fadeUp(0.1)}
-                  className="px-6 py-4 rounded-xl border border-white/[0.05] bg-navy-900/50 flex items-center justify-between"
+                  className="px-6 py-4 rounded-xl border border-white/5 bg-navy-900/50 flex items-center justify-between"
                 >
                   <span className="text-xs font-black uppercase tracking-[0.4em] text-white/55">{t('projects_page.global_network')}</span>
                   <span aria-hidden="true" className="text-xs font-black font-mono text-white/20">GL · {GLOBAL_SPECIALISTS.length} Sectors</span>
@@ -581,7 +581,7 @@ export default function Projects() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.55, delay: 0.1 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                    className="group flex items-center gap-4 px-6 py-4 rounded-xl border border-white/[0.05] bg-navy-900/40 hover:border-white/[0.1] hover:bg-navy-900/70 transition-[border-color,background-color] duration-300 cursor-default"
+                    className="group flex items-center gap-4 px-6 py-4 rounded-xl border border-white/5 bg-navy-900/40 hover:border-white/10 hover:bg-navy-900/70 transition-[border-color,background-color] duration-300 cursor-default"
                   >
                     <span aria-hidden="true" className="text-xs font-black font-mono text-white/35 group-hover:text-white/35 transition-colors duration-300 shrink-0 w-5">
                       {String(i + 1).padStart(2, '0')}
@@ -590,8 +590,8 @@ export default function Projects() {
                       className="w-2 h-2 rounded-full shrink-0 opacity-55 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ background: `rgba(${s.accent},1)`, boxShadow: `0 0 8px rgba(${s.accent},0.45)` }}
                     />
-                    <span className="text-sm font-black text-white/60 uppercase tracking-[0.1em] group-hover:text-white/85 transition-colors duration-300 flex-1">{s.sector}</span>
-                    <ChevronRight size={11} aria-hidden="true" className="text-white/12 group-hover:text-white/30 transition-colors duration-300 shrink-0" />
+                    <span className="text-sm font-black text-white/60 uppercase tracking-widest group-hover:text-white/85 transition-colors duration-300 flex-1">{s.sector}</span>
+                    <ChevronRight size={11} aria-hidden="true" className="group-hover:text-white/30 transition-colors duration-300 shrink-0" />
                   </m.div>
                 ))}
               </div>
@@ -600,7 +600,7 @@ export default function Projects() {
             {/* Strategic value strip */}
             <m.div
               {...fadeUp(0.18)}
-              className="mt-4 grid grid-cols-1 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.04] bg-navy-950"
+              className="mt-4 grid grid-cols-1 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-white/4 rounded-2xl overflow-hidden border border-white/4 bg-navy-950"
             >
               {valueStrip.map((label, i) => (
                 <div key={label} className="group flex flex-col items-center justify-center py-6 px-4 hover:bg-navy-950 transition-colors duration-300 text-center gap-2">
@@ -615,7 +615,7 @@ export default function Projects() {
         {/* ══════════════════════════════════════════════════
             EBC MODEL
         ══════════════════════════════════════════════════ */}
-        <section aria-label="EBC — Engineering, Business and Construction model" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04] relative overflow-hidden">
+        <section aria-label="EBC — Engineering, Business and Construction model" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/4 relative overflow-hidden">
           <div
             className="hidden md:block absolute top-0 right-1/4 w-[500px] h-[400px] rounded-full blur-[140px] pointer-events-none"
             style={{ background: 'radial-gradient(ellipse, rgba(96,165,250,0.04) 0%, transparent 70%)' }}
@@ -644,7 +644,7 @@ export default function Projects() {
                 {/* EPC+F vs EBC comparison */}
                 <div className="grid grid-cols-2 gap-3">
                   <div
-                    className="relative p-5 rounded-xl border border-white/[0.06] overflow-hidden"
+                    className="relative p-5 rounded-xl border border-white/6 overflow-hidden"
                     style={{ background: 'var(--color-navy-950)' }}
                   >
                     <p className="text-xs font-black uppercase tracking-[0.3em] text-gold-400/70 mb-2">EPC+F</p>
@@ -726,9 +726,9 @@ export default function Projects() {
         {/* ══════════════════════════════════════════════════
             WHY TRILOGY
         ══════════════════════════════════════════════════ */}
-        <section aria-label="Why choose Trilogy Trading for EPC+F and BOT projects" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/[0.04]">
+        <section aria-label="Why choose Trilogy Trading for EPC+F and BOT projects" className="section-lazy py-28 px-6 bg-navy-900 border-t border-white/4">
           <div className="max-w-7xl mx-auto">
-            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/[0.04]">
+            <m.div {...fadeUp(0)} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 pb-8 border-b border-white/4">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-px w-8 bg-gold-400/30" />
@@ -762,14 +762,14 @@ export default function Projects() {
                     className="group relative flex flex-col gap-5 p-7 rounded-[1.25rem] border overflow-hidden cursor-default"
                     style={{ background: 'var(--color-navy-950)', borderColor: 'rgba(255,255,255,0.05)' }}
                   >
-                    <div className="w-10 h-10 rounded-xl bg-gold-400/[0.06] border border-gold-400/[0.12] flex items-center justify-center text-gold-400/65 group-hover:text-gold-400 group-hover:bg-gold-400/10 group-hover:border-gold-400/25 transition-[color,background-color,border-color] duration-500 shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-gold-400/6 border border-gold-400/12 flex items-center justify-center text-gold-400/65 group-hover:text-gold-400 group-hover:bg-gold-400/10 group-hover:border-gold-400/25 transition-[color,background-color,border-color] duration-500 shrink-0">
                       <Icon size={18} />
                     </div>
                     <h3 className="text-sm font-black text-white/85 tracking-tight leading-snug group-hover:text-white transition-colors duration-300">
                       {pillar.title}
                     </h3>
                     <p className="text-xs text-white/50 font-light leading-[1.7] flex-1">{pillar.desc}</p>
-                    <div className="mt-auto pt-4 border-t border-white/[0.04]">
+                    <div className="mt-auto pt-4 border-t border-white/4">
                       <span className="text-[0.5625rem] font-black uppercase tracking-[0.25em] text-gold-400/35">{pillar.stat}</span>
                     </div>
                     <div
@@ -849,7 +849,7 @@ export default function Projects() {
 
               {/* Floating rotating badge */}
               <div
-                className="absolute -bottom-6 -right-6 hidden xl:flex flex-col items-center justify-center w-28 h-28 rounded-[1.5rem] rotate-6 hover:rotate-0 transition-transform duration-700 cursor-default select-none"
+                className="absolute -bottom-6 -right-6 hidden xl:flex flex-col items-center justify-center w-28 h-28 rounded-3xl rotate-6 hover:rotate-0 transition-transform duration-700 cursor-default select-none"
                 style={{ background: 'var(--gradient-gold)', boxShadow: '0 16px 40px var(--gold-30)' }}
               >
                 <Globe2 size={22} className="text-black mb-2" />

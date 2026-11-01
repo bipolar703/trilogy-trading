@@ -69,7 +69,7 @@ export default function SRFHero() {
     <>
       {/* ── Scroll progress bar ─────────────────────────────── */}
       <m.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-emerald-500 z-[200] origin-left pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-emerald-500 z-200 origin-left pointer-events-none"
         style={{ scaleX: scaleXSpring, transformOrigin: 'left' }}
       />
 
@@ -93,8 +93,8 @@ export default function SRFHero() {
         <div className="absolute inset-0 bg-navy-950" />
 
         {/* Green energy ambient */}
-        <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-emerald-500/[0.04] blur-[160px] pointer-events-none" />
-        <div className="absolute bottom-1/4 left-1/3 w-[500px] h-[400px] rounded-full bg-gold-400/[0.03] blur-[140px] pointer-events-none" />
+        <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-emerald-500/4 blur-[160px] pointer-events-none" />
+        <div className="absolute bottom-1/4 left-1/3 w-[500px] h-[400px] rounded-full bg-gold-400/3 blur-[140px] pointer-events-none" />
 
         {/* Primary diagonal grid pattern */}
         <div
@@ -126,7 +126,7 @@ export default function SRFHero() {
 
         {/* Horizontal scan-line */}
         <m.div
-          className="absolute left-0 right-0 h-[1px] bg-emerald-400/20 pointer-events-none"
+          className="absolute left-0 right-0 h-px bg-emerald-400/20 pointer-events-none"
           style={{ top: 0 }}
           animate={{ y: [0, 300] }}
           transition={{ repeat: Infinity, duration: 3, ease: 'linear' }}
@@ -197,7 +197,7 @@ export default function SRFHero() {
           {/* Sub headline */}
           <m.p
             {...fadeUp(0.2)}
-            className="text-xl md:text-2xl text-white/55 max-w-3xl mx-auto leading-relaxed font-light mb-14"
+            className="text-xl md:text-2xl/8 text-white/55 max-w-3xl mx-auto leading-relaxed font-light mb-14"
           >
             A sustainable alternative to fossil fuels in heavy industry — reducing carbon emissions by{' '}
             <span className="text-emerald-400 font-bold">40%</span> compared to coal,
@@ -214,8 +214,8 @@ export default function SRFHero() {
               { to: 0.11,  decimals: 2, suffix: '%',   unit: '',      label: 'Low Chlorine Content' },
               { to: 64.4,  decimals: 1, suffix: '%',   unit: '',      label: 'Biomass Fraction' },
             ].map(({ to, decimals, suffix, unit, label }) => (
-              <div key={label} className="flex flex-col items-center gap-1 p-4 rounded-2xl bg-white/[0.025] border border-white/[0.06]">
-                <span className="text-2xl md:text-3xl font-black font-mono text-white leading-none tabular-nums flex items-baseline gap-1">
+              <div key={label} className="flex flex-col items-center gap-1 p-4 rounded-2xl bg-white/2.5 border border-white/6">
+                <span className="text-2xl md:text-3xl/9 font-black font-mono text-white leading-none tabular-nums flex items-baseline gap-1">
                   <AnimatedNumber to={to} decimals={decimals} suffix={suffix} />
                   {unit && <span className="text-emerald-400 text-base">{unit}</span>}
                 </span>
@@ -226,11 +226,11 @@ export default function SRFHero() {
         </m.div>
 
         {/* Bottom fade */}
-        <div className="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-[#050d1a] to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 inset-x-0 h-48 bg-linear-to-t from-[#050d1a] to-transparent pointer-events-none" />
       </section>
 
       {/* ─── Product Definition — AI-extractable prose & specs ─── */}
-      <section aria-label="Solid Recovered Fuel product overview" className="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.03]">
+      <section aria-label="Solid Recovered Fuel product overview" className="max-w-5xl mx-auto px-6 py-20 border-t border-white/3">
         <article itemScope itemType="https://schema.org/Product">
           <meta itemProp="name" content="Solid Recovered Fuel (SRF/RDF)" />
           <meta itemProp="brand" content="Trilogy Supplies Commercial Agencies Trading LLC" />
@@ -255,7 +255,7 @@ export default function SRFHero() {
                 { label: 'Inspection',     value: 'UKAS / ISO 17025' },
                 { label: 'Certification',  value: 'EN 15359' },
               ].map(({ label, abbr: abbrTitle, value }) => (
-                <div key={label} className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
+                <div key={label} className="p-4 rounded-xl bg-white/2 border border-white/5">
                   <dt className="text-xs font-black uppercase tracking-[0.3em] text-white/55 mb-1">
                     {abbrTitle ? <abbr title={abbrTitle}>{label}</abbr> : label}
                   </dt>
@@ -283,7 +283,7 @@ export default function SRFHero() {
             <m.div
               key={badge}
               {...fadeUp(i * 0.1)}
-              className={`group relative flex flex-col gap-5 p-7 rounded-[1.75rem] bg-gradient-to-b ${color} border ${border} transition duration-500 cursor-default overflow-hidden`}
+              className={`group relative flex flex-col gap-5 p-7 rounded-[1.75rem] bg-linear-to-b ${color} border ${border} transition duration-500 cursor-default overflow-hidden`}
             >
               {/* Glow on hover */}
               <div
@@ -293,10 +293,10 @@ export default function SRFHero() {
 
               {/* Top row */}
               <div className="flex items-start justify-between">
-                <div className={`w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center ${iconColor} group-hover:scale-110 transition-transform duration-500`}>
+                <div className={`w-12 h-12 rounded-xl bg-white/4 border border-white/10 flex items-center justify-center ${iconColor} group-hover:scale-110 transition-transform duration-500`}>
                   <Icon size={22} />
                 </div>
-                <Badge variant="outline" className={`text-xs font-black uppercase tracking-[0.2em] border px-2 py-1 rounded-lg ${iconColor} border-current bg-current/10`}>
+                <Badge variant="outline" className={`text-xs font-black uppercase tracking-[0.2em] border px-2 py-1 rounded-lg ${iconColor} border-current `}>
                   {badge}
                 </Badge>
               </div>
@@ -309,7 +309,7 @@ export default function SRFHero() {
                 <span className="text-xs font-mono text-white/50 uppercase tracking-[0.15em]">{statLabel}</span>
               </div>
 
-              <Separator className="bg-white/[0.06]" />
+              <Separator className="bg-white/6" />
 
               {/* Title + desc */}
               <div>

@@ -110,7 +110,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
       aria-modal="true"
       aria-labelledby="gallery-title"
       tabIndex={-1}
-      className="fixed inset-0 z-[150] flex flex-col outline-none"
+      className="fixed inset-0 z-150 flex flex-col outline-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -137,7 +137,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
           <button
             onClick={onClose}
             aria-label={t('products_page.catalog.gallery_close')}
-            className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+            className="w-11 h-11 rounded-full bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400"
           >
             <X size={16} />
           </button>
@@ -233,7 +233,7 @@ function PhotoCarousel({ images, title, onOpenGallery }: {
     return () => clearInterval(id)
   }, [paused, prefersReducedMotion, images.length])
 
-  const focusClass = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-400'
+  const focusClass = 'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-400'
 
   return (
     <div
@@ -241,7 +241,7 @@ function PhotoCarousel({ images, title, onOpenGallery }: {
       role="button"
       tabIndex={0}
       aria-label={t('products_page.catalog.gallery_open', { title })}
-      className={`group/photo relative aspect-[16/10] shrink-0 overflow-hidden bg-navy-900 cursor-pointer ${focusClass}`}
+      className={`group/photo relative aspect-16/10 shrink-0 overflow-hidden bg-navy-900 cursor-pointer ${focusClass}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => { if (!prefersReducedMotion) setPaused(false) }}
       onFocus={() => setPaused(true)}
@@ -272,8 +272,8 @@ function PhotoCarousel({ images, title, onOpenGallery }: {
           transition={{ duration: prefersReducedMotion ? 0 : 0.8 }}
         />
       </AnimatePresence>
-      <span className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy-950/75 to-transparent pointer-events-none" />
-      <span className="absolute bottom-3 end-3 inline-flex items-center gap-2 px-2.5 py-2 rounded-md bg-navy-950/85 text-xs text-white pointer-events-none">
+      <span className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-navy-950/75 to-transparent pointer-events-none" />
+      <span className="absolute bottom-3 inset-e-3 inline-flex items-center gap-2 px-2.5 py-2 rounded-md bg-navy-950/85 text-xs text-white pointer-events-none">
         <Images size={14} aria-hidden="true" />{t('product_card.photo_count', { n: images.length, count: images.length })}
       </span>
 
@@ -297,7 +297,7 @@ function PhotoCarousel({ images, title, onOpenGallery }: {
       {/* Dot indicators — the primary way to jump to a photo when motion is on.
           44px touch target on the button; the visible dot itself is smaller. */}
       {images.length > 1 && (
-        <div className="absolute bottom-0 start-1/2 -translate-x-1/2 flex z-10">
+        <div className="absolute bottom-0 inset-s-1/2 -translate-x-1/2 flex z-10">
           {images.map((_, i) => (
             <button
               key={i}
@@ -337,7 +337,7 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
     setGalleryOpen(true)
   }
   const closeGallery = useCallback(() => setGalleryOpen(false), [])
-  const linkFocus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800'
+  const linkFocus = 'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800'
 
   const Icon = iconMap[cat.icon] || Globe2
   const sectorCls = sectorColor[meta.sector] ?? 'text-gold-400 bg-gold-400/10 border-gold-400/20'
@@ -379,17 +379,17 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
 
         {/* Sector accent strip */}
         <div
-          className="absolute start-0 inset-y-6 w-[3px] rounded-full z-20 pointer-events-none"
+          className="absolute inset-s-0 inset-y-6 w-[3px] rounded-full z-20 pointer-events-none"
           style={{ background: `rgba(${meta.accentRgb}, 0.55)`, boxShadow: `0 0 14px rgba(${meta.accentRgb}, 0.35)` }}
         />
 
         {/* Faint watermark icon */}
-        <Icon size={120} strokeWidth={0.4} aria-hidden="true" className="absolute top-1 end-1 z-0 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity duration-700 pointer-events-none" />
+        <Icon size={120} strokeWidth={0.4} aria-hidden="true" className="absolute top-1 inset-e-1 z-0 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity duration-700 pointer-events-none" />
 
         {photos.length > 0 && (
           <div className="relative">
             <PhotoCarousel images={photos} title={title} onOpenGallery={openGallery} />
-            <span className={`absolute top-3 start-3 z-30 text-xs font-black uppercase tracking-[0.18em] border px-2 py-1 rounded-lg ${sectorCls}`}>
+            <span className={`absolute top-3 inset-s-3 z-30 text-xs font-black uppercase tracking-[0.18em] border px-2 py-1 rounded-lg ${sectorCls}`}>
               {sectorLabel}
             </span>
           </div>
@@ -399,7 +399,7 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
             the photo instead of buried at the bottom of the card, since min order
             and lead time are usually the first two numbers a buyer scans for. */}
         {photos.length > 0 && (
-          <div className="relative z-10 flex items-stretch divide-x rtl:divide-x-reverse divide-white/[0.06] bg-navy-950/80 shrink-0 border-b border-white/[0.05]">
+          <div className="relative z-10 flex items-stretch divide-x divide-white/6 bg-navy-950/80 shrink-0 border-b border-white/5">
             <div className="flex-1 min-w-0 flex flex-col gap-0.5 px-2.5 py-2.5">
               <span className="text-[0.6875rem] font-black uppercase tracking-[0.06em] text-white/60 truncate">{t('product_card.min_order')}</span>
               <span className="text-xs font-mono font-bold text-white/80 truncate">{meta.minOrder}</span>
@@ -417,7 +417,7 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
 
         <div className="relative z-10 flex flex-col flex-1 p-5 lg:p-6">
           <div className="flex items-start justify-between gap-3 mb-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400/15 to-gold-400/5 border border-gold-400/20 flex items-center justify-center text-gold-400 shrink-0 group-hover:border-gold-400/40 transition-colors duration-500">
+            <div className="w-11 h-11 rounded-xl bg-linear-to-br from-gold-400/15 to-gold-400/5 border border-gold-400/20 flex items-center justify-center text-gold-400 shrink-0 group-hover:border-gold-400/40 transition-colors duration-500">
               <Icon size={20} aria-hidden="true" />
             </div>
             {photos.length === 0 && (
@@ -435,11 +435,11 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
           </div>
 
           <h3 id={`product-${cat.id}`} className="font-display text-2xl font-semibold text-white leading-tight group-hover:text-gold-300 transition-colors duration-300">
-            <Link to={`/products/${cat.id}`} className={`rounded-sm ${linkFocus}`}>{title}</Link>
+            <Link to={`/products/${cat.id}`} className={`rounded-xs ${linkFocus}`}>{title}</Link>
           </h3>
           <p className="mt-2 text-sm text-white/65 leading-relaxed">{subtitle}</p>
           {Array.isArray(items) && <ul aria-label={t('products_page.modal.specs_label')} className="flex flex-wrap gap-1.5 mt-4 mb-5">
-            {items.slice(0, 4).map(item => <li key={item} className="max-w-full px-2.5 py-1.5 rounded bg-white/[0.05] text-xs leading-relaxed text-white/80">{item}</li>)}
+            {items.slice(0, 4).map(item => <li key={item} className="max-w-full px-2.5 py-1.5 rounded-sm bg-white/5 text-xs leading-relaxed text-white/80">{item}</li>)}
           </ul>}
 
           {/* Secondary thumbnail row — a second, always-visible way into the
@@ -454,7 +454,7 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
                   type="button"
                   onClick={() => openGallery(i)}
                   aria-label={`View ${title} photo ${i + 1}`}
-                  className="group/thumb relative flex-1 h-14 rounded-lg overflow-hidden border border-white/[0.06] hover:border-gold-400/40 transition-colors duration-300"
+                  className="group/thumb relative flex-1 h-14 rounded-lg overflow-hidden border border-white/6 hover:border-gold-400/40 transition-colors duration-300"
                 >
                   <img src={src} {...responsiveImg(src, IMG_SIZES.thumb)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover brightness-75 group-hover/thumb:brightness-100 transition duration-300" />
                   {i === 3 && photos.length > 4 && (

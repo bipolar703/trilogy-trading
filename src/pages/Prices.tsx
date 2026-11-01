@@ -72,7 +72,7 @@ export default function Prices() {
 
       <div className="min-h-screen bg-navy-950">
         {/* Hero */}
-        <section className="pt-12 pb-16 px-6 border-b border-white/[0.04]">
+        <section className="pt-12 pb-16 px-6 border-b border-white/4">
           <div className="max-w-6xl mx-auto">
             <m.p
               initial={{ opacity: 0 }}
@@ -85,7 +85,7 @@ export default function Prices() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-4xl md:text-5xl font-black text-white leading-tight mb-3"
+              className="text-4xl md:text-5xl/none font-black text-white leading-tight mb-3"
             >
               {t('prices_page.title1')}{' '}
               <span className="text-gold-400">{t('prices_page.title2')}</span>
@@ -145,7 +145,7 @@ export default function Prices() {
         </section>
 
         {/* Fertilizer indices */}
-        <section className="py-12 px-6 border-t border-white/[0.04]">
+        <section className="py-12 px-6 border-t border-white/4">
           <div className="max-w-6xl mx-auto">
             <p className="text-xs font-black uppercase tracking-[0.3em] text-white/50 mb-6">
               {t('prices_page.section_fertilizer')}
@@ -175,7 +175,7 @@ export default function Prices() {
             disclaimer — nothing a search engine or an AI assistant could answer
             a procurement question from. This explains what the benchmarks are
             and what separates them from a quotation. */}
-        <section className="py-12 px-6 border-t border-white/[0.04]">
+        <section className="py-12 px-6 border-t border-white/4">
           <div className="max-w-3xl mx-auto space-y-6">
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
               {t('prices_page.context.title')}

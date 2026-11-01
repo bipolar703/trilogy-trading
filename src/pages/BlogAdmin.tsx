@@ -223,7 +223,7 @@ export default function BlogAdmin() {
                   Content Studio — Admin
                 </span>
               </div>
-              <h1 className="font-display font-semibold text-white text-4xl md:text-5xl tracking-tight leading-[1.05]">
+              <h1 className="font-display font-semibold text-white text-4xl md:text-5xl/none tracking-tight leading-[1.05]">
                 AI Content <span className="text-gold-400">Generator</span>
               </h1>
               <p className="text-white/60 text-base mt-2 font-light">
@@ -245,7 +245,7 @@ export default function BlogAdmin() {
             <div className="space-y-7">
 
               {/* AI drafting — the key never touches this bundle; generate.php holds it */}
-              <div className="rounded-2xl border border-gold-400/20 bg-gold-400/[0.03] p-5">
+              <div className="rounded-2xl border border-gold-400/20 bg-gold-400/3 p-5">
                 <div className="flex items-center justify-between gap-3 mb-3">
                   <label htmlFor="gen-topic" className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-gold-400">
                     <Sparkles size={13} /> Draft with AI
@@ -265,13 +265,13 @@ export default function BlogAdmin() {
                     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void handleGenerate() } }}
                     disabled={generating || isBusy}
                     placeholder="e.g. How DAP pricing responds to sulphur costs"
-                    className="flex-1 px-4 py-3 rounded-xl bg-navy-900 border border-white/[0.08] text-sm text-white placeholder:text-white/40 focus:border-gold-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/20 disabled:opacity-50"
+                    className="flex-1 px-4 py-3 rounded-xl bg-navy-900 border border-white/8 text-sm text-white placeholder:text-white/40 focus:border-gold-400/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/20 disabled:opacity-50"
                   />
                   <button
                     type="button"
                     onClick={() => void handleGenerate()}
                     disabled={!topic.trim() || generating || isBusy}
-                    className="shrink-0 px-5 py-3 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.2em] transition disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+                    className="shrink-0 px-5 py-3 rounded-xl bg-gold-400 text-black text-xs font-black uppercase tracking-[0.2em] transition disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60"
                   >
                     {generating ? 'Drafting…' : 'Generate'}
                   </button>
@@ -329,7 +329,7 @@ export default function BlogAdmin() {
                   onChange={(e) => setTitle(e.target.value)}
                   disabled={isBusy}
                   placeholder="e.g. DAP fertilizer demand outlook across North Africa"
-                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                  className="w-full bg-white/3 border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-hidden focus:border-gold-400/30 transition-colors disabled:opacity-60"
                 />
                 {slug ? (
                   <p className="text-white/40 text-xs font-mono mt-2">/blog/{slug}</p>
@@ -353,7 +353,7 @@ export default function BlogAdmin() {
                   onChange={(e) => setMetaDescription(e.target.value)}
                   disabled={isBusy}
                   placeholder="140–155 characters. States the takeaway, not a teaser."
-                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60 resize-y"
+                  className="w-full bg-white/3 border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-hidden focus:border-gold-400/30 transition-colors disabled:opacity-60 resize-y"
                 />
                 <p className={`text-xs font-mono mt-2 tabular-nums ${
                   metaDescription.length > 155 ? 'text-red-400' : 'text-white/50'
@@ -374,7 +374,7 @@ export default function BlogAdmin() {
                   onChange={(e) => setAnswer(e.target.value)}
                   disabled={isBusy}
                   placeholder="40–60 words that answer the title on their own, with no pronoun depending on earlier text."
-                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60 resize-y"
+                  className="w-full bg-white/3 border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-hidden focus:border-gold-400/30 transition-colors disabled:opacity-60 resize-y"
                 />
                 <p className="text-white/50 text-xs mt-2">
                   Rendered above the article and quoted by ChatGPT, Perplexity, and AI Overviews.
@@ -399,7 +399,7 @@ export default function BlogAdmin() {
                   </div>
                   <ul className="space-y-2">
                     {faq.map((pair, i) => (
-                      <li key={i} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                      <li key={i} className="rounded-xl border border-white/6 bg-white/2 p-3">
                         <p className="text-sm font-semibold text-white/85 mb-1">{pair.q}</p>
                         <p className="text-xs text-white/60 leading-relaxed">{pair.a}</p>
                       </li>
@@ -423,7 +423,7 @@ export default function BlogAdmin() {
                   onChange={(e) => setExcerpt(e.target.value)}
                   disabled={isBusy}
                   placeholder="One or two sentences shown on the blog index."
-                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-light leading-relaxed resize-none focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                  className="w-full bg-white/3 border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-light leading-relaxed resize-none focus:outline-hidden focus:border-gold-400/30 transition-colors disabled:opacity-60"
                 />
               </div>
 
@@ -440,7 +440,7 @@ export default function BlogAdmin() {
                   disabled={isBusy}
                   placeholder={'<h2>Section heading</h2>\n<p>Paragraph with <strong>emphasis</strong>.</p>\n<ul><li>Point</li></ul>'}
                   data-lenis-prevent
-                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-mono leading-relaxed resize-y focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                  className="w-full bg-white/3 border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-mono leading-relaxed resize-y focus:outline-hidden focus:border-gold-400/30 transition-colors disabled:opacity-60"
                 />
                 <p className="text-white/40 text-xs mt-2">
                   Sanitized on render &mdash; only h2/h3/h4, p, ul/ol/li, strong, em, a, blockquote,
@@ -459,12 +459,12 @@ export default function BlogAdmin() {
                   onChange={(e) => setTagsInput(e.target.value)}
                   disabled={isBusy}
                   placeholder="fertilizer, DAP, north africa"
-                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                  className="w-full bg-white/3 border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-hidden focus:border-gold-400/30 transition-colors disabled:opacity-60"
                 />
               </div>
 
               {/* Arabic (optional) */}
-              <details className="rounded-xl border border-white/[0.07] bg-white/[0.02]">
+              <details className="rounded-xl border border-white/[0.07] bg-white/2">
                 <summary className="cursor-pointer select-none px-4 py-3 text-xs font-black uppercase tracking-[0.25em] text-white/55 hover:text-white/80 transition-colors">
                   Arabic (optional)
                 </summary>
@@ -475,7 +475,7 @@ export default function BlogAdmin() {
                     onChange={(e) => setTitleAr(e.target.value)}
                     disabled={isBusy}
                     aria-label="Arabic title"
-                    className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                    className="w-full bg-white/3 border border-white/[0.07] rounded-xl px-4 py-3 text-white text-sm focus:outline-hidden focus:border-gold-400/30 transition-colors disabled:opacity-60"
                   />
                   <textarea
                     dir="rtl"
@@ -484,7 +484,7 @@ export default function BlogAdmin() {
                     onChange={(e) => setExcerptAr(e.target.value)}
                     disabled={isBusy}
                     aria-label="Arabic excerpt"
-                    className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-light resize-none focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                    className="w-full bg-white/3 border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-light resize-none focus:outline-hidden focus:border-gold-400/30 transition-colors disabled:opacity-60"
                   />
                   <textarea
                     dir="rtl"
@@ -494,7 +494,7 @@ export default function BlogAdmin() {
                     disabled={isBusy}
                     aria-label="Arabic body HTML"
                     data-lenis-prevent
-                    className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-mono leading-relaxed resize-y focus:outline-none focus:border-gold-400/30 transition-colors disabled:opacity-60"
+                    className="w-full bg-white/3 border border-white/[0.07] rounded-xl px-4 py-3 text-white/80 text-sm font-mono leading-relaxed resize-y focus:outline-hidden focus:border-gold-400/30 transition-colors disabled:opacity-60"
                   />
                   <p className="text-white/40 text-xs">
                     Leave blank to publish English-only &mdash; Arabic readers fall back to the English body.
@@ -546,7 +546,7 @@ export default function BlogAdmin() {
               )}
 
               {error && status === 'error' && (
-                <div className="p-4 rounded-xl border border-red-500/20 bg-red-500/[0.04]">
+                <div className="p-4 rounded-xl border border-red-500/20 bg-red-500/4">
                   <p className="text-sm text-red-300/90">{error}</p>
                 </div>
               )}
@@ -564,8 +564,8 @@ export default function BlogAdmin() {
                 )}
               </div>
 
-              <div className="rounded-3xl border border-white/[0.06] bg-navy-900/50 overflow-hidden relative">
-                <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-400/30 to-transparent" />
+              <div className="rounded-3xl border border-white/6 bg-navy-900/50 overflow-hidden relative">
+                <div className="absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent via-gold-400/30 to-transparent" />
 
                 <AnimatePresence mode="wait">
 
@@ -645,7 +645,7 @@ export default function BlogAdmin() {
                         </div>
                       </div>
 
-                      <h2 className="text-white font-display font-semibold text-xl md:text-2xl tracking-tight leading-snug mb-1">
+                      <h2 className="text-white font-display font-semibold text-xl md:text-2xl/8 tracking-tight leading-snug mb-1">
                         {preview.title || <span className="text-white/25">Untitled</span>}
                       </h2>
                       <p className="text-white/50 text-xs font-mono mb-4">/blog/{preview.slug || '…'}</p>
@@ -659,7 +659,7 @@ export default function BlogAdmin() {
                           {preview.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="px-2 py-0.5 rounded-md border border-white/[0.08] text-[0.625rem] text-white/55 font-mono"
+                              className="px-2 py-0.5 rounded-md border border-white/8 text-[0.625rem] text-white/55 font-mono"
                             >
                               {tag}
                             </span>
@@ -688,7 +688,7 @@ export default function BlogAdmin() {
                             <div className="min-h-0 overflow-hidden">
                               <div
                                 data-lenis-prevent
-                                className="rounded-xl border border-white/[0.06] bg-black/30 px-6 py-5 prose prose-sm prose-invert prose-headings:text-white/90 prose-p:text-white/60 prose-strong:text-white/80 prose-li:text-white/60 max-w-none max-h-96 overflow-y-auto"
+                                className="rounded-xl border border-white/6 bg-black/30 px-6 py-5 prose prose-sm prose-invert prose-headings:text-white/90 prose-p:text-white/60 prose-strong:text-white/80 prose-li:text-white/60 max-w-none max-h-96 overflow-y-auto"
                                 dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(preview.body) }}
                               />
                             </div>
@@ -696,7 +696,7 @@ export default function BlogAdmin() {
                         )}
                       </AnimatePresence>
 
-                      <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-white/[0.05]">
+                      <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-white/5">
                         <button
                           type="button"
                           onClick={handleDiscard}
@@ -717,7 +717,7 @@ export default function BlogAdmin() {
 
           {/* ── Recent posts ──────────────────────────────────────── */}
           {recentPosts.length > 0 && (
-            <div className="mt-16 pt-10 border-t border-white/[0.05]">
+            <div className="mt-16 pt-10 border-t border-white/5">
               <div className="flex items-center justify-between mb-6">
                 <p className="text-xs font-black uppercase tracking-[0.25em] text-white/55">
                   Published Articles
@@ -734,7 +734,7 @@ export default function BlogAdmin() {
                   <Link
                     key={post.id}
                     to={`/blog/${post.slug}`}
-                    className="group flex flex-col p-5 rounded-2xl border border-white/[0.05] bg-white/[0.015] hover:border-gold-400/20 hover:bg-white/[0.03] transition duration-300"
+                    className="group flex flex-col p-5 rounded-2xl border border-white/5 bg-white/1.5 hover:border-gold-400/20 hover:bg-white/3 transition duration-300"
                   >
                     <div className="flex items-center gap-2 mb-3">
                       <span
@@ -748,7 +748,7 @@ export default function BlogAdmin() {
                     <h3 className="text-white/80 text-sm font-semibold leading-snug mb-2 group-hover:text-white transition-colors line-clamp-2">
                       {post.title}
                     </h3>
-                    <div className="flex items-center gap-2 text-white/50 text-xs font-mono mt-auto pt-3 border-t border-white/[0.04]">
+                    <div className="flex items-center gap-2 text-white/50 text-xs font-mono mt-auto pt-3 border-t border-white/4">
                       <Clock size={9} />
                       <span>{post.readTime} min</span>
                       <span>·</span>

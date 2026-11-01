@@ -101,9 +101,14 @@ export default function MarketNews() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/20">
-              <Newspaper size={10} className="text-gold-500" />
-              <span className="text-xs font-black uppercase tracking-[0.3em] text-gold-400">{t('market_news.badge')}</span>
+            {/* Block wrapper: Tailwind 4's space-y puts the gap on this child's
+                margin-bottom, which on a bare inline-flex badge would sit inside
+                the line box (visible under the taller RTL line-height). */}
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/20">
+                <Newspaper size={10} className="text-gold-500" />
+                <span className="text-xs font-black uppercase tracking-[0.3em] text-gold-400">{t('market_news.badge')}</span>
+              </div>
             </div>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tighter flex items-center gap-4 flex-wrap">
               <span className="text-white">{t('market_news.title1')}</span>
@@ -123,7 +128,7 @@ export default function MarketNews() {
                 className={`px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest transition ${
                   activeCategory === cat
                     ? 'bg-gold-500 text-black'
-                    : 'bg-white/[0.03] border border-white/10 text-white/55 hover:text-white/70 hover:border-white/20'
+                    : 'bg-white/3 border border-white/10 text-white/55 hover:text-white/70 hover:border-white/20'
                 }`}
               >
                 {cat}
@@ -142,7 +147,7 @@ export default function MarketNews() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ delay: idx * 0.06, duration: 0.5 }}
-                className="group relative flex flex-col p-7 rounded-2xl bg-navy-850/60 border border-white/[0.05] hover:border-gold-500/20 transition duration-400 cursor-default"
+                className="group relative flex flex-col p-7 rounded-2xl bg-navy-850/60 border border-white/5 hover:border-gold-500/20 transition duration-400 cursor-default"
               >
                 {/* Top row */}
                 <div className="flex items-center justify-between mb-5">
@@ -172,7 +177,7 @@ export default function MarketNews() {
                 </p>
 
                 {/* Footer */}
-                <div className="flex items-center justify-between pt-4 border-t border-white/[0.05]">
+                <div className="flex items-center justify-between pt-4 border-t border-white/5">
                   <div className="flex items-center gap-3 text-xs text-white/50 font-black uppercase tracking-widest">
                     <span>{daysAgoLabel(item.daysAgo)}</span>
                     <span>·</span>

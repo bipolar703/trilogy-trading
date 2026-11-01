@@ -57,8 +57,8 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       {!prefersReducedMotion && (
         <m.div
           aria-hidden
-          className="fixed top-0 left-0 right-0 h-[2px] z-[200] pointer-events-none origin-left
-                     bg-gradient-to-r from-amber-500/0 via-amber-400 to-amber-500/0"
+          className="fixed top-0 left-0 right-0 h-[2px] z-200 pointer-events-none origin-left
+                     bg-linear-to-r from-amber-500/0 via-amber-400 to-amber-500/0"
           variants={SWEEP_VARIANTS}
         />
       )}

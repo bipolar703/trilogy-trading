@@ -49,7 +49,7 @@ export interface LandingPageProps {
 // until clicked, so text-only crawlers only ever see the question.
 function FAQItem({ q, a }: { q: string; a: string }) {
   return (
-    <details className="border-b border-white/[0.06] py-4 group">
+    <details className="border-b border-white/6 py-4 group">
       <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-white/80 hover:text-white transition-colors">
         <span className="text-sm font-semibold pr-4">{q}</span>
         <span aria-hidden="true" className="shrink-0 text-gold-400 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
@@ -94,13 +94,13 @@ export default function LandingPageTemplate({
       />
 
       {/* Hero */}
-      <section className="pt-12 pb-20 px-6 border-b border-white/[0.04] bg-navy-950">
+      <section className="pt-12 pb-20 px-6 border-b border-white/4 bg-navy-950">
         <div className="max-w-4xl mx-auto">
           <m.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs font-black uppercase tracking-[0.35em] text-gold-500 mb-5">
             {eyebrow}
           </m.p>
           <m.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.05] mb-4">
+            className="text-4xl md:text-5xl/none lg:text-6xl/none font-black text-white leading-[1.05] mb-4">
             {h1}{' '}
             <span className="text-gold-400">{h1Gold}</span>
           </m.h1>
@@ -134,9 +134,9 @@ export default function LandingPageTemplate({
       <section className="py-16 px-6 bg-navy-900">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-xs font-black uppercase tracking-[0.3em] text-white/35 mb-6">{specsTitle}</h2>
-          <div className="border border-white/[0.06] rounded-2xl overflow-hidden">
+          <div className="border border-white/6 rounded-2xl overflow-hidden">
             {specs.map((s, i) => (
-              <div key={s.label} className={`flex items-center justify-between px-5 py-3.5 text-sm ${i % 2 === 0 ? 'bg-white/[0.02]' : ''}`}>
+              <div key={s.label} className={`flex items-center justify-between px-5 py-3.5 text-sm ${i % 2 === 0 ? 'bg-white/2' : ''}`}>
                 <span className="text-white/50 font-mono">{s.label}</span>
                 <span className="text-white font-semibold text-right">{s.value}</span>
               </div>
@@ -146,12 +146,12 @@ export default function LandingPageTemplate({
       </section>
 
       {/* How to order steps */}
-      <section className="py-16 px-6 bg-navy-950 border-t border-white/[0.04]">
+      <section className="py-16 px-6 bg-navy-950 border-t border-white/4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-xs font-black uppercase tracking-[0.3em] text-white/35 mb-8">{stepsTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {steps.map(s => (
-              <div key={s.number} className="bg-navy-900 border border-white/[0.06] rounded-2xl p-5">
+              <div key={s.number} className="bg-navy-900 border border-white/6 rounded-2xl p-5">
                 <div className="text-2xl font-black text-gold-400 font-mono mb-3">{s.number}</div>
                 <h3 className="text-sm font-bold text-white mb-2">{s.title}</h3>
                 <p className="text-xs text-white/55 leading-relaxed">{s.desc}</p>
@@ -162,7 +162,7 @@ export default function LandingPageTemplate({
       </section>
 
       {/* FAQ */}
-      <section className="py-16 px-6 bg-navy-900 border-t border-white/[0.04]">
+      <section className="py-16 px-6 bg-navy-900 border-t border-white/4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-xs font-black uppercase tracking-[0.3em] text-white/35 mb-6">{t('landing.common.faq_title')}</h2>
           {faqs.map(f => <FAQItem key={f.question} q={f.question} a={f.answer} />)}
@@ -170,7 +170,7 @@ export default function LandingPageTemplate({
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-20 px-6 bg-navy-950 border-t border-white/[0.04] text-center">
+      <section className="py-20 px-6 bg-navy-950 border-t border-white/4 text-center">
         <p className="text-xs font-black uppercase tracking-[0.35em] text-gold-500 mb-4">{t('landing.common.cta_eyebrow')}</p>
         <h2 className="text-3xl md:text-4xl font-black text-white mb-6">{t('landing.common.cta_title')}</h2>
         <p className="text-white/50 mb-8 max-w-md mx-auto text-sm">{t('landing.common.cta_desc')}</p>

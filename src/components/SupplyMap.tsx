@@ -90,7 +90,7 @@ export default function SupplyMap() {
 
       {/* ── SVG Map — desktop only ── */}
       <m.div
-        className="relative w-full aspect-[2/1] rounded-2xl overflow-hidden border border-white/[0.07] shadow-[0_0_80px_rgba(212,175,55,0.06),inset_0_0_0_1px_rgba(255,255,255,0.04)] hidden md:block"
+        className="relative w-full aspect-2/1 rounded-2xl overflow-hidden border border-white/[0.07] shadow-[0_0_80px_rgba(212,175,55,0.06),inset_0_0_0_1px_rgba(255,255,255,0.04)] hidden md:block"
         onViewportEnter={() => setInView(true)}
         viewport={{ once: true, margin: '-80px' }}
       >
@@ -380,7 +380,7 @@ export default function SupplyMap() {
       {/* ── Mobile region list — shown on mobile only ── */}
       <div className="md:hidden grid grid-cols-2 gap-2 mt-2">
         {REGIONS.map((r) => (
-          <div key={r.id} className="flex items-start gap-2 p-3 rounded-xl border border-white/[0.06] bg-navy-900">
+          <div key={r.id} className="flex items-start gap-2 p-3 rounded-xl border border-white/6 bg-navy-900">
             <MapPin size={10} className="text-gold-400/50 mt-0.5 shrink-0" />
             <div>
               <p className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-white/70 mb-1">{r.label}</p>
@@ -399,7 +399,7 @@ export default function SupplyMap() {
               key={r.id}
               onMouseEnter={() => setHovered(r.id)}
               onMouseLeave={() => setHovered(null)}
-              className="border rounded-xl px-3 py-2.5 cursor-pointer transition-colors duration-[250ms] border-white/[0.05] hover:border-gold-500/35 hover:bg-gold-500/[0.06]"
+              className="border rounded-xl px-3 py-2.5 cursor-pointer transition-colors duration-250 border-white/5 hover:border-gold-500/35 hover:bg-gold-500/6"
             >
               <div className="text-xs font-mono font-bold uppercase tracking-[0.22em] text-white/55 mb-1.5">
                 {r.label}
@@ -408,7 +408,7 @@ export default function SupplyMap() {
                 <span className="text-xs font-mono text-white/50">{r.products.length} {t('supply_map.commodities')}</span>
                 <span className="text-xs font-mono text-gold-500/70">{r.routes} {t('supply_map.routes_label')}</span>
               </div>
-              <div className="mt-2 h-[2px] rounded-full bg-white/[0.04] overflow-hidden">
+              <div className="mt-2 h-[2px] rounded-full bg-white/4 overflow-hidden">
                 <m.div
                   className="h-full w-full origin-left rounded-full bg-gold-400"
                   animate={{ scaleX: active ? 1 : r.routes / 18 }}

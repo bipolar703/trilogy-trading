@@ -34,7 +34,7 @@ export default function MagneticButton({ children, className, onClick }: Props) 
         onClick={onClick}
         onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } : undefined}
         style={{ display: 'inline-block' }}
-        className={`${className ?? ''}${onClick ? ' focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:rounded-2xl' : ''}`}
+        className={`${className ?? ''}${onClick ? ' focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:rounded-2xl' : ''}`}
       >
         {children}
       </div>
@@ -63,7 +63,7 @@ export default function MagneticButton({ children, className, onClick }: Props) 
       onClick={onClick}
       onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } : undefined}
       style={{ display: 'inline-block' }}
-      className={`${className ?? ''}${onClick ? ' focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:rounded-2xl' : ''}`}
+      className={`${className ?? ''}${onClick ? ' focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:rounded-2xl' : ''}`}
     >
       <m.div style={{ x: sx, y: sy, display: 'inline-block' }}>
         {children}

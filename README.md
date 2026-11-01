@@ -114,4 +114,4 @@ This starter is structured for easy i18n. Recommended approach:
 
 - Add new pages: create `src/pages/NewPage.tsx`, import in `App.tsx`, add route + nav link in `src/data/siteData.ts`
 - Add product items: edit `PRODUCT_CATEGORIES` in `src/data/siteData.ts`
-- Change brand colors: update CSS variables in `src/styles/globals.css` and `tailwind.config.js`
+- Change brand colors: update the `@theme` block in `src/styles/globals.css` (Tailwind 4 CSS-first config)

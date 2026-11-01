@@ -47,7 +47,7 @@ export default function Login() {
                 required
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-500/50"
+                className="w-full bg-white/4 border border-white/8 rounded-lg px-4 py-3 text-white text-sm focus:outline-hidden focus:border-gold-500/50"
               />
             </div>
             <div>
@@ -61,7 +61,7 @@ export default function Login() {
                 required
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-500/50"
+                className="w-full bg-white/4 border border-white/8 rounded-lg px-4 py-3 text-white text-sm focus:outline-hidden focus:border-gold-500/50"
               />
             </div>
             {error && (

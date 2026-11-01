@@ -14,7 +14,7 @@ export default function ProductCTASection({ productId, title }: ProductCTASectio
   const isAr = i18n.language === 'ar';
 
   return (
-    <section className="relative py-40 overflow-hidden border-t border-white/[0.04]">
+    <section className="relative py-40 overflow-hidden border-t border-white/4">
        <div className="max-w-[1200px] mx-auto px-6 text-center space-y-14 relative z-10">
           <m.div
             initial={{ opacity: 0, y: 20 }}

@@ -51,7 +51,7 @@ export default function BlogCard({ post, featured = false, compact = false }: Bl
         {post.imageUrl && (
           <div
             className={`relative overflow-hidden bg-navy-900 shrink-0 ${
-              featured ? 'md:w-1/2 aspect-[16/10] md:aspect-auto' : 'aspect-[16/9]'
+              featured ? 'md:w-1/2 aspect-16/10 md:aspect-auto' : 'aspect-video'
             }`}
           >
             {/* alt="" — the heading immediately below already names the article,
@@ -63,9 +63,9 @@ export default function BlogCard({ post, featured = false, compact = false }: Bl
               decoding="async"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/40 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-linear-to-t from-navy-950/40 to-transparent pointer-events-none" />
             {featured && (
-              <span className="absolute top-4 start-4 rounded-full bg-navy-950/80 backdrop-blur-sm px-3 py-1 text-[0.625rem] font-bold uppercase tracking-[0.2em] text-gold-400">
+              <span className="absolute top-4 inset-s-4 rounded-full bg-navy-950/80 backdrop-blur-xs px-3 py-1 text-[0.625rem] font-bold uppercase tracking-[0.2em] text-gold-400">
                 {t('blog_page.featured')}
               </span>
             )}

@@ -181,7 +181,7 @@ const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof
       initial={IS_PRERENDERED ? false : { opacity: 0, y: 12, scale: 0.97 }}
       animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="flex items-center gap-3 px-3 py-2 rounded-lg border border-white/[0.06] bg-navy-900/90"
+      className="flex items-center gap-3 px-3 py-2 rounded-lg border border-white/6 bg-navy-900/90"
     >
       <div className="flex flex-col min-w-0">
         <span className="text-xs font-black font-mono uppercase tracking-[0.2em] text-white/55 leading-none mb-0.5">
@@ -192,7 +192,7 @@ const DataCard = memo(function DataCard({ item, delay, visible }: { item: typeof
         </span>
       </div>
       <span
-        className="text-xs font-black font-mono leading-none px-1.5 py-0.5 rounded"
+        className="text-xs font-black font-mono leading-none px-1.5 py-0.5 rounded-sm"
         style={{
           color: item.up ? 'var(--tick-up)' : 'var(--tick-dn)',
           background: item.up
@@ -257,7 +257,7 @@ export default function CinematicHero() {
   }, [])
 
   return (
-    <section className="relative min-h-[100dvh] flex flex-col justify-center overflow-hidden bg-transparent pt-24 pb-16">
+    <section className="relative min-h-dvh flex flex-col justify-center overflow-hidden bg-transparent pt-24 pb-16">
       <AmbientOrbs />
       {/* BlueprintGrid (SVG path animation) and BrandWatermark (7 m letters)
           are purely decorative — skip them on touch devices to reduce the animation
@@ -299,7 +299,7 @@ export default function CinematicHero() {
           animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 16 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-gold-400/15 bg-gold-400/[0.04]">
+          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-gold-400/15 bg-gold-400/4">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-gold-400" />
               <span className="w-1 h-1 rounded-full bg-gold-400/40" />
@@ -353,7 +353,7 @@ export default function CinematicHero() {
 
         {/* Subtitle */}
         <m.p
-          className="text-center text-white/80 text-lg md:text-xl max-w-2xl mx-auto font-semibold leading-relaxed mb-12"
+          className="text-center text-white/80 text-lg md:text-xl/7 max-w-2xl mx-auto font-semibold leading-relaxed mb-12"
           initial={IS_PRERENDERED ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 16 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -384,7 +384,7 @@ export default function CinematicHero() {
           </MagneticButton>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl border border-white/20 bg-white/[0.05] text-white/85 hover:text-white hover:border-white/40 hover:bg-white/[0.08] text-xs font-black uppercase tracking-[0.3em] transition"
+            className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl border border-white/20 bg-white/5 text-white/85 hover:text-white hover:border-white/40 hover:bg-white/8 text-xs font-black uppercase tracking-[0.3em] transition"
           >
             {t('home.hero.cta_quote')}
           </Link>
@@ -417,12 +417,12 @@ export default function CinematicHero() {
             <ShieldCheck size={12} className="text-gold-400/35" />
             {t('home.hero.trust1')}
           </span>
-          <span className="text-white/[0.06]">·</span>
+          <span className="text-white/6">·</span>
           <span className="flex items-center gap-2">
             <Globe2 size={12} className="text-gold-400/35" />
             {t('home.hero.trust2')}
           </span>
-          <span className="text-white/[0.06]">·</span>
+          <span className="text-white/6">·</span>
           <span className="flex items-center gap-2">
             <Building2 size={12} className="text-gold-400/35" />
             {t('home.hero.trust3')}
@@ -470,7 +470,7 @@ export default function CinematicHero() {
         >
           <span className="text-xs font-black uppercase tracking-[0.4em] text-white/55">{t('home.hero.scroll')}</span>
           <m.div
-            className="w-px h-6 bg-gradient-to-b from-gold-400/40 to-transparent"
+            className="w-px h-6 bg-linear-to-b from-gold-400/40 to-transparent"
             animate={prefersReducedMotion ? {} : { scaleY: [0.3, 1, 0.3], originY: 0 }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           />

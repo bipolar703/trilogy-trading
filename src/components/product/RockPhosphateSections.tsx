@@ -104,23 +104,23 @@ function TableCard({
   return (
     <div className="flex flex-col">
       <div className={`flex items-center gap-3 mb-5 ${isAr ? 'flex-row-reverse' : ''}`}>
-        <span className="inline-flex w-9 h-9 rounded-lg bg-gold-500/8 border border-gold-500/15 items-center justify-center text-gold-500 shrink-0">
+        <span className="inline-flex w-9 h-9 rounded-lg border border-gold-500/15 items-center justify-center text-gold-500 shrink-0">
           <Icon size={16} />
         </span>
         <h3 className="text-xs font-black uppercase tracking-[0.35em] text-white/70">{title}</h3>
       </div>
 
-      <div className="overflow-x-auto border border-white/[0.06]">
+      <div className="overflow-x-auto border border-white/6">
         <table className="w-full min-w-[320px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-white/[0.08] bg-white/[0.015]">
+            <tr className="border-b border-white/8 bg-white/1.5">
               <th scope="col" className={`px-5 py-4 text-xs font-black uppercase tracking-[0.2em] text-white/55 ${isAr ? 'text-right' : ''}`}>{headA}</th>
               <th scope="col" className={`px-5 py-4 text-xs font-black uppercase tracking-[0.2em] text-gold-500 ${isAr ? 'text-right' : ''}`}>{headB}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/[0.04]">
+          <tbody className="divide-y divide-white/4">
             {rows.map(({ a, b }) => (
-              <tr key={a} className={`hover:bg-white/[0.015] transition-colors ${isAr ? 'text-right' : ''}`}>
+              <tr key={a} className={`hover:bg-white/1.5 transition-colors ${isAr ? 'text-right' : ''}`}>
                 <th scope="row" className="px-5 py-3 text-sm font-semibold text-white/75 whitespace-nowrap">{a}</th>
                 <td className="px-5 py-3 text-sm font-mono font-bold text-white/85 tabular-nums whitespace-nowrap">{b}</td>
               </tr>
@@ -143,7 +143,7 @@ export default function RockPhosphateSections() {
   return (
     <>
       {/* ─── Grade 54-60 | TCP ──────────────────────────────── */}
-      <section aria-label="Rock phosphate grade 54-60 TCP specifications" className="relative py-32 border-t border-white/[0.04]">
+      <section aria-label="Rock phosphate grade 54-60 TCP specifications" className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading kicker="Tricalcium Phosphate Basis" title="Grade 54-60 · TCP" isAr={isAr} />
 
@@ -176,7 +176,7 @@ export default function RockPhosphateSections() {
       </section>
 
       {/* ─── Grade 64-66 | BPL ──────────────────────────────── */}
-      <section aria-label="Rock phosphate grade 64-66 BPL specifications" className="relative py-32 bg-navy-850 border-t border-white/[0.04]">
+      <section aria-label="Rock phosphate grade 64-66 BPL specifications" className="relative py-32 bg-navy-850 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading kicker="Bone Phosphate of Lime Basis" title="Grade 64-66 · BPL" isAr={isAr} />
 
@@ -210,7 +210,7 @@ export default function RockPhosphateSections() {
       </section>
 
       {/* ─── Comparison & quotation requirements ────────────── */}
-      <section aria-label="Rock phosphate grade comparison and quotation requirements" className="relative py-32 border-t border-white/[0.04]">
+      <section aria-label="Rock phosphate grade comparison and quotation requirements" className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading kicker="Buyer Evaluation" title="Comparison &amp; Quotation" isAr={isAr} />
 
@@ -222,24 +222,24 @@ export default function RockPhosphateSections() {
             transition={{ duration: 0.6 }}
           >
             <div className={`flex items-center gap-3 mb-5 ${isAr ? 'flex-row-reverse' : ''}`}>
-              <span className="inline-flex w-9 h-9 rounded-lg bg-gold-500/8 border border-gold-500/15 items-center justify-center text-gold-500 shrink-0">
+              <span className="inline-flex w-9 h-9 rounded-lg border border-gold-500/15 items-center justify-center text-gold-500 shrink-0">
                 <GitCompareArrows size={16} />
               </span>
               <h3 className="text-xs font-black uppercase tracking-[0.35em] text-white/70">Specification Comparison</h3>
             </div>
 
-            <div className="overflow-x-auto border border-white/[0.06]">
+            <div className="overflow-x-auto border border-white/6">
               <table className="w-full min-w-[640px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-white/[0.08] bg-white/[0.015]">
+                  <tr className="border-b border-white/8 bg-white/1.5">
                     <th scope="col" className={`px-6 py-5 text-xs font-black uppercase tracking-[0.3em] text-white/55 ${isAr ? 'text-right' : ''}`}>Parameter</th>
                     <th scope="col" className={`px-6 py-5 text-xs font-black uppercase tracking-[0.2em] text-gold-500 ${isAr ? 'text-right' : ''}`}>Grade 54-60 · TCP</th>
                     <th scope="col" className={`px-6 py-5 text-xs font-black uppercase tracking-[0.2em] text-white/70 ${isAr ? 'text-right' : ''}`}>Grade 64-66 · BPL</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.04]">
+                <tbody className="divide-y divide-white/4">
                   {COMPARISON.map(({ p, tcp, bpl }) => (
-                    <tr key={p} className={`hover:bg-white/[0.015] transition-colors ${isAr ? 'text-right' : ''}`}>
+                    <tr key={p} className={`hover:bg-white/1.5 transition-colors ${isAr ? 'text-right' : ''}`}>
                       <th scope="row" className="px-6 py-4 text-sm font-semibold text-white/75 whitespace-nowrap">{p}</th>
                       <td className="px-6 py-4 text-sm font-mono font-bold text-gold-400/90 tabular-nums whitespace-nowrap">{tcp}</td>
                       <td className="px-6 py-4 text-sm font-mono font-bold text-white/85 tabular-nums whitespace-nowrap">{bpl}</td>
@@ -262,13 +262,13 @@ export default function RockPhosphateSections() {
             className="mt-20"
           >
             <div className={`flex items-center gap-3 mb-8 ${isAr ? 'flex-row-reverse' : ''}`}>
-              <span className="inline-flex w-9 h-9 rounded-lg bg-gold-500/8 border border-gold-500/15 items-center justify-center text-gold-500 shrink-0">
+              <span className="inline-flex w-9 h-9 rounded-lg border border-gold-500/15 items-center justify-center text-gold-500 shrink-0">
                 <FileText size={16} />
               </span>
               <h3 className="text-xs font-black uppercase tracking-[0.35em] text-white/70">Information Required for a Commercial Quotation</h3>
             </div>
 
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/[0.05] border border-white/[0.05]">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/5 border border-white/5">
               {QUOTATION_INPUTS.map((item, i) => (
                 <li
                   key={item}
@@ -293,7 +293,7 @@ export default function RockPhosphateSections() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.12 }}
-            className="mt-16 border border-gold-500/20 bg-gold-500/[0.03] p-8"
+            className="mt-16 border border-gold-500/20 bg-gold-500/3 p-8"
           >
             <div className={`flex items-start gap-4 ${isAr ? 'flex-row-reverse text-right' : ''}`}>
               <AlertTriangle size={18} className="text-gold-500 shrink-0 mt-0.5" aria-hidden="true" />

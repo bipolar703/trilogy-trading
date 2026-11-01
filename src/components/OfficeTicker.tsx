@@ -20,8 +20,8 @@ export default function OfficeTicker() {
   const [paused, setPaused] = useState(false)
 
   return (
-    <div ref={tickerRef} className="h-10 bg-navy-900 border-b border-white/[0.04] overflow-hidden flex items-center relative">
-      <div className="absolute left-0 w-20 h-full bg-gradient-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
+    <div ref={tickerRef} className="h-10 bg-navy-900 border-b border-white/4 overflow-hidden flex items-center relative">
+      <div className="absolute left-0 w-20 h-full bg-linear-to-r from-navy-950 to-transparent z-10 pointer-events-none" />
       <button
         type="button"
         onClick={() => setPaused(p => !p)}
@@ -31,7 +31,7 @@ export default function OfficeTicker() {
       >
         {paused ? <Play size={12} /> : <Pause size={12} />}
       </button>
-      <div className="absolute right-0 w-20 h-full bg-gradient-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 w-20 h-full bg-linear-to-l from-navy-950 to-transparent z-10 pointer-events-none" />
       <m.div
         className="flex items-center gap-16 whitespace-nowrap px-8"
         animate={(!prefersReducedMotion && inView && !paused) ? { x: ['0%', '-33.33%'] } : {}}

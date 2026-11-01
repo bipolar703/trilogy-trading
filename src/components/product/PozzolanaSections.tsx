@@ -57,7 +57,7 @@ export default function PozzolanaSections() {
   return (
     <>
       {/* ─── What Is Natural Pozzolana ────────────────────────── */}
-      <section aria-label={t('pozzolana_page.overview.aria')} className="relative py-32 border-t border-white/[0.04]">
+      <section aria-label={t('pozzolana_page.overview.aria')} className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-16 items-start">
             <div className={`lg:col-span-7 ${isAr ? 'text-right' : ''}`}>
@@ -72,12 +72,12 @@ export default function PozzolanaSections() {
                   {t('pozzolana_page.overview.link_text')}
                 </Link>.
               </p>
-              <div className="space-y-px bg-white/[0.05] border border-white/[0.05]">
+              <div className="space-y-px bg-white/5 border border-white/5">
                 {overviewFeatures.map(({ title, desc }, i) => {
                   const Icon = OVERVIEW_ICONS[i];
                   return (
                     <div key={title} className={`flex items-start gap-5 bg-navy-850 p-6 hover:bg-navy-800/60 transition-colors duration-500 ${isAr ? 'flex-row-reverse text-right' : ''}`}>
-                      <span className="inline-flex w-11 h-11 rounded-lg bg-gold-500/8 border border-gold-500/15 items-center justify-center text-gold-500 shrink-0">
+                      <span className="inline-flex w-11 h-11 rounded-lg border border-gold-500/15 items-center justify-center text-gold-500 shrink-0">
                         <Icon size={20} />
                       </span>
                       <div>
@@ -90,7 +90,7 @@ export default function PozzolanaSections() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-2 gap-px bg-white/[0.05] border border-white/[0.05] lg:mt-36">
+            <div className="lg:col-span-5 grid grid-cols-2 gap-px bg-white/5 border border-white/5 lg:mt-36">
               {oxideLabels.map((label, i) => (
                 <m.div
                   key={label}
@@ -112,7 +112,7 @@ export default function PozzolanaSections() {
       </section>
 
       {/* ─── Why Plants Choose It ─────────────────────────────── */}
-      <section aria-label={t('pozzolana_page.benefits.aria')} className="relative py-32 bg-navy-850 border-t border-white/[0.04]">
+      <section aria-label={t('pozzolana_page.benefits.aria')} className="relative py-32 bg-navy-850 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading
             kicker={t('pozzolana_page.benefits.kicker')}
@@ -120,7 +120,7 @@ export default function PozzolanaSections() {
             isAr={isAr}
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.05] border border-white/[0.05]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
             {benefits.map(({ title, desc }, i) => {
               const Icon = BENEFIT_ICONS[i];
               return (
@@ -132,7 +132,7 @@ export default function PozzolanaSections() {
                   transition={{ delay: (i % 3) * 0.08, duration: 0.5 }}
                   className={`group bg-navy-850 p-8 hover:bg-navy-800/60 transition-colors duration-500 ${isAr ? 'text-right' : ''}`}
                 >
-                  <span className={`inline-flex w-12 h-12 rounded-lg bg-gold-500/8 border border-gold-500/15 items-center justify-center text-gold-500 mb-6 group-hover:bg-gold-500/15 transition-colors duration-500 ${isAr ? 'ml-auto' : ''}`}>
+                  <span className={`inline-flex w-12 h-12 rounded-lg border border-gold-500/15 items-center justify-center text-gold-500 mb-6 group-hover:bg-gold-500/15 transition-colors duration-500 ${isAr ? 'ml-auto' : ''}`}>
                     <Icon size={22} />
                   </span>
                   <h3 className="text-lg font-black text-white uppercase tracking-tight mb-2 group-hover:text-gold-400 transition-colors">{title}</h3>
@@ -145,7 +145,7 @@ export default function PozzolanaSections() {
       </section>
 
       {/* ─── ASTM C618 Compliance ─────────────────────────────── */}
-      <section aria-label={t('pozzolana_page.compliance.aria')} className="relative py-32 border-t border-white/[0.04]">
+      <section aria-label={t('pozzolana_page.compliance.aria')} className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading
             kicker={t('pozzolana_page.compliance.kicker')}
@@ -153,10 +153,10 @@ export default function PozzolanaSections() {
             isAr={isAr}
           />
 
-          <div className="overflow-x-auto border border-white/[0.06]" data-lenis-prevent>
+          <div className="overflow-x-auto border border-white/6" data-lenis-prevent>
             <table className={`w-full min-w-[680px] border-collapse ${isAr ? 'text-right' : 'text-left'}`}>
               <thead>
-                <tr className="border-b border-white/[0.08] bg-white/[0.015]">
+                <tr className="border-b border-white/8 bg-white/1.5">
                   <th className="px-6 py-5 text-xs font-black uppercase tracking-[0.35em] text-white/55">{t('pozzolana_page.compliance.th_parameter')}</th>
                   <th className="px-6 py-5 text-xs font-black uppercase tracking-[0.2em] text-gold-500">{t('pozzolana_page.compliance.th_result')}</th>
                   <th className="px-6 py-5 text-xs font-black uppercase tracking-[0.2em] text-white/70">{t('pozzolana_page.compliance.th_limit')}</th>
@@ -165,7 +165,7 @@ export default function PozzolanaSections() {
               </thead>
               <tbody>
                 {COMPLIANCE_ROWS.map((row, i) => (
-                  <tr key={row.param} className="border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.015] transition-colors">
+                  <tr key={row.param} className="border-b border-white/4 last:border-b-0 hover:bg-white/1.5 transition-colors">
                     <td className="px-6 py-5">
                       <span dir="ltr" className={`text-sm font-black text-white font-mono ${isAr ? 'block text-right' : ''}`}>{row.param}</span>
                       <span className="block text-xs text-white/55 font-light uppercase tracking-wide">{complianceLabels[i]}</span>
@@ -197,7 +197,7 @@ export default function PozzolanaSections() {
       </section>
 
       {/* ─── Grading Options ──────────────────────────────────── */}
-      <section aria-label={t('pozzolana_page.gradings.aria')} className="relative py-32 bg-navy-850 border-t border-white/[0.04]">
+      <section aria-label={t('pozzolana_page.gradings.aria')} className="relative py-32 bg-navy-850 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading
             kicker={t('pozzolana_page.gradings.kicker')}
@@ -205,7 +205,7 @@ export default function PozzolanaSections() {
             isAr={isAr}
           />
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-px bg-white/[0.05] border border-white/[0.05]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-px bg-white/5 border border-white/5">
             {grades.map((grade, i) => {
               const range = GRADING_RANGES[i];
               return (
@@ -232,7 +232,7 @@ export default function PozzolanaSections() {
       </section>
 
       {/* ─── Applications ─────────────────────────────────────── */}
-      <section aria-label={t('pozzolana_page.applications.aria')} className="relative py-32 border-t border-white/[0.04]">
+      <section aria-label={t('pozzolana_page.applications.aria')} className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading
             kicker={t('pozzolana_page.applications.kicker')}
@@ -240,7 +240,7 @@ export default function PozzolanaSections() {
             isAr={isAr}
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-white/[0.05] border border-white/[0.05]">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
             {applications.map(({ tag, title, desc, tags }, i) => {
               const Icon = APPLICATION_ICONS[i];
               return (
@@ -252,7 +252,7 @@ export default function PozzolanaSections() {
                   transition={{ delay: i * 0.08, duration: 0.5 }}
                   className={`group bg-navy-850 p-9 hover:bg-navy-800/60 transition-colors duration-500 ${isAr ? 'text-right' : ''}`}
                 >
-                  <span className={`inline-flex w-12 h-12 rounded-lg bg-gold-500/8 border border-gold-500/15 items-center justify-center text-gold-500 mb-6 group-hover:bg-gold-500/15 transition-colors duration-500 ${isAr ? 'ml-auto' : ''}`}>
+                  <span className={`inline-flex w-12 h-12 rounded-lg border border-gold-500/15 items-center justify-center text-gold-500 mb-6 group-hover:bg-gold-500/15 transition-colors duration-500 ${isAr ? 'ml-auto' : ''}`}>
                     <Icon size={22} />
                   </span>
                   <span className="block text-xs font-black uppercase tracking-[0.3em] text-gold-500/70 mb-3">{tag}</span>
@@ -260,7 +260,7 @@ export default function PozzolanaSections() {
                   <p className="text-sm text-white/55 font-light leading-relaxed mb-6">{desc}</p>
                   <div className={`flex flex-wrap gap-2 ${isAr ? 'justify-end' : ''}`}>
                     {tags.map((tagLabel) => (
-                      <span key={tagLabel} className="text-[0.6875rem] font-mono uppercase tracking-wide text-white/55 border border-white/[0.08] px-3 py-1">
+                      <span key={tagLabel} className="text-[0.6875rem] font-mono uppercase tracking-wide text-white/55 border border-white/8 px-3 py-1">
                         {tagLabel}
                       </span>
                     ))}
@@ -273,7 +273,7 @@ export default function PozzolanaSections() {
       </section>
 
       {/* ─── Sustainability ───────────────────────────────────── */}
-      <section aria-label={t('pozzolana_page.sustainability.aria')} className="relative py-32 bg-navy-850 border-t border-white/[0.04]">
+      <section aria-label={t('pozzolana_page.sustainability.aria')} className="relative py-32 bg-navy-850 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <SectionHeading
             kicker={t('pozzolana_page.sustainability.kicker')}
@@ -281,12 +281,12 @@ export default function PozzolanaSections() {
             isAr={isAr}
           />
 
-          <div className="grid lg:grid-cols-12 gap-px bg-white/[0.05] border border-white/[0.05]">
+          <div className="grid lg:grid-cols-12 gap-px bg-white/5 border border-white/5">
             <div className={`lg:col-span-4 bg-navy-850 p-10 flex flex-col justify-center ${isAr ? 'text-right' : ''}`}>
               <span dir="ltr" className={`block text-7xl font-black font-mono text-emerald-400 tabular-nums tracking-tighter leading-none mb-4 ${isAr ? 'text-right' : ''}`}>−40%</span>
               <span className="text-xs font-black uppercase tracking-[0.3em] text-white/55">{t('pozzolana_page.sustainability.stat_label')}</span>
             </div>
-            <div className="lg:col-span-8 bg-navy-850 divide-y divide-white/[0.05]">
+            <div className="lg:col-span-8 bg-navy-850 divide-y divide-white/5">
               {sustainabilityPoints.map((point) => (
                 <div key={point} className={`flex items-start gap-4 px-10 py-7 hover:bg-navy-800/60 transition-colors duration-500 ${isAr ? 'flex-row-reverse text-right' : ''}`}>
                   <span className="inline-flex w-6 h-6 rounded-full bg-emerald-400/10 border border-emerald-400/20 items-center justify-center text-emerald-400 shrink-0 mt-0.5">
@@ -301,12 +301,12 @@ export default function PozzolanaSections() {
       </section>
 
       {/* ─── Request a Sample ─────────────────────────────────── */}
-      <section aria-label={t('pozzolana_page.sample.aria')} className="relative py-32 border-t border-white/[0.04]">
+      <section aria-label={t('pozzolana_page.sample.aria')} className="relative py-32 border-t border-white/4">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-16 items-center">
             <div className={`lg:col-span-5 ${isAr ? 'text-right' : ''}`}>
               <span className="text-xs font-black uppercase tracking-[0.4em] text-gold-500 block mb-4">{t('pozzolana_page.sample.kicker')}</span>
-              <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter uppercase font-display leading-[0.95] mb-5">
+              <h2 className="text-4xl md:text-5xl/none font-black text-white tracking-tighter uppercase font-display leading-[0.95] mb-5">
                 {t('pozzolana_page.sample.title')}
               </h2>
               <p className="text-[0.9375rem] text-white/55 font-light leading-relaxed mb-4">
@@ -318,14 +318,14 @@ export default function PozzolanaSections() {
               </p>
             </div>
 
-            <div className="lg:col-span-7 border border-white/[0.06] divide-y divide-white/[0.05]">
+            <div className="lg:col-span-7 border border-white/6 divide-y divide-white/5">
               {[
                 { icon: <Mail size={20} />, label: t('pozzolana_page.sample.label_email'), value: 'info@trilogytradingllc.com', href: 'mailto:info@trilogytradingllc.com?subject=Pozzolana%20Sample%20Request' },
                 { icon: <Phone size={20} />, label: t('pozzolana_page.sample.label_phone'), value: '+962 79 656 4791', href: 'tel:+962796564791' },
                 { icon: <MapPin size={20} />, label: t('pozzolana_page.sample.label_address'), value: t('pozzolana_page.sample.address_value'), href: undefined },
               ].map(({ icon, label, value, href }) => (
                 <div key={label} className={`flex items-center gap-6 px-8 py-7 hover:bg-white/[0.012] transition-colors group ${isAr ? 'flex-row-reverse text-right' : ''}`}>
-                  <span className="w-12 h-12 bg-gold-500/8 border border-gold-500/15 flex items-center justify-center text-gold-500 shrink-0 group-hover:bg-gold-500/15 transition-colors">
+                  <span className="w-12 h-12 border border-gold-500/15 flex items-center justify-center text-gold-500 shrink-0 group-hover:bg-gold-500/15 transition-colors">
                     {icon}
                   </span>
                   <div className={`flex-1 ${isAr ? 'text-right' : ''}`}>

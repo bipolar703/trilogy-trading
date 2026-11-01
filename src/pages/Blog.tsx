@@ -100,7 +100,7 @@ export default function Blog() {
         <SEO title={getSEO('/blog').title} description={getSEO('/blog').description} path="/blog" />
 
         {/* ── Hero ─────────────────────────────────────────────── */}
-        <div ref={heroRef} className="relative overflow-hidden border-b border-white/[0.05]">
+        <div ref={heroRef} className="relative overflow-hidden border-b border-white/5">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--gold-07),transparent_55%)] pointer-events-none" />
           <div
             className="absolute inset-0 pointer-events-none"
@@ -124,7 +124,7 @@ export default function Blog() {
               initial={{ opacity: 0, y: 16 }}
               animate={heroInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-display font-semibold text-white text-4xl md:text-6xl tracking-tight leading-[1.05] mb-6 max-w-3xl text-balance"
+              className="font-display font-semibold text-white text-4xl md:text-6xl/none tracking-tight leading-[1.05] mb-6 max-w-3xl text-balance"
             >
               {t('blog_page.hero_h1')}
             </m.h1>
@@ -133,7 +133,7 @@ export default function Blog() {
               initial={{ opacity: 0, y: 12 }}
               animate={heroInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-white/55 max-w-2xl text-base md:text-lg leading-relaxed font-light"
+              className="text-white/55 max-w-2xl text-base md:text-lg/7 leading-relaxed font-light"
             >
               {t('blog_page.hero_desc')}
             </m.p>
@@ -157,7 +157,7 @@ export default function Blog() {
               <div className="relative lg:w-72 shrink-0">
                 <Search
                   size={15}
-                  className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-white/35"
+                  className="pointer-events-none absolute inset-s-4 top-1/2 -translate-y-1/2 text-white/35"
                   aria-hidden
                 />
                 <input
@@ -166,14 +166,14 @@ export default function Blog() {
                   onChange={(e) => setSearch(e.target.value)}
                   aria-label={t('blog_page.search_label')}
                   placeholder={t('blog_page.search_placeholder')}
-                  className="w-full rounded-full border border-white/10 bg-navy-900/60 ps-11 pe-10 py-2.5 text-sm text-white placeholder:text-white/40 transition-colors duration-300 hover:border-white/20 focus:border-gold-400/50 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                  className="w-full rounded-full border border-white/10 bg-navy-900/60 ps-11 pe-10 py-2.5 text-sm text-white placeholder:text-white/40 transition-colors duration-300 hover:border-white/20 focus:border-gold-400/50 focus:outline-hidden [&::-webkit-search-cancel-button]:hidden"
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch('')}
                     aria-label={t('blog_page.clear_search')}
-                    className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-white/40 hover:text-white transition-colors"
+                    className="absolute inset-e-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-white/40 hover:text-white transition-colors"
                   >
                     <X size={14} />
                   </button>
@@ -196,12 +196,12 @@ export default function Blog() {
                   className="rounded-2xl border border-white/5 bg-navy-800/50 overflow-hidden animate-pulse"
                   aria-hidden
                 >
-                  <div className="aspect-[16/9] bg-navy-900" />
+                  <div className="aspect-video bg-navy-900" />
                   <div className="p-6 space-y-3">
-                    <div className="h-3 w-24 rounded bg-white/[0.06]" />
-                    <div className="h-5 w-4/5 rounded bg-white/[0.08]" />
-                    <div className="h-4 w-full rounded bg-white/[0.05]" />
-                    <div className="h-3 w-32 rounded bg-white/[0.05]" />
+                    <div className="h-3 w-24 rounded-sm bg-white/6" />
+                    <div className="h-5 w-4/5 rounded-sm bg-white/8" />
+                    <div className="h-4 w-full rounded-sm bg-white/5" />
+                    <div className="h-3 w-32 rounded-sm bg-white/5" />
                   </div>
                 </div>
               ))}
