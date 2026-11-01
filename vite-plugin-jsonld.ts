@@ -19,7 +19,7 @@ import {
   localBusinessSchema,
   websiteSchema,
   speakableForHomepage,
-} from './src/data/structuredData'
+} from './src/data/structuredData.ts'
 
 function makeScriptTag(schema: object): string {
   return `<script type="application/ld+json">${JSON.stringify(schema)}</script>`

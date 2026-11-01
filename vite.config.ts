@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import path from 'path'
-import { jsonLdPlugin } from './vite-plugin-jsonld'
+import { jsonLdPlugin } from './vite-plugin-jsonld.ts'
 import type { Plugin } from 'vite'
 
 function criticalCssPlugin(): Plugin {
@@ -98,7 +98,7 @@ export default defineConfig({
         // modulePreload fix above stopped the eager <link> hint, but the SW's
         // precache install doesn't consult modulePreload at all. Firebase is
         // only ever needed from an explicit lazy import at an actual
-        // Firestore/Auth call site (see manualChunks comment above) — it
+        // Firestore/Auth call site (see build.rolldownOptions codeSplitting) — it
         // gains nothing from being precached ahead of that first real call,
         // so it shouldn't be racing the hero image for bandwidth.
         globIgnores: ['**/firebase*.js'],
@@ -130,7 +130,7 @@ export default defineConfig({
     }),
   ],
   resolve: {
-    alias: { '@': path.resolve(__dirname, './src') },
+    alias: { '@': path.resolve(import.meta.dirname, './src') },
   },
   optimizeDeps: {
     include: [
@@ -179,40 +179,47 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
+    // Vite 8 bundles with Rolldown: `rollupOptions` is now `rolldownOptions`,
+    // and the function form of `output.manualChunks` is deprecated in favour of
+    // `output.codeSplitting.groups`, which replaces it here.
+    //
+    // ORDER MATTERS. Groups are processed in array order (equal priority), and
+    // each group also captures every not-yet-claimed module its matches depend
+    // on (includeDependenciesRecursively, default true). So:
+    //   • eager vendor groups come first, so a shared dependency can never be
+    //     claimed by a lazy Firebase chunk that an eager chunk then imports;
+    //   • the core `firebase` group comes before auth/app-check, so the shared
+    //     @firebase/{util,component,logger,…} modules land in core. When
+    //     firebase-auth was listed first (the old manualChunks first-match
+    //     order) it claimed them, and core + app-check statically imported
+    //     firebase-auth — 45 KB gz of auth on every page's deferred load.
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          // ── Vendor groups ──────────────────────────────────────────────
-          if (['react', 'react-dom', 'react-router-dom'].some(p => id.includes(`/node_modules/${p}/`)))
-            return 'react-vendor'
-          // Firebase — now fully deferred (no static imports in critical path),
-          // so these chunks won't be fetched until the first Firebase call.
-          // Auth and App Check are split out of the firestore-heavy core chunk:
-          //   • auth is lazily imported (getAuthInstance) and only used by
-          //     /login + /blog/admin, so /track et al. no longer ship it.
-          //   • app-check is its own chunk so it can be cached independently.
-          if (id.includes('@firebase/auth') || id.includes('firebase/auth'))
-            return 'firebase-auth'
-          if (id.includes('@firebase/app-check') || id.includes('firebase/app-check'))
-            return 'firebase-appcheck'
-          if (id.includes('/node_modules/firebase/') || id.includes('/node_modules/@firebase/'))
-            return 'firebase'
-          if (id.includes('/node_modules/i18next') || id.includes('/node_modules/react-i18next'))
-            return 'i18n'
-          // web-vitals: small (~5 KB) but pollutes index — give it its own chunk
-          // so analytics.ts can import it without coupling to the main bundle.
-          if (id.includes('/node_modules/web-vitals'))
-            return 'web-vitals'
-          // lucide-react icons are tree-shaken per-icon by Rollup; grouping them
-          // prevents micro-chunks and keeps the icon set in one cacheable file.
-          if (id.includes('/node_modules/framer-motion') || id.includes('/node_modules/motion'))
-            return 'framer-motion'
-          if (id.includes('/node_modules/lucide-react'))
-            return 'lucide'
-          // Heavy static data — isolate from component code so component updates
-          // don't bust the data cache and vice-versa.
-          if (id.includes('/src/data/structuredData') || id.includes('/src/hooks/useStructuredData'))
-            return 'structured-data'
+        codeSplitting: {
+          groups: [
+            // ── Vendor groups ──────────────────────────────────────────────
+            { name: 'react-vendor', test: /[\\/]node_modules[\\/](react|react-dom|react-router-dom)[\\/]/ },
+            { name: 'i18n', test: /[\\/]node_modules[\\/](i18next|react-i18next)/ },
+            // web-vitals: small (~5 KB) but pollutes index — give it its own chunk
+            // so analytics.ts can import it without coupling to the main bundle.
+            { name: 'web-vitals', test: /[\\/]node_modules[\\/]web-vitals/ },
+            { name: 'framer-motion', test: /[\\/]node_modules[\\/](framer-motion|motion)/ },
+            // lucide-react icons are tree-shaken per-icon; grouping them prevents
+            // micro-chunks and keeps the icon set in one cacheable file.
+            { name: 'lucide', test: /[\\/]node_modules[\\/]lucide-react/ },
+            // Heavy static data — isolate from component code so component updates
+            // don't bust the data cache and vice-versa.
+            { name: 'structured-data', test: /[\\/]src[\\/](data[\\/]structuredData|hooks[\\/]useStructuredData)/ },
+            // Firebase — now fully deferred (no static imports in critical path),
+            // so these chunks won't be fetched until the first Firebase call.
+            // Auth and App Check are split out of the firestore-heavy core chunk:
+            //   • auth is lazily imported (getAuthInstance) and only used by
+            //     /login + /blog/admin, so /track et al. no longer ship it.
+            //   • app-check is its own chunk so it can be cached independently.
+            { name: 'firebase', test: /[\\/]node_modules[\\/]@?firebase[\\/](?!auth|app-check)/ },
+            { name: 'firebase-auth', test: /firebase[\\/]auth/ },
+            { name: 'firebase-appcheck', test: /firebase[\\/]app-check/ },
+          ],
         },
       },
     },
@@ -222,7 +229,7 @@ export default defineConfig({
       // the entry graph — including the ones inside App.tsx's requestIdleCallback
       // prefetch — and injects a <link rel="modulepreload"> for the whole
       // transitive closure into every page's initial HTML. That defeats the
-      // manualChunks split above: firebase/firebase-auth/firebase-appcheck are
+      // codeSplitting groups above: firebase/firebase-auth/firebase-appcheck are
       // meant to load only on first actual Firebase call (see comment there),
       // but were shipping as eager preloads on every page, including the home
       // page's LCP-critical path. PageSpeed Insights flagged the firebase chunk

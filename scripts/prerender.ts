@@ -298,7 +298,12 @@ async function main(): Promise<void> {
             console.warn(`[prerender] ! ${route} — canonical never settled to ${wantCanonical}`)
           })
 
-        const html = await page.content()
+        // Vite 8's preload helper resolves each dep through import.meta.resolve,
+        // so the <link rel="modulepreload"> tags it injects at runtime carry an
+        // absolute href — the capture origin (http://localhost:4173/assets/...).
+        // Shipped as-is, every visitor's browser would try to preload from its
+        // own localhost. Make any attribute value pointing at BASE root-relative.
+        const html = (await page.content()).replaceAll(`"${BASE}/`, '"/')
 
         // Root route → overwrite dist/index.html
         // Other routes → create dist/<route>/index.html

@@ -12,6 +12,8 @@ Two separate prerender flags — don't conflate:
 
 `src/main.tsx` uses `createRoot`, not `hydrateRoot`. Tried `hydrateRoot` — fails reliably because `Home`'s route sections are `React.lazy()`+`Suspense`, so first client render always shows fallbacks that mismatch the prerendered snapshot (React errors #418/#423). `hydrateRoot` falls back to full re-render anyway, paying a failed-hydration tax on top. `createRoot` skips straight to the same outcome without the tax.
 
+Vite 8's preload helper injects `<link rel="modulepreload">` with ABSOLUTE hrefs (`import.meta.resolve`), so snapshots captured from `localhost:4173` would ship `http://localhost:4173/assets/...`. `prerender.ts` rewrites `"${BASE}/` to `"/` at capture; `grep -rl localhost:4173 dist` must be empty.
+
 CSS on prerendered pages MUST stay render-blocking (`fixRenderBlockingCss` in `inject-schemas.mjs`). Beasties computes inline critical CSS from the EMPTY SPA shell before prerender, so it holds no Tailwind layout utilities (`.fixed`/`.pt-20`/`.flex-1` absent). Async-preload CSS on content-full pages = whole page paints unstyled for ~1 RTT then snaps → CLS 0.319 (`#main-content` y 427→0), seen on PSI, invisible on localhost. To reproduce latency-dependent bugs locally: `lighthouse --throttling-method=devtools --throttling.requestLatencyMs=150` — the default simulated throttling never delays real resource arrival, so it hides FOUC/race bugs.
 
 ## CLS (biggest lever: Desktop 72→99, Mobile 65→~78)
@@ -34,6 +36,8 @@ Web font swap causes reflow on load. Metric-matched fallback `@font-face` overri
 ## Firebase bundle
 
 `src/App.tsx` — `initAppCheck` is dynamically imported inside the existing idle-callback deferred effect, not a static top-level import. A static import eagerly `modulepreload`s the ~506KB Firebase/Firestore SDK on every page load. Verify via checking `dist/index.html`'s `<link rel="modulepreload">` tags.
+
+Chunking lives in `build.rolldownOptions.output.codeSplitting.groups` (Vite 8/Rolldown; `manualChunks` is deprecated). Group ORDER matters: each group also claims its matches' unclaimed dependencies, so eager vendor groups go first and core `firebase` precedes `firebase-auth`/`firebase-appcheck`. With auth first it claimed the shared `@firebase/*` modules and core imported auth — +45 KB gz on every deferred Firebase load. Check `dist/assets/firebase-*.js` import lines after touching it.
 
 ## Hero background images
 
