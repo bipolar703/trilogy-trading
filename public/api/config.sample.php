@@ -22,3 +22,15 @@ define('FRED_API_KEY', 'YOUR_FRED_API_KEY');
 
 define('DEEPSEEK_API_KEY', 'YOUR_DEEPSEEK_API_KEY');
 define('FIREBASE_PROJECT_ID', 'onyx-park-464719-g2');
+
+/**
+ * New-lead alerts (lead-alert.php) go to a Telegram chat.
+ *
+ * Bot token: @BotFather -> /newbot. Chat id: your numeric id from
+ *   @userinfobot (press Start on the new bot first), or a group's id.
+ * The deploy workflow fills these from the TELEGRAM_BOT_TOKEN /
+ * TELEGRAM_CHAT_ID GitHub secrets.
+ */
+
+define('TELEGRAM_BOT_TOKEN', 'YOUR_BOT_TOKEN');
+define('TELEGRAM_CHAT_ID', 'YOUR_CHAT_ID');

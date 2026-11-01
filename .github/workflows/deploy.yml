@@ -1,7 +1,12 @@
 name: Deploy to Hostinger
 
 on:
-  push:
+  # Deploy only commits CI has already verified (tsc, unit tests, build and
+  # the main-branch e2e suite). A plain push trigger ran in parallel with CI
+  # and shipped 2ad3c9e even though its CI run failed.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch: {}
 
@@ -12,10 +17,13 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
+          # The exact commit CI verified, not whatever main points at by now.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           # Full history required: scripts/generate-sitemap.ts runs `git log`
           # per route file to compute real lastmod dates. Default depth-1
           # checkout only has the tip commit, so every route falls back to
@@ -28,7 +36,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
 
       - name: Install dependencies
@@ -52,6 +60,9 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           ALPHA_VANTAGE_KEY: ${{ secrets.ALPHA_VANTAGE_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          # Bot and chat lead-alert.php sends new-lead alerts through.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           # A raw secret dropped into a single-quoted PHP literal breaks the
           # syntax (or worse, injects code) if it ever contains a ' or \ — a
@@ -61,12 +72,16 @@ jobs:
           ESCAPED_DEEPSEEK=$(esc "$DEEPSEEK_API_KEY")
           ESCAPED_ALPHA_VANTAGE=$(esc "$ALPHA_VANTAGE_KEY")
           ESCAPED_FRED=$(esc "$FRED_API_KEY")
+          ESCAPED_TELEGRAM_BOT_TOKEN=$(esc "$TELEGRAM_BOT_TOKEN")
+          ESCAPED_TELEGRAM_CHAT_ID=$(esc "$TELEGRAM_CHAT_ID")
           cat > dist/api/config.php <<EOF
           <?php
           define('ALPHA_VANTAGE_KEY', '${ESCAPED_ALPHA_VANTAGE}');
           define('FRED_API_KEY', '${ESCAPED_FRED}');
           define('DEEPSEEK_API_KEY', '${ESCAPED_DEEPSEEK}');
           define('FIREBASE_PROJECT_ID', 'onyx-park-464719-g2');
+          define('TELEGRAM_BOT_TOKEN', '${ESCAPED_TELEGRAM_BOT_TOKEN}');
+          define('TELEGRAM_CHAT_ID', '${ESCAPED_TELEGRAM_CHAT_ID}');
           EOF
 
       - name: Deploy dist/ via FTP
@@ -81,6 +96,9 @@ jobs:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          # Explicit FTP over TLS (server answers AUTH TLS with 234). Plain FTP
+          # sent these credentials and every file in cleartext.
+          protocol: ftps
           local-dir: ./dist/
           # This FTP account is scoped directly to the domain's public_html
           # directory, so deploy into the account root (the live docroot).
