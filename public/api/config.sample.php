@@ -24,10 +24,13 @@ define('DEEPSEEK_API_KEY', 'YOUR_DEEPSEEK_API_KEY');
 define('FIREBASE_PROJECT_ID', 'onyx-park-464719-g2');
 
 /**
- * New-lead email alerts (lead-alert.php): a Titan mailbox on the domain,
- * sent through smtp.titan.email:465. The deploy workflow fills these from
- * the SMTP_USER / SMTP_PASSWORD GitHub secrets.
+ * New-lead alerts (lead-alert.php) go to a Telegram chat.
+ *
+ * Bot token: @BotFather -> /newbot. Chat id: your numeric id from
+ *   @userinfobot (press Start on the new bot first), or a group's id.
+ * The deploy workflow fills these from the TELEGRAM_BOT_TOKEN /
+ * TELEGRAM_CHAT_ID GitHub secrets.
  */
 
-define('SMTP_USER', 'YOUR_MAILBOX@trilogytradingllc.com');
-define('SMTP_PASSWORD', 'YOUR_MAILBOX_PASSWORD');
+define('TELEGRAM_BOT_TOKEN', 'YOUR_BOT_TOKEN');
+define('TELEGRAM_CHAT_ID', 'YOUR_CHAT_ID');

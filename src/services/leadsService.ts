@@ -39,7 +39,7 @@ export interface LeadRecord {
 }
 
 // ── New-lead alert ────────────────────────────────────────────────────────────
-// public/api/lead-alert.php mails the lead to sales over Titan SMTP. keepalive
+// public/api/lead-alert.php sends the lead to the sales Telegram chat. keepalive
 // lets the request finish even if the visitor closes the tab right after
 // submitting. Failures surface in GA4 as `lead_alert_failed`; the lead itself
 // is already safe in Firestore and visible in /admin/rfqs.

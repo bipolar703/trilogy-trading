@@ -1,33 +1,30 @@
 <?php
 /**
- * New-lead email alert. The browser posts a lead here right after saving it
- * to Firestore (src/services/leadsService.ts); this emails it to the sales
- * inbox. Before this existed, alerts went through EmailJS from the browser,
- * which was never configured in production, so no alert was ever sent.
+ * New-lead alert. The browser posts a lead here right after saving it to
+ * Firestore (src/services/leadsService.ts); this sends it to the sales
+ * Telegram chat. Before this existed, alerts went through EmailJS from the
+ * browser, which was never configured in production, so none was ever sent.
  *
- * WHY SMTP AND NOT mail()
- * The domain's mail is on Titan and its SPF only authorises spf.titan.email.
- * mail() would leave from Hostinger's web servers and land in spam, if it
- * arrived at all.
+ * WHY TELEGRAM
+ * An instant push on the owner's phone, no mailbox password, no SPF/spam
+ * filtering. Lead details (name, phone, email) end up in that chat.
  *
  * WHY NO AUTH
  * Anyone who can submit the public RFQ form can trigger this, by design. The
- * recipient is fixed and the two caps below bound the worst case to a few
- * dozen junk emails a day in our own inbox.
+ * chat is fixed and the two caps below bound the worst case to a few dozen
+ * junk messages a day.
  * ponytail: no App Check check. Verify the X-Firebase-AppCheck JWT against
  * Google's JWKS if junk alerts ever show up.
  *
- * Server setup: SMTP_USER / SMTP_PASSWORD (a Titan mailbox on the domain) are
- * written into config.php by the deploy workflow from GitHub secrets.
+ * Server setup: TELEGRAM_BOT_TOKEN (from @BotFather) and TELEGRAM_CHAT_ID
+ * are written into config.php by the deploy workflow from GitHub secrets.
  */
 
 declare(strict_types=1);
 
-const LEAD_ALERT_TO   = 'zhneikat@gmail.com'; // who receives new-lead alerts
-const SMTP_HOST       = 'ssl://smtp.titan.email';
-const SMTP_PORT       = 465;
 const DAILY_CAP       = 50; // alerts per UTC day, all senders together
 const PER_IP_PER_HOUR = 10;
+const MAX_TEXT        = 4096; // Telegram's sendMessage limit
 const ADMIN_URL       = 'https://www.trilogytradingllc.com/admin/rfqs';
 
 const SOURCES = ['chat' => 'Chat', 'voice' => 'Voice call', 'contact_form' => 'Contact form'];
@@ -80,17 +77,24 @@ function validateLead(mixed $in): array|string
     return $lead;
 }
 
-/** Collapse control characters (CR/LF included) so text is safe in a header. */
+/** Collapse control characters (newlines included) to keep a value on one line. */
 function oneLine(string $s): string
 {
     return mb_substr(trim((string) preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $s)), 0, 150);
 }
 
-/** @return array{subject: string, body: string, replyTo: ?string} */
-function buildMessage(array $lead): array
+/**
+ * Plain text, no parse_mode: lead fields are visitor input, and Markdown/HTML
+ * parsing would let them break or spoof the formatting.
+ */
+function buildMessage(array $lead): string
 {
     $who = $lead['company_name'] ?? $lead['full_name'] ?? 'unknown sender';
-    $lines = ['Source: ' . SOURCES[$lead['source']], ''];
+    $lines = [
+        oneLine('New RFQ: ' . ($lead['product'] ?? 'no product given') . ' - ' . $who),
+        'Source: ' . SOURCES[$lead['source']],
+        '',
+    ];
     foreach (LEAD_FIELDS as $key => $label) {
         if (($lead[$key] ?? '') !== '') {
             $lines[] = "$label: {$lead[$key]}";
@@ -105,13 +109,7 @@ function buildMessage(array $lead): array
         'Open in admin: ' . ADMIN_URL,
         'Lead ID: ' . $lead['id'],
     );
-
-    $email = $lead['email'] ?? null;
-    return [
-        'subject' => oneLine('New RFQ: ' . ($lead['product'] ?? 'no product given') . ' - ' . $who),
-        'body'    => implode("\r\n", $lines),
-        'replyTo' => is_string($email) && filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : null,
-    ];
+    return mb_substr(implode("\n", $lines), 0, MAX_TEXT);
 }
 
 /**
@@ -162,66 +160,28 @@ function clientIp(): string
     return (string) ($_SERVER['REMOTE_ADDR'] ?? '');
 }
 
-/** @param resource $fp */
-function smtpExpect($fp, int $code): void
+function sendTelegram(string $token, string $chatId, string $text): void
 {
-    $reply = '';
-    while (($line = fgets($fp, 515)) !== false) {
-        $reply .= $line;
-        if (strlen($line) < 4 || $line[3] === ' ') {
-            break; // last line of a (possibly multi-line) reply
-        }
-    }
-    if ((int) substr($reply, 0, 3) !== $code) {
-        throw new RuntimeException("SMTP expected $code, got: " . trim($reply));
-    }
-}
+    $ch = curl_init("https://api.telegram.org/bot$token/sendMessage");
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => 15,
+        CURLOPT_POST           => true,
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+        CURLOPT_POSTFIELDS     => json_encode([
+            'chat_id'                  => $chatId,
+            'text'                     => $text,
+            'disable_web_page_preview' => true,
+        ]),
+    ]);
+    $raw = curl_exec($ch);
+    $curlError = curl_error($ch);
+    curl_close($ch);
 
-/** @param resource $fp */
-function smtpCommand($fp, string $command, int $code): void
-{
-    fwrite($fp, $command . "\r\n");
-    smtpExpect($fp, $code);
-}
-
-/** @param array{subject: string, body: string, replyTo: ?string} $msg */
-function smtpSend(string $user, string $password, string $to, array $msg): void
-{
-    $fp = @fsockopen(SMTP_HOST, SMTP_PORT, $errno, $errstr, 15);
-    if ($fp === false) {
-        throw new RuntimeException("SMTP connect failed: $errstr ($errno)");
-    }
-    stream_set_timeout($fp, 15);
-    try {
-        smtpExpect($fp, 220);
-        smtpCommand($fp, 'EHLO trilogytradingllc.com', 250);
-        smtpCommand($fp, 'AUTH LOGIN', 334);
-        smtpCommand($fp, base64_encode($user), 334);
-        smtpCommand($fp, base64_encode($password), 235);
-        smtpCommand($fp, "MAIL FROM:<$user>", 250);
-        smtpCommand($fp, "RCPT TO:<$to>", 250);
-        smtpCommand($fp, 'DATA', 354);
-
-        $headers = [
-            'From: "Trilogy Trading website" <' . $user . '>',
-            'To: <' . $to . '>',
-            'Subject: =?UTF-8?B?' . base64_encode($msg['subject']) . '?=',
-            'Date: ' . date(DATE_RFC2822),
-            'Message-ID: <' . bin2hex(random_bytes(12)) . '@trilogytradingllc.com>',
-            'MIME-Version: 1.0',
-            'Content-Type: text/plain; charset=UTF-8',
-            'Content-Transfer-Encoding: base64',
-        ];
-        if ($msg['replyTo'] !== null) {
-            $headers[] = 'Reply-To: <' . $msg['replyTo'] . '>';
-        }
-        // Base64 lines never start with '.', so the body needs no dot-stuffing.
-        $data = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($msg['body']), 76, "\r\n");
-        fwrite($fp, $data);
-        smtpCommand($fp, '.', 250);
-        smtpCommand($fp, 'QUIT', 221);
-    } finally {
-        fclose($fp);
+    $reply = is_string($raw) ? json_decode($raw, true) : null;
+    if (($reply['ok'] ?? false) !== true) {
+        // Never log the URL: it contains the bot token.
+        throw new RuntimeException('Telegram sendMessage failed: ' . ($reply['description'] ?? $curlError ?: 'no response'));
     }
 }
 
@@ -246,8 +206,8 @@ function main(): void
     } catch (\Throwable $e) {
         error_log('lead-alert.php: config.php failed to load: ' . $e->getMessage());
     }
-    if (!defined('SMTP_USER') || !defined('SMTP_PASSWORD') || SMTP_USER === '' || SMTP_PASSWORD === '') {
-        error_log('lead-alert.php: SMTP_USER / SMTP_PASSWORD missing from config.php');
+    if (!defined('TELEGRAM_BOT_TOKEN') || !defined('TELEGRAM_CHAT_ID') || TELEGRAM_BOT_TOKEN === '' || TELEGRAM_CHAT_ID === '') {
+        error_log('lead-alert.php: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID missing from config.php');
         respond(503, ['error' => 'Lead alerts are not configured.']);
     }
 
@@ -260,7 +220,7 @@ function main(): void
     }
 
     try {
-        smtpSend(SMTP_USER, SMTP_PASSWORD, LEAD_ALERT_TO, buildMessage($lead));
+        sendTelegram(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, buildMessage($lead));
     } catch (\Throwable $e) {
         error_log('lead-alert.php: ' . $e->getMessage());
         respond(502, ['error' => 'Could not send the alert.']);

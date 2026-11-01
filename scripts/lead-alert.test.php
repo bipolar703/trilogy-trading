@@ -33,13 +33,17 @@ check(is_string(validateLead([...$valid, 'product' => ['x']])), 'rejects a non-s
 check(is_string(validateLead([...$valid, 'raw_transcript' => ''])), 'rejects an empty transcript');
 check(is_string(validateLead('nope')), 'rejects a non-object body');
 
-$msg = buildMessage(validateLead($valid));
-check(!preg_match('/[\r\n]/', $msg['subject']), 'subject has no CR/LF (no header injection)');
-check($msg['replyTo'] === 'buyer@example.com', 'a valid email becomes Reply-To');
-check(
-    buildMessage(validateLead([...$valid, 'email' => "a@b.co\r\nBcc: x@y.z"]))['replyTo'] === null,
-    'an invalid email is never used as Reply-To',
-);
+$text = buildMessage(validateLead($valid));
+check(str_starts_with($text, "New RFQ: Urea - Acme Bcc: x@evil.test\n"), 'title is one line, newlines in input collapsed');
+check(str_contains($text, 'Email: buyer@example.com'), 'fields are listed');
+check(str_contains($text, 'Lead ID: ' . str_repeat('a', 20)), 'lead id is included');
+
+$huge = $valid;
+foreach (array_keys(LEAD_FIELDS) as $key) {
+    $huge[$key] = str_repeat('x', 500);
+}
+$huge['raw_transcript'] = str_repeat('y', 10000);
+check(mb_strlen(buildMessage(validateLead($huge))) <= MAX_TEXT, 'a max-size lead fits Telegram\'s 4096-char limit');
 
 $file = tempnam(sys_get_temp_dir(), 'leadalert');
 $now = 1_800_000_000; // 08:00 UTC, so +1h stays on the same day
