@@ -46,7 +46,7 @@ export default function LazyMount({
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [show, rootMargin])
 
   if (show) return <>{children}</>
   return <div ref={ref} style={{ minHeight }} />

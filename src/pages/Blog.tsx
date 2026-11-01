@@ -15,7 +15,7 @@ export default function Blog() {
   const { t } = useTranslation()
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState(false)
   const [activeCategory, setActiveCategory] = useState<string>('all')
   const [search, setSearch] = useState('')
 
@@ -38,12 +38,12 @@ export default function Blog() {
       .then((res) => {
         if (cancelled) return
         setPosts(res)
-        setError(null)
+        setError(false)
       })
       .catch((err) => {
         if (cancelled) return
         console.error('Failed to load blog posts', err)
-        setError(t('blog_page.error'))
+        setError(true)
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -210,7 +210,7 @@ export default function Blog() {
 
           {!loading && error && (
             <div className="text-center py-24">
-              <p className="text-white/60 text-sm">{error}</p>
+              <p className="text-white/60 text-sm">{t('blog_page.error')}</p>
             </div>
           )}
 
