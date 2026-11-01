@@ -87,7 +87,7 @@ export default function TrilogyHeroVideo() {
       });
     }, DURATION);
     return () => clearInterval(timer);
-  }, [prefersReduced]);
+  }, [prefersReduced, SLIDES.length]);
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-navy-950">
