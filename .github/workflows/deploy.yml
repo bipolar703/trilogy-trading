@@ -60,6 +60,9 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           ALPHA_VANTAGE_KEY: ${{ secrets.ALPHA_VANTAGE_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          # Titan mailbox lead-alert.php sends new-lead emails from.
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: |
           # A raw secret dropped into a single-quoted PHP literal breaks the
           # syntax (or worse, injects code) if it ever contains a ' or \ — a
@@ -69,12 +72,16 @@ jobs:
           ESCAPED_DEEPSEEK=$(esc "$DEEPSEEK_API_KEY")
           ESCAPED_ALPHA_VANTAGE=$(esc "$ALPHA_VANTAGE_KEY")
           ESCAPED_FRED=$(esc "$FRED_API_KEY")
+          ESCAPED_SMTP_USER=$(esc "$SMTP_USER")
+          ESCAPED_SMTP_PASSWORD=$(esc "$SMTP_PASSWORD")
           cat > dist/api/config.php <<EOF
           <?php
           define('ALPHA_VANTAGE_KEY', '${ESCAPED_ALPHA_VANTAGE}');
           define('FRED_API_KEY', '${ESCAPED_FRED}');
           define('DEEPSEEK_API_KEY', '${ESCAPED_DEEPSEEK}');
           define('FIREBASE_PROJECT_ID', 'onyx-park-464719-g2');
+          define('SMTP_USER', '${ESCAPED_SMTP_USER}');
+          define('SMTP_PASSWORD', '${ESCAPED_SMTP_PASSWORD}');
           EOF
 
       - name: Deploy dist/ via FTP

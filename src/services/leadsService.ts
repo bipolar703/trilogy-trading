@@ -1,4 +1,4 @@
-import emailjs from '@emailjs/browser';
+import { trackEvent } from '@/lib/analytics';
 
 // ─── Client-side save cooldown ────────────────────────────────────────────────
 // Prevents accidental duplicate saves within a single page session.
@@ -38,43 +38,29 @@ export interface LeadRecord {
   saved_at: unknown;
 }
 
-// ── EmailJS notification ──────────────────────────────────────────────────────
-async function sendEmailNotification(lead: LeadRecord): Promise<void> {
-  const serviceId  = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-  const publicKey  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+// ── New-lead alert ────────────────────────────────────────────────────────────
+// public/api/lead-alert.php mails the lead to sales over Titan SMTP. keepalive
+// lets the request finish even if the visitor closes the tab right after
+// submitting. Failures surface in GA4 as `lead_alert_failed`; the lead itself
+// is already safe in Firestore and visible in /admin/rfqs.
+function sendLeadAlert(id: string, lead: LeadRecord): void {
+  if (import.meta.env.DEV) return; // no PHP behind the Vite dev server
 
-  if (!serviceId || !templateId || !publicKey) return; // not configured — skip silently
-
-  const params = {
-    source:       lead.source === 'voice'
-      ? '🎙️ Voice Call'
-      : lead.source === 'contact_form'
-      ? '📋 Contact Form'
-      : '💬 Chat',
-    full_name:    lead.full_name    ?? '—',
-    company_name: lead.company_name ?? '—',
-    country:      lead.country      ?? '—',
-    phone:        lead.phone_whatsapp ?? '—',
-    email:        lead.email        ?? '—',
-    buy_or_sell:  lead.buy_or_sell  ?? '—',
-    product:      lead.product      ?? '—',
-    quantity:     lead.quantity     ?? '—',
-    incoterms:    lead.incoterms    ?? '—',
-    origin:       lead.origin       ?? '—',
-    destination:  lead.destination  ?? '—',
-    timeline:     lead.timeline     ?? '—',
-    intent:       lead.intent_summary ?? '—',
-    transcript:   lead.raw_transcript.slice(0, 1500),
-  };
-
-  await emailjs.send(serviceId, templateId, params, { publicKey });
+  fetch('/api/lead-alert.php', {
+    method: 'POST',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/json' },
+    // saved_at is a serverTimestamp() sentinel, not data; undefined drops it.
+    body: JSON.stringify({ ...lead, saved_at: undefined, id }),
+  })
+    .then((res) => { if (!res.ok) trackEvent('lead_alert_failed', { status: res.status }); })
+    .catch(() => trackEvent('lead_alert_failed', { status: 0 }));
 }
 
 /**
  * Save a conversation to Firestore `leads` collection.
  * Always saves as long as there is at least one user message.
- * After saving, sends an email notification via EmailJS (if configured).
+ * After saving, asks the server to email the lead to sales.
  */
 export async function saveLeadToFirestore(
   messages: { role: 'user' | 'agent'; text: string }[],
@@ -135,10 +121,7 @@ export async function saveLeadToFirestore(
     recordSave(source);
     if (import.meta.env.DEV) console.log('%c[Trilogy] Lead saved to Firestore ✓', 'color: #c9a84c; font-weight: bold', docRef.id);
 
-    // Send email notification (best-effort, non-blocking)
-    sendEmailNotification(lead).catch((err) => {
-      if (import.meta.env.DEV) console.warn('[leadsService] Email notification failed:', err);
-    });
+    sendLeadAlert(docRef.id, lead);
 
     return docRef.id;
   } catch (err) {
@@ -236,10 +219,7 @@ export async function saveContactLead(form: ContactFormData): Promise<string | n
     recordSave('contact_form');
     if (import.meta.env.DEV) console.log('%c[Trilogy] Contact lead saved ✓', 'color: #c9a84c; font-weight: bold', docRef.id);
 
-    // Best-effort email notification — same path as chat/voice leads.
-    sendEmailNotification(lead).catch((err) => {
-      if (import.meta.env.DEV) console.warn('[leadsService] Contact email notification failed:', err);
-    });
+    sendLeadAlert(docRef.id, lead); // same path as chat/voice leads
 
     return docRef.id;
   } catch (err) {

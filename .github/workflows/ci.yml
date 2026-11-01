@@ -48,6 +48,12 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # Runner images ship PHP; Hostinger runs these files in production.
+      - name: PHP endpoints
+        run: |
+          for f in public/api/*.php; do php -l "$f"; done
+          php scripts/lead-alert.test.php
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:

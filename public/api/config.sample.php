@@ -22,3 +22,12 @@ define('FRED_API_KEY', 'YOUR_FRED_API_KEY');
 
 define('DEEPSEEK_API_KEY', 'YOUR_DEEPSEEK_API_KEY');
 define('FIREBASE_PROJECT_ID', 'onyx-park-464719-g2');
+
+/**
+ * New-lead email alerts (lead-alert.php): a Titan mailbox on the domain,
+ * sent through smtp.titan.email:465. The deploy workflow fills these from
+ * the SMTP_USER / SMTP_PASSWORD GitHub secrets.
+ */
+
+define('SMTP_USER', 'YOUR_MAILBOX@trilogytradingllc.com');
+define('SMTP_PASSWORD', 'YOUR_MAILBOX_PASSWORD');

@@ -102,4 +102,4 @@ firebase deploy --only functions
 | `VITE_GEMINI_API_KEY` | Local dev only | No (Cloud Function handles prod) |
 | `VITE_ALPHA_VANTAGE_KEY` | Local dev only | No (Cloud Function handles prod) |
 | `VITE_FRED_API_KEY` | Local dev only | No (Cloud Function handles prod) |
-| `VITE_EMAILJS_*` | Contact form | Yes |
+| `SMTP_USER` / `SMTP_PASSWORD` (GitHub secrets, a Titan mailbox) | `public/api/lead-alert.php` new-lead emails | Yes |
