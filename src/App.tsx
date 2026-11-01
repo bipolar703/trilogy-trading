@@ -15,7 +15,7 @@ import { AnimatePresence, m, LazyMotion, domAnimation } from 'framer-motion'
 // domAnimation — grepping the codebase for drag/pan usage turns up nothing,
 // so it was pure dead weight in a bundle every page pays to parse and eval.
 import { useTranslation } from 'react-i18next'
-import { reportWebVitals } from '@/lib/analytics'
+import { reportErrors, reportWebVitals } from '@/lib/analytics'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import SmoothScroll from '@/components/SmoothScroll'
@@ -161,7 +161,7 @@ export default function App() {
   }, [])
 
   // Report Core Web Vitals once on mount (CLS, INP, LCP, FCP, TTFB).
-  useEffect(() => { reportWebVitals() }, [])
+  useEffect(() => { reportWebVitals(); reportErrors() }, [])
 
   // Prefetch all route chunks on idle so page navigations are instant.
   useEffect(() => {

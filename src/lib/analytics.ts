@@ -8,24 +8,59 @@ export const EVENTS = {
 } as const
 
 declare global {
-  interface Window { dataLayer: Record<string, unknown>[] }
+  interface Window { dataLayer: unknown[] }
 }
 
-// GTM dataLayer only — no Firebase Analytics import here.
-// Importing firebase/analytics dynamically loads the entire 158 KB firebase chunk
-// which has auth-iframe and reCAPTCHA side effects that block LCP.
-// GA4 already receives these events via the GTM container tag.
+const GA4_ID = 'G-9HQBEK4PQ9'
+
+function gtag(..._args: unknown[]): void {
+  window.dataLayer = window.dataLayer || []
+  // eslint-disable-next-line prefer-rest-params -- gtag.js only reads `arguments` objects
+  window.dataLayer.push(arguments)
+}
+
+// No Firebase Analytics import here: firebase/analytics pulls the 158 KB
+// firebase chunk, whose auth-iframe and reCAPTCHA side effects block LCP.
+//
+// GTM (GTM-PPZC7VLS) only loads the Google tag; it has no custom-event
+// triggers, so a GTM-style `{ event }` push never reached GA4. A gtag event
+// command does, but only with an explicit send_to (verified on the live site).
 export function trackEvent(
   name: string,
   params?: Record<string, string | number | boolean>,
 ): void {
-  window.dataLayer = window.dataLayer || []
-  window.dataLayer.push({ event: name, ...params })
+  gtag('event', name, { ...params, send_to: GA4_ID })
+}
+
+// ponytail: GA4 gets message + page only, no stack traces or alerting. Move to
+// Sentry if errors need real triage.
+const MAX_ERRORS_PER_PAGE = 10 // a render loop must not flood GA4
+let errorsSent = 0
+
+/** Report an error to GA4 as its recommended `exception` event. */
+export function trackError(error: unknown, fatal: boolean): void {
+  if (errorsSent >= MAX_ERRORS_PER_PAGE) return
+  errorsSent++
+  const message = error instanceof Error ? error.message : String(error)
+  trackEvent('exception', {
+    description: message.slice(0, 100), // GA4 caps parameter values at 100 chars
+    fatal,
+    page_path: window.location.pathname,
+  })
+}
+
+/**
+ * Catch what ErrorBoundary never sees: errors in event handlers, timers and
+ * async code, and rejected promises nobody handled.
+ */
+export function reportErrors(): void {
+  window.addEventListener('error', (e) => trackError(e.error ?? e.message, false))
+  window.addEventListener('unhandledrejection', (e) => trackError(e.reason, false))
 }
 
 /**
  * Register Core Web Vital reporters (CLS, INP, LCP, FCP, TTFB).
- * Each metric fires once per page load and is forwarded to Firebase Analytics.
+ * Each metric fires once per page load and is forwarded to GA4.
  * Call this once from a mount-only useEffect in App.tsx.
  */
 export function reportWebVitals(): void {
