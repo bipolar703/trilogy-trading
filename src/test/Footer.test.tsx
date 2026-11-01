@@ -3,7 +3,7 @@
  * component) plus a regression test for the missing-commodities bug fixed
  * this session — the commodities column listed 6 of 8 products.
  *
- * firebase/firestore and @/lib/firebase are mocked at the module boundary:
+ * firebase/firestore/lite and @/lib/firebase are mocked at the module boundary:
  * this is the network/SDK edge, not an implementation detail — Footer
  * dynamically imports both inside handleSubscribe.
  */
@@ -14,14 +14,15 @@ import { renderWithProviders, screen } from '@/test/test-utils'
 
 const addDocMock = vi.fn()
 
-vi.mock('firebase/firestore', () => ({
+vi.mock('firebase/firestore/lite', () => ({
+  getFirestore: vi.fn(() => ({})),
   collection: vi.fn((_db, name) => name),
   addDoc: (...args: unknown[]) => addDocMock(...args),
   serverTimestamp: () => 'mock-timestamp',
 }))
 
 vi.mock('@/lib/firebase', () => ({
-  db: {},
+  app: {},
   initAppCheck: vi.fn(),
 }))
 

@@ -31,10 +31,13 @@ function toRFQRecord(doc: { id: string; data: () => DocumentData }): RFQRecord {
 export async function subscribeToLeads(
   callback: (leads: RFQRecord[], lastDoc: LeadCursor | null) => void
 ): Promise<() => void> {
-  const [{ collection, onSnapshot, orderBy, query, limit }, { db }] = await Promise.all([
+  // Full SDK (not Lite) — onSnapshot needs the realtime listener machinery.
+  // This admin page is the only place the full SDK loads.
+  const [{ getFirestore, collection, onSnapshot, orderBy, query, limit }, { app }] = await Promise.all([
     import('firebase/firestore'),
     import('@/lib/firebase'),
   ])
+  const db = getFirestore(app)
 
   // Bounded read: the leads collection grows monotonically, so cap the realtime
   // window at the 100 most-recent leads. Prevents the admin page from downloading
@@ -60,10 +63,11 @@ export async function loadMoreLeads(
   afterDoc: LeadCursor,
   pageSize = 100
 ): Promise<{ leads: RFQRecord[]; lastDoc: LeadCursor | null; hasMore: boolean }> {
-  const [{ collection, getDocs, orderBy, query, limit, startAfter }, { db }] = await Promise.all([
+  const [{ getFirestore, collection, getDocs, orderBy, query, limit, startAfter }, { app }] = await Promise.all([
     import('firebase/firestore'),
     import('@/lib/firebase'),
   ])
+  const db = getFirestore(app)
 
   const q = query(
     collection(db, 'leads'),
@@ -83,12 +87,12 @@ export async function loadMoreLeads(
  * Update the status of a lead document.
  */
 export async function updateLeadStatus(id: string, status: RFQStatus): Promise<void> {
-  const [{ doc, updateDoc, serverTimestamp }, { db }] = await Promise.all([
+  const [{ getFirestore, doc, updateDoc, serverTimestamp }, { app }] = await Promise.all([
     import('firebase/firestore'),
     import('@/lib/firebase'),
   ])
 
-  await updateDoc(doc(db, 'leads', id), {
+  await updateDoc(doc(getFirestore(app), 'leads', id), {
     status,
     status_updated_at: serverTimestamp(),
   })

@@ -81,12 +81,12 @@ export default function Footer() {
     setEmailError('')
     setSubmitting(true)
     try {
-      const [{ collection, addDoc, serverTimestamp }, { db, initAppCheck }] = await Promise.all([
-        import('firebase/firestore'),
+      const [{ getFirestore, collection, addDoc, serverTimestamp }, { app, initAppCheck }] = await Promise.all([
+        import('firebase/firestore/lite'),
         import('@/lib/firebase'),
       ])
       initAppCheck()
-      await addDoc(collection(db, 'newsletter'), {
+      await addDoc(collection(getFirestore(app), 'newsletter'), {
         email: email.toLowerCase().trim(),
         subscribedAt: serverTimestamp(),
       })

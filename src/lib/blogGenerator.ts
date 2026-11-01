@@ -15,8 +15,9 @@
  *
  * The filename is kept so this module's history stays contiguous.
  */
-import { addDoc, collection, Timestamp } from 'firebase/firestore'
-import { db, initAppCheck, getAuthInstance } from '@/lib/firebase'
+// Lite, matching blog.ts: /blog/admin must not load both Firestore SDKs.
+import { addDoc, collection, getFirestore, Timestamp } from 'firebase/firestore/lite'
+import { app, initAppCheck, getAuthInstance } from '@/lib/firebase'
 import { fetchPostBySlug } from '@/lib/blog'
 import type { BlogCategory } from '@/types/blog'
 
@@ -209,7 +210,7 @@ export async function savePost(
   }
 
   initAppCheck()
-  await addDoc(collection(db, COLLECTION), {
+  await addDoc(collection(getFirestore(app), COLLECTION), {
     slug: finalSlug,
     title: draft.title,
     excerpt: draft.excerpt,

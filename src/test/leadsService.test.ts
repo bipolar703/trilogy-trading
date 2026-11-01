@@ -9,8 +9,9 @@ const { mockAddDoc, mockServerTimestamp, mockCollection, mockExtractRFQ } =
     mockExtractRFQ:      vi.fn().mockResolvedValue({}),
   }))
 
-vi.mock('@/lib/firebase', () => ({ db: {}, initAppCheck: vi.fn() }))
-vi.mock('firebase/firestore', () => ({
+vi.mock('@/lib/firebase', () => ({ app: {}, initAppCheck: vi.fn() }))
+vi.mock('firebase/firestore/lite', () => ({
+  getFirestore: vi.fn(() => ({})),
   collection: mockCollection,
   addDoc: mockAddDoc,
   serverTimestamp: mockServerTimestamp,

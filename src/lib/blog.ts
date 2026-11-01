@@ -1,22 +1,28 @@
-import {
-  collection,
-  query,
-  where,
-  orderBy,
-  limit as firestoreLimit,
-  getDocs,
-  Timestamp,
-  type DocumentData,
-  type QueryDocumentSnapshot,
-  type QueryConstraint,
-} from 'firebase/firestore'
-import { db, initAppCheck } from '@/lib/firebase'
+import type { DocumentData, QueryDocumentSnapshot, QueryConstraint } from 'firebase/firestore/lite'
 import type { BlogPost, BlogCategory } from '@/types/blog'
 
 const COLLECTION = 'blogPosts'
 
+/**
+ * Firestore Lite (REST, no realtime listeners) loaded on first call, not at
+ * module load. App.tsx idle-prefetches the Blog route chunk on every page, and a
+ * static import here dragged the Firebase SDK along with it onto `/` and every
+ * other route. Reads here are one-shot getDocs(), so Lite is all they need.
+ */
+async function loadFirestore() {
+  const [fs, { app, initAppCheck }] = await Promise.all([
+    import('firebase/firestore/lite'),
+    import('@/lib/firebase'),
+  ])
+  initAppCheck()
+  return { ...fs, db: fs.getFirestore(app) }
+}
+
 function toDate(value: unknown): Date {
-  if (value instanceof Timestamp) return value.toDate()
+  // Duck-typed so it holds for Lite and full SDK Timestamps alike.
+  if (value && typeof (value as { toDate?: unknown }).toDate === 'function') {
+    return (value as { toDate: () => Date }).toDate()
+  }
   if (value instanceof Date) return value
   if (typeof value === 'string' || typeof value === 'number') return new Date(value)
   return new Date()
@@ -109,13 +115,12 @@ export function readPrerenderedPosts(): BlogPost[] | null {
  * intentionally only if a true "fetch all" is ever required).
  */
 export async function fetchPosts(limitN = 24): Promise<BlogPost[]> {
-  initAppCheck()
-  const ref = collection(db, COLLECTION)
+  const { db, collection, query, orderBy, limit, getDocs } = await loadFirestore()
   const constraints: QueryConstraint[] = [orderBy('publishedAt', 'desc')]
   if (typeof limitN === 'number' && limitN > 0) {
-    constraints.push(firestoreLimit(limitN))
+    constraints.push(limit(limitN))
   }
-  const q = query(ref, ...constraints)
+  const q = query(collection(db, COLLECTION), ...constraints)
   const snap = await getDocs(q)
   return snap.docs.map(mapDoc)
 }
@@ -126,9 +131,8 @@ export async function fetchPosts(limitN = 24): Promise<BlogPost[]> {
  */
 export async function fetchPostBySlug(slug: string): Promise<BlogPost | null> {
   if (!slug) return null
-  initAppCheck()
-  const ref = collection(db, COLLECTION)
-  const q = query(ref, where('slug', '==', slug), firestoreLimit(1))
+  const { db, collection, query, where, limit, getDocs } = await loadFirestore()
+  const q = query(collection(db, COLLECTION), where('slug', '==', slug), limit(1))
   const snap = await getDocs(q)
   if (snap.empty) return null
   return mapDoc(snap.docs[0])

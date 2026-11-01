@@ -12,6 +12,7 @@ const mockDoc = (id: string, data: Record<string, unknown>) => ({
 })
 
 vi.mock('firebase/firestore', () => ({
+  getFirestore: vi.fn(() => ({})),
   collection: vi.fn(() => 'leads-col'),
   onSnapshot: vi.fn(() => mockUnsub),
   orderBy: vi.fn(() => 'orderBy'),
@@ -21,7 +22,7 @@ vi.mock('firebase/firestore', () => ({
   getDocs: vi.fn(),
 }))
 
-vi.mock('@/lib/firebase', () => ({ db: {} }))
+vi.mock('@/lib/firebase', () => ({ app: {} }))
 
 describe('rfqService.subscribeToLeads', () => {
   beforeEach(() => {

@@ -1,5 +1,4 @@
 import { initializeApp, getApps } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
 import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import type { Auth } from 'firebase/auth';
 
@@ -16,7 +15,11 @@ const firebaseConfig = {
 // Avoid re-initializing on hot reload
 export const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
-export const db = getFirestore(app);
+// No Firestore instance here on purpose. Public paths (blog reads, newsletter,
+// lead writes) call getFirestore(app) from 'firebase/firestore/lite'; only the
+// admin RFQ realtime view (rfqService) uses the full 'firebase/firestore'.
+// Importing either SDK in this shared module would ship it to every consumer,
+// and a page that loads both SDKs pays for both.
 
 // Auth is only used by /login and /blog/admin (both lazy routes). Importing
 // firebase/auth lazily keeps the ~auth SDK out of every other firebase.ts
