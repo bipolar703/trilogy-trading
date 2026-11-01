@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { m, AnimatePresence, useMotionValueEvent } from 'framer-motion'
 import { useTranslation } from 'react-i18next'

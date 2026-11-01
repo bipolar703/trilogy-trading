@@ -5,7 +5,7 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import { m, useTransform } from 'framer-motion';
 import PageTransition from '@/components/PageTransition';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import {
   Globe2,
   ShieldCheck,

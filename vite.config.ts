@@ -137,7 +137,7 @@ export default defineConfig({
       // React core
       'react',
       'react-dom',
-      'react-router-dom',
+      'react-router',
       // Framer Motion — full feature set pre-bundled so domMax is ready instantly
       'framer-motion',
       // Firebase subpaths actually imported by the app
@@ -184,7 +184,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           // ── Vendor groups ──────────────────────────────────────────────
-          if (['react', 'react-dom', 'react-router-dom'].some(p => id.includes(`/node_modules/${p}/`)))
+          if (['react', 'react-dom', 'react-router'].some(p => id.includes(`/node_modules/${p}/`)))
             return 'react-vendor'
           // Firebase — now fully deferred (no static imports in critical path),
           // so these chunks won't be fetched until the first Firebase call.

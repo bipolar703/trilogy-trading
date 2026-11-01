@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Datasheet } from '@/data/datasheets';
 import MagneticButton from '@/components/MagneticButton';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 type Language = 'en' | 'ar' | 'zh' | 'all';
 

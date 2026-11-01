@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef, memo } from 'react'
 import { m, AnimatePresence, useMotionValue, animate, useReducedMotion, useInView } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { ArrowRight, Globe2, ShieldCheck, Building2, Activity } from 'lucide-react'
 import MagneticButton from '@/components/MagneticButton'
 import { useTranslation } from 'react-i18next'

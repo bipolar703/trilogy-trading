@@ -22,7 +22,7 @@ import './styles/fonts.css'
 
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter } from 'react-router'
 import { HelmetProvider } from 'react-helmet-async'
 import { TouchDeviceProvider } from '@/contexts/TouchDeviceContext'
 import App from './App'
@@ -43,7 +43,7 @@ if (!rootEl) throw new Error('[Trilogy] Root element #root not found in DOM')
 const app = (
   <React.StrictMode>
     <HelmetProvider>
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <BrowserRouter>
         <TouchDeviceProvider>
           <App />
         </TouchDeviceProvider>

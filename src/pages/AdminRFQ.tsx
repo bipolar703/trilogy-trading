@@ -1,6 +1,6 @@
 // src/pages/AdminRFQ.tsx
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { m } from 'framer-motion'
 import { LogOut, RefreshCw, Search, X, Clock } from 'lucide-react'

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { m } from 'framer-motion';
 import {
   Factory, Building2, Landmark, Leaf, Percent, SlidersHorizontal,

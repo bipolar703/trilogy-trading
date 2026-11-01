@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import { render, act, type RenderOptions } from '@testing-library/react'
 import { I18nextProvider } from 'react-i18next'
-import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { MemoryRouter, Routes, Route } from 'react-router'
 import { HelmetProvider } from 'react-helmet-async'
 import i18n, { setLanguage } from '@/i18n'
 

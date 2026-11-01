@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { getAuthInstance } from '@/lib/firebase'
 import { Helmet } from 'react-helmet-async'

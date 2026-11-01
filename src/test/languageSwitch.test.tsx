@@ -9,7 +9,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter, useLocation } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router'
 import { HelmetProvider } from 'react-helmet-async'
 import { I18nextProvider } from 'react-i18next'
 import i18n, { setLanguage } from '@/i18n'

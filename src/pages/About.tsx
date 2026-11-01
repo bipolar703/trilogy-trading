@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { useEffect } from 'react'
 import SEO from '@/components/SEO'
 import { getSEO } from '@/utils/seo'

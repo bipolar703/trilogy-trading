@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router'
 import { m, useScroll, useSpring } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Calendar, Check, Clock, Link2, Linkedin } from 'lucide-react'

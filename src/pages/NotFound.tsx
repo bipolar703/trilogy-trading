@@ -1,6 +1,6 @@
 import React from 'react';
 import { m } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Home, Package } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageTransition from '@/components/PageTransition';
