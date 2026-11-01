@@ -256,6 +256,7 @@ async function main(): Promise<void> {
     page.on('console', () => {})
     page.on('pageerror', () => {})
 
+    let homeHtml: string | undefined
     for (const route of allRoutes) {
       const url = `${BASE}${route}`
       try {
@@ -283,13 +284,21 @@ async function main(): Promise<void> {
         // canonical pointing at "/", and it sits first in <head>, so a bare
         // querySelector always returns the template's. inject-schemas drops the
         // static twin afterwards (dedupeHeadTags); at capture time both are present.
+        //
+        // React 19 hoists <SEO>'s tags itself, and it can adopt a static tag that
+        // matches exactly (the canonical on "/") instead of adding a twin, leaving it
+        // without data-rh. <title> is the exception: React always writes its props,
+        // so title[data-rh] is the signal that <SEO> has committed; the canonical is
+        // then the marked one, or the only one if adopted.
         const wantCanonical = `${PROD_ORIGIN}${route === '/' ? '/' : route}`
         await page
           .waitForFunction(
             (want) =>
-              document
-                .querySelector('link[rel="canonical"][data-rh="true"]')
-                ?.getAttribute('href') === want,
+              document.querySelector('title[data-rh="true"]') !== null &&
+              (
+                document.querySelector('link[rel="canonical"][data-rh="true"]') ??
+                document.querySelector('link[rel="canonical"]')
+              )?.getAttribute('href') === want,
             wantCanonical,
             { timeout: 8_000 },
           )
@@ -300,9 +309,19 @@ async function main(): Promise<void> {
 
         const html = await page.content()
 
-        // Root route → overwrite dist/index.html
+        // Root route → held back, written to dist/index.html after the loop.
+        // dist/index.html is the SPA fallback `vite preview` serves for every later
+        // route, re-read per request. React 18's Helmet removed stale data-rh tags it
+        // found in <head>; React 19 leaves them, so writing "/" first would give every
+        // later capture the homepage's canonical, description and hreflang as well.
+        if (route === '/') {
+          homeHtml = html
+          console.log(`[prerender] ✓  ${route.padEnd(32)} → dist/index.html (written last)`)
+          continue
+        }
+
         // Other routes → create dist/<route>/index.html
-        const routeDir = route === '/' ? DIST : path.join(DIST, route)
+        const routeDir = path.join(DIST, route)
         await fs.mkdir(routeDir, { recursive: true })
         const outFile = path.join(routeDir, 'index.html')
         await fs.writeFile(outFile, html, 'utf8')
@@ -317,6 +336,8 @@ async function main(): Promise<void> {
         console.warn(`[prerender] ⚠  ${route} — skipped (${(err as Error).message})`);
       }
     }
+
+    if (homeHtml) await fs.writeFile(path.join(DIST, 'index.html'), homeHtml, 'utf8')
 
     await browser.close()
     console.log(`[prerender] Done — ${allRoutes.length} routes processed`)

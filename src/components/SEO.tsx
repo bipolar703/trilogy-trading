@@ -29,6 +29,15 @@ const BASE_DESC = 'Trusted B2B commodity trading for MENA markets — fertilizer
 const BASE_URL = 'https://www.trilogytradingllc.com'
 const BASE_IMAGE = `${BASE_URL}/hero/ship-side.webp`
 
+/**
+ * Marks every tag <SEO> renders, so the prerender pipeline can tell route tags from
+ * index.html's static homepage defaults (scripts/prerender.ts waits on it,
+ * inject-schemas.mjs dedupeHeadTags keeps it over its static twin). react-helmet-async
+ * stamped data-rh="true" itself on React 18. On React 19 it hands the tags to React's
+ * native <head> hoisting instead, which stamps nothing, so the marker is set here.
+ */
+const rh = { 'data-rh': 'true' } as const
+
 /** Google renders ~155-160 chars of a description. Blog excerpts were running 280-380. */
 const DESC_MAX = 158
 
@@ -106,48 +115,48 @@ export default function SEO({
 
   return (
     <Helmet>
-      <title>{fullTitle}</title>
-      <meta name="description" content={desc} />
-      <link rel="canonical" href={url} />
+      <title {...rh}>{fullTitle}</title>
+      <meta name="description" content={desc} {...rh} />
+      <link rel="canonical" href={url} {...rh} />
 
       {/* ── GEO / Geographic meta ─────────────────────────────── */}
-      <meta name="geo.region" content="JO-AM" />
-      <meta name="geo.placename" content="Amman, Jordan" />
-      <meta name="geo.position" content="31.9665;35.8695" />
-      <meta name="ICBM" content="31.9665, 35.8695" />
+      <meta name="geo.region" content="JO-AM" {...rh} />
+      <meta name="geo.placename" content="Amman, Jordan" {...rh} />
+      <meta name="geo.position" content="31.9665;35.8695" {...rh} />
+      <meta name="ICBM" content="31.9665, 35.8695" {...rh} />
 
       {/* ── Open Graph ────────────────────────────────────────── */}
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={desc} />
-      <meta property="og:url" content={url} />
-      <meta property="og:type" content={ogType} />
-      <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="Trilogy Trading LLC — B2B Commodity Trading MENA" />
-      <meta property="og:site_name" content={BASE_TITLE} />
-      <meta property="og:locale" content={isAr ? 'ar_JO' : 'en_US'} />
-      <meta property="og:locale:alternate" content={isAr ? 'en_US' : 'ar_JO'} />
+      <meta property="og:title" content={fullTitle} {...rh} />
+      <meta property="og:description" content={desc} {...rh} />
+      <meta property="og:url" content={url} {...rh} />
+      <meta property="og:type" content={ogType} {...rh} />
+      <meta property="og:image" content={ogImage} {...rh} />
+      <meta property="og:image:width" content="1200" {...rh} />
+      <meta property="og:image:height" content="630" {...rh} />
+      <meta property="og:image:alt" content="Trilogy Trading LLC — B2B Commodity Trading MENA" {...rh} />
+      <meta property="og:site_name" content={BASE_TITLE} {...rh} />
+      <meta property="og:locale" content={isAr ? 'ar_JO' : 'en_US'} {...rh} />
+      <meta property="og:locale:alternate" content={isAr ? 'en_US' : 'ar_JO'} {...rh} />
 
       {/* ── hreflang — each language has its own crawlable URL ──────
           English is unprefixed and is x-default; Arabic lives under /ar.
           A previous version pointed en/ar/zh at one URL, which is invalid
           (and zh was never a supported locale — only en and ar ship). */}
-      {translated && <link rel="alternate" hrefLang="en" href={enUrl} />}
-      {translated && <link rel="alternate" hrefLang="ar" href={arUrl} />}
-      {translated && <link rel="alternate" hrefLang="x-default" href={enUrl} />}
+      {translated && <link rel="alternate" hrefLang="en" href={enUrl} {...rh} />}
+      {translated && <link rel="alternate" hrefLang="ar" href={arUrl} {...rh} />}
+      {translated && <link rel="alternate" hrefLang="x-default" href={enUrl} {...rh} />}
 
       {/* ── Freshness & authorship signals ───────────────────── */}
-      {dateModified && <meta property="article:modified_time" content={dateModified} />}
-      {dateModified && <meta name="dateModified" content={dateModified} />}
-      {authorUrl && <link rel="author" href={authorUrl} />}
+      {dateModified && <meta property="article:modified_time" content={dateModified} {...rh} />}
+      {dateModified && <meta name="dateModified" content={dateModified} {...rh} />}
+      {authorUrl && <link rel="author" href={authorUrl} {...rh} />}
 
       {/* ── Twitter / X Card ──────────────────────────────────── */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={desc} />
-      <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:image:alt" content="Trilogy Trading LLC — B2B Commodity Trading MENA" />
+      <meta name="twitter:card" content="summary_large_image" {...rh} />
+      <meta name="twitter:title" content={fullTitle} {...rh} />
+      <meta name="twitter:description" content={desc} {...rh} />
+      <meta name="twitter:image" content={ogImage} {...rh} />
+      <meta name="twitter:image:alt" content="Trilogy Trading LLC — B2B Commodity Trading MENA" {...rh} />
     </Helmet>
   )
 }

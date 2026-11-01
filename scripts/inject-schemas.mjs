@@ -1173,6 +1173,16 @@ function dedupeHeadTags(html) {
       if (tag !== rhVersion) html = html.replace(tag, '')
     }
   }
+
+  // Same for <title>. React 18's Helmet rewrote the template's title in place; React
+  // 19 hoists <SEO>'s as a new element ahead of it, so the homepage title from
+  // index.html would ship as a second <title> on every page. Scoped to <head>
+  // because inline SVG icons in <body> carry bare <title> elements of their own.
+  const headEnd = html.indexOf('</head>')
+  const finalHead = html.slice(0, headEnd)
+  if (finalHead.includes('<title data-rh="true">')) {
+    html = finalHead.replace(/<title>[^<]*<\/title>\s*/g, '') + html.slice(headEnd)
+  }
   return html
 }
 
@@ -1185,10 +1195,19 @@ function dedupeHeadTags(html) {
  * Routes with a real Arabic twin overwrite the trio via Helmet and are handled by
  * dedupeHeadTags; what reaches here is a page that deliberately advertises no
  * alternate — an English-only article — so the leftovers must go rather than be
- * corrected. Home keeps them: there the template's trio is the correct one.
+ * corrected. Home and /ar keep them: there the template's trio is the correct one.
+ * That is detected from the canonical rather than the file path because React 19
+ * can adopt static tags that match <SEO>'s exactly instead of adding a data-rh
+ * twin; on /ar the trio would then arrive unmarked, and stripping it would leave
+ * /ar with no hreflang at all.
  */
 function stripTemplateHreflang(html) {
-  return html.replace(/<link rel="alternate" hreflang="[^"]*"(?![^>]*data-rh)[^>]*>\s*/g, '')
+  const unmarked = /<link rel="alternate" hreflang="[^"]*"(?![^>]*data-rh)[^>]*>\s*/g
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+  const describesThisPage = (html.match(unmarked) || []).some((tag) =>
+    tag.includes(`href="${canonical}"`),
+  )
+  return describesThisPage ? html : html.replace(unmarked, '')
 }
 
 /** Recursively collect all index.html files under a directory. */

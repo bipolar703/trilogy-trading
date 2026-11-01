@@ -48,7 +48,7 @@ const GalleryModal = React.forwardRef<HTMLDivElement, {
     if (typeof forwardedRef === 'function') {
       forwardedRef(node)
     } else if (forwardedRef) {
-      (forwardedRef as React.MutableRefObject<HTMLDivElement | null>).current = node
+      forwardedRef.current = node
     }
   }, [forwardedRef])
 
@@ -365,7 +365,7 @@ export default React.memo(function ProductCard({ cat }: ProductCardProps) {
   return (
     <>
       <article
-        ref={cardRef as React.RefObject<HTMLElement>}
+        ref={cardRef}
         aria-labelledby={`product-${cat.id}`}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}

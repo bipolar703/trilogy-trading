@@ -23,6 +23,7 @@ const PRERENDERED_ROUTES = [
   '/dap-fertilizer-supplier',
   '/hdpe-supplier-mena',
   '/commodity-broker-jordan',
+  '/ar',
 ]
 
 describe('Prerendered HTML', () => {
@@ -42,6 +43,15 @@ describe('Prerendered HTML', () => {
       expect(html.toLowerCase()).toContain('<!doctype html>')
       expect(html).toContain('Trilogy')
       expect(html.length).toBeGreaterThan(1000)
+
+      // React 19 hoists <SEO>'s tags itself; the pipeline still has to ship exactly
+      // one title and canonical (this route's) and one hreflang trio, not
+      // index.html's homepage defaults alongside them.
+      const head = html.slice(0, html.indexOf('</head>'))
+      expect(head.match(/<title[\s>]/g)).toHaveLength(1)
+      expect(head.match(/rel="canonical"/g)).toHaveLength(1)
+      expect(head).toContain(`<link rel="canonical" href="https://www.trilogytradingllc.com${route}"`)
+      expect(head.match(/hreflang="/g)).toHaveLength(3)
     })
   })
 })

@@ -285,12 +285,11 @@ export default function ProductHero({ productId, meta, title, subtitle, descript
         >
           {meta.image ? (
             <div className="relative w-full h-full">
-              {/* lowercase attr: react-dom 18.3 doesn't map camelCase fetchPriority (React 19+) */}
               <img
                 src={meta.image}
                 {...responsiveImg(meta.image, IMG_SIZES.full)}
                 alt=""
-                {...{ fetchpriority: 'high' }}
+                fetchPriority="high"
                 decoding="async"
                 className="w-full h-full object-cover saturate-[0.7] brightness-[0.35] contrast-[1.1]"
               />

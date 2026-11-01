@@ -52,6 +52,25 @@ const app = (
   </React.StrictMode>
 )
 
+// React 19 hoists <SEO>'s head tags itself, but on these lazy routes it does not
+// take over the copies baked into a prerendered page: it adds its own beside them,
+// and after a client-side navigation the prerendered ones stay behind (two
+// canonicals, one for the page the visitor left). React 18's Helmet replaced them.
+// The <meta>/<link> copies go before the first render, so React's are the only
+// ones. The <title> goes only once React has put its own first, so the tab title
+// never blanks while the route chunk loads. If React adopts that <title> instead,
+// it stays first until React itself removes it on navigation, and the remove()
+// below is then a no-op.
+document.head.querySelectorAll('meta[data-rh], link[data-rh]').forEach((el) => el.remove())
+const prerenderedTitle = document.querySelector('head > title')
+if (prerenderedTitle) {
+  new MutationObserver((_, observer) => {
+    if (document.querySelector('head > title') === prerenderedTitle) return
+    prerenderedTitle.remove()
+    observer.disconnect()
+  }).observe(document.head, { childList: true })
+}
+
 // Home's route-level sections are React.lazy() + Suspense, so the client's
 // first render always shows fallbacks that don't match the prerendered
 // snapshot's resolved content — hydrateRoot reliably fails on that and falls

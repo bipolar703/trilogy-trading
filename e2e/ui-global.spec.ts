@@ -228,22 +228,19 @@ test.describe('Navbar — additional desktop links', () => {
   test('language toggle switches to Arabic', async ({ page }) => {
     const langBtn = page.getByRole('button', { name: /التبديل إلى العربية/i })
     await langBtn.click()
-    await page.waitForTimeout(300)
-    // After switching, the button should now say "EN" and lang attr should be "ar"
-    const htmlLang = await page.locator('html').getAttribute('lang')
-    expect(htmlLang).toBe('ar')
+    // lang flips only after the Arabic bundle has been fetched, so wait for it
+    // rather than a fixed delay that a loaded parallel run can overshoot.
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
   })
 
   test('language toggle switches back to English', async ({ page }) => {
     // Switch to Arabic first
     await page.getByRole('button', { name: /التبديل إلى العربية/i }).click()
-    await page.waitForTimeout(300)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
     // Switch back to English
     const enBtn = page.getByRole('button', { name: /switch to english/i })
     await enBtn.click()
-    await page.waitForTimeout(300)
-    const htmlLang = await page.locator('html').getAttribute('lang')
-    expect(htmlLang).toBe('en')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   })
 })
 
