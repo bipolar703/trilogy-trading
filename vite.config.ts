@@ -144,6 +144,7 @@ export default defineConfig({
       'firebase/app',
       'firebase/auth',
       'firebase/firestore',
+      'firebase/firestore/lite',
       'firebase/storage',
       'firebase/app-check',
       // i18n
@@ -195,6 +196,17 @@ export default defineConfig({
             return 'firebase-auth'
           if (id.includes('@firebase/app-check') || id.includes('firebase/app-check'))
             return 'firebase-appcheck'
+          // Firestore Lite (public blog reads, newsletter, lead writes) and the
+          // full SDK (admin RFQ onSnapshot only) must land in separate chunks,
+          // or every public Firestore call downloads both. Keep the `firebase`
+          // name prefix: globIgnores and modulePreload below match on it.
+          // webchannel-wrapper/bloom-blob is imported by BOTH SDKs, so it falls
+          // through to the shared `firebase` core chunk; only webchannel-blob
+          // (the realtime transport) belongs with the full SDK.
+          if (id.includes('/@firebase/firestore/dist/lite/') || id.includes('/firebase/firestore/lite/'))
+            return 'firebase-firestore-lite'
+          if (id.includes('/@firebase/firestore/') || id.includes('/firebase/firestore/') || id.includes('/@firebase/webchannel-wrapper/dist/webchannel-blob/'))
+            return 'firebase-firestore'
           if (id.includes('/node_modules/firebase/') || id.includes('/node_modules/@firebase/'))
             return 'firebase'
           if (id.includes('/node_modules/i18next') || id.includes('/node_modules/react-i18next'))

@@ -222,6 +222,7 @@ export default function BlogPost() {
     return () => {
       cancelled = true
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on slug/category (the only fields read) so related posts refetch per article, not per post object
   }, [post?.slug, post?.category])
 
   const arContent = isAr && Boolean(post?.bodyAr)
@@ -333,6 +334,7 @@ export default function BlogPost() {
       breadcrumbScript.remove()
       faqScript?.remove()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on slug + language: post only changes when slug does, so this swaps JSON-LD exactly once per article
   }, [post?.slug, isAr])
 
   const displayTitle = post ? (isAr && post.titleAr ? post.titleAr : post.title) : ''

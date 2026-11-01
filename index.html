@@ -218,6 +218,9 @@
       transition: opacity 0.5s ease 0.1s;
     }
     #page-loader.done { opacity: 0; pointer-events: none; }
+    /* Same top edge as the hero (main is pt-20 lg:pt-24). See the #lcp-bg comment in <body>. */
+    #lcp-bg { top: 80px; height: calc(100svh - 80px); }
+    @media (min-width: 1024px) { #lcp-bg { top: 96px; height: calc(100svh - 96px); } }
     #pl-track {
       width: 200px; height: 2px;
       background: rgba(212,175,55,0.15);
@@ -247,8 +250,16 @@
          test device, which overshot every candidate and selected the 1920w file
          (155 KB) on exactly the connection least able to afford it — the 18 KB
          768w variant was never once served to a phone. This element is full-bleed,
-         so the real slot is the viewport: 100vw picks the 1200w file (45 KB). -->
-    <div id="lcp-bg" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100svh;background:#04080f;overflow:hidden;z-index:0;">
+         so the real slot is the viewport: 100vw picks the 1200w file (45 KB).
+
+         It starts below the fixed navbar (top/height in the <style> above), never
+         at top:0. Chrome drops an image that covers the entire viewport from LCP as
+         a background, so the old full-bleed box was never an LCP candidate; mobile
+         LCP fell to the React-rendered slide (lost when createRoot replaces the
+         snapshot before Paint Holding releases the first frame) or to a carousel
+         slide seconds later. Offset, it registers at first paint at the full
+         visible area, which no later slide can exceed, and React never removes it. -->
+    <div id="lcp-bg" aria-hidden="true" style="position:absolute;left:0;width:100%;background:#04080f;overflow:hidden;z-index:0;">
       <img
         src="/hero/ship-side-768.webp"
         srcset="/hero/ship-side-768.webp 768w, /hero/ship-side-1200.webp 1200w, /hero/ship-side.webp 1920w"
@@ -267,9 +278,11 @@
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Google Tag Manager — deferred until after load + idle so it never blocks LCP/INP -->
+    <!-- Google Tag Manager — deferred until after load + idle so it never blocks LCP/INP.
+         Skipped during prerender capture, otherwise the injected gtm.js <script async>
+         is baked into the static HTML and loads at parse time for every visitor. -->
     <script>
-    window.addEventListener('load', function() {
+    if (!window.__IS_PRERENDERING__) window.addEventListener('load', function() {
       (window.requestIdleCallback || function(cb){ setTimeout(cb, 1) })(function() {
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

@@ -228,7 +228,7 @@ export default function TradeDeskWidget({ defaultOpen = false }: { defaultOpen?:
     if (open && messages.length === 0) {
       setMessages([{ id: msgId(), role: 'agent', text: t('chat.greeting') }]);
     }
-  }, [open, messages.length, t]);
+  }, [open, messages.length, t, msgId]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });

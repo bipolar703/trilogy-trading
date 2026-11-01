@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { trackError } from '@/lib/analytics'
 
 interface Props {
   children: ReactNode
@@ -16,6 +17,11 @@ export default class ErrorBoundary extends Component<Props, State> {
 
   static getDerivedStateFromError(error: Error): State {
     return { hasError: true, error }
+  }
+
+  componentDidCatch(error: Error) {
+    // A silent boundary only hides a non-critical section; the page survives.
+    trackError(error, !this.props.silent)
   }
 
   render() {

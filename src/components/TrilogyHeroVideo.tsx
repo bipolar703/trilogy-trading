@@ -11,6 +11,8 @@ const IS_PRERENDERING =
   typeof window !== 'undefined' &&
   (window as unknown as Record<string, unknown>).__IS_PRERENDERING__ === true;
 
+// Every variant (-768/-1200/full) must have no more pixels than ship-side's at
+// the same tier, or that slide replaces it as a much later LCP (CLAUDE.md).
 const SLIDES_ALL = [
   '/hero/ship-side.webp',
   '/hero/port.webp',
@@ -87,7 +89,7 @@ export default function TrilogyHeroVideo() {
       });
     }, DURATION);
     return () => clearInterval(timer);
-  }, [prefersReduced]);
+  }, [prefersReduced, SLIDES.length]);
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-navy-950">

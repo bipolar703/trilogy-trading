@@ -31,7 +31,6 @@ export interface ProductSpecsTableProps {
 export default function ProductSpecsTable({
   productId,
   meta,
-  title: _title,
   marketPulse,
   economicPulse,
   loadingPulse,

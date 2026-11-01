@@ -1030,21 +1030,6 @@ const ROUTE_SCHEMAS = {
 // ---------------------------------------------------------------------------
 
 /**
- * Find the self-hosted Barlow Condensed 900 woff2 file produced by Vite.
- * The filename includes a content hash so we must scan /assets/ at build time.
- */
-async function findBarlowCondensed900(distDir) {
-  try {
-    const assetsDir = join(distDir, 'assets')
-    const entries = await readdir(assetsDir)
-    const font = entries.find(f => /barlow-condensed.*900.*\.woff2/.test(f))
-    return font ? `/assets/${font}` : null
-  } catch {
-    return null
-  }
-}
-
-/**
  * Prerender captures the live DOM via Playwright after page.waitForLoadState('networkidle').
  * By that point the CSS <link>'s onload has fired, flipping rel from "preload" back to
  * "stylesheet".
@@ -1071,6 +1056,17 @@ function fixRenderBlockingCss(html) {
     /<link rel="stylesheet" crossorigin href="\/assets\/[^"]+\.css">/g,
     ''
   )
+  // Request the stylesheet first. Vite emits it after <script type=module> and
+  // every modulepreload, so it went out 8th and shared the throttled mobile link
+  // with ~250 KB of JS, landing ~1.3 s in. Being render-blocking, that put
+  // first paint (and LCP, now the #lcp-bg img) a whole frame tick later in
+  // about two of three Lighthouse runs (FCP 2.3 s vs 3.4 s).
+  const cssLink = html.match(/<link rel="stylesheet"[^>]*href="\/assets\/[^"]+\.css"[^>]*>/)
+  const firstFetch = html.search(/<link rel="(?:preload|modulepreload)"|<script type="module"/)
+  if (cssLink && firstFetch !== -1 && firstFetch < cssLink.index) {
+    html = html.slice(0, cssLink.index) + html.slice(cssLink.index + cssLink[0].length)
+    html = html.slice(0, firstFetch) + cssLink[0] + '\n    ' + html.slice(firstFetch)
+  }
   return html
 }
 
@@ -1268,12 +1264,6 @@ async function main() {
 
   // ── Step 1: Performance fixes on ALL prerendered HTML files ──────────────
   const allHtmlFiles = await findAllHtmlFiles(DIST)
-  const fontPath = await findBarlowCondensed900(DIST)
-  if (fontPath) {
-    console.log(`[inject-schemas] Barlow Condensed 900 font: ${fontPath}`)
-  } else {
-    console.warn('[inject-schemas] Warning: Barlow Condensed 900 woff2 not found in assets/')
-  }
 
   const homeHtmlPath = join(DIST, 'index.html')
 
@@ -1312,14 +1302,12 @@ async function main() {
         html = html.replace(/<html([^>]*)>/, '<html$1 data-prerendered="1">')
       }
 
-      // Preload Barlow Condensed 900 so the font is ready before first paint.
-      // Without this, font-swap on the 128px H1 causes CLS ~1.0 on mobile.
-      if (fontPath && !html.includes(`href="${fontPath}"`)) {
-        html = html.replace(
-          '</head>',
-          `  <link rel="preload" as="font" type="font/woff2" crossorigin href="${fontPath}">\n</head>`
-        )
-      }
+      // No font preload here. One used to be injected for Barlow Condensed 900
+      // (to avoid font-swap CLS), but current Chrome treats a preloaded font as
+      // render-blocking until it arrives, and on throttled mobile it arrived
+      // ~2.5 s in: FCP waited for it, React had replaced the prerendered DOM by
+      // then, and mobile LCP fell to a late carousel slide (12.9 s). Swap CLS
+      // is handled by the metric-matched fallbacks in src/styles/fonts.css.
 
       // Restore #lcp-bg visibility: TrilogyHeroVideo.useEffect fires during prerender
       // and sets opacity:0 on the inline hero placeholder (so the React component can
