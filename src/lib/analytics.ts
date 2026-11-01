@@ -13,9 +13,11 @@ declare global {
 
 const GA4_ID = 'G-9HQBEK4PQ9'
 
-function gtag(..._args: unknown[]): void {
+// gtag.js only reads `arguments` objects (not arrays), hence a parameterless
+// function expression typed as variadic.
+const gtag: (...args: unknown[]) => void = function () {
   window.dataLayer = window.dataLayer || []
-  // eslint-disable-next-line prefer-rest-params -- gtag.js only reads `arguments` objects
+  // eslint-disable-next-line prefer-rest-params
   window.dataLayer.push(arguments)
 }
 
