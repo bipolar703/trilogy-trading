@@ -159,8 +159,6 @@ export default defineConfig({
       'clsx',
       'tailwind-merge',
       'class-variance-authority',
-      // Email
-      '@emailjs/browser',
       // Head management
       'react-helmet-async',
       // Analytics
@@ -211,8 +209,6 @@ export default defineConfig({
             return 'firebase-firestore'
           if (id.includes('/node_modules/firebase/') || id.includes('/node_modules/@firebase/'))
             return 'firebase'
-          if (id.includes('/node_modules/@emailjs/'))
-            return 'emailjs'
           if (id.includes('/node_modules/i18next') || id.includes('/node_modules/react-i18next'))
             return 'i18n'
           // web-vitals: small (~5 KB) but pollutes index — give it its own chunk

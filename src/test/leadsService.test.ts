@@ -1,13 +1,12 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
 
 // ── vi.hoisted() ensures these refs exist before vi.mock() factory runs ──────
-const { mockAddDoc, mockServerTimestamp, mockCollection, mockExtractRFQ, mockEmailjsSend } =
+const { mockAddDoc, mockServerTimestamp, mockCollection, mockExtractRFQ } =
   vi.hoisted(() => ({
     mockAddDoc:          vi.fn(),
     mockServerTimestamp: vi.fn(() => 'SERVER_TIMESTAMP'),
     mockCollection:      vi.fn(() => 'mock-collection-ref'),
     mockExtractRFQ:      vi.fn().mockResolvedValue({}),
-    mockEmailjsSend:     vi.fn().mockResolvedValue(undefined),
   }))
 
 vi.mock('@/lib/firebase', () => ({ app: {}, initAppCheck: vi.fn() }))
@@ -17,7 +16,6 @@ vi.mock('firebase/firestore/lite', () => ({
   addDoc: mockAddDoc,
   serverTimestamp: mockServerTimestamp,
 }))
-vi.mock('@emailjs/browser', () => ({ default: { send: mockEmailjsSend } }))
 vi.mock('@/services/tradeDeskAgent', () => ({ extractRFQ: mockExtractRFQ }))
 
 import { saveLeadToFirestore, saveContactLead, type ContactFormData } from '@/services/leadsService'
@@ -181,6 +179,41 @@ describe('leadsService', () => {
 
       await saveLeadToFirestore(messages, 'chat')
       expect(firstCallSecondArg().transcript_length).toBe(4)
+    })
+  })
+
+  describe('lead alert', () => {
+    afterEach(() => {
+      vi.unstubAllEnvs()
+      vi.unstubAllGlobals()
+    })
+
+    it('posts the saved lead to lead-alert.php with keepalive, without saved_at', async () => {
+      vi.stubEnv('DEV', false)
+      const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+      vi.stubGlobal('fetch', fetchMock)
+      mockAddDoc.mockResolvedValueOnce({ id: 'abcdefghij0123456789' })
+
+      await saveContactLead(SAMPLE_FORM)
+
+      expect(fetchMock).toHaveBeenCalledWith(
+        '/api/lead-alert.php',
+        expect.objectContaining({ method: 'POST', keepalive: true }),
+      )
+      const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+      expect(body).toMatchObject({ id: 'abcdefghij0123456789', source: 'contact_form', email: 'ahmed@example.com' })
+      expect(body).not.toHaveProperty('saved_at')
+    })
+
+    it('sends no alert when the Firestore save fails', async () => {
+      vi.stubEnv('DEV', false)
+      const fetchMock = vi.fn()
+      vi.stubGlobal('fetch', fetchMock)
+      mockAddDoc.mockRejectedValueOnce(new Error('permission-denied'))
+
+      await saveContactLead(SAMPLE_FORM)
+
+      expect(fetchMock).not.toHaveBeenCalled()
     })
   })
 })
