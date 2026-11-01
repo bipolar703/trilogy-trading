@@ -9,22 +9,28 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
 import userEvent from '@testing-library/user-event'
 
-const { mockAddDoc, mockServerTimestamp, mockCollection, mockExtractRFQ, mockEmailjsSend } =
-  vi.hoisted(() => ({
-    mockAddDoc:          vi.fn(),
-    mockServerTimestamp: vi.fn(() => 'SERVER_TIMESTAMP'),
-    mockCollection:      vi.fn(() => 'mock-collection-ref'),
-    mockExtractRFQ:      vi.fn().mockResolvedValue({}),
-    mockEmailjsSend:     vi.fn().mockResolvedValue(undefined),
-  }))
+const { mockAddDoc, mockServerTimestamp, mockCollection, mockExtractRFQ, firestoreMock } =
+  vi.hoisted(() => {
+    const mocks = {
+      mockAddDoc:          vi.fn(),
+      mockServerTimestamp: vi.fn(() => 'SERVER_TIMESTAMP'),
+      mockCollection:      vi.fn(() => 'mock-collection-ref'),
+      mockExtractRFQ:      vi.fn().mockResolvedValue({}),
+    }
+    // Both Firestore entry points get the same mock, so this test holds whether
+    // leadsService writes via the full SDK (`db`) or Firestore Lite (`getFirestore(app)`).
+    const firestoreMock = () => ({
+      getFirestore: () => ({}),
+      collection: mocks.mockCollection,
+      addDoc: mocks.mockAddDoc,
+      serverTimestamp: mocks.mockServerTimestamp,
+    })
+    return { ...mocks, firestoreMock }
+  })
 
-vi.mock('@/lib/firebase', () => ({ db: {}, initAppCheck: vi.fn() }))
-vi.mock('firebase/firestore', () => ({
-  collection: mockCollection,
-  addDoc: mockAddDoc,
-  serverTimestamp: mockServerTimestamp,
-}))
-vi.mock('@emailjs/browser', () => ({ default: { send: mockEmailjsSend } }))
+vi.mock('@/lib/firebase', () => ({ app: {}, db: {}, initAppCheck: vi.fn() }))
+vi.mock('firebase/firestore', () => firestoreMock())
+vi.mock('firebase/firestore/lite', () => firestoreMock())
 vi.mock('@/services/tradeDeskAgent', () => ({ extractRFQ: mockExtractRFQ }))
 
 import Contact from '@/pages/Contact'
@@ -42,7 +48,6 @@ beforeEach(() => {
   mockServerTimestamp.mockReturnValue('SERVER_TIMESTAMP')
   mockCollection.mockReturnValue('mock-collection-ref')
   mockExtractRFQ.mockResolvedValue({})
-  mockEmailjsSend.mockResolvedValue(undefined)
   vi.useFakeTimers({ toFake: ['Date'] })
   baseTime += 90_000
   vi.setSystemTime(baseTime)

@@ -17,7 +17,7 @@ import App from '@/App'
 import { render, screen, waitFor, act, within } from '@/test/test-utils'
 
 // The Firebase SDK must never initialise in a unit test (no env, no network).
-vi.mock('@/lib/firebase', () => ({ db: {}, initAppCheck: vi.fn() }))
+vi.mock('@/lib/firebase', () => ({ app: {}, db: {}, initAppCheck: vi.fn() }))
 
 // jsdom has no matchMedia. Report a touch device so SmoothScroll takes its
 // native-scroll branch instead of booting Lenis' rAF loop.
