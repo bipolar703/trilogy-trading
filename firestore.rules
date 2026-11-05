@@ -74,6 +74,7 @@ service cloud.firestore {
   // All 19 fields must be present and no extra keys are allowed.
   // String fields may be null (user skipped the field) or a non-empty string
   // with a length cap to prevent abuse.
+  // Mirrored by validateLead() in public/api/lead-alert.php — change both together.
   function isValidLead(data) {
     let requiredKeys = [
       'source', 'full_name', 'company_name', 'country',

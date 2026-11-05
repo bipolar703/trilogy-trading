@@ -49,6 +49,7 @@ const LEAD_FIELDS = [
     'intent_summary'    => 'Summary',
 ];
 
+// Mirrors isValidLead() in firestore.rules — change both together.
 /** @return array<string, ?string>|string normalised lead, or an error message */
 function validateLead(mixed $in): array|string
 {

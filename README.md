@@ -74,33 +74,9 @@ npm run build
 npm run preview
 ```
 
-## Connecting the Contact Form
+## Contact Form
 
-Open `src/pages/Contact.tsx` and replace the mock `setTimeout` in `handleSubmit` with your real endpoint:
-
-**Option A — Formspree:**
-```ts
-const res = await fetch('https://formspree.io/f/YOUR_ID', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(form),
-})
-```
-
-**Option B — EmailJS:**
-```ts
-import emailjs from '@emailjs/browser'
-await emailjs.send('SERVICE_ID', 'TEMPLATE_ID', form, 'PUBLIC_KEY')
-```
-
-**Option C — Your own backend / n8n webhook:**
-```ts
-await fetch('https://your-n8n-instance/webhook/rfq', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(form),
-})
-```
+`src/pages/Contact.tsx` calls `saveContactLead()` in `src/services/leadsService.ts`, which writes the lead to Firestore (`leads`, validated by `isValidLead()` in `firestore.rules`) and then posts it to `public/api/lead-alert.php`, which sends a Telegram alert. Leads are listed at `/admin/rfqs`.
 
 ## Adding i18n (Arabic / Chinese)
 
