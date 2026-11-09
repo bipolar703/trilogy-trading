@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 `/mattpocock-skills:ask-matt` is the map: the main flow (idea → grill → spec → tickets → implement → review → PR → retro), its on-ramps and phase boundaries. This skill is the **Trilogy overlay**: only the places where this repo changes a step. Read `ask-matt`, then the target skill's SKILL.md, before running a step.
 
+Matt's skills are plugin skills: every `/name` below runs as `/mattpocock-skills:name` (e.g. `/mattpocock-skills:grill-with-docs`). `trilogy-hostinger-deploy` is a project skill and runs unprefixed.
+
 ## Precondition
 
 `docs/agents/issue-tracker.md` missing → run `/mattpocock-skills:setup-matt-pocock-skills` first. Recommend **GitHub** (`origin` is `zexc66/trilogy-trading`) and single-context domain docs (`GLOSSARY.md` + `docs/adr/` at the root).
