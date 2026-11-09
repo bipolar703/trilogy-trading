@@ -86,7 +86,7 @@ firebase deploy --only functions
 
 1. Open https://trilogytradingllc.com — confirm the site loads
 2. Open https://trilogytradingllc.com/products — confirm all 6 product cards appear
-3. Click **Trade Desk** button — confirm chat panel opens and Gemini responds
+3. Click **Trade Desk** button — confirm chat panel opens and the rule-based trade desk replies
 4. Submit a contact form — confirm the lead appears in `/admin/rfqs` and a Telegram alert arrives
 5. Open DevTools → Network — confirm all images are `.webp` and returning `200`
 6. Run a Lighthouse audit — LCP should be under 2.5 s

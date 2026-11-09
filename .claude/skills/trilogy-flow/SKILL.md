@@ -28,7 +28,7 @@ Matt's skills are plugin skills: every `/name` below runs as `/mattpocock-skills
 |---|---|---|
 | New feature, page, or product idea | `/grill-with-docs` | Terms like *lead*, *RFQ*, *source*, product/commodity names land in `GLOSSARY.md`. |
 | Question only runnable code answers (a UI look, a state model) | `/prototype` | Branch `prototype/<name>` off `main`; never merged. |
-| More than one session of work | `/to-spec` → `/to-tickets` → `/implement` per ticket | Tickets become GitHub issues; `/clear` between tickets. |
+| More than one session of work | `/to-spec` → `/to-tickets` → `/implement` per ticket | Tickets become GitHub issues; `/clear` (built-in, no prefix) between tickets. |
 | One session of work | `/implement`, or `/tdd` for one behaviour | Vitest for TS (`src/test/`), `scripts/*.test.php` for PHP. |
 | Something broken or slow | `/diagnosing-bugs` | Pick the *tight* loop from CLAUDE.md: CLS/FOUC/LCP → throttled Lighthouse (`--throttling-method=devtools --throttling.requestLatencyMs=150`); prerender → build then inspect `dist/<route>/index.html`; PHP → its `scripts/*.test.php`. Clear the PWA service worker before any browser check. |
 | Branch ready to merge | `/code-review main` → `/pr` | Standards source: `CLAUDE.md` (no lint config exists). Spec source: the GitHub issue; fallback the branch's commit messages. |
@@ -37,6 +37,8 @@ Matt's skills are plugin skills: every `/name` below runs as `/mattpocock-skills
 | Spare time for upkeep | `/improve-codebase-architecture` → `/codebase-design` | A picked opportunity re-enters the flow at `/grill-with-docs`. |
 | Session went sideways | `/retro` | Its standards land in `CLAUDE.md`, which `/code-review` enforces next time. |
 | Editing `CLAUDE.md` or a skill | `/writing-for-agents` | |
+
+Every other Matt skill (`triage`, `wayfinder`, `domain-modeling`, `handoff`, `grill-me`, `wait-what`, `teach`, `to-questionnaire`) runs as `ask-matt` describes, with only the ground truth above layered on.
 
 ## Done
 
