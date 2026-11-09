@@ -60,7 +60,7 @@ function sendLeadAlert(id: string, lead: LeadRecord): void {
 /**
  * Save a conversation to Firestore `leads` collection.
  * Always saves as long as there is at least one user message.
- * After saving, asks the server to email the lead to sales.
+ * After saving, asks the server to send a Telegram alert for the lead.
  */
 export async function saveLeadToFirestore(
   messages: { role: 'user' | 'agent'; text: string }[],
