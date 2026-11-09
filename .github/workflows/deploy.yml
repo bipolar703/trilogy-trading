@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build-and-deploy:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ponytail: pinned; ubuntu-latest became 26.04 and Playwright has no chromium build for it yet. Unpin once Playwright supports 26.04.
     steps:
       - uses: actions/checkout@v7
         with:

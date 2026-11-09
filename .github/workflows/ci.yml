@@ -18,7 +18,7 @@ env:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ponytail: pinned; ubuntu-latest became 26.04 and Playwright has no chromium build for it yet. Unpin once Playwright supports 26.04.
 
     steps:
       - name: Checkout
