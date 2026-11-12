@@ -635,3 +635,21 @@ export const PETROCHEMICALS_DATASHEETS: Datasheet[] = [
     ]
   }
 ];
+
+/** Every datasheet on the site. Drives the print route and the PDF build step. */
+export const ALL_DATASHEETS: Datasheet[] = [
+  ...FERTILIZER_DATASHEETS,
+  ...CONSTRUCTION_DATASHEETS,
+  ...METALS_DATASHEETS,
+  ...ENERGY_DATASHEETS,
+  ...PETROCHEMICALS_DATASHEETS,
+];
+
+export function findDatasheet(id: string): Datasheet | undefined {
+  return ALL_DATASHEETS.find((d) => d.id === id);
+}
+
+/** Where the build writes the datasheet PDF (ADR-0001: static, soft-gated). */
+export function datasheetPdfPath(id: string): string {
+  return `/datasheets/${id}.pdf`;
+}

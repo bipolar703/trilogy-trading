@@ -103,6 +103,11 @@ export default defineConfig({
         // so it shouldn't be racing the hero image for bandwidth.
         globIgnores: ['**/firebase*.js'],
 
+        // Opening a datasheet PDF in a new tab is a navigation. Without this
+        // the SW's SPA fallback answers it with index.html and the visitor
+        // sees the homepage instead of the file. Same for anything under /api/.
+        navigateFallbackDenylist: [/^\/datasheets\/.*\.pdf$/i, /^\/api\//],
+
         runtimeCaching: [
           // Fonts are self-hosted via @fontsource (precached by globPatterns
           // above) — no Google Fonts runtime routes needed.

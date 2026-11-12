@@ -44,6 +44,7 @@ const Login    = lazy(() => import('./pages/Login'))
 const Prices   = lazy(() => import('./pages/Prices'))
 const AdminRFQ = lazy(() => import('./pages/AdminRFQ'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const DatasheetPrint = lazy(() => import('./pages/DatasheetPrint'))
 const UreaJordan            = lazy(() => import('./pages/landing/UreaJordan'))
 const SteelRebarMENA        = lazy(() => import('./pages/landing/SteelRebarMENA'))
 const DAPFertilizerSupplier = lazy(() => import('./pages/landing/DAPFertilizerSupplier'))
@@ -200,6 +201,19 @@ export default function App() {
       document.head.querySelectorAll('script[data-breadcrumb="global"]').forEach((s) => s.remove())
     }
   }, [location.pathname])
+
+  // Print route for the build-time datasheet PDFs (ADR-0001): no navbar,
+  // footer, widgets or Lenis — anything rendered here ends up inside the PDF.
+  if (location.pathname.startsWith('/datasheets/')) {
+    return (
+      <Suspense fallback={<PageLoader />}>
+        <Routes location={location}>
+          <Route path="/datasheets/:id" element={<DatasheetPrint />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    )
+  }
 
   return (
     <LazyMotion features={domAnimation}>

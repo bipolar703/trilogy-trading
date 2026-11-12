@@ -44,7 +44,11 @@ jobs:
 
       # postbuild prerender drives a real Chromium via Playwright
       - name: Install Playwright Chromium
-        run: pnpm exec playwright install --with-deps chromium
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          # The datasheet PDFs carry Arabic and Chinese parameter names.
+          # Without these fonts headless Chromium prints them as boxes.
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-cjk
 
       - name: Build
         run: pnpm build

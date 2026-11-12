@@ -18,6 +18,7 @@ import { spawn } from 'node:child_process'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { hasArabicVersion } from '../src/utils/localePath'
+import { ALL_DATASHEETS } from '../src/data/datasheets'
 
 const PORT = 4173
 const BASE = `http://localhost:${PORT}`
@@ -318,8 +319,40 @@ async function main(): Promise<void> {
       }
     }
 
+    // Datasheet PDFs (ADR-0001): one A4 file per datasheet, printed from the
+    // /datasheets/<id> route. page.pdf() renders with print media, so the
+    // page's own Tailwind classes are what you see in the file. Any failure
+    // is collected and fails the build below: a product page whose Download
+    // button points at a missing file is worse than no build.
+    const pdfDir = path.join(DIST, 'datasheets')
+    await fs.mkdir(pdfDir, { recursive: true })
+    const pdfFailures: string[] = []
+    for (const ds of ALL_DATASHEETS) {
+      const route = `/datasheets/${ds.id}`
+      try {
+        await page.goto(`${BASE}${route}`, { waitUntil: 'load', timeout: 20_000 })
+        await page.waitForSelector('[data-datasheet-ready]', { timeout: 10_000 })
+        await page.waitForLoadState('networkidle').catch(() => {})
+        const outFile = path.join(pdfDir, `${ds.id}.pdf`)
+        await page.pdf({
+          path: outFile,
+          format: 'A4',
+          printBackground: true,
+          margin: { top: '12mm', right: '10mm', bottom: '12mm', left: '10mm' },
+        })
+        console.log(`[prerender] ✓  ${route.padEnd(32)} → dist/datasheets/${ds.id}.pdf`)
+      } catch (err) {
+        pdfFailures.push(`${ds.id} (${(err as Error).message.split('\n')[0]})`)
+        console.warn(`[prerender] ✗  ${route} — PDF failed`)
+      }
+    }
+
     await browser.close()
-    console.log(`[prerender] Done — ${allRoutes.length} routes processed`)
+    console.log(`[prerender] Done — ${allRoutes.length} routes processed, ${ALL_DATASHEETS.length - pdfFailures.length}/${ALL_DATASHEETS.length} datasheet PDFs`)
+
+    if (pdfFailures.length) {
+      throw new Error(`[prerender] ${pdfFailures.length} datasheet PDF(s) failed: ${pdfFailures.join('; ')}`)
+    }
 
     // Fail the build rather than ship a page whose canonical points at the
     // homepage. A warning here would be read past; a non-zero exit cannot be.

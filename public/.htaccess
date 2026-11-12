@@ -5,6 +5,7 @@ AddType image/webp .webp
 AddType image/svg+xml .svg
 AddType font/woff2 .woff2
 AddType font/woff .woff
+AddType application/pdf .pdf
 
 # Gzip compression
 <IfModule mod_deflate.c>
@@ -29,6 +30,13 @@ AddType font/woff .woff
   </FilesMatch>
   <FilesMatch "\.(js|css|woff2|webp|svg|png|jpg)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Datasheet PDFs: soft-gated behind a request form (ADR-0001), so keep them
+  # out of search results. Regenerated every build, so don't cache them long.
+  <FilesMatch "\.pdf$">
+    Header set X-Robots-Tag "noindex, nofollow"
+    Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
 
   # Security headers — parity with the firebase.json hosting config this site

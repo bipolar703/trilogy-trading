@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# Datasheet PDFs are soft-gated behind a request form (ADR-0001). The PDFs also
+# carry X-Robots-Tag: noindex (.htaccess) and the print route a noindex meta.
+Disallow: /datasheets/
 
 # ── AI crawlers — explicitly allowed ──────────────────────────────────────────
 # GPTBot (OpenAI / ChatGPT)
