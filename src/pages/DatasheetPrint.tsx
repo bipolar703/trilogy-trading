@@ -14,8 +14,6 @@ import { findDatasheet, type Datasheet } from '@/data/datasheets'
 import { SITE } from '@/data/siteData'
 import NotFound from '@/pages/NotFound'
 
-const SITE_URL = 'https://www.trilogytradingllc.com'
-
 // Column headings carry all three languages, like the datasheet's own `type`.
 const H = {
   parameter: 'Parameter · المعيار · 参数',
@@ -181,7 +179,7 @@ function Sheet({ ds }: { ds: Datasheet }) {
         <div className="mt-8 pt-3 border-t border-slate-300 flex items-center justify-between text-[9.5px] text-slate-500">
           <span>
             Typical values; a certificate of analysis accompanies each shipment. Generated {date} ·{' '}
-            {SITE_URL}/products
+            {SITE.url}/products
           </span>
           <span>{SITE.email}</span>
         </div>

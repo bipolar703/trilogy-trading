@@ -112,7 +112,7 @@ AddType application/pdf .pdf
   # Bypass rewrite for static asset extensions (also covers the case above
   # failing for any reason — belt and suspenders since php must never fall
   # through to the SPA shell)
-  RewriteCond %{REQUEST_URI} \.(js|mjs|css|woff2|woff|webp|svg|png|jpg|jpeg|ico|txt|json|webmanifest|map|php)$ [NC]
+  RewriteCond %{REQUEST_URI} \.(js|mjs|css|woff2|woff|webp|svg|png|jpg|jpeg|ico|txt|json|webmanifest|map|php|pdf)$ [NC]
   RewriteRule ^ - [L]
 
   # ── SPA fallback, restricted to routes that are genuinely client-rendered ─
@@ -121,10 +121,14 @@ AddType application/pdf .pdf
   #   /blog/<slug>        — posts published since the last build
   #   /products/<id>      — ProductDetail's dynamic segment
   #   /login, /admin/rfqs, /blog/admin  — private tooling, never prerendered
+  #   /datasheets/<id>    — the print route behind the datasheet PDFs
+  #                         (ADR-0001); the .pdf files themselves are real
+  #                         files and were served by the -f check above
   # Anything else genuinely does not exist and must say so.
   RewriteRule ^(ar/)?blog/[^/]+/?$ index.html [L]
   RewriteRule ^(ar/)?products/[^/]+/?$ index.html [L]
   RewriteRule ^(login|admin/rfqs|blog/admin)/?$ index.html [L]
+  RewriteRule ^datasheets/[^/]+/?$ index.html [L]
 
   # ── Real 404 ────────────────────────────────────────────────────────────
   # The catch-all used to serve index.html with a 200, so every mistyped or

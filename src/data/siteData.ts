@@ -2,6 +2,7 @@
 export const SITE = {
   name: 'Trilogy Supplies Commercial Agencies Trading LLC',
   tagline: 'Trusted B2B Commodity Trading for MENA Markets',
+  url: 'https://www.trilogytradingllc.com',
   email: 'info@trilogytradingllc.com',
   phone: '+962796564791',
   phones: ['+962796564791', '+962796872273', '+962799003707'],

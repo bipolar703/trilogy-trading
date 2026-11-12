@@ -331,6 +331,9 @@ async function main(): Promise<void> {
       const route = `/datasheets/${ds.id}`
       try {
         await page.goto(`${BASE}${route}`, { waitUntil: 'load', timeout: 20_000 })
+        // Longer than the HTML loop's 8 s #root wait: this route is a lazy
+        // chunk behind the SPA fallback, so it loads index.html, then the app,
+        // then the page, before the marker can appear.
         await page.waitForSelector('[data-datasheet-ready]', { timeout: 10_000 })
         await page.waitForLoadState('networkidle').catch(() => {})
         const outFile = path.join(pdfDir, `${ds.id}.pdf`)
