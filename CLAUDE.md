@@ -72,3 +72,17 @@ Lighthouse in headless Chrome presents early frames on a ~1s grid, so FCP/LCP ar
 - No emojis unless asked.
 - Clickable markdown links for file refs.
 - Prefer editing existing files over new ones.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `zexc66/trilogy-trading` via `gh`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` at the root. See `docs/agents/domain.md`.
