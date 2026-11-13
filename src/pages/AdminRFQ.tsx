@@ -55,6 +55,7 @@ const SOURCE_LABELS: Record<string, string> = {
   voice: 'Voice',
   contact_form: 'Contact form',
   contact_page: 'Contact page',
+  datasheet: 'Datasheet request',
 }
 const formatSource = (s?: string) => (s ? SOURCE_LABELS[s] ?? s.replace(/_/g, ' ') : '—')
 

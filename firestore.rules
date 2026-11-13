@@ -89,9 +89,9 @@ service cloud.firestore {
       data.keys().hasAll(requiredKeys) &&
       data.keys().hasOnly(requiredKeys) &&
 
-      // Enum: source must be one of the three known origins
+      // Enum: source must be one of the known origins (see GLOSSARY.md "Source")
       data.source is string &&
-      data.source in ['chat', 'voice', 'contact_form'] &&
+      data.source in ['chat', 'voice', 'contact_form', 'datasheet'] &&
 
       // Server timestamp guard: saved_at must equal the request write time
       data.saved_at == request.time &&

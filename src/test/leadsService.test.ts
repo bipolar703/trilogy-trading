@@ -18,7 +18,21 @@ vi.mock('firebase/firestore/lite', () => ({
 }))
 vi.mock('@/services/tradeDeskAgent', () => ({ extractRFQ: mockExtractRFQ }))
 
-import { saveLeadToFirestore, saveContactLead, type ContactFormData } from '@/services/leadsService'
+import {
+  saveLeadToFirestore,
+  saveContactLead,
+  saveDatasheetRequest,
+  type ContactFormData,
+  type DatasheetRequestForm,
+} from '@/services/leadsService'
+
+const SAMPLE_REQUEST: DatasheetRequestForm = {
+  name:    'Lin Wei',
+  company: 'Shandong Steel Imports',
+  email:   'lin@example.com',
+  phone:   '',
+}
+const SAMPLE_SHEET = { id: 'rock-phosphate-70-72', title: 'Rock Phosphate', grade: '70–72% BPL' }
 
 const SAMPLE_FORM: ContactFormData = {
   product:     'fertilizers',
@@ -182,10 +196,80 @@ describe('leadsService', () => {
     })
   })
 
+  describe('saveDatasheetRequest', () => {
+    it('writes a lead with source "datasheet", product = title + grade, and the datasheet id in the summary', async () => {
+      mockAddDoc.mockResolvedValueOnce({ id: 'datasheet0123456789a' })
+
+      const id = await saveDatasheetRequest(SAMPLE_REQUEST, SAMPLE_SHEET)
+
+      expect(id).toBe('datasheet0123456789a')
+      const lead = firstCallSecondArg()
+      expect(lead).toMatchObject({
+        source: 'datasheet',
+        full_name: 'Lin Wei',
+        company_name: 'Shandong Steel Imports',
+        email: 'lin@example.com',
+        phone_whatsapp: null,
+        buy_or_sell: 'buy',
+        product: 'Rock Phosphate 70–72% BPL',
+        intent_summary: 'Datasheet request: rock-phosphate-70-72',
+        transcript_length: 1,
+        saved_at: 'SERVER_TIMESTAMP',
+      })
+      for (const k of ['country', 'specs', 'quantity', 'incoterms', 'origin', 'destination', 'timeline', 'payment_notes', 'meeting_requested']) {
+        expect(lead[k], k).toBeNull()
+      }
+      expect(lead.raw_transcript).toContain('rock-phosphate-70-72')
+      // Exactly the 20 keys isValidLead() allows — an extra key is a rules rejection.
+      expect(Object.keys(lead)).toHaveLength(20)
+    })
+
+    it('keeps the phone when given', async () => {
+      mockAddDoc.mockResolvedValueOnce({ id: 'datasheet0123456789b' })
+      await saveDatasheetRequest({ ...SAMPLE_REQUEST, phone: '+86 138 0000 0000' }, SAMPLE_SHEET)
+      expect(firstCallSecondArg().phone_whatsapp).toBe('+86 138 0000 0000')
+    })
+
+    it('returns null when Firestore throws', async () => {
+      mockAddDoc.mockRejectedValueOnce(new Error('permission-denied'))
+      expect(await saveDatasheetRequest(SAMPLE_REQUEST, SAMPLE_SHEET)).toBeNull()
+    })
+
+    it('has its own cooldown, separate from the contact form', async () => {
+      mockAddDoc.mockResolvedValue({ id: 'datasheet0123456789c' })
+      await saveContactLead(SAMPLE_FORM)
+      expect(await saveDatasheetRequest(SAMPLE_REQUEST, SAMPLE_SHEET)).toBe('datasheet0123456789c')
+      expect(await saveDatasheetRequest(SAMPLE_REQUEST, SAMPLE_SHEET)).toBeNull()
+    })
+  })
+
   describe('lead alert', () => {
     afterEach(() => {
       vi.unstubAllEnvs()
       vi.unstubAllGlobals()
+    })
+
+    it('posts a datasheet request to lead-alert.php after a successful save', async () => {
+      vi.stubEnv('DEV', false)
+      const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+      vi.stubGlobal('fetch', fetchMock)
+      mockAddDoc.mockResolvedValueOnce({ id: 'datasheet0123456789d' })
+
+      await saveDatasheetRequest(SAMPLE_REQUEST, SAMPLE_SHEET)
+
+      const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+      expect(body).toMatchObject({ id: 'datasheet0123456789d', source: 'datasheet', product: 'Rock Phosphate 70–72% BPL' })
+    })
+
+    it('sends no alert when a datasheet request fails to save', async () => {
+      vi.stubEnv('DEV', false)
+      const fetchMock = vi.fn()
+      vi.stubGlobal('fetch', fetchMock)
+      mockAddDoc.mockRejectedValueOnce(new Error('permission-denied'))
+
+      await saveDatasheetRequest(SAMPLE_REQUEST, SAMPLE_SHEET)
+
+      expect(fetchMock).not.toHaveBeenCalled()
     })
 
     it('posts the saved lead to lead-alert.php with keepalive, without saved_at', async () => {

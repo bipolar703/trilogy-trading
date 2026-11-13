@@ -28,6 +28,11 @@ $valid = [
 check(is_array(validateLead($valid)), 'accepts a valid lead');
 check(is_string(validateLead([...$valid, 'id' => '../etc/passwd'])), 'rejects a bad id');
 check(is_string(validateLead([...$valid, 'source' => 'email'])), 'rejects an unknown source');
+check(is_array(validateLead([...$valid, 'source' => 'datasheet'])), 'accepts the datasheet source');
+check(
+    str_contains(buildMessage(validateLead([...$valid, 'source' => 'datasheet'])), "Source: Datasheet request\n"),
+    'datasheet source shows by its display name'
+);
 check(is_string(validateLead([...$valid, 'product' => str_repeat('x', 501)])), 'rejects a field over 500 chars');
 check(is_string(validateLead([...$valid, 'product' => ['x']])), 'rejects a non-string field');
 check(is_string(validateLead([...$valid, 'raw_transcript' => ''])), 'rejects an empty transcript');

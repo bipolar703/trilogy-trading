@@ -16,7 +16,9 @@ function recordSave(source: string): void {
 }
 
 export interface LeadRecord {
-  source: 'chat' | 'voice' | 'contact_form';
+  // Mirrored by the source enum in firestore.rules and SOURCES in
+  // public/api/lead-alert.php — change all three together.
+  source: 'chat' | 'voice' | 'contact_form' | 'datasheet';
   full_name: string | null;
   company_name: string | null;
   country: string | null;
@@ -157,6 +159,81 @@ export interface ContactFormData {
   email: string;
   phone: string;
   message: string;
+}
+
+export interface DatasheetRequestForm {
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+}
+
+/** The datasheet a request is for; the fields the lead and the alert name it by. */
+export interface DatasheetRef {
+  id: string;
+  title: string;
+  grade: string;
+}
+
+/**
+ * Save a datasheet request (ADR-0001) as a lead with source "datasheet".
+ * Same shape as a contact lead: the visitor identified themselves to download
+ * `datasheet`'s PDF. Fire-and-forget alert after a successful save, like the
+ * other paths. Returns the new document id, or null on cooldown or failure.
+ */
+export async function saveDatasheetRequest(form: DatasheetRequestForm, datasheet: DatasheetRef): Promise<string | null> {
+  if (isOnCooldown('datasheet')) {
+    if (import.meta.env.DEV) console.warn('[leadsService] Save skipped — cooldown active for datasheet');
+    return null;
+  }
+
+  const [{ getFirestore, collection, addDoc, serverTimestamp }, { app, initAppCheck }] = await Promise.all([
+    import('firebase/firestore/lite'),
+    import('@/lib/firebase'),
+  ]);
+
+  const product = `${datasheet.title} ${datasheet.grade}`.trim();
+  const lead: LeadRecord = {
+    source: 'datasheet',
+    full_name:        form.name    || null,
+    company_name:     form.company || null,
+    country:          null,
+    phone_whatsapp:   form.phone   || null,
+    email:            form.email   || null,
+    buy_or_sell:      'buy',
+    product,
+    specs:            null,
+    quantity:         null,
+    incoterms:        null,
+    origin:           null,
+    destination:      null,
+    timeline:         null,
+    payment_notes:    null,
+    meeting_requested: null,
+    intent_summary:   `Datasheet request: ${datasheet.id}`,
+    raw_transcript: [
+      'Datasheet request',
+      `Datasheet: ${datasheet.id}`,
+      `Product: ${product}`,
+      `Name: ${form.name}`,
+      `Company: ${form.company}`,
+      `Email: ${form.email}`,
+      `Phone: ${form.phone}`,
+    ].join('\n').slice(0, 10_000),
+    transcript_length: 1,
+    saved_at: serverTimestamp(),
+  };
+
+  try {
+    initAppCheck();
+    const docRef = await addDoc(collection(getFirestore(app), 'leads'), lead);
+    recordSave('datasheet');
+    sendLeadAlert(docRef.id, lead);
+    return docRef.id;
+  } catch (err) {
+    if (import.meta.env.DEV) console.error('[leadsService] Datasheet request write failed:', err);
+    return null;
+  }
 }
 
 /**

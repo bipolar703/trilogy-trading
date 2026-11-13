@@ -27,7 +27,14 @@ const PER_IP_PER_HOUR = 10;
 const MAX_TEXT        = 4096; // Telegram's sendMessage limit
 const ADMIN_URL       = 'https://www.trilogytradingllc.com/admin/rfqs';
 
-const SOURCES = ['chat' => 'Chat', 'voice' => 'Voice call', 'contact_form' => 'Contact form'];
+// Mirrors the source enum in firestore.rules and LeadRecord.source in
+// src/services/leadsService.ts — change all three together.
+const SOURCES = [
+    'chat'         => 'Chat',
+    'voice'        => 'Voice call',
+    'contact_form' => 'Contact form',
+    'datasheet'    => 'Datasheet request',
+];
 
 // Same fields and limits as isValidLead() in firestore.rules.
 const LEAD_FIELDS = [
