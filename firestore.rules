@@ -89,7 +89,9 @@ service cloud.firestore {
       data.keys().hasAll(requiredKeys) &&
       data.keys().hasOnly(requiredKeys) &&
 
-      // Enum: source must be one of the known origins (see GLOSSARY.md "Source")
+      // Enum: source must be one of the known origins (GLOSSARY.md "Source").
+      // Mirrored by LeadRecord.source in src/services/leadsService.ts and SOURCES
+      // in public/api/lead-alert.php — change all three together.
       data.source is string &&
       data.source in ['chat', 'voice', 'contact_form', 'datasheet'] &&
 
