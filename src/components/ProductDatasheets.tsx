@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { 
-  Printer, 
-  FileText, 
+import {
+  FileText,
   Globe2, 
   Activity, 
   Layers,
@@ -13,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Datasheet } from '@/data/datasheets';
 import MagneticButton from '@/components/MagneticButton';
+import DatasheetDownload from '@/components/DatasheetDownload';
 import { Link } from 'react-router';
 
 type Language = 'en' | 'ar' | 'zh' | 'all';
@@ -44,10 +44,6 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
   const itemVariants = {
     hidden: { opacity: 0, x: -10 },
     visible: { opacity: 1, x: 0 }
-  };
-
-  const handlePrint = () => {
-    window.print();
   };
 
   return (
@@ -206,13 +202,7 @@ export const ProductDatasheets: React.FC<ProductDatasheetsProps> = ({ datasheets
                     </span>
                     <p className="text-sm font-bold text-white/80 whitespace-pre-line leading-relaxed">{currentDatasheet.source}</p>
                   </div>
-                  <button 
-                    onClick={handlePrint}
-                    className="w-full py-4 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-white hover:bg-gold-500 hover:text-black transition"
-                  >
-                    <Printer size={16} />
-                    {t('common.datasheets.export_print')}
-                  </button>
+                  <DatasheetDownload datasheet={currentDatasheet} />
                 </div>
               </div>
             </div>

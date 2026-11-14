@@ -1312,7 +1312,23 @@
       "subtitle": "Verified chemical analysis and physical specifications for the complete Jordanian phosphate vertical. Institutional grade documentation for global procurement.",
       "hs_code": "HS CODE",
       "certified_source": "Certified Source",
-      "export_print": "Export Terminal Print",
+      "download_pdf": "Download PDF",
+      "request": {
+        "title": "Get the datasheet PDF",
+        "desc": "Tell us who you are and the PDF opens right away. You only need to do this once.",
+        "name": "Full name",
+        "company": "Company",
+        "email": "Work email",
+        "phone": "Phone / WhatsApp",
+        "optional": "(optional)",
+        "submit": "Get the PDF",
+        "close": "Close",
+        "errors": {
+          "name": "Please enter your name",
+          "company": "Please enter your company",
+          "email": "Please enter a valid email"
+        }
+      },
       "physical_matrix": "Physical Matrix",
       "chemical_profile": "Chemical Profile",
       "screen_geometry": "Screen Geometry",
