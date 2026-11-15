@@ -86,3 +86,11 @@ The five default labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready
 ### Domain docs
 
 Single-context: `GLOSSARY.md` + `docs/adr/` at the root. See `docs/agents/domain.md`.
+
+### Security audit skill (Windows)
+
+`security-audit` (cloudflare/security-audit-skill, in `.agents/skills/security-audit`, pinned in `skills-lock.json`). Its two validator CLIs fail on Windows with "OS no-follow and nonblocking input protection is unavailable". Always run them through the preload shim:
+
+`node -r ./.claude/security-audit-win.cjs .claude/skills/security-audit/validate-findings.cjs <findings.json>` (same for `validate-coverage-ledger.cjs`).
+
+No OS sandbox on this machine (Docker Desktop not running, WSL has no Node), so per the skill's rules target code is never executed during an audit: leads needing execution stay `needs_validation`. Don't edit files inside the skill dir; they are hash-pinned.
