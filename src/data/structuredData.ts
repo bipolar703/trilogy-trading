@@ -1,4 +1,4 @@
-import { toSafeJsonLd } from '@/utils/schema'
+import { toSafeJsonLd } from '../utils/schema' // relative: vite.config loads this file, where @/ doesn't resolve
 /**
  * JSON-LD Structured Data for Trilogy Supplies Commercial Agencies Trading LLC
  *

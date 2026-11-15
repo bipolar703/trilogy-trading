@@ -1,4 +1,4 @@
-import { AR_PREFIX, stripLocale } from '@/utils/localePath'
+import { AR_PREFIX, stripLocale } from './localePath' // relative: reached from vite.config via structuredData.ts
 /**
  * Schema.org JSON-LD generator utilities
  * Optimized for AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization).
