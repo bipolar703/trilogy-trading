@@ -48,7 +48,8 @@
     "overrides": {
       "websocket-driver@<0.7.5": "^0.7.5",
       "@grpc/grpc-js@<1.14.5": "^1.14.5",
-      "protobufjs@>=7.5.0 <7.6.5": "^7.6.5"
+      "protobufjs@>=7.5.0 <7.6.5": "^7.6.5",
+      "proxy-addr@<2.0.8": "^2.0.8"
     },
     "onlyBuiltDependencies": [
       "esbuild",
@@ -67,7 +68,7 @@
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "@vitejs/plugin-react": "^4.2.0",
-    "@vitest/coverage-v8": "^3.2.4",
+    "@vitest/coverage-v8": "^3.2.7",
     "autoprefixer": "^10.4.17",
     "beasties": "^0.4.2",
     "eslint": "^10.14.0",
@@ -84,6 +85,6 @@
     "vite": "^5.1.0",
     "vite-node": "^3.2.4",
     "vite-plugin-pwa": "^1.2.0",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.7"
   }
 }
