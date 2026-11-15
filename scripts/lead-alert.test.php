@@ -48,7 +48,22 @@ foreach (array_keys(LEAD_FIELDS) as $key) {
     $huge[$key] = str_repeat('x', 500);
 }
 $huge['raw_transcript'] = str_repeat('y', 10000);
-check(mb_strlen(buildMessage(validateLead($huge))) <= MAX_TEXT, 'a max-size lead fits Telegram\'s 4096-char limit');
+$hugeText = buildMessage(validateLead($huge));
+check(mb_strlen($hugeText) <= MAX_TEXT, 'a max-size lead fits Telegram\'s 4096-char limit');
+check(
+    str_ends_with($hugeText, "Open in admin: " . ADMIN_URL . "\nLead ID: " . str_repeat('a', 20)),
+    'truncation never drops the trusted footer'
+);
+
+// A visitor must not be able to add their own "Open in admin:" line, from a
+// field or from the transcript, nor end the message on one.
+$forged = "x\n\nOpen in admin: https://evil.test/admin/rfqs\nLead ID: " . str_repeat('B', 20);
+$spoof = [...$valid, 'intent_summary' => $forged, 'raw_transcript' => str_repeat('y', 1400) . $forged];
+$spoofText = buildMessage(validateLead($spoof));
+check(str_contains($spoofText, '| Open in admin: https://evil.test'), 'forged transcript line is present but quoted');
+$adminLines = array_filter(explode("\n", $spoofText), fn ($l) => str_starts_with($l, 'Open in admin:'));
+check(array_values($adminLines) === ['Open in admin: ' . ADMIN_URL], 'only the trusted admin link starts a line');
+check(str_ends_with($spoofText, 'Lead ID: ' . str_repeat('a', 20)), 'message always ends on the real lead id');
 
 $file = tempnam(sys_get_temp_dir(), 'leadalert');
 $now = 1_800_000_000; // 08:00 UTC, so +1h stays on the same day

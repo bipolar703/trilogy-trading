@@ -86,14 +86,17 @@ function validateLead(mixed $in): array|string
 }
 
 /** Collapse control characters (newlines included) to keep a value on one line. */
-function oneLine(string $s): string
+function oneLine(string $s, int $max = 150): string
 {
-    return mb_substr(trim((string) preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $s)), 0, 150);
+    return mb_substr(trim((string) preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $s)), 0, $max);
 }
 
 /**
  * Plain text, no parse_mode: lead fields are visitor input, and Markdown/HTML
- * parsing would let them break or spoof the formatting.
+ * parsing would let them break or spoof the formatting. For the same reason
+ * every field is forced onto one line, transcript lines are quoted with "| ",
+ * and the trusted footer is appended after truncation, so no visitor text can
+ * add an "Open in admin:" line or push the real one out of the message.
  */
 function buildMessage(array $lead): string
 {
@@ -105,19 +108,19 @@ function buildMessage(array $lead): string
     ];
     foreach (LEAD_FIELDS as $key => $label) {
         if (($lead[$key] ?? '') !== '') {
-            $lines[] = "$label: {$lead[$key]}";
+            $lines[] = "$label: " . oneLine($lead[$key], 500);
         }
     }
+    // Keep the transcript's own line breaks, drop every other control char.
+    $transcript = (string) preg_replace('/[\x00-\x09\x0B-\x1F\x7F]+/u', ' ', mb_substr($lead['raw_transcript'], 0, 1500));
     array_push(
         $lines,
         '',
         'Transcript (first 1500 characters):',
-        mb_substr($lead['raw_transcript'], 0, 1500),
-        '',
-        'Open in admin: ' . ADMIN_URL,
-        'Lead ID: ' . $lead['id'],
+        '| ' . str_replace("\n", "\n| ", $transcript),
     );
-    return mb_substr(implode("\n", $lines), 0, MAX_TEXT);
+    $footer = "\n\nOpen in admin: " . ADMIN_URL . "\nLead ID: " . $lead['id'];
+    return mb_substr(implode("\n", $lines), 0, MAX_TEXT - mb_strlen($footer)) . $footer;
 }
 
 /**
