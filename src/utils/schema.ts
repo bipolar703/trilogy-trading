@@ -10,6 +10,16 @@ import { AR_PREFIX, stripLocale } from '@/utils/localePath'
 
 const BASE_URL = 'https://www.trilogytradingllc.com'
 
+/**
+ * JSON for a <script type="application/ld+json"> body. Plain JSON.stringify
+ * leaves "<" as-is, and the prerender serializes script text verbatim into
+ * static HTML, so a "</script>" inside a blog title or FAQ would close the
+ * block there and run whatever follows. "\u003c" parses back to the same "<".
+ */
+export function toSafeJsonLd(value: unknown, space?: number): string {
+  return JSON.stringify(value, null, space).replace(/</g, '\\u003c')
+}
+
 // ─── Product Schema ────────────────────────────────────────────────────────────
 
 export interface ProductSchemaInput {

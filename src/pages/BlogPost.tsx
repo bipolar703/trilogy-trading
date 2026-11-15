@@ -10,7 +10,7 @@ import BlogCard from '@/components/blog/BlogCard'
 import { fetchPostBySlug, fetchPosts, readPrerenderedPosts } from '@/lib/blog'
 import type { BlogPost as BlogPostType } from '@/types/blog'
 import { CATEGORY_COLORS } from '@/types/blog'
-import { generateArticleSchema, generateBreadcrumbSchema } from '@/utils/schema'
+import { generateArticleSchema, generateBreadcrumbSchema, toSafeJsonLd } from '@/utils/schema'
 import { sanitizeBlogHtml } from '@/utils/sanitizeHtml'
 
 const SITE = 'https://www.trilogytradingllc.com'
@@ -299,13 +299,13 @@ export default function BlogPost() {
     const articleScript = document.createElement('script')
     articleScript.type = 'application/ld+json'
     articleScript.setAttribute('data-article-schema', 'true')
-    articleScript.textContent = JSON.stringify(articleSchema)
+    articleScript.textContent = toSafeJsonLd(articleSchema)
     document.head.appendChild(articleScript)
 
     const breadcrumbScript = document.createElement('script')
     breadcrumbScript.type = 'application/ld+json'
     breadcrumbScript.setAttribute('data-article-schema', 'true')
-    breadcrumbScript.textContent = JSON.stringify(breadcrumbSchema)
+    breadcrumbScript.textContent = toSafeJsonLd(breadcrumbSchema)
     document.head.appendChild(breadcrumbScript)
 
     // FAQPage — the single highest-leverage schema for answer-engine citation.
@@ -317,7 +317,7 @@ export default function BlogPost() {
       faqScript = document.createElement('script')
       faqScript.type = 'application/ld+json'
       faqScript.setAttribute('data-article-schema', 'true')
-      faqScript.textContent = JSON.stringify({
+      faqScript.textContent = toSafeJsonLd({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: faqPairs.map(({ q, a }) => ({

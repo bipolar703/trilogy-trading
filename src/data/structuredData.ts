@@ -1,3 +1,4 @@
+import { toSafeJsonLd } from '@/utils/schema'
 /**
  * JSON-LD Structured Data for Trilogy Supplies Commercial Agencies Trading LLC
  *
@@ -1213,7 +1214,7 @@ const productSpeakableSchemas = {
 
 /** Returns the raw JSON string for a given schema object. */
 export function toJsonLd(schema: object): string {
-  return JSON.stringify(schema, null, 2)
+  return toSafeJsonLd(schema, 2)
 }
 
 // ---------------------------------------------------------------------------

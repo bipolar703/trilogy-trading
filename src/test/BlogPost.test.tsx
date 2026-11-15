@@ -75,6 +75,22 @@ describe('BlogPost page', () => {
     expect(screen.getByText('46.0% minimum.')).toBeInTheDocument()
   })
 
+  it('keeps "</script>" in post fields from closing the JSON-LD blocks', async () => {
+    // The prerender writes script text verbatim into static HTML, so a raw
+    // "</" here would end the block and run the rest in every visitor's page.
+    const payload = '</script><script>window.__x=1</script>'
+    setPrerenderedPosts([{ ...fullPost, title: `Urea ${payload}`, faq: [{ q: payload, a: payload }] }])
+    renderAt('urea-market-outlook')
+    await screen.findByRole('heading', { level: 1 })
+
+    const blocks = [...document.head.querySelectorAll('script[data-article-schema]')]
+    expect(blocks.length).toBeGreaterThanOrEqual(3)
+    for (const block of blocks) {
+      expect(block.textContent).not.toContain('</')
+      expect(JSON.stringify(JSON.parse(block.textContent ?? ''))).toContain(payload)
+    }
+  })
+
   it('flips the share button label to "Link copied" after a successful copy', async () => {
     // jsdom has no clipboard API at all — stub it for this one interaction.
     Object.defineProperty(navigator, 'clipboard', {
