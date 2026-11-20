@@ -137,6 +137,25 @@ describe('DatasheetDownload', () => {
     expect(open).not.toHaveBeenCalled()
   })
 
+  it('moves focus into the form, keeps Tab inside it, and returns focus on close', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<DatasheetDownload datasheet={ds} />)
+    const trigger = screen.getByRole('button', { name: /download pdf/i })
+
+    await user.click(trigger)
+    expect(screen.getByLabelText(/full name/i)).toHaveFocus()
+
+    await user.tab({ shift: true }) // close button sits before the name field
+    expect(screen.getByRole('button', { name: /close/i })).toHaveFocus()
+    await user.tab({ shift: true }) // back from the first control wraps to the last
+    expect(screen.getByRole('button', { name: /get the pdf/i })).toHaveFocus()
+    await user.tab() // forward from the last wraps to the first
+    expect(screen.getByRole('button', { name: /close/i })).toHaveFocus()
+
+    await user.keyboard('{Escape}')
+    expect(trigger).toHaveFocus()
+  })
+
   it('renders the button and form in Arabic, right to left', async () => {
     const user = userEvent.setup()
     renderWithProviders(<DatasheetDownload datasheet={ds} />)

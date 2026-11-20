@@ -5,7 +5,7 @@
  * datasheet request, saved as a lead). For 30 days after that, any datasheet
  * downloads directly (a repeat download): no form, no lead, one GA4 event.
  */
-import { useEffect, useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Download, X } from 'lucide-react'
@@ -47,15 +47,34 @@ export default function DatasheetDownload({ datasheet }: { datasheet: Datasheet 
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState<DatasheetRequestForm>(EMPTY)
   const [errors, setErrors] = useState<Errors>({})
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
 
   const tr = (key: string) => t(`common.datasheets.${key}`)
   const openPdf = () => window.open(datasheetPdfPath(datasheet.id), '_blank', 'noopener')
 
+  // Modal keyboard contract: focus moves into the dialog, Tab stays inside it,
+  // Escape closes, and focus returns to the trigger afterwards.
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    const dialog = dialogRef.current
+    const trigger = triggerRef.current
+    dialog?.querySelector<HTMLElement>('input')?.focus()
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return setOpen(false)
+      if (e.key !== 'Tab' || !dialog) return
+      const items = dialog.querySelectorAll<HTMLElement>('button, input')
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      trigger?.focus()
+    }
   }, [open])
 
   const handleClick = () => {
@@ -127,6 +146,7 @@ export default function DatasheetDownload({ datasheet }: { datasheet: Datasheet 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={handleClick}
         className="w-full py-4 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-white hover:bg-gold-500 hover:text-black transition"
@@ -144,6 +164,7 @@ export default function DatasheetDownload({ datasheet }: { datasheet: Datasheet 
           data-lenis-prevent
         >
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby={`${uid}-title`}
