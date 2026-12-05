@@ -1,0 +1,59 @@
+# Trilogy Trading — Repository Guide for LLMs
+
+> Repository guidance for coding agents working on the Trilogy Trading LLC B2B commodity trading website. Read `AGENTS.md` for mandatory project rules and `docs/agent-playbook.md` before planning broad changes.
+
+## Project
+
+- React 18 + TypeScript + Vite 5 + Tailwind CSS 3.
+- React Router 7, Framer Motion 11, Firebase 12, i18next, Vitest, and Playwright.
+- Package manager: pnpm 10; use the committed `pnpm-lock.yaml`.
+- English and Arabic; Arabic routes use `/ar/...` and RTL layout.
+- Brand/design guidance: `.impeccable.md`.
+
+## Repository maps
+
+- `src/pages/` — public routes and page flows.
+- `src/components/` — shared UI, including `src/components/contact/` for the RFQ wizard.
+- `src/services/`, `src/lib/` — Firebase and service integrations.
+- `src/data/`, `src/i18n/` — product/site content and localization.
+- `src/styles/globals.css`, `tailwind.config.js` — shared visual tokens and global styles.
+- `scripts/prerender.ts`, `scripts/inject-schemas.mjs`, `scripts/generate-sitemap.ts` — prerender and generated SEO output.
+- `public/` — assets and PHP endpoints. `public/llms.txt` is the public-facing company/product discovery document; it is separate from this repository guide.
+- `firestore.rules`, `storage.rules`, `firebase.json` — security and hosting configuration.
+- `.github/workflows/ci.yml`, `.github/workflows/deploy.yml` — CI and documented deployment automation.
+
+## Development and verification
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm lint
+pnpm test
+pnpm exec tsc --noEmit
+pnpm build
+pnpm test:e2e
+```
+
+The full build invokes package lifecycle hooks including sitemap generation and postbuild prerender/schema processing. CI deliberately sets `SKIP_PRERENDER=1` for its build, and the Playwright E2E job runs on pushes to main/master. See `AGENTS.md` and the workflow files for exact gates.
+
+## High-risk invariants
+
+- Keep `window.__IS_PRERENDERING__` (capture-time guard) distinct from shipped `data-prerendered` markup.
+- Keep prerender CSS render-blocking unless a real throttled-network test proves the alternative safe.
+- Preserve the `[data-page-loader]` signal for initial content readiness; do not substitute `scrollHeight` heuristics.
+- Do not replace `createRoot` with `hydrateRoot` without proving the lazy-route snapshot matches.
+- Keep private API credentials server-side; browser-visible `VITE_*` values are not secrets.
+- Do not change Firestore/Storage rules, deployment workflows, production secrets, or production hosting as incidental refactor work.
+
+## Agent documentation
+
+- Root policy: `AGENTS.md`.
+- Structured inventory and tool caveats: `.agents/manifest.json`.
+- Batch planning and PR handoff: `docs/agent-playbook.md`.
+- Skills: `.agents/skills/*/SKILL.md`. Discovery is client-dependent; these files do not install plugins or grant tools.
+- Design: `.impeccable.md`; implementation/performance notes: `CLAUDE.md`.
+- Public website AI discovery: `public/llms.txt`.
+
+## Deployment caveat
+
+The checked-in `.github/workflows/deploy.yml` documents a CI-gated Hostinger FTPS deployment. Repository metadata also advertises a Vercel URL. This documentation does not establish which provider serves a specific domain; verify deployment settings before any release decision. A PR merge and production deployment are distinct actions.
