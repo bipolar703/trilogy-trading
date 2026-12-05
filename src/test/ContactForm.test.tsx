@@ -1,11 +1,3 @@
-/**
- * RFQ wizard (components/contact/ContactForm.tsx) driven through its owner,
- * pages/Contact.tsx, which holds the validation, submit and error state.
- *
- * Firestore is mocked at the SDK boundary exactly like leadsService.test.ts,
- * so the real saveContactLead() runs — including its module-level 30 s
- * per-source cooldown, which is what the cooldown test exercises end to end.
- */
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
 import userEvent from '@testing-library/user-event'
 
@@ -92,6 +84,19 @@ describe('Contact RFQ wizard — validation', { timeout: 15_000 }, () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Please select a product category')
     expect(screen.getByText(/step 1\/4/i)).toBeInTheDocument()
+  })
+
+  it('moves focus to the first invalid field when step 2 validation fails', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<Contact />)
+    await user.click(screen.getByRole('button', { name: 'Select Fertilizers' }))
+    await next(user)
+
+    await next(user)
+
+    const volume = await screen.findByLabelText(/est\. volume/i)
+    expect(await screen.findByText('Volume estimate is required')).toBeInTheDocument()
+    expect(volume).toHaveFocus()
   })
 
   it('requires volume and destination on step 2, and clears an error once the field is filled', async () => {

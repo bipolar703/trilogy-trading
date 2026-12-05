@@ -16,6 +16,17 @@ const EMPTY_FORM: WizardData = {
   timeline: '', payment: '', name: '', company: '', email: '', phone: '', message: '',
 }
 
+const INVALID_CONTROL_SELECTORS: Partial<Record<keyof WizardData, string>> = {
+  product: '[aria-label^="Select "][aria-pressed]',
+  volume: '#rfq-volume',
+  destination: '#rfq-destination',
+  timeline: 'fieldset:nth-of-type(1) button[aria-pressed]',
+  payment: 'fieldset:nth-of-type(2) button[aria-pressed]',
+  name: '#rfq-name',
+  email: '#rfq-email',
+  phone: '#rfq-phone',
+}
+
 export default function Contact() {
   useStructuredData('/contact')
   const { t } = useTranslation()
@@ -59,6 +70,15 @@ export default function Contact() {
       if (!formData.phone || formData.phone.length < 5) errs.phone = t('contact.errors.phone_required')
     }
     setErrors(errs)
+
+    // Keep keyboard and screen-reader users in the form when validation blocks
+    // progress. Focus the first invalid control in the same order as its error.
+    const firstInvalidField = Object.keys(errs)[0] as keyof WizardData | undefined
+    if (firstInvalidField) {
+      const selector = INVALID_CONTROL_SELECTORS[firstInvalidField]
+      if (selector) document.querySelector<HTMLElement>(selector)?.focus()
+    }
+
     return Object.keys(errs).length === 0
   }
 
@@ -126,8 +146,6 @@ export default function Contact() {
         <ContactHero />
 
         <section aria-label="RFQ submission form and contact information" className="py-16 px-6 relative">
-
-
           <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_2fr] lg:items-start gap-10 relative z-10">
             <ContactSidebar />
             <ContactForm
