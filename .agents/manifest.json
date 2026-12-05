@@ -9,8 +9,9 @@
     "type": "B2B commodity trading and infrastructure-project website",
     "languages": ["TypeScript", "JavaScript", "PHP", "CSS", "HTML"],
     "stack": {
-      "ui": "React 18 + TypeScript + Vite 5",
-      "routing": "react-router 7",
+      "currentFrontend": "React 18 + TypeScript + Vite 5",
+      "requestedTarget": "Next.js App Router on Vercel; stable version to be verified before scaffolding",
+      "currentRouting": "react-router 7",
       "styling": "Tailwind CSS 3",
       "motion": "Framer Motion 11",
       "backend": "Firebase Auth, Firestore, App Check; PHP public API endpoints",
@@ -24,6 +25,7 @@
     "designContext": ".impeccable.md",
     "implementationNotes": "CLAUDE.md",
     "workflowPlaybook": "docs/agent-playbook.md",
+    "migrationPlan": "plans/nextjs-vercel-overhaul.md",
     "publicContentDiscovery": "public/llms.txt"
   },
   "skills": {
@@ -32,34 +34,14 @@
     "autoInstall": false,
     "autoDiscovery": "Client-dependent; configure your agent to load .agents/skills if it does not discover that directory automatically.",
     "project": [
-      {
-        "name": "trilogy-refactor",
-        "path": ".agents/skills/trilogy-refactor/SKILL.md",
-        "useWhen": "Planning and delivering multi-file refactors or batched modernization work."
-      },
-      {
-        "name": "trilogy-ui-quality",
-        "path": ".agents/skills/trilogy-ui-quality/SKILL.md",
-        "useWhen": "Changing responsive UI, accessibility, motion, Arabic RTL, or design tokens."
-      },
-      {
-        "name": "trilogy-performance-prerender",
-        "path": ".agents/skills/trilogy-performance-prerender/SKILL.md",
-        "useWhen": "Changing prerendering, page loading, critical CSS, Core Web Vitals, images, or Firebase loading."
-      }
+      {"name":"trilogy-refactor","path":".agents/skills/trilogy-refactor/SKILL.md","useWhen":"Planning multi-file refactors and sequential modernization batches."},
+      {"name":"trilogy-ui-quality","path":".agents/skills/trilogy-ui-quality/SKILL.md","useWhen":"Changing responsive UI, accessibility, motion, Arabic RTL, or design tokens."},
+      {"name":"trilogy-performance-prerender","path":".agents/skills/trilogy-performance-prerender/SKILL.md","useWhen":"Changing prerendering, page loading, critical CSS, performance, PWA caching, or Firebase loading."},
+      {"name":"trilogy-nextjs-vercel-migration","path":".agents/skills/trilogy-nextjs-vercel-migration/SKILL.md","useWhen":"Migrating the Vite/Firebase/PHP site to Next.js App Router and evaluating Vercel deployment."}
     ],
     "existing": [
-      {
-        "name": "trilogy-hostinger-deploy",
-        "path": ".agents/skills/trilogy-hostinger-deploy/SKILL.md",
-        "useWhen": "Investigating or operating the documented Hostinger FTPS workflow.",
-        "productionMutationRequiresExplicitAuthorization": true
-      },
-      {
-        "name": "seo-aeo-best-practices",
-        "path": ".agents/skills/seo-aeo-best-practices/SKILL.md",
-        "useWhen": "Changing metadata, sitemap, hreflang, structured data, or public AI content discovery."
-      }
+      {"name":"trilogy-hostinger-deploy","path":".agents/skills/trilogy-hostinger-deploy/SKILL.md","useWhen":"Diagnosing the currently documented Hostinger FTPS workflow; preserve as a production rollback until cutover is approved.","productionMutationRequiresExplicitAuthorization":true},
+      {"name":"seo-aeo-best-practices","path":".agents/skills/seo-aeo-best-practices/SKILL.md","useWhen":"Changing metadata, sitemap, hreflang, structured data, or public AI content discovery."}
     ]
   },
   "commands": {
@@ -75,19 +57,22 @@
   "qualityGates": {
     "pullRequest": ["lint", "unitTests", "typecheck", "build"],
     "mainBranchE2E": "CI runs Playwright E2E on pushes to main/master; confirm PR checks and CI configuration before relying on E2E coverage.",
-    "productionDeploy": ".github/workflows/deploy.yml is named Deploy to Hostinger and uploads dist/ via FTPS after successful main-branch CI.",
-    "deploymentCaveat": "Repository metadata also advertises a Vercel URL. This manifest does not establish whether Vercel or Hostinger is authoritative for a specific domain; verify provider/project settings before release."
+    "currentDeployWorkflow": ".github/workflows/deploy.yml is named Deploy to Hostinger and uploads dist/ via FTPS after successful main-branch CI.",
+    "deploymentCaveat": "Repository metadata also advertises a Vercel URL; this does not prove which provider serves a given domain. Verify project/domain settings before cutover.",
+    "productionCutoverRequiresSeparateAuthorization": true
   },
-  "criticalInvariants": [
-    "Keep window.__IS_PRERENDERING__ distinct from the shipped data-prerendered marker.",
-    "Preserve render-blocking CSS for prerendered HTML unless a throttled-network regression test proves a safe alternative.",
-    "Do not replace explicit [data-page-loader] readiness detection with scrollHeight heuristics.",
-    "Do not casually change createRoot to hydrateRoot; first prove prerender and lazy-route output match.",
-    "Keep private API credentials server-side; VITE_ variables are client-visible.",
-    "Do not push to upstream main, dispatch production workflows, alter secrets, or deploy without explicit authorization."
+  "migrationFeaturesToPreserve": [
+    "All public, dynamic, localized, landing, admin and not-found routes from src/App.tsx.",
+    "Firebase Auth, admin custom claims, Firestore data shapes, rules, RFQ workflow and blog administration.",
+    "Deterministic bilingual trade desk; no paid LLM calls unless separately approved.",
+    "Server-only market-data keys, quota-aware cache and stale response behavior.",
+    "Telegram lead alerts, payload validation, privacy controls and abuse limits.",
+    "Admin-only blog generation with Firebase token verification and bounded provider spend.",
+    "SEO metadata, hreflang, structured data, sitemap, redirects and public content discovery.",
+    "English-first URLs and /ar-prefixed Arabic routes with designed RTL behavior."
   ],
   "externalTools": {
     "installedByThisManifest": false,
-    "note": "The manifest documents repository conventions. It does not install dependencies, configure MCPs/plugins/subagents, grant access, or enable any agent feature."
+    "note": "The manifest and skills document workflow. They do not install dependencies, configure an IDE/harness, grant access, or enable plugins, MCPs or subagents."
   }
 }
